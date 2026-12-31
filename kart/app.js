@@ -1,3 +1,4 @@
+import { vergiHaddi, sartliHadTavani, HAD_KANUN, HAD_TAVAN_DAYANAK } from '../modules/vergi-haddi.js';
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
@@ -5,7 +6,7 @@ import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
-import { vergiKisa } from '../modules/sorf.js?v=ozel-otv-1';
+import { vergiKisa } from '../modules/sorf.js?v=474-haddi-2027';
 import { CETVEL } from '../data/cetvel.js';
 import { cetvelBul, donemBul, donemKodlari, kodGecerli, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { ozgulMetni } from '../modules/ozgul-gv.js';
@@ -235,6 +236,24 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     }
     return [dt, dd];
   }));
+  const had = vergiHaddi(d, tarih), hadBolum = $('vergi-haddi');
+  const h = el('p', ''), b = el('strong', '474 vergi haddi: ' + had.metin);
+  h.append(b);
+  hadBolum.replaceChildren(h, el('p', 'Bu had ayrı bir vergi değildir; ödenecek vergi tutarına eklenmez.', 'muted'));
+  if (had.durum === 'var') {
+    const kaynak = el('a', had.karar + ' sayılı Karar · RG ' + had.rg);
+    kaynak.href = had.kaynak; kaynak.target = '_blank'; kaynak.rel = 'noopener noreferrer';
+    const kanun = el('a', '474 sayılı Kanun m.2'); kanun.href = HAD_KANUN; kanun.target = '_blank'; kanun.rel = 'noopener noreferrer';
+    hadBolum.append(kaynak, el('span', ' · '), kanun);
+    const deger = sartliHadTavani(had);
+    if (deger !== null) {
+      const tavan = el('p', '3351 sayılı Karar kapsamına giren II ve III sayılı liste eşyası için GV + İGV oranı üst sınırı: %' + deger + '. ', 'muted');
+      const dayanak = el('a', '3351 m.2/3'); dayanak.href = HAD_TAVAN_DAYANAK; dayanak.target = '_blank'; dayanak.rel = 'noopener noreferrer';
+      tavan.append(dayanak); hadBolum.append(tavan);
+    } else {
+      hadBolum.append(el('p', 'Bu yılın GV + İGV üst sınırı doğrulanmadı.', 'muted'));
+    }
+  }
   ekBilgiler(d, tarih, mense, gecerli);
   menseHazirla(d);
   $('ozet-belge').textContent = 'Listeler yükleniyor…';

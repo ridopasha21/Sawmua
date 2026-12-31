@@ -59,3 +59,20 @@ test('GTİP kartı: tarife izahnamesi kodla değişir, izahnamede olmayan fasıl
   await page.goto('/kart/?gtip=990500000000');
   await expect(izahname).toContainText('Fasıl 99 tarife izahnamesinde yok');
 });
+
+test('474 kanuni had ayrı gösterilir; tarih değişince değişiklik satırı güncellenir', async ({page}) => {
+  await page.goto('/kart/?gtip=391732008000&tarih=2026-07-10');
+  const had = page.locator('#vergi-haddi');
+  await expect(had).toContainText('474 vergi haddi: %50');
+  await expect(had).toContainText('üst sınırı: %75');
+  await expect(had).toContainText('ayrı bir vergi değildir');
+  await expect(page.locator('#vergiler')).not.toContainText('474 vergi haddi');
+  await page.locator('#tarih').fill('2026-07-11');
+  await expect(had).toContainText('474 vergi haddi: %150');
+  await expect(had).toContainText('üst sınırı: %225');
+  await page.locator('#tarih').fill('2027-01-01');
+  await expect(had).toContainText('474 vergi haddi: %150');
+  await expect(had).toContainText('12174');
+  await expect(had).toContainText('üst sınırı doğrulanmadı');
+  await expect(had).not.toContainText('%225');
+});
