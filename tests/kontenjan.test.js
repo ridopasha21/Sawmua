@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { kontenjanBul, kontenjanSatiri, vergiMetni } from '../modules/kontenjan.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
 import { ulkeBul } from '../modules/mense.js';
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/kontenjan.json', import.meta.url)));
 const cetvel = TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); });

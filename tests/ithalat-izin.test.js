@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { izinBul, izinSatiri, izinGenel } from '../modules/ithalat-izin.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/ithalat-izin.json', import.meta.url)));
 const cetvel = TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); });

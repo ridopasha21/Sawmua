@@ -10,8 +10,8 @@ const cetvel = '0123456789'.split('').flatMap(d => JSON.parse(readFileSync(new U
 test('resmî paket: 21 bölüm, genel kurallar ve kaynak bilgisi', () => {
   assert.equal(genel.bolumler.length, 21);
   assert.ok(genel.genelKurallar.length >= 10);
-  assert.equal(genel.kaynak.yururluk, '2026-01-01');
-  assert.match(genel.kaynak.sha256, /^073bef48/);
+  assert.equal(genel.kaynak.yururluk, '2027-01-01');
+  assert.match(genel.kaynak.sha256, /^ec1facf9/);
   const fasillar = genel.bolumler.flatMap(b => b.fasillar.map(f => f.no));
   assert.ok(fasillar.includes('85') && fasillar.includes('22'));
 });

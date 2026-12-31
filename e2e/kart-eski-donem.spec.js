@@ -9,7 +9,7 @@ test('Araştırma: güncel cetvelde olmayan kod, tarihin döneminde varsa o yıl
   });
   await page.goto('/kart/?gtip=851632000019&tarih=2026-12-31#tum-bilgiler');
   await expect(page.locator('#icerik')).toBeVisible();
-  await expect(page.locator('#eski-donem')).toContainText('8516.32.00.00.19 2026 cetvelinde yok');
+  await expect(page.locator('#eski-donem')).toContainText('8516.32.00.00.19 2027 cetvelinde yok');
   await expect(page.locator('#eski-donem')).toContainText('31.12.2026 tarihli işlem için 2026 cetvelindeki kaydıyla');
   await expect(page.locator('#tanim')).toHaveText('Diğerleri');
   await expect(page.locator('#ust')).toContainText('Berber işlerine mahsus diğer cihazlar');
@@ -19,4 +19,19 @@ test('Araştırma: güncel cetvelde olmayan kod, tarihin döneminde varsa o yıl
   await page.goto('/kart/?gtip=851632000011&tarih=2026-12-31#tum-bilgiler');
   await expect(page.locator('#tanim')).toHaveText('Saç kıvırma cihazları');
   await expect(page.locator('#eski-donem')).toBeHidden();
+});
+
+test('12174 gerçek yıl sınırı: aynı kodun tanımı değişir, eski kod yalnız eski tarihte açılır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/?gtip=030289310000&tarih=2026-12-31#tum-bilgiler');
+  await expect(page.locator('#tanim')).toContainText('Sebastes marinus');
+  await page.locator('#tarih').fill('2027-01-01');
+  await expect(page.locator('#tanim')).toContainText('Sebastes norvegicus');
+  await expect(page.locator('#kapsam-uyari')).toContainText('31 Ocak 2027 dahil');
+  await page.goto('/kart/?gtip=020130000000&tarih=2026-12-31#tum-bilgiler');
+  await expect(page.locator('#eski-donem')).toContainText('2026 cetvelindeki kaydıyla');
+  await expect(page.locator('#agac a[aria-current="true"]')).toContainText('0201.30.00.00.00');
+  await page.locator('#tarih').fill('2027-01-01');
+  await expect(page.locator('#bos')).toContainText('01.01.2027 tarihinde cetvelden kaldırıldı');
+  await expect(page.locator('#icerik')).toBeHidden();
 });

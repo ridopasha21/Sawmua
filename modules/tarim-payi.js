@@ -1,6 +1,7 @@
 // İşlenmiş tarım ürünlerinde gümrük vergisi ve tarım payı (3350 sayılı Karar m.9/4, m.10/4; III sayılı liste, Tablo 1 ve Tablo 2).
 // Tarım payı ek mali yükümlülük olarak, 100 kg net ağırlık başına avroyla alınır. Listede T1 ya da T2 yazıyorsa tutar, tahlille bulunan
 // bileşimin Tablo 1’deki kod numarasına göre Tablo 2’den gelir. Bilgi eksikse pay sıfır sayılmaz.
+import { tarihliGruplar } from './ulke-gruplari.js';
 import { DONEMLER } from '../data/donemler.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 
@@ -69,7 +70,7 @@ export function tarimPayi(gtip, tarih, ulke = null) {
     return { tablo, deger: tablo ? null : v, carpan, sifir: !tablo && Number(v) === 0 };
   };
   const payAl = (g, carpan) => payCoz(payD[yer(veri.paySutunlari, g)], carpan);
-  const grup = ulke?.gruplar.find(g => g !== 'DÜ' && yer(veri.gvSutunlari, g) >= 0) ?? 'DÜ';
+  const gruplar = tarihliGruplar(ulke, tarih), grup = gruplar.find(g => g !== 'DÜ' && yer(veri.gvSutunlari, g) >= 0) ?? 'DÜ';
   const sonuc = { gv: gvAl(grup), pay: yer(veri.paySutunlari, grup) >= 0 ? payAl(grup) : payAl('DÜ') };
   // Bosna-Hersek GV sütununda sayılıyor, tarım payı sütununda sayılmıyor; Diğer Ülkeler payı da kesin sayılmaz.
   if (grup === 'B-HER' && !sonuc.pay.sifir) sonuc.pay = null;
@@ -86,7 +87,14 @@ export function tarimPayi(gtip, tarih, ulke = null) {
     if (k.pay) sonuc.pay = payCoz(k.pay, k.carpan);
     if (k.paySutunu) sonuc.pay = payAl(k.paySutunu, k.carpan);
   }
-  return { ...sonuc, gvGrup: grup, dipnotla, notlar, digerGv: gvAl('DÜ'), digerPay: payAl('DÜ'), sutunYok: Boolean(ulke && ulke.gruplar.length > 1 && grup === 'DÜ' && !dipnotla),
+  // 12203 III sayılı liste dipnot 29, 1904.30.00.00.00. İki yükümlülük de tüm menşelerde sıfır.
+  const gecici = dipnotlar.find(n => n.no === '29' && tarih >= '2027-01-01' && tarih <= '2027-03-31');
+  if (gecici) {
+    notlar.push(gecici);
+    return { gv: '0', gvGrup: grup, pay: payCoz('0'), dipnotla: true, notlar, digerGv: '0', digerPay: payCoz('0'), sutunYok: false,
+      satir: no, karar: veri.meta.karar, liste: veri.meta.liste, sayfa: veri.meta.sayfa, url: veri.meta.url };
+  }
+  return { ...sonuc, gvGrup: grup, dipnotla, notlar, digerGv: gvAl('DÜ'), digerPay: payAl('DÜ'), sutunYok: Boolean(ulke && gruplar.length > 1 && grup === 'DÜ' && !dipnotla),
     satir: no, karar: veri.meta.karar, liste: veri.meta.liste, sayfa: veri.meta.sayfa, url: veri.meta.url };
 }
 

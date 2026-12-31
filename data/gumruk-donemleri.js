@@ -3,5 +3,6 @@
 import * as y2024 from './gumruk-2024.js';
 import * as y2025 from './gumruk-2025.js';
 import * as y2026 from './gumruk-2026.js';
+import * as y2027 from './gumruk-2027.js';
 
-export const DONEMLER = Object.freeze([y2024, y2025, y2026]);
+export const DONEMLER = Object.freeze([y2024, y2025, y2026, y2027]);

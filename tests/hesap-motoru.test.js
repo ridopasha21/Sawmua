@@ -28,7 +28,7 @@ test('elle oran ve matrah kayıttaki orandan önceliklidir', () => {
 test('bilinmeyen oran sıfır sayılmaz: GTİP yoksa ya da 2027 tarihliyse kesin değer yok', () => {
   for (const x of [{ kiymet: '1000' }, { ...AIR, tarih: '2027-01-02' }, { gtip: '6205.20.00.00.00', kiymet: '1000' }]) {
     const s = h(x);
-    assert.equal(s.tamam, false); assert.equal(s.deger, null); assert.equal(t(s, 'gv'), null); assert.ok(s.eksik.some(e => e.key === 'kdv'));
+    assert.equal(s.tamam, false); assert.equal(s.deger, null); assert.equal(t(s, 'gv'), x.tarih === '2027-01-02' ? '297,00' : null); assert.ok(s.eksik.some(e => e.key === 'kdv'));
   }
 });
 test('GV belirsizken KDV uydurulmaz; elle GV yazılınca zincir tamamlanır', () => {
@@ -71,7 +71,7 @@ test('GK 235/3: dört verginin iki katı', () => {
   const x = h(AIR).ikiKat; assert.deepEqual([asTl(x.toplam), asTl(x.yalnizGvIgv)], ['15.380,00', '7.194,00']);
 });
 test('menşe: AB’de GV ve İGV ülke sütunundan; belge uyarısı görünür', () => {
-  const oku = n => JSON.parse(readFileSync(new URL('../data/gumruk/' + n + '.json', import.meta.url)));
+  const oku = n => JSON.parse(readFileSync(new URL('../data/arsiv/2026/' + n + '.json', import.meta.url)));
   const mense = { gv: oku('ulkeler'), igv: oku('igv-ulkeler') }, s = h({ ...AIR, mense: 'Almanya' }, { mense });
   assert.equal(s.satirlar.find(r => r.key === 'gv').kaynak, 'mense');
   assert.equal(s.satirlar.find(r => r.key === 'igv').kaynak, 'mense');

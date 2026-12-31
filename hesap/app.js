@@ -161,11 +161,13 @@ function avroKuru(ad, acik) {
 }
 const TARIM_BILESIM = ['tpSart', 'tpYag', 'tpProtein', 'tpNisasta', 'tpSeker', 'tpKod'], TARIM_ALANLARI = ['tpKg', 'tpKur', ...TARIM_BILESIM];
 const METIN = ['ad', 'gtip', 'kiymet', 'doviz', 'kur', 'miktar', 'birim', 'navlun', 'sigorta', 'paketAdet', 'kartonPaket', 'hacim', 'derece', 'vergiMiktar', 'psf', 'psfTuru', 'mense', 'tarih', 'ek', 'diger', 'gvOlcu', 'gvDerece', 'gvKur', ...TARIM_ALANLARI.filter(x => x !== 'tpSart')];
-// Ülkenin belgeleri: liste yalnız ülke değişince yeniden kurulur.
+// Ülkenin belgeleri: GTS listesi yılbaşında ve ocak geçişinin sonunda değişebilir.
 function belgeYaz() {
-  if (f.belge.dataset.ulke !== girdi.mense) {
-    f.belge.dataset.ulke = girdi.mense;
-    f.belge.replaceChildren(new Option('Yok', ''), ...belgeSecenekleri(girdi.mense).map(x => new Option(x.ad, x.deger)), new Option('Menşe Şahadetnamesi (indirim sağlamaz)', 'sahadet'));
+  const anahtar = girdi.mense + '|' + girdi.tarih?.slice(0, 7);
+  if (f.belge.dataset.ulke !== anahtar) {
+    f.belge.dataset.ulke = anahtar;
+    f.belge.replaceChildren(new Option('Yok', ''), ...belgeSecenekleri(girdi.mense, girdi.tarih).map(x => new Option(x.ad, x.deger)), new Option('Menşe Şahadetnamesi (indirim sağlamaz)', 'sahadet'));
+    if (girdi.belge && ![...f.belge.options].some(o => o.value === girdi.belge)) Object.assign(girdi, { belge: '', belgeOnay: false });
   }
   f.belge.value = girdi.belge; f.atr.value = girdi.atr ? 'var' : ''; f.belgeOnay.checked = girdi.belgeOnay;
   f.atr.disabled = f.belge.disabled = !girdi.mense;

@@ -26,7 +26,8 @@ import openpyxl
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
 NOTE = re.compile(r'^\s*\((\d+|[^\W\d_])\)\s*(.+)$', re.S)      # İGV’de harfli dipnotlar da var: (a), (ç)
-NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*(?:\((\d+)\))?\s*$')
+# 2027'de ör. 7005.10 için DÜ hücresinde hem oran hem de EMY dipnotu var: “3(1)(3)”.
+NUM = re.compile(r'^\s*(\d+(?:[.,]\d+)?)\s*((?:\(\d+\)\s*)*)$')
 
 
 def sha256(path):
@@ -40,17 +41,17 @@ def code12(value):
 
 def rate(value):
     if value is None:
-        return None, None
+        return None, []
     if isinstance(value, (int, float)):
         text = repr(float(value))
     else:
         text = str(value).strip()
     m = NUM.match(text)
     if not m:
-        return None, None
+        return None, []
     num = float(m.group(1).replace(',', '.'))
     out = ('%.4f' % num).rstrip('0').rstrip('.')
-    return out, m.group(2)
+    return out, re.findall(r'\d+', m.group(2))
 
 
 def sheets(zip_path, wanted):
@@ -63,6 +64,9 @@ def sheets(zip_path, wanted):
                 continue
             wb = openpyxl.load_workbook(io.BytesIO(z.read(name)), read_only=True, data_only=True)
             for ws in wb.worksheets:
+                # 2027 Ek-1'de 'Dipnotlar' gizli eski kopya. Güncel metinler İGV sayfasının sonunda.
+                if ws.title.strip() == 'Dipnotlar' and ws.sheet_state == 'hidden':
+                    continue
                 yield label, name, ws
 
 
@@ -116,10 +120,9 @@ def collect(zip_path, wanted, kind, log):
             gtip = code12(first)
             if not gtip:
                 continue
-            value, cell_note = rate(cells[du])
+            value, cell_notes = rate(cells[du])
             foot = re.findall(r'\d+' if kind == 'GV' else r'\d+|(?<=\()[^\W\d_](?=\))', str(cells[1] or ''))
-            if cell_note:
-                foot.append(cell_note)
+            foot.extend(cell_notes)
             if value is None:
                 log.append(f'{kind} {gtip}: “{cells[du]}” sayı değil ({label}/{ws.title} satır {i}), otomatik alınmadı')
                 out.setdefault(gtip, []).append(None)

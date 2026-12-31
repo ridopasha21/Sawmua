@@ -36,7 +36,7 @@ export function kararKur({ kodaGit, satirBul, bugun }) {
   async function sakla(onayli = false) {
     const g = { ad: $('karar-ad').value, gtip: $('karar-gtip').value.replace(/\D/g, ''), neden: $('karar-neden').value, tarih: bugun };
     try {
-      if (g.gtip.length === 12 && !await satirBul(g.gtip)) throw new Error('Bu GTİP 2026 cetvelinde yok.');
+      if (g.gtip.length === 12 && !await satirBul(g.gtip)) throw new Error('Bu GTİP 2027 cetvelinde yok.');
       const c = onayli ? [] : celisenKararlar(g.ad, g.gtip, kararlar());
       if (c.length) { const k = celiskiKutusu(c, () => sakla(true), () => durum()); durum(k); k.focus(); return; }
       kararEkle(g); $('karar-ad').value = $('karar-neden').value = ''; durum('Karar saklandı.'); yenile();

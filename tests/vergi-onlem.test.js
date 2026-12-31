@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { digerSatirlar, trtBandrolSatirlari, trtOlasi, trtOnek, RESMI } from '../modules/vergi-onlem.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
 
-const kosullu = JSON.parse(readFileSync(new URL('../data/gumruk/kosullu.json', import.meta.url)));
+const kosullu = JSON.parse(readFileSync(new URL('../data/arsiv/2026/kosullu.json', import.meta.url)));
 const tarih = '2026-12-18';
 const bul = (satirlar, id) => satirlar.find(s => s.id === id);
 

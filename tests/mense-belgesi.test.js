@@ -7,7 +7,7 @@ import { belgeKurali, belgeMetni, belgeSecenekleri } from '../modules/mense-belg
 import { AKCT_EK1, akctDurumu } from '../data/mense/akct.js';
 import { ULKELER } from '../modules/mense.js';
 
-const oku = n => JSON.parse(readFileSync(new URL('../data/gumruk/' + n + '.json', import.meta.url)));
+const oku = n => JSON.parse(readFileSync(new URL('../data/arsiv/2026/' + n + '.json', import.meta.url)));
 const T = '2026-12-28', veri = { gv: gunlukUlkeVerisi(oku('ulkeler'), 'GV', T), igv: gunlukUlkeVerisi(oku('igv-ulkeler'), 'İGV', T) };
 const girdi = (gtip, mense, atr, belge = '', belgeOnay = true) => ({ ...bosGirdi(T), ad: 'x', gtip, kiymet: '1000', mense, atr, belge, belgeOnay });
 const oranlar = (...a) => { const g = girdi(...a), k = belgeKurali(veri, g.gtip, T, g), s = kalemHesapla(g, { mense: veri, menseKural: k.mk }), al = key => s.satirlar.find(r => r.key === key); return [al('gv').oranMetni, al('igv').oranMetni, k.not]; };

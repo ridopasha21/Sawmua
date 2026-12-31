@@ -1,11 +1,11 @@
 // GTİP Saptırması Avcısı: beyan edilen GTİP'i eşya bilgileriyle karşılaştıran kural tabanlı ön inceleme.
 // Kesin sınıflandırma kararı veya kasıt tespiti DEĞİLDİR. Yalnız sitedeki resmî kaynaklı veriler kullanılır:
-// 2026 TGTC (11507 değişikliği işli) tanımları ve ağacı, bölüm ve fasıl notları, GV/İGV/ÖTV/KDV, EMY, gözetim, damping,
+// Güncel TGTC tanımları ve ağacı, bölüm ve fasıl notları, GV/İGV/ÖTV/KDV, EMY, gözetim, damping,
 // korunma, ihtisas gümrüğü, ürün güvenliği tebliğleri, ithalat izni, kontenjan, kullanılmış eşya listesi, TRT bandrolü ve özel ÖTV.
 // Aday pozisyonlar modules/emsal-motoru.js'ten gelir (BTB kararları, cetvel ve notlar). Kaydı olmayan oran sıfır sayılmaz.
 // Ölçüm: tests/avci-isabet.test.js ve scripts/avci-olcum.mjs (doğru kodu bilinen BTB'lerle).
 // Yapay zekâ katmanı yoktur (modules/avci-yz.js kapalıdır); hiçbir bilgi dışarı gönderilmez.
-import { SON_DONEM } from './donem.js';
+import { CETVEL } from '../data/cetvel.js';
 import { fold, kok } from './gtip-ad-arama.js';
 import { kodProfili, avantaj } from './saptirma.js';
 import { agacYolu } from './gtip-karti.js';
@@ -99,7 +99,7 @@ export function analiz(girdi, kaynak) {
   const beyanSatir = dizin.satir.get(d)?.r;
   if (!beyanSatir) {
     const yeni = kaynak.degisiklik?.kaldirilan?.[d];
-    return { ...sonuc, risk: { duzey: 'yetersiz', gerekce: [noktali(d) + (yeni ? ' ' + kaynak.degisiklik.rg.split('/')[0] + ' tarihli kararla cetvelden kaldırıldı; yeni kodlar: ' + yeni.map(noktali).join(', ') + '.' : ' ' + SON_DONEM.yil + ' cetvelinde yok.')] } };
+    return { ...sonuc, risk: { duzey: 'yetersiz', gerekce: [noktali(d) + (yeni?.length ? ' ' + kaynak.degisiklik.rg.split('/')[0] + ' tarihli kararla cetvelden kaldırıldı; yeni kodlar: ' + yeni.map(noktali).join(', ') + '.' : ' ' + CETVEL.yil + ' cetvelinde yok.')] } };
   }
   const fasil = d.slice(0, 2), beyanPoz = d.slice(0, 4);
   const yolAl = kod => kodYolu(kaynak.agaclar[kod.slice(0, 2)], kod) ?? { satirlar: [], metin: dizin.satir.get(kod).r[2] + ' › ' + dizin.satir.get(kod).r[1] };
@@ -258,7 +258,7 @@ export function analiz(girdi, kaynak) {
   k.push('Marka ve model üzerinden üreticinin teknik föyünü incele; Bakanlığın Bağlayıcı Tarife Bilgisi (BTB) kayıtlarında aynı eşya için karar olup olmadığına bak.');
   if (duzey === 'yuksek' || duzey === 'orta') k.push('Kesinleşmezse eşyanın tanımı, fotoğrafı ve teknik dokümanıyla tarife ve sınıflandırma birimine danış; gerekirse bilirkişi incelemesi iste.');
 
-  sonuc.kaynaklar = ['2026 TGTC (10781 sayılı Karar, 11507 değişikliği işli)', 'Bölüm ve fasıl notları, Genel Yorum Kuralları', 'Ticaret Bakanlığı geçerli BTB kayıtları (tanım ve gerekçe)', '3350 ve 3351 sayılı Kararlar (GV, İGV, EMY)', 'ÖTV (I–IV) ve KDV listeleri',
+  sonuc.kaynaklar = ['' + CETVEL.yil + ' TGTC (' + CETVEL.karar + ' sayılı Karar)', 'Bölüm ve fasıl notları, Genel Yorum Kuralları', 'Ticaret Bakanlığı geçerli BTB kayıtları (tanım ve gerekçe)', '3350 ve 3351 sayılı Kararlar (GV, İGV, EMY)', 'ÖTV (I–IV) ve KDV listeleri',
     'Gözetim, damping ve korunma (Ticaret Bakanlığı)', '2026 Ürün Güvenliği ve Denetimi tebliğleri', '2026 ithalat tebliğleri (izne tabi ve kullanılmış eşya), tarife kontenjanı kararları', 'İhtisas gümrüğü tebliğleri',
     'Hazır eşya listesi (GTİP’leri öneridir), AB EBTI karar sayıları ve ABD CROSS seçkisi (yalnız karşılaştırma)'];
   return sonuc;

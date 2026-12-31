@@ -5,8 +5,8 @@ import { ULKELER, ulkeBul, menseOrani, kosulluUyarilar, satirCoz, haricCoz, gtsH
 import { tabloOrani } from '../modules/gumruk-tablosu.js';
 import { calculateItem } from '../kemt/calculate.js';
 
-const veri = JSON.parse(readFileSync(new URL('../data/gumruk/ulkeler.json', import.meta.url)));
-const kosullu = JSON.parse(readFileSync(new URL('../data/gumruk/kosullu.json', import.meta.url)));
+const veri = JSON.parse(readFileSync(new URL('../data/arsiv/2026/ulkeler.json', import.meta.url)));
+const kosullu = JSON.parse(readFileSync(new URL('../data/arsiv/2026/kosullu.json', import.meta.url)));
 const u = ad => ulkeBul(ad);
 
 test('ülke listesi: her ülke Diğer Ülkeler grubunu da taşır; AB 27 üye', () => {

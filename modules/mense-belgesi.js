@@ -12,17 +12,23 @@ const rakam = v => String(v ?? '').replace(/\D/g, '');
 const abMi = ad => Boolean(ulkeBul(ad)?.gruplar.includes('AB'));
 
 /** Ülkeye göre seçilebilecek menşe ispat belgeleri: [{ deger: 'efta:eur1', ad }]. A.TR ayrı alandadır. */
-export function belgeSecenekleri(ad) {
+export function belgeSecenekleri(ad, tarih) {
   const ulke = ulkeBul(ad);
   if (!ulke) return [];
   const yap = (id, belgeler) => belgeler.map(b => ({ deger: id + ':' + b, ad: BELGE_ADI[b] }));
   if (abMi(ad)) return yap('ab', ['eur1', 'beyan']);
-  const out = ulkeAnlasmalari(ad).flatMap(a => yap(a.id, a.belgeler));
+  const anlasmalar = ulkeAnlasmalari(ad, tarih);
+  const out = anlasmalar.flatMap(a => yap(a.id, a.belgeler));
+  // Ocakta artışa tabi satırda eski GTS tercihini belgesiyle talep edebilmek gerekir.
+  if (tarih >= '2027-01-01' && tarih <= '2027-01-31' && !anlasmalar.some(a => a.id === 'gts')
+      && ulkeAnlasmalari(ad, '2026-12-31').some(a => a.id === 'gts')) {
+    out.push(...yap('gts', anlasmaBul('gts').belgeler).map(x => ({ ...x, ad: x.ad + ' (12203/12204 geçici m.1)' })));
+  }
   // Tabloda serbest ticaret sütunu olup anlaşma kaydı bulunmayan ülke
   return out.length || !ulke.gruplar.includes('S1') ? out : yap('sta', ['eur1', 'beyan']);
 }
 /** Kalem listesinde ve özet satırında görünen kısa ad. */
-export const belgeMetni = g => !g.mense ? '' : [g.atr && 'A.TR', g.belge === 'sahadet' ? BELGE_ADI.sahadet : belgeSecenekleri(g.mense).find(x => x.deger === g.belge)?.ad, (g.atr || g.belge.includes(':')) && !g.belgeOnay && 'teyit edilmedi'].filter(Boolean).join(' · ');
+export const belgeMetni = g => !g.mense ? '' : [g.atr && 'A.TR', g.belge === 'sahadet' ? BELGE_ADI.sahadet : belgeSecenekleri(g.mense, g.tarih).find(x => x.deger === g.belge)?.ad, (g.atr || g.belge.includes(':')) && !g.belgeOnay && 'teyit edilmedi'].filter(Boolean).join(' · ');
 /** İndirim iddiası var mı? (teyit kutusu yalnız o zaman sorulur) */
 export const belgeIddiasi = g => Boolean(g.mense && (g.atr || g.belge.includes(':')));
 
@@ -60,7 +66,7 @@ export function belgeKurali(veri, gtip, tarih, g) {
       gv: { ...ab.gv, mense: g.mense, column: 'AB (A.TR)', authority: 'A.TR ile serbest dolaşım (1/95 sayılı OKK) · ' + ab.gv.authority } };
     if (capraz) {
       if (duz.igv || duz.igvBelirsiz) mk.igv = { percent: '0', source: (duz.igv ?? ab.igv ?? ab.gv).source, authority: '3351 sayılı Karar m.2/2 · çapraz menşe kümülasyonu, tercihli menşe ispatlı' };
-      Object.assign(mk, { igvBelirsiz: false, emy: null, emyElle: '', emyDto: '' });
+      Object.assign(mk, { igvBelirsiz: false, emy: null, emyElle: '', emyDto: '', asgari: null });
     }
     const atrsiz = id && !erken ? al(tur) : duz;
     if (akct && !ayniOran(mk, atrsiz)) return supheli(atrsiz, mk, 'Eşyanın AKÇT (kömür, çelik) ürünü olup olmadığı koddan anlaşılmıyor; AKÇT ürününde A.TR geçmez.');

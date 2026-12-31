@@ -87,7 +87,7 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
     await field('taxDate').fill(taxDate);
     await field('description').fill(item);
     await expectRates();
-    await field('taxDate').fill('2027-01-01');
+    await field('taxDate').fill('2028-01-01');
     await expect(field('gtip')).toHaveValue(code);
     await expect(field('directValue')).toHaveValue('11000.00');
     for (const key of ['gv', 'igv', 'otvTotal']) await expect(field(key + '-rate')).toHaveValue('');
@@ -102,7 +102,7 @@ test('KEMT: GTİP seç, hesapla, kaydet, havuzdan doldur ve sepeti belgeye aktar
   await test.step('Havuzdan üç adet sepete ekle ve tek belgeye aktar', async () => {
     await page.locator('#tax-bank > summary').click();
     const products = page.locator('#bank-products');
-    await page.locator('#bank-date').fill('2027-01-01');
+    await page.locator('#bank-date').fill('2028-01-01');
     await expect(products.getByRole('button', { name: item + ' sepete ekle' })).toBeEnabled();
     await expect(products).toContainText('Eski vergiler aktarılmaz');
     await expect(page.locator('#bank-badge')).toHaveText('Sepet: 0');

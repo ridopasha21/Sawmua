@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { menseIgv, menseTablosu, ulkeBul } from '../modules/mense.js';
 
-const gv = JSON.parse(readFileSync(new URL('../data/gumruk/ulkeler.json', import.meta.url)));
-const igv = JSON.parse(readFileSync(new URL('../data/gumruk/igv-ulkeler.json', import.meta.url)));
+const gv = JSON.parse(readFileSync(new URL('../data/arsiv/2026/ulkeler.json', import.meta.url)));
+const igv = JSON.parse(readFileSync(new URL('../data/arsiv/2026/igv-ulkeler.json', import.meta.url)));
 
 test('İGV ülke sütunları: AB %0, Diğer Ülkeler tablodaki oran, Diğer Ülkeler sütunu mevcut tabloyla aynı', () => {
   assert.equal(menseIgv(igv, gv, '640399930000', ulkeBul('Almanya')).oran, '0');

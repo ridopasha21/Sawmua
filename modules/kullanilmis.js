@@ -1,6 +1,6 @@
 // Kullanılmış veya yenileştirilmiş eşya ithalatı (İthalat: 2026/9). Ek-1 listesi: data/gumruk/kullanilmis.json.
 // Kullanılmış eşyanın serbest dolaşıma girişi her durumda izne tabidir (m.4): listede ise 0970, değilse 0962 izin belgesi.
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
 
 let soz = null;
 export const kullanilmisYukle = (url = new URL('../data/gumruk/kullanilmis.json', import.meta.url)) =>
