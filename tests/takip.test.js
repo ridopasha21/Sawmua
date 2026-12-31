@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, satirMetni, ONLEM_ADLARI, OZET_SURUMU } from '../modules/takip.js';
 import { takipFarki } from '../modules/gtip-karti.js';
 
-const oku = ad => JSON.parse(fs.readFileSync(new URL('../data/gumruk/' + ad + '.json', import.meta.url)));
+const oku = ad => JSON.parse(fs.readFileSync(new URL('../data/' + (ad === 'kosullu' ? 'arsiv/2026/' : 'gumruk/') + ad + '.json', import.meta.url)));
 const veri = { gozetim: oku('gozetim'), tpsa: oku('tpsa'), ugd: oku('urun-guvenligi'), izin: oku('ithalat-izin'), ihtisas: oku('ihtisas'), kontenjan: oku('kontenjan'), kullanilmis: oku('kullanilmis'), kosullu: oku('kosullu') };
 const gun = '2026-12-22', cam = '700529250000';
 const kopya = v => structuredClone(v);

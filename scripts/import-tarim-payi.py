@@ -44,21 +44,28 @@ def liste(b):
     ws = openpyxl.load_workbook(io.BytesIO(b), read_only=True, data_only=True).worksheets[0]
     rows = [list(r) + [None] * 24 for r in ws.iter_rows(values_only=True)]
     ust, gts = rows[3], rows[4]
-    bas = [grup(gts[i]) if 10 <= i <= 12 else grup(ust[i]) for i in range(2, 23)]
-    assert bas == GV + PAY, bas
+    # 2027 listesinde BAE sonrasına hem GV hem tarım payı için UKR eklenmiştir.
+    gv, paylar = GV, PAY
+    if grup(ust[10]) == ['UKR']:
+        gv = GV[:8] + [['UKR']] + GV[8:]
+        paylar = PAY[:8] + [['UKR']] + PAY[8:]
+    ayrim = 2 + len(gv)
+    son = ayrim + len(paylar)
+    bas = [grup(gts[i]) if ayrim - 4 <= i < ayrim - 1 else grup(ust[i]) for i in range(2, son)]
+    assert bas == gv + paylar, bas
     satirlar, dipnotlar = {}, {}
     for i, r in enumerate(rows[5:], 6):
         ilk = str(r[0] or '').strip()
         kod = re.sub(r'\D', '', ilk).zfill(12)
         if re.fullmatch(r'[\d.]{11,20}', ilk):
             assert len(kod) == 12 and kod not in satirlar, ilk
-            satirlar[kod] = '|'.join([str(i), ','.join(sayi(v, 1) for v in r[2:14]), ','.join(pay(v) for v in r[14:23]), '.'.join(re.findall(r'\d+', str(r[1] or '')))])
+            satirlar[kod] = '|'.join([str(i), ','.join(sayi(v, 1) for v in r[2:ayrim]), ','.join(pay(v) for v in r[ayrim:son]), '.'.join(re.findall(r'\d+', str(r[1] or '')))])
         elif m := re.match(r'\((\d+)\)\s*(.+)', ilk, re.S):
             dipnotlar[m[1]] = ' '.join(m[2].split())
         else:
             assert not ilk or re.match(r'\(i{1,3}\):|T1, T2:', ilk), ilk
     assert {n for s in satirlar.values() for n in s.split('|')[3].split('.') if n} <= set(dipnotlar)
-    return ws.title.strip(), satirlar, dipnotlar
+    return ws.title.strip(), satirlar, dipnotlar, gv, paylar
 
 
 def aralik(v, son=None):
@@ -112,7 +119,7 @@ def main():
     a = ap.parse_args()
     z = zipfile.ZipFile(a.zip)
     bul = lambda d: next(z.read(n) for n in z.namelist() if re.search(d, n.split('/')[-1]))
-    sayfa, satirlar, dipnotlar = liste(bul(r'^III say.*\.xlsx$'))
+    sayfa, satirlar, dipnotlar, gv, paylar = liste(bul(r'^III say.*\.xlsx$'))
     t1, t2 = tablo1(bul(r'^Tablo (?:I|1)\b.*\.xls$')), tablo2(bul(r'^Tablo 2.*\.doc$'))
     kodlar = {k for r in t1['satirlar'] for k in r[4].split()}
     assert kodlar == set(t2), (kodlar ^ set(t2))
@@ -129,7 +136,7 @@ def main():
         '// satirlar: Excel satırı|GV sütunları|tarım payı sütunları|dipnotlar. T1, T2: bileşim koduna göre tablo2; i: DÜ payının %50’si,\n'
         '// ii: AB payının %80’i, iii: DÜ payının %80’i. tablo1 sütunu: nişasta/glikoz alt, üst, şeker alt, üst; satırı: süt yağı alt, üst,\n'
         '// süt proteini alt, üst, kodlar (boş: tabloda XXX). tablo2: kod,T1,T2.\n'
-        f'export const TARIM_PAYI_{a.yil} = Object.freeze({{\n  meta: {j(meta)},\n  gvSutunlari: {j(GV)},\n  paySutunlari: {j(PAY)},\n'
+        f'export const TARIM_PAYI_{a.yil} = Object.freeze({{\n  meta: {j(meta)},\n  gvSutunlari: {j(gv)},\n  paySutunlari: {j(paylar)},\n'
         '  dipnotlar: {\n' + ''.join(f'    {j(k)}: {j(v)},\n' for k, v in dipnotlar.items()) + '  },\n'
         f'  baslangic: {j(a.baslangic)},\n  dipnotBaslangic: {j(basla)},\n'
         '  satirlar: {\n' + ''.join(f'    {j(k)}: {j(v)},\n' for k, v in sorted(satirlar.items())) + '  },\n'

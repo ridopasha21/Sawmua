@@ -10,7 +10,7 @@ for (const tema of ['light', 'dark']) test('Yıllara göre tarife: telefonda ağ
   page.on('pageerror', e => hatalar.push(e.message)); page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
   await page.emulateMedia({ colorScheme: tema });
   await page.setViewportSize(TELEFON);
-  await page.goto('/tarife-yil/');
+  await page.goto('/tarife-yil/?yil=2026');
   await expect(page.locator('#yil')).toHaveValue('2026');
   await expect(page.locator('#agac-baslik')).toHaveText('2026 tarife ağacı');
   await expect(page.locator('#agac>li')).toHaveCount(21);
@@ -33,7 +33,7 @@ for (const tema of ['light', 'dark']) test('Yıllara göre tarife: telefonda ağ
 
 test('Yıllara göre tarife: kaldırılan kodun olası karşılıkları ve değişiklik listesi', async ({ page }) => {
   await page.setViewportSize(TELEFON);
-  await page.goto('/tarife-yil/?gtip=848190000019');
+  await page.goto('/tarife-yil/?yil=2026&gtip=848190000019');
   await expect(page.locator('#kod-yillar')).toContainText('2026: yok');
   const kutu = page.locator('#kod-gecisler .gecis-kutu').last();
   await expect(kutu).toContainText('11.07.2026 tarihinde kaldırıldı');
@@ -43,7 +43,8 @@ test('Yıllara göre tarife: kaldırılan kodun olası karşılıkları ve deği
   await expect(page).toHaveURL(/yil=2026&gtip=848190000022/);
   await expect(page.locator('#agac a[aria-current="true"]')).toContainText('8481.90.00.00.22');
   await expect(page.locator('#kod-gecisler a', { hasText: 'Araştırma' })).toHaveAttribute('href', '../kart/?gtip=848190000022');
-  await expect(page.locator('#gecis-ozet')).toHaveText('44 kod kaldırıldı, 94 kod açıldı.');
+  await page.locator('#gecis').selectOption('2026-ici');
+  await expect(page.locator('#gecis-ozet')).toHaveText('49 kod kaldırıldı, 94 kod açıldı.');
   await page.locator('#gecis-liste summary', { hasText: 'Fasıl 95' }).click();
   await expect(page.locator('.degisim-liste>li', { hasText: '9503.00.10.19.19' })).toContainText('aday');
   await page.locator('#kod').fill('8517.62'); await page.getByRole('button', { name: 'Bul' }).click();
@@ -53,31 +54,22 @@ test('Yıllara göre tarife: kaldırılan kodun olası karşılıkları ve deği
   expect(await tasmaYok(page)).toBe(true);
 });
 
-// İki yıllı hâl: uydurma 2027 verisi yalnız bu testte, ağ isteği taklit edilerek verilir.
-test('Yıllara göre tarife: yıl seçilince o yılın ağacı gelir, 2027’de olmayan kod 2026 ağacında işaretli', async ({ page }) => {
+test('12174 ile bölünen kod iki yılın gerçek cetvellerinde izlenir', async ({ page }) => {
   await page.setViewportSize(TELEFON);
-  const ver = (yol, json) => page.route('**/data/' + yol, r => r.fulfill({ json }));
-  const y = oku('tarife/yillar.json'), genel = oku('tarife/genel.json'), a = oku('tarife/agac/85.json'), eski = structuredClone(a);
-  const i = a.satirlar.findIndex(r => r[0] === '851629990012'), tanim = a.satirlar[i];
-  a.satirlar.splice(i, 1, ['', tanim[1], tanim[2]], ['851629990021', tanim[1] + 1, 'Deneme bir'], ['851629990029', tanim[1] + 1, 'Diğerleri']);
-  const yol = 'Deneme › ' + tanim[2];
-  await ver('tarife/yillar.json', { yillar: [{ yil: 2026, agac: 'arsiv/2026/tarife/agac/', genel: 'arsiv/2026/tarife/genel.json' }, { yil: 2027, agac: 'tarife/agac/', genel: 'tarife/genel.json' }],
-    gecisler: [...y.gecisler, { id: '2026-2027', ad: '2026 → 2027', eski: 2026, yeni: 2027, yururluk: '2027-01-01', karar: 'Deneme kararı', rg: 'deneme', url: 'https://www.resmigazete.gov.tr/', dosya: 'tarife/korelasyon/2026-2027.json' }] });
-  await ver('tarife/korelasyon/2026-2027.json', { resmi: null, kalkan: { '851629990012': { t: yol, d: 'bolunen', y: ['851629990021', '851629990029'] } }, eklenen: { '851629990021': yol + ' › Deneme bir', '851629990029': yol + ' › Diğerleri' }, degisen: [] });
-  await ver('arsiv/2026/tarife/genel.json', genel); await ver('arsiv/2026/tarife/agac/85.json', eski);
-  await ver('tarife/genel.json', { ...genel, kaynak: { ...genel.kaynak, yururluk: '2027-01-01' } }); await ver('tarife/agac/85.json', a);
-
-  await page.goto('/tarife-yil/?gtip=851629990012');
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00+03:00'));
+  await page.goto('/tarife-yil/?gtip=020130000000');
   await expect(page.locator('#yil')).toHaveValue('2027');
+  await expect(page.locator('#kaynak')).toContainText('12174 sayılı');
   await expect(page.locator('#durum')).toContainText('2027 ağacında yok');
-  await expect(page.locator('#kod-yillar li')).toHaveText([/2026: var/, /2027: yok/]);
-  await expect(page.locator('#kod-gecisler .gecis-kutu').last().locator('.yeni-kodlar button')).toHaveText(['8516.29.99.00.21', '8516.29.99.00.29']);
+  await expect(page.locator('#kod-yillar li').filter({ hasText: /^202[67]:/ })).toHaveText([/2026: var/, /2027: yok/]);
+  await expect(page.locator('#kod-gecisler .gecis-kutu').last().locator('.yeni-kodlar button')).toHaveText(['0201.30.10.00.00', '0201.30.90.00.00']);
+  await expect(page.locator('#gecis-ozet')).toContainText('79 kod kaldırıldı, 154 kod açıldı, 36 kodun tanımı değişti');
   await page.locator('#yil').selectOption('2026');
-  await expect(page.locator('#agac-baslik')).toHaveText('2026 tarife ağacı');
   await expect(page.locator('#agac a[aria-current="true"]')).toContainText('2027: kod yok');
-  await expect(page).toHaveURL(/yil=2026&gtip=851629990012/);
+  await expect(page).toHaveURL(/yil=2026&gtip=020130000000/);
   await page.locator('#gecis').selectOption('2026-ici');
-  await expect(page.locator('#gecis-ozet')).toContainText('44 kod kaldırıldı');
+  await expect(page.locator('#gecis-ozet')).toContainText('49 kod kaldırıldı');
+  expect(await tasmaYok(page)).toBe(true);
 });
 
 // Gerçek veri: 4901.10.00.10.00 2022 cetvelinde var, 2023'te kaldırıldı; karşılığı da sonra değişti.
@@ -92,7 +84,7 @@ test('Yıllara göre tarife: eski yılın ağacı açılır, kaldırılan kod bu
   await expect(page.locator('#kod-yillar li', { hasText: '2022' })).toContainText('var');
   await expect(page.locator('#kod-yillar li', { hasText: '2023' })).toContainText('yok');
   await expect(page.locator('#agac a[aria-current="true"]')).toContainText('2023: kod yok');
-  await expect(page.locator('#kod-bugun')).toContainText('2026 cetvelindeki olası karşılıkları');
+  await expect(page.locator('#kod-bugun')).toContainText('2027 cetvelindeki olası karşılıkları');
   await expect(page.locator('#kod-bugun button').first()).toBeVisible();
   await expect(page.locator('#kod-bugun')).toContainText('Resmî eşleştirme değildir');
   for (const e of oku('tarife/yillar.json').eksik) {
@@ -117,7 +109,7 @@ test('Araştırma: yeni kodda değişiklik notu ve yıl sayfasına geçiş; veri
   await expect(page.locator('#kod-degisim')).toContainText('8517.62.00.90.00');
   expect(await tasmaYok(page)).toBe(true);
   await page.locator('#kod-degisim a').click();
-  await expect(page).toHaveURL(/tarife-yil\/\?yil=2026&gtip=851762009011/);
+  await expect(page).toHaveURL(/tarife-yil\/\?yil=2027&gtip=851762009011/);
   await page.route('**/data/tarife/yillar.json', r => r.fulfill({ status: 503, body: '' }));
   await page.goto('/kart/?gtip=851629990012');
   await expect(page.locator('#agac a[aria-current="true"]')).toBeAttached();

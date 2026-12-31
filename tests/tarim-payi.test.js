@@ -10,7 +10,7 @@ import { gunlukUlkeVerisi, tabloOrani } from '../modules/gumruk-tablosu.js';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
 import { gecenYilKaydi } from '../modules/gecen-yil.js';
 
-const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
+const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2026/' + ad, import.meta.url)));
 const gv = gunlukUlkeVerisi(oku('ulkeler.json'), 'GV', T), igv = gunlukUlkeVerisi(oku('igv-ulkeler.json'), 'İGV', T);
 const CIKOLATA = '180632100000', MAKARNA = '190219100019', BISKUVI = '190531910000', SEKERLI = '170490300000', PASTIL = '170490550000';
 const oku2 = (d, u) => { const p = tarimPayi(d, T, u ? ulkeBul(u) : null); return [p.gv, payMetni(p.pay)]; };
@@ -58,7 +58,7 @@ test('11506 ile eklenen dipnot 11.07.2026’dan önce gösterilmez', () => {
 });
 
 test('işlenmeyen dönemde ve liste dışı kodda pay yok, GV uydurulmaz', () => {
-  assert.equal(tarimPayi(MAKARNA, '2025-06-01'), null); assert.equal(tarimPayi(MAKARNA, '2027-01-05'), null);
+  assert.equal(tarimPayi(MAKARNA, '2025-06-01'), null); assert.equal(tarimPayi(MAKARNA, '2028-01-05'), null);
   assert.equal(tabloOrani('GV', MAKARNA, '2025-06-01'), null);
   // Ocak 2026: artan vergide 2025 oranı sürer (10790 geçici m.1), 2025 listesi işlenmedi; elle girilir.
   assert.equal(tarimPayi(MAKARNA, '2026-01-31'), null); assert.equal(tabloOrani('GV', MAKARNA, '2026-01-31'), null);
@@ -120,6 +120,6 @@ test('menşe tablosunda payı farklı ülkeler ayrı satırdadır', () => {
 });
 
 test('geçen yılın oranlarıyla doldururken tarım payı eksik kalır', () => {
-  const s = kalemHesapla({ ...bosGirdi('2027-01-05'), gtip: MAKARNA, kiymet: '100', elle: { gv: { oran: '7.7' }, igv: { oran: '10' } } }, { tarimPayiElle: true });
+  const s = kalemHesapla({ ...bosGirdi('2028-01-05'), gtip: MAKARNA, kiymet: '100', elle: { gv: { oran: '7.7' }, igv: { oran: '10' } } }, { tarimPayiElle: true });
   assert.match(s.satirlar.find(x => x.key === 'emy').neden, /tarım payı alınıyor/i); assert.equal(s.tamam, false);
 });

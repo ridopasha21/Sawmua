@@ -3,7 +3,7 @@
 import { cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { analiz, noktali } from '../modules/avci.js';
 import { YZ_DURUM } from '../modules/avci-yz.js';
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
 import { ULKELER, ulkeBul, menseOrani, menseIgv, tablodaGecerli } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
 import { tpsaYukle } from '../modules/tpsa.js';

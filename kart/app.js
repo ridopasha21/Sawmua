@@ -6,12 +6,13 @@ import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, no
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
 import { vergiKisa } from '../modules/sorf.js?v=ozel-otv-1';
-import { SON_DONEM, donemBul, donemKodlari, kodGecerli, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
+import { CETVEL } from '../data/cetvel.js';
+import { cetvelBul, donemBul, donemKodlari, kodGecerli, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { ozgulMetni } from '../modules/ozgul-gv.js';
 import { GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, kosulluUyarilar, dtoMetni, gtsDisiMetni, secenekMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
-import { kapsamUyarisi } from '../modules/veri-kapsami.js';
-import { KKDF, vergiOnlemCiz } from '../modules/vergi-onlem.js';
+import { vergiKapsamNotu } from '../modules/veri-kapsami.js';
+import { KKDF, kosulluYukle, vergiOnlemCiz } from '../modules/vergi-onlem.js';
 import { saptirmaRiski, ihtisasYukle } from '../modules/saptirma.js';
 import { tpsaYukle } from '../modules/tpsa.js';
 import { ugdYukle } from '../modules/urun-guvenligi.js';
@@ -46,7 +47,6 @@ const tarifeVeri = new URL('../data/tarife/', import.meta.url);
 
 let genel = null, idx = null, satirlar = null, kodlar = null, aktif = null;
 const gumrukVeri = new URL('../data/gumruk/', import.meta.url);
-let kosulluVeri = null;
 const yukle = ad => fetch(new URL(ad, gumrukVeri)).then(r => { if (!r.ok) throw new Error(ad); return r.json(); });
 const fasillar = new Map();
 const genelYukle = async () => genel ??= await fetch(new URL('genel.json', tarifeVeri)).then(r => r.json());
@@ -156,19 +156,21 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const sira = ++kartSirasi, gecerli = () => sira === kartSirasi;
   await cetvel(); await genelYukle();
   if (!gecerli()) return;
-  let satir = satirlar.find(r => r[0] === d), eski = null;
-  // Güncel cetvelde olmayan kod, vergiye esas tarihin döneminde varsa kart o yılın kaydıyla açılır.
-  if (!satir && d.length === 12) {
-    eski = await eskiDonemKaydi(d, $('tarih').value || bugun).catch(() => null);
+  const tarih = $('tarih').value || bugun;
+  const guncel = satirlar.find(r => r[0] === d);
+  let satir = guncel, eski = null;
+  // Aynı kodun adı, birimi veya üst başlığı da iki cetvel arasında değişebilir.
+  if (d.length === 12 && (!guncel || (tarih.startsWith('2026-') && kodGecerli(d, tarih)))) {
+    eski = await eskiDonemKaydi(d, tarih).catch(() => null);
     if (!gecerli()) return;
-    satir = eski?.satir;
+    if (eski && (!guncel || eski.agac)) satir = eski.satir;
   }
-  $('eski-donem').hidden = !eski;
+  $('eski-donem').hidden = !eski || !!guncel;
   if (!satir || d.length !== 12) {
     aktif = '';
     $('bos').hidden = false; $('icerik').hidden = true; kodKisayollari(false);
     const metin = $('bos').querySelector('p');
-    metin.textContent = d ? noktaliGuvenli(d) + ' ' + SON_DONEM.yil + ' cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.' : '';
+    metin.textContent = d ? noktaliGuvenli(d) + ' ' + CETVEL.yil + ' cetvelinde yok. Kodu kontrol et veya eşya adıyla ara.' : '';
     $('bos-degisim').hidden = true;
     if (d.length === 12) kaldirilanKod(d, metin);
     return;
@@ -180,11 +182,11 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   aktif = d;
   if (!$('agac-arama').hidden && !d.startsWith(agacAramaOnek)) agacAramaTemizle();
   agacAramaIsaretle(d);
-  const fas = await fasilYukle(d.slice(0, 2));
+  const fas = eski?.fas ?? await fasilYukle(d.slice(0, 2));
   if (!gecerli()) return;
   const fasil = eski && fas ? { ...fas, tanimlar: { ...fas.tanimlar, ...eski.tanimlar } } : fas;
-  const k = kodOku(d, { genel, fasil, satir }), tarih = $('tarih').value || bugun;
-  if (eski) $('eski-donem').textContent = noktali(d) + ' ' + SON_DONEM.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.';
+  const k = kodOku(d, { genel: eski?.genel ?? genel, fasil, satir });
+  if (eski && !guncel) $('eski-donem').textContent = noktali(d) + ' ' + CETVEL.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.';
   $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
@@ -221,7 +223,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const mense = $('mense').value;
   $('vergi-not').textContent = (mense ? 'Menşe: ' + menseEtiketi(mense) + ' · GV ve İGV için varsa tercih şartlarını kontrol et' : 'Diğer Ülkeler sütunu')
     + ' · vergiye esas tarih ' + tr(tarih) + '. Kayıt yoksa vergi sıfır sayılmaz.';
-  const kapsam = kapsamUyarisi(tarih);
+  const kapsam = vergiKapsamNotu(tarih);
   $('kapsam-uyari').textContent = kapsam; $('kapsam-uyari').hidden = !kapsam;
   $('vergiler').replaceChildren(...Object.entries(ozet).flatMap(([t, v]) => {
     const [dt, dd] = vergiSatiri(t, v);
@@ -266,7 +268,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
   $('birim').textContent = k.birim ? 'İstatistik ölçü birimi: ' + k.birim : '';
 
-  const bolum = genel.bolumler.find(b => b.bolum === k.bolum?.no), notlar = [];
+  const bolum = (eski?.genel ?? genel).bolumler.find(b => b.bolum === k.bolum?.no), notlar = [];
   if (bolum?.notlar?.length) notlar.push(notKutusu('Bölüm ' + bolum.bolum + ' notları', bolum.notlar));
   if (fas?.notlar?.length) notlar.push(...fasilNotGruplari(fas).map(g => notKutusu(g.baslik, g.satirlar)));
   $('notlar').replaceChildren(...(notlar.length ? notlar : [el('p', 'Bu bölüm ve fasıl için not yok.', 'muted')]));
@@ -283,21 +285,27 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     li(Object.assign(el('a', 'Mevzuat ve rehberler'), { href: '../mevzuat/' })),
   );
 
-  takipDugmesi(); await agacCiz(d);
+  takipDugmesi(); await agacCiz(d, d.slice(0, 2), eski);
   if (aktif !== d) return;
   document.title = noktali(d) + ' · GTİP kartı · sawmua';
 }
 
 // Tarihin dönemindeki kod: tanım o yılın ağacından (data/tarife/yillar.json). Ağaçta yoksa tanım uydurulmaz.
 async function eskiDonemKaydi(d, tarih) {
-  const donem = donemBul(tarih);
+  const donem = cetvelBul(tarih);
   if (!donemKodlari(donem).has(d)) return null;
   const { yillarYukle, veriOku } = await import('../modules/korelasyon.js');
   const y = (await yillarYukle().catch(() => ({ yillar: [] }))).yillar.find(x => x.yil === donem.yil);
-  const s = (y && await veriOku(y.agac + d.slice(0, 2) + '.json').catch(() => null))?.satirlar ?? [], i = s.findIndex(r => r[0] === d);
+  const fasNo = d.slice(0, 2), arsiv = y?.yil === 2026 && y.agac.startsWith('arsiv/');
+  const [agac, fas, genel] = await Promise.all([
+    y && veriOku(y.agac + fasNo + '.json').catch(() => null),
+    arsiv ? veriOku('arsiv/2026/tarife/fasil/' + fasNo + '.json').catch(() => null) : null,
+    arsiv ? veriOku(y.genel).catch(() => null) : null
+  ]);
+  const s = agac?.satirlar ?? [], i = s.findIndex(r => r[0] === d);
   const tanimlar = Object.fromEntries(s.filter(r => /^\d{4,10}$/.test(r[0])).map(r => [r[0], r[2]]));
   const ust = i < 0 ? '' : [...agacYolu(s, i)].filter(j => j !== i && s[j][1] > 0).sort((a, b) => a - b).map(j => s[j][2]).join(' › ');
-  return { yil: donem.yil, tanimlar, satir: [d, i < 0 ? donem.yil + ' tanımı arşivde bulunamadı' : s[i][2], ust] };
+  return { yil: donem.yil, agac, fas, genel, tanimlar, satir: [d, i < 0 ? donem.yil + ' tanımı arşivde bulunamadı' : s[i][2], ust] };
 }
 
 // Yıllar arası kod değişikliği (modules/korelasyon.js). Veri yüklenemezse kart etkilenmez.
@@ -541,10 +549,11 @@ async function ekBilgiler(d, tarih, mense, gecerli) {
   if (!gecerli()) return;
   for (const u of donemUyarilari(d, tarih, ulke?.ad)) gvDd?.append(el('p', 'Ek Mali Yükümlülük: ' + uyariMetni(u), u.menseBos ? 'muted' : 'degisim'));
   // V, VI, VII sayılı listeler
-  if (!kosulluVeri) { try { kosulluVeri = await yukle('kosullu.json'); } catch { return; } }
+  const kosulluVeri = await kosulluYukle(tarih).catch(() => null);
+  if (!kosulluVeri) return;
   if (!gecerli()) return;
   const uy = tablodaGecerli(kosulluVeri, tarih) ? kosulluUyarilar(kosulluVeri, d) : [];
-  if (gvDd && tarih < kosulluVeri.meta.baslangic && !kapsamUyarisi(tarih)) gvDd.append(el('p', 'Eşya tanımına veya kullanıma bağlı indirim listeleri (V, VI, VII) ' + tr(kosulluVeri.meta.baslangic) + ' öncesi için işlenmedi; o tarihteki karardan kontrol et.', 'muted'));
+  if (gvDd && tarih < kosulluVeri.meta.baslangic && !vergiKapsamNotu(tarih)) gvDd.append(el('p', 'Eşya tanımına veya kullanıma bağlı indirim listeleri (V, VI, VII) ' + tr(kosulluVeri.meta.baslangic) + ' öncesi için işlenmedi; o tarihteki karardan kontrol et.', 'muted'));
   if (uy.length && gvDd) {
     const det = el('details', '', 'kosullu'), ul = el('ul');
     det.append(el('summary', 'Eşya tanımına veya kullanıma bağlı indirim olabilir (' + uy.length + ')'));
@@ -598,9 +607,9 @@ function bolumGezgini(fasilNo, acik = false) {
   det.open = acik;
   return det;
 }
-async function agacCiz(d, fasilNo = d.slice(0, 2)) {
+async function agacCiz(d, fasilNo = d.slice(0, 2), eski = null) {
   const host = $('agac'); await genelYukle();
-  const [agac, fas] = await Promise.all([agacYukle(fasilNo), fasilYukle(fasilNo)]);
+  const [agac, fas] = await Promise.all([eski?.agac ?? agacYukle(fasilNo), eski?.fas ?? fasilYukle(fasilNo)]);
   const bolum = genel.bolumler.find(b => b.fasillar.some(f => f.no === fasilNo));
   if ($('agac-arama').hidden) $('agac-baslik').replaceChildren(el('span', 'Tarife ağacı · ' + (bolum ? 'Bölüm ' + bolum.bolum + ' › ' : '') + 'Fasıl ' + fasilNo), el('span', fas?.baslik ?? '', 'agac-metin agac-fasil'));
   if (!agac) { host.replaceChildren(bolumGezgini(fasilNo), el('p', 'Bu faslın tarife ağacı yüklenemedi.', 'muted')); return; }
@@ -858,7 +867,7 @@ function agacAramaCiz(eslesen,onek,fasillar,ilkKod) {
   agacAramaOnek=onek;host.hidden=false;$('agac').hidden=true;$('agac-sonuclara-don').hidden=false;
   $('agac-baslik').textContent='Tarife ağacı · '+onek;
   if(matchMedia('(min-width:960px)').matches)$('agac-kap').open=true;
-  const ust=el('p',eslesen.length.toLocaleString('tr-TR')+' GTİP · '+SON_DONEM.yil+' son kayıtlı cetvel','agac-arama-sayi');
+  const ust=el('p',eslesen.length.toLocaleString('tr-TR')+' GTİP · '+CETVEL.yil+' son kayıtlı cetvel','agac-arama-sayi');
   if(!eslesen.length){host.replaceChildren(ust,el('p','Eşleşen kod bulunamadı.','muted'));return;}
   const kur=(satirlar,duzey)=>{
     const ul=el('ul','','arama-agac-d'+duzey);
@@ -1019,7 +1028,7 @@ async function ara(sayfa=0) {
   const parcalar = [];
   if(kodListesi){
     const durum=el('li','','kod-liste-durum'), metin=el('div');metin.append(el('strong',eslesen.length.toLocaleString('tr-TR')+' GTİP'),el('small',eslesen.length?(sayfa*KOD_SAYFA+1)+'–'+(sayfa*KOD_SAYFA+sonuc.length)+' gösteriliyor':'Eşleşen GTİP bulunamadı'));
-    const bilgi=el('small',SON_DONEM.yil+' son kayıtlı cetvel · Vergiler: '+tr($('tarih').value||bugun) + (ulke ? ' · ' + ulke.ad + ' ülke sütunu (karşılaştırma); DÜ = Diğer Ülkeler. Belge teyidi bu listede yapılmaz.' : ' · Diğer Ülkeler; menşe ve özel şartlar için GTİP kartını aç.'));
+    const bilgi=el('small',CETVEL.yil+' son kayıtlı cetvel · Vergiler: '+tr($('tarih').value||bugun) + (ulke ? ' · ' + ulke.ad + ' ülke sütunu (karşılaştırma); DÜ = Diğer Ülkeler. Belge teyidi bu listede yapılmaz.' : ' · Diğer Ülkeler; menşe ve özel şartlar için GTİP kartını aç.'));
     durum.append(metin,bilgi);durum.setAttribute('role','status');durum.dataset.toplam=eslesen.length;parcalar.push(durum);
   }
   // Pozisyona (4 hane) ya da alt pozisyona göre arama: başlık, kod sayısı ve hepsini Sörf'te açma bağlantısı.

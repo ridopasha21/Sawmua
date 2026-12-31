@@ -5,6 +5,7 @@
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
 // (yalnız GTİP'in GV kaydı varsa, yani o tarihin rejiminde geçerli bir kod olduğu bilindiğinde).
 import { payMetni, tarimPayi } from './tarim-payi.js';
+import { TON_EMY } from '../data/gumruk-2027-emy.js';
 import { ozgulSatir } from './ozgul-gv.js';
 import { DONEMLER as KAYITLAR } from '../data/donemler.js';
 import { kodlariCoz } from './kod-paketi.js';
@@ -102,7 +103,7 @@ const iki = n => String(n).padStart(2, '0');
 const ayNo = ad => { const i = AYLAR.indexOf(ad.toLocaleLowerCase('tr')); return i < 0 ? null : iki(i + 1); };
 const KADAR = /^[:\s]*(?:bu pozisyondaki eşyanın ithalatında\s*)?(\d{1,2})[\s/.]([^\s/.\d]+|\d{1,2})[\s/.](\d{4}) tarihine kadar \(bu tarih d[aâ]hil\)\s*(?:gümrük vergisi|İGV)\s*%\s*(\d+(?:,\d+)?) olarak\s*(?:\(([^)]*) hariç\)\s*)?uygulanır\s*(?:\([^)]* hariç\))?\.?\s*$/i;
 const ARALIK = /(\d{1,2}) ([^\s\d]+)\s*-\s*(\d{1,2}) ([^\s\d]+) tarihleri arasında \(bu tarihler d[aâ]hil\)/gi;
-const MEVSIM = /^[:\s]*(?:ve\s*)*gümrük vergisi\s*%\s*(\d+(?:,\d+)?) olarak uygulanır\.?\s*$/i;
+const MEVSIM = /^[:\s]*(?:ve\s*)*gümrük vergisi\s*%\s*(\d+(?:,\d+)?) olarak uygulanır(?: \([^)]+ hariç\))?\.?\s*$/i;
 export function tarihliDipnotOrani(notes, date) {
   const oranlar = new Set();
   for (const { metin } of notes) {
@@ -144,8 +145,8 @@ export function emyDipnotlari(notes) {
 function record(donem, kind, d, row, date, durum) {
   const m = metaOf(donem, kind), o = yilIci(donem), src = row.kaynak === TARIM ? donem.tarimPayi.meta : m.kaynaklar[row.kaynak], karar = row.karar ? o.kararlar[row.karar] : null;
   const notes = notlari(donem, kind, row), nolar = notes.map(n => n.no).join(', ');
-  const dip = dipnotOrani(kind, notes, date), uygulanan = dip != null && dip !== row.oran ? dip : null;
   const tp = row.kaynak === TARIM ? tarimPayi(d, date) : null, payNotu = tp && !tp.pay.sifir ? ' · ayrıca tarım payı ' + payMetni(tp.pay) + ' (Diğer Ülkeler)' : '';
+  const dip = tp?.gv ?? dipnotOrani(kind, notes, date), uygulanan = dip != null && dip !== row.oran ? dip : null;
   const yer = karar ? karar.ad + ', RG ' + karar.rg + ' ' + sayfaYaz(row.sayfa) : 'satır ' + row.satir;
   return Object.freeze({
     kind, gtip: dotted(d), percent: uygulanan ?? row.oran, source: karar?.url ?? m.url, column: DIGER_ULKELER,
@@ -174,7 +175,7 @@ function gunlukSatir(donem, kind, d, date) {
 }
 
 // Tablodan oran. Dönüş: kayıt, ya da null (kayıt yok / pencere dışı / elle girilecek gün / 12 hane değil).
-export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
+function temelOran(kind, gtip, date, donemler) {
   const d = digits(gtip);
   if (d.length !== 12 || !['GV', 'İGV'].includes(kind)) return null;
   const donem = donemBul(donemler, kind, date);
@@ -184,7 +185,7 @@ export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
   if (row === undefined) return null;
   const meta = metaOf(donem, kind), gvDonem = kind === 'İGV' ? donemBul(donemler, 'GV', date) : null;
   // GV satırı elle girilecek günde de kod cetveldedir; yalnız cetvelde olmayan kod için İGV kaydı verilmez.
-  if (gvDonem && gunlukSatir(gvDonem, 'GV', d, date).row !== null) {
+  if (gvDonem && (gunlukSatir(gvDonem, 'GV', d, date).row !== null || (date.startsWith('2027-') && TON_EMY[d]))) {
     return Object.freeze({
       kind, gtip: dotted(d), percent: '0', source: meta.url, column: DIGER_ULKELER, notApplicable: true,
       authority: durum.gecis ? durum.gecis + ': artıştan önce İGV yoktu; ' + durum.bit.split('-').reverse().join('.') + ' dahil İGV uygulanmaz'
@@ -194,6 +195,58 @@ export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
     });
   }
   return null;
+}
+
+// 12203 ve 12204 geçici m.1. Aynı GTİP'in iki tarihte geçerli oranları karşılaştırılır.
+// DÜ hesabında bir verginin artması diğer verginin indirimini ertelemez. Menşeli
+// hesaplar kendi sütunlarıyla ayrıca karşılaştırılır (mense.js).
+const oncekiKodlar = new Set(kodlariCoz(KAYITLAR.find(d => d.yil === 2026).kodlar));
+const yeniAsgari = n => /^Bu sütunda yer alan İGV oranı veya minimum /i.test(n.metin);
+const tonTutar = kayit => {
+  const metin = emyDipnotlari(kayit.footnotes).diger[0]?.metin;
+  const m = /birlikte ([\d.]+) (?:\$|ABD Doları)\/ton/.exec(metin ?? '');
+  return m ? Number(m[1].replaceAll('.', '')) : null;
+};
+export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
+  const yeni = temelOran(kind, gtip, date, donemler);
+  if (!yeni || donemler !== DONEMLER || date < '2027-01-01' || date > '2027-12-31') return yeni;
+  const d = digits(gtip), ocak = date <= '2027-01-31';
+  // Bölünen kodlarda eski oran tahmin edilmez. Sıfır oran artmış olamaz.
+  if (!oncekiKodlar.has(d)) {
+    if (+yeni.percent === 0 && !yeni.emy && !emyDipnotlari(yeni.footnotes).diger.length) return yeni;
+    return ocak ? null : Object.freeze({ ...yeni, start: '2027-02-01' });
+  }
+  const eski = temelOran(kind, d, '2026-12-31', donemler);
+  if (!eski) return yeni;
+  const artis = Number(yeni.percent) > Number(eski.percent);
+  const emy = Number(yeni.emy ?? 0) > Number(eski.emy ?? 0);
+  const ton = kind === 'GV' && tonTutar(yeni) > (tonTutar(eski) ?? 0);
+  const asgari = kind === 'İGV' && yeni.footnotes.some(yeniAsgari) && !eski.footnotes.some(yeniAsgari);
+  if (!artis && !emy && !ton && !asgari) return yeni;
+  if (!ocak) return Object.freeze({ ...yeni, start: '2027-02-01' });
+  const karar = kind === 'GV' ? '12203' : '12204';
+  const sonuc = { ...yeni, checkedThrough: '2027-01-31', gecis: karar, oncekiKaynak: eski.source };
+  const kalemler = [];
+  if (artis) {
+    sonuc.percent = eski.percent;
+    sonuc.tabloOrani = yeni.percent;
+    if (eski.notApplicable) sonuc.notApplicable = true;
+    kalemler.push(eski.notApplicable ? 'önceden İGV yoktu' : kind + ' %' + eski.percent.replace('.', ','));
+  }
+  if (emy) {
+    if (eski.emy) sonuc.emy = eski.emy;
+    else delete sonuc.emy;
+    kalemler.push('EMY %' + (eski.emy ?? '0').replace('.', ','));
+  }
+  if (ton || asgari) {
+    const disla = new Set(emyDipnotlari(yeni.footnotes).diger.map(n => n.no));
+    sonuc.footnotes = Object.freeze([...yeni.footnotes.filter(n => !(ton && disla.has(n.no)) && !(asgari && yeniAsgari(n))),
+      ...(ton ? emyDipnotlari(eski.footnotes).diger : [])]);
+    kalemler.push(ton ? 'önceki ton başına EMY' : 'yeni asgari tutar uygulanmaz');
+  }
+  sonuc.authority = karar + ' sayılı Karar, geçici m.1 · 31.01.2027 dahil tescillerde ' + kalemler.join(', ') + ' · 31.12.2026 kaydı · ' + eski.authority;
+  sonuc.source = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-' + (kind === 'GV' ? '1' : '2') + '.pdf';
+  return Object.freeze(sonuc);
 }
 
 /**
@@ -282,6 +335,15 @@ function sutunlariDegistir(veri, satirlar, date) {
  */
 export function donemUyarilari(gtip, date, ulkeAd = '', donemler = DONEMLER) {
   const d = digits(gtip), donem = donemBul(donemler, 'GV', date);
+  if (donem && date.startsWith('2027-') && TON_EMY[d]) {
+    const [satir, onceki, yeni] = TON_EMY[d], ocak = date <= '2027-01-31';
+    const miktar = ocak ? onceki : yeni;
+    return [{ bas: ocak ? '2027-01-01' : '2027-02-01', bit: ocak ? '2027-01-31' : '2027-12-31',
+      menseBos: false, metin: '12203 sayılı Karar, I sayılı liste, 8. fasıl, satır ' + satir +
+        (ocak ? ' · geçici m.1, 31 Ocak dahil' : '') + ' · Diğer Ülkeler için ' +
+        (miktar ? 'EMY ' + miktar + ' USD/ton.' : 'yeni EMY henüz uygulanmaz.') +
+        ' Menşe sütununu, GV ve EMY tutarını ayrı doğrula.' }];
+  }
   return ((donem && yilIci(donem)?.uyarilar) ?? []).filter(u => date >= u.bas && date <= u.bit && (!u.mense || !ulkeAd || [u.mense].flat().includes(ulkeAd)) && !u.haric?.includes(ulkeAd) && (!u.kodlar || u.kodlar.some(k => d.startsWith(k))))
     .map(u => ({ ...u, menseBos: Boolean(u.mense && !ulkeAd) }));
 }

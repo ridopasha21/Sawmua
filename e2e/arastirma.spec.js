@@ -228,6 +228,6 @@ test('Araştırma: ülke kodu veya adıyla menşe seçilince başlıktaki GV ve 
 });
 
 test('Araştırma: ülke tablosu olmayan tarih için Diğer Ülkeler oranı seçili menşeye yazılmaz', async ({ page }) => {
-  await page.goto('/kart/?gtip=640399930000&tarih=2027-01-03&mense=Almanya');
+  await page.goto('/kart/?gtip=640399930000&tarih=2028-01-03&mense=Almanya');
   await expect(page.locator('#vergiler dt').filter({ hasText: /^GV$|^İGV$/ }).locator('+ dd > .vergi-deger')).toHaveText(['Doğrulanmadı', 'Doğrulanmadı']);
 });

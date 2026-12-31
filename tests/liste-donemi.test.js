@@ -6,7 +6,7 @@ import { satirOzeti } from '../modules/sorf.js';
 import { donemDisi, donemUyarisi } from '../modules/liste-donemi.js';
 import { kodProfili } from '../modules/saptirma.js';
 
-const j = f => JSON.parse(readFileSync(new URL('../data/gumruk/' + f + '.json', import.meta.url)));
+const j = f => JSON.parse(readFileSync(new URL('../data/' + (f === 'kosullu' ? 'arsiv/2026/' : 'gumruk/') + f + '.json', import.meta.url)));
 const v = { kosullu: j('kosullu'), ugd: j('urun-guvenligi'), izin: j('ithalat-izin'), kullanilmis: j('kullanilmis') };
 const bitis = v.ugd.meta.donem.bitis, sonra = (Number(bitis.slice(0, 4)) + 1) + '-01-02', IDLER = ['askiya', 'nihai', 'denetim', 'izin', 'kullanilmis'];
 

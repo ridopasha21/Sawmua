@@ -46,10 +46,10 @@ export const SUZGEC_ONLEMLERI = Object.freeze([
 ]);
 
 /** Sörf için gereken bütün listeler; biri yüklenemezse o sütun “yüklenemedi” der (null). */
-export async function veriYukle() {
+export async function veriYukle(tarih) {
   const al = p => p.catch(() => null);
   const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross] = await Promise.all(
-    [kosulluYukle(), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
+    [kosulluYukle(tarih), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
   return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross };
 }
 
@@ -125,7 +125,7 @@ export function satirOzeti(gtip, tarih, v) {
     const sart = listeOzeti(v.kullanilmis, gtip, true); if (sart) onlem.kullanilmis.etiket = sart;
   }
   if (v.gozetim) {
-    const g = gozetimBul(v.gozetim, gtip);
+    const g = gozetimBul(v.gozetim, gtip, tarih);
     onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', '), excel: [...new Set(g.kesin.map(k => gozetimExcel(k, tarih)))].join(' | ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
   } else onlem.gozetim = { durum: 'yuklenemedi' };
   const kultur = kulturKesintisi(gtip, tarih);

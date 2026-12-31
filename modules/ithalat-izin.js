@@ -1,6 +1,6 @@
 // İthalatı izne, uygunluk yazısına veya belirli kurumlara bağlı eşya (2026 ithalat tebliğleri).
 // Veri: data/gumruk/ithalat-izin.json (scripts/import-ithalat-izin.py). Ürün güvenliği tebliğleri ve kullanılmış eşya ayrı satırdadır.
-import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
+import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
 
 let soz = null;
 export const izinYukle = (url = new URL('../data/gumruk/ithalat-izin.json', import.meta.url)) =>

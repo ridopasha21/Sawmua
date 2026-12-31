@@ -145,6 +145,7 @@ export const ULKE_KODLARI = Object.freeze([
   ["Ukrayna","072"],
   ["Umman","649"],
   ["Ürdün","628"],
+  ["Vanuatu","816"],
   ["Venezuela","484","VENEZUELLA"],
   ["Vietnam","690"],
   ["Yemen","653"],

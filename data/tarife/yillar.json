@@ -47,6 +47,11 @@
   },
   {
    "yil": 2026,
+   "agac": "arsiv/2026/tarife/agac/",
+   "genel": "arsiv/2026/tarife/genel.json"
+  },
+  {
+   "yil": 2027,
    "agac": "tarife/agac/",
    "genel": "tarife/genel.json"
   }
@@ -194,6 +199,17 @@
    "rg": "11.07.2026 / 33307",
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260711-8.pdf",
    "dosya": "tarife/korelasyon/2026-ici.json"
+  },
+  {
+   "id": "2026-2027",
+   "ad": "2026 → 2027",
+   "eski": 2026,
+   "yeni": 2027,
+   "yururluk": "2027-01-01",
+   "karar": "12174 sayılı Cumhurbaşkanı Kararı",
+   "rg": "30.12.2026 / 33476 (1. Mükerrer)",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230M1-1.pdf",
+   "dosya": "tarife/korelasyon/2026-2027.json"
   }
  ],
  "eksik": [],

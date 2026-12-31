@@ -9,8 +9,8 @@ const oranlar = g => { const x = gecenYilOranlari(g, yeni); return x && Object.f
 
 test('geçen yılın oranları son doğrulanmış günün kayıtlarıyla aynıdır', () => {
   const g = '8516.32.00.00.19', x = gecenYilOranlari(g, yeni), r = k => gtipTaxes(g, KAPSAM.bitis).find(y => y.kind === k).percent;
-  assert.deepEqual(oranlar(g), { gv: r('GV'), igv: r('İGV'), otvTotal: r('ÖTV'), kdv: r('KDV'), trt: '0 TL', culture: '0 TL' });
-  assert.deepEqual(x.eksik, []);
+  assert.deepEqual(oranlar(g), { gv: r('GV'), igv: r('İGV'), trt: '0 TL' });
+  assert.deepEqual(x.eksik, ['ÖTV', 'KDV', 'Kültür kesintisi']);
 });
 test('yalnız verisi olmayan bir sonraki yılda sunulur; doğrulanmış tarihte ve daha ileri yılda sunulmaz', () => {
   for (const t of [KAPSAM.bitis, (GECEN_YIL + 2) + '-01-01', '2020-01-01', '', 'x']) assert.equal(gecenYilOranlari('8516.32.00.00.19', t), null, t);

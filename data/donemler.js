@@ -15,6 +15,13 @@ import { TARIM_PAYI_2026 as tarimPayi2026 } from './tarim-payi-2026.js';
 import { OZGUL_GV_2026 as ozgulGv2026 } from './ozgul-gv-2026.js';
 import * as otvKdv2026 from './arsiv/2026/ithalat-otv-kdv.js';
 
+import { TGTC_KODLARI as kodlar2027 } from './tgtc-kodlari.js';
+import { TGTC_DEGISIKLIK as degisiklik2027 } from './tgtc-degisiklik.js';
+import { TARIM_PAYI_2027 as tarimPayi2027 } from './tarim-payi-2027.js';
+import { OZGUL_GV_2027 as ozgulGv2027 } from './ozgul-gv-2027.js';
+// KONTROL süresi dolan ÖTV/KDV verisi yeni yıl için oran sağlamaz.
+import * as otvKdv2027 from './ithalat-otv-kdv.js?v=kulce-kdv';
+
 // GV ve İGV dosyasını betik yazar (gumruk-donemleri.js); yıl, burada kaydı açılınca kullanılmaya başlar.
 const gumruk = yil => GUMRUK.find(x => x.META.gv.bitis.startsWith(yil + '-'));
 
@@ -28,4 +35,6 @@ export const DONEMLER = Object.freeze([
     ulkeler: 'arsiv/2025/ulkeler.json', igvUlkeler: 'arsiv/2025/igv-ulkeler.json' },
   { yil: 2026, baslangic: '2026-01-01', bitis: '2026-12-31', gumruk: { ...gumruk(2026), onceki: onceki2026, tarimPayi: tarimPayi2026, ozgulGv: ozgulGv2026 }, kodlar: kodlar2026, degisiklik: degisiklik2026, otvKdv: otvKdv2026,
     ulkeler: 'arsiv/2026/ulkeler.json', igvUlkeler: 'arsiv/2026/igv-ulkeler.json' },
+  { yil: 2027, baslangic: '2027-01-01', bitis: '2027-12-31', gumruk: { ...gumruk(2027), tarimPayi: tarimPayi2027, ozgulGv: ozgulGv2027 },
+    kodlar: kodlar2027, degisiklik: degisiklik2027, otvKdv: otvKdv2027, ulkeler: 'gumruk/ulkeler.json', igvUlkeler: 'gumruk/igv-ulkeler.json' },
 ]);

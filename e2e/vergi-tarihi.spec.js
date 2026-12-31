@@ -27,15 +27,15 @@ test('GTİP araştırması: vergiye esas tarih bugünle dolar, oranlar tarih gir
   await expect(page.locator('#tariff-tax-results')).not.toContainText('Doğrulanmış kayıt bulunamadı');
 });
 
-test('Doğrulama aralığı dışındaki tarihte açık uyarı: oranlar önceki yıldan taşınmaz', async ({ page }) => {
+test('2027 GV ve İGV gösterilir, ÖTV ve KDV için doğrulama sınırı belirtilir', async ({ page }) => {
   await page.goto('/gtip/');
   await page.fill('#tariff-date', '2027-01-02');
   await page.fill('#tariff-search', '8516.32.00.00.19');
   await expect(page.locator('#tariff-tax-results .kapsam-uyari')).toContainText('31.12.2026 tarihine kadar doğrulandı');
-  await expect(page.locator('#tariff-tax-results')).not.toContainText('GV · %');
+  await expect(page.locator('#tariff-tax-results')).toContainText('GV · %');
   await page.goto('/kart/?gtip=851632000019&tarih=2027-01-02');
   await expect(page.locator('#kapsam-uyari')).toBeVisible();
-  await expect(page.locator('#kapsam-uyari')).toContainText('henüz işlenmedi');
+  await expect(page.locator('#kapsam-uyari')).toContainText('31 Ocak 2027 dahil');
   await page.goto('/kart/?gtip=851632000019');
   await expect(page.locator('#kapsam-uyari')).toBeHidden();
 });

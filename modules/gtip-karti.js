@@ -112,7 +112,7 @@ export function guncellik(tarifeKaynagi) {
     { ad: 'İGV', metin: meta.igv.karar + ' konsolide tablo · son değişiklik ' + tr(meta.igv.baslangic), url: meta.igv.url },
     { ad: 'KDV', metin: KAYNAKLAR.kdv.ad + ' · son değişiklik ' + KAYNAKLAR.kdv.sonDegisiklik, url: KAYNAKLAR.kdv.url },
     { ad: 'ÖTV', metin: ['otv1', 'otv2', 'otv3', 'otv4'].map(k => KAYNAKLAR[k].ad.match(/\((I+V?|IV)\)/)?.[1] + ': ' + tr(KAYNAKLAR[k].baslangic)).join(' · '), url: 'https://www.gib.gov.tr/yardim-ve-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oran-ve-tutarlari' },
-    { ad: 'Kontrol', metin: 'Son kontrol ' + tr(KONTROL.verifiedOn) + ' · otomatik kullanım ' + tr(KONTROL.checkedThrough) + ' tarihine kadar; sonrası Resmî Gazete takibiyle yeniden doğrulanır.' },
+    { ad: 'Kontrol', metin: 'GV ve İGV kontrolü ' + tr(meta.kontrol) + ' · ÖTV ve KDV son kontrol ' + tr(KONTROL.verifiedOn) + ' · otomatik kullanım ' + tr(KONTROL.checkedThrough) + ' tarihine kadar; sonrası Resmî Gazete takibiyle yeniden doğrulanır.' },
   ].filter(Boolean);
 }
 

@@ -1,11 +1,11 @@
 {
  "kaynak": {
-  "karar": "10781 sayılı Cumhurbaşkanı Kararı",
-  "rg": "30.12.2025 / 33123 (1. Mükerrer)",
-  "yururluk": "2026-01-01",
-  "url": "https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip",
-  "sha256": "073bef48ff2bcaf5f04bf2f48e17b26a4062b06ece30067249d635afb90a55f3",
-  "not": "Yıl içi değişiklikler (ör. 11507) dahil değildir."
+  "karar": "12174 sayılı Cumhurbaşkanı Kararı",
+  "rg": "30.12.2026 / 33476 (1. Mükerrer)",
+  "yururluk": "2027-01-01",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230M1-1.pdf",
+  "sha256": "ec1facf9d505d04639eddfffa4177a914b66b838c8ba863faf435f09cea441be",
+  "not": "Excel paketi, Ticaret Bakanlığı. Uygulanan vergi oranları ayrıca doğrulanır."
  },
  "genelKurallar": [
   "Tarifenin uygulanmasında aşağıdaki kurallara uyulacaktır:",

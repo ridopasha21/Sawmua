@@ -68,7 +68,8 @@ export const DONEMLER`).replace(/\]\);\s*$/, `  { yil: ${yeni}, baslangic: '${ye
   assert.equal(oran(g, yeniGun), '9'); assert.notEqual(oran(g, eskiGun), '9');
   // Cetvelden kalkan kod: eski tarihte hesaplanır, yeni tarihte “cetvelde yok” der.
   const kalem = tarih => kalemHesapla({ ...bosGirdi(tarih), ad: 'x', gtip: '8516.32.00.00.19', kiymet: '1000' });
-  assert.equal(kalem(eskiGun).tamam, true);
+  assert.ok(!kalem(eskiGun).notlar.some(n => n.includes('tarife cetvelinde yok')));
+  assert.equal(kalem('2026-12-31').tamam, true);
   assert.equal(kalem(yeniGun).tamam, false); assert.ok(kalem(yeniGun).notlar.some(n => n.includes(yeni + ' tarife cetvelinde yok')));
   assert.equal(kontrolGirdisi('851632000019', eskiGun).kapsandi, true);
   assert.match(kontrolGirdisi('851632000019', yeniGun).hata, new RegExp(yeni + ' cetvelinde'));

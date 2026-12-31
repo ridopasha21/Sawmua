@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dampingBul, korunmaBul, dampingSatiri, korunmaSatiri, korunmaDonemi, ulkeUyar } from '../modules/tpsa.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
 import { ulkeBul } from '../modules/mense.js';
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/tpsa.json', import.meta.url)));
 const tarih = '2026-12-19';

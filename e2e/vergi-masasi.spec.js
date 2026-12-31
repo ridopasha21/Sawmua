@@ -182,7 +182,7 @@ test('Elle yazılmamış tarih eski günde kalmaz; elle yazılan ve listedeki ka
   await page.reload();
   await expect(alan(page, 'tarih')).toHaveValue('2027-01-02');
   await expect(page.locator('#deger')).toHaveText('—');
-  await expect(page.locator('#notlar')).toContainText('henüz işlenmedi');
+  await expect(page.locator('#notlar')).toContainText('31 Ocak 2027 dahil');
   await expect(page.locator('#kalem-tablo tbody tr')).toContainText('18.690,00');
   await page.locator('#ek-alan summary').click();
   await alan(page, 'tarih').fill('2026-12-15');
@@ -283,7 +283,7 @@ test('Tarih, GK 235/3 veya geçersiz GTİP eski CIF ve vergi toplamını temizle
   await page.locator('#iki-kat').uncheck();
   await expect(alan(page,'kiymet')).toHaveValue('882,82');
   await page.locator('#ek-alan > summary').press('Enter');
-  await alan(page,'tarih').fill('2027-01-05');
+  await alan(page,'tarih').fill('2028-01-05');
   await expect(page.locator('#cif-onhesap-durum')).toContainText('tarife cetveli doğrulanmadı');
   await expect(alan(page,'kiymet')).toHaveValue('');
   await expect(page.locator('#deger')).toHaveText('—');
