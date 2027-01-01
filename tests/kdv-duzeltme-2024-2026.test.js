@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kdvKarari, reviewedImportRate, vatGuidance } from '../modules/ithalat-otv-kdv.js';
+import { kdvKarari, kulceDusumluKdv, reviewedImportRate, vatGuidance } from '../modules/ithalat-otv-kdv.js';
 import { donemBul, donemKodlari } from '../modules/donem.js';
 import { KDV_DUZELTME } from '../data/kdv-duzeltme-2024-2026.js';
 
@@ -50,8 +50,13 @@ test('85.49: 2026 özelgesi önceki yıllarda yalnız yorum örneği olarak anla
 
 test('2024–2026 hurda: işlenmiş granül açıklanır, külçe cam %20 kalır', () => {
   for (const g of GUNLER) {
-    assert.match(vatGuidance('400400000013', g).message, /toz ve granül istisna dışındadır/, g);
-    assert.match(vatGuidance('711291000000', g).message, /ayrı bir GİB görüşü bulunamadı/, g);
+    const granul = vatGuidance('400400000013', g).message;
+    assert.match(granul, /hurda niteliğini kaybedip mamul niteliğinde hammaddeye dönüşmüş toz ve granülde ya da istisnadan vazgeçilmişse/, g);
+    assert.match(granul, /yalnız boyutunun küçültülmesi istisnayı kaldırmaz/, g);
+    for (const k of ['711230000000', '711291000000', '711292000000', '711299001000', '711299009000']) {
+      assert.match(vatGuidance(k, g).message, /oran ile matrah ayrı incelenir.*külçe bedeli kendiliğinden düşülmez/, k + ' ' + g);
+      assert.ok(!kulceDusumluKdv(k, g), k + ' ' + g);
+    }
     for (const k of ['700100910000', '700100991000', '700100999000', '390110100000', '480511000000']) assert.equal(oran(k, g), '20', k + ' ' + g);
   }
 });
