@@ -37,7 +37,6 @@ test('2026 arşivi kendi kaynağıyla kalır, 2028 için varsayım yapılmaz', (
 });
 // KDV Sirküleri/60 ve özelgelerle 2026 kaydından farklı sonuç veren kodlar (kaynak/2027/kdv-50-60.md).
 const secimdenOrana = d => d === '510320000010' || d.startsWith('5505');
-const genelOran = ['550340000011'];
 // 2027'de açılan ya da liste metnindeki koşula göre düzeltilen (IV) kodları
 const OTV_FARKLI=/^(850760|850980|852341900000|852349|851989|950430900000)/;
 test('(IV) sayılı liste 2027: tam açık, koşullu eşya seçime, aksam kapsam dışına', () => {
@@ -81,7 +80,6 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     assert.ok(once.has(kod),kod);
     const eski=f(kod,'2026-12-31');
     if (v === 'KDV' && secimdenOrana(kod)) { assert.deepEqual([eski.durum,k.oran],['secim','10'],kod); continue; }
-    if (v === 'KDV' && genelOran.includes(kod)) { assert.deepEqual([eski.oran,k.oran],['10','20'],kod); continue; }
     assert.equal(k.durum,eski?.durum,kod);
     assert.equal(k.oran,eski?.oran,kod);
   }
