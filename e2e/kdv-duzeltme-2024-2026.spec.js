@@ -8,7 +8,7 @@ test('Vergi Masası · 2024–2026: hurdada KDV boş kalır, istisna açıklanı
   await page.locator('#kalem [name=kiymet]').fill('10000');
   for (const tarih of ['2024-12-02', '2025-06-30', '2026-12-31']) {
     await page.locator('#kalem [name=tarih]').fill(tarih);
-    for (const [d, beklenen] of [['550340000011','20'],['720449100000',''],['420292150000','20'],['590210100000','']]) {
+    for (const [d, beklenen] of [['550340000011','20'],['720449100000',''],['391510100000',''],['470710000000',''],['420292150000','20'],['590210100000','']]) {
       await kod.fill(d);
       await expect(oran).toHaveValue(beklenen);
     }

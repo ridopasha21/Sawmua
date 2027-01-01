@@ -20,11 +20,11 @@ test('2024–2026 KDV düzeltmesi: kesin %20 ve koşullu kodlar', () => {
   }
 });
 
-test('2024–2026 metal hurdada oran kendiliğinden gelmez, istisna açıklanır', () => {
+test('2024–2026 hurdada oran kendiliğinden gelmez, istisna açıklanır', () => {
   const onekler = KDV_DUZELTME.filter(r => r[1].ozel).flatMap(r => r[0].split(' '));
   for (const g of GUNLER) {
     const kodlar = [...donemKodlari(donemBul(g))].filter(k => !k.startsWith('720450') && onekler.some(p => k.startsWith(p)));
-    assert.equal(kodlar.length, 73, g);
+    assert.equal(kodlar.length, 99, g); // 73 metal (72–81, 85.49), 26 plastik, kauçuk, kâğıt, cam ve kıymetli metal
     for (const p of onekler) assert.ok(kodlar.some(k => k.startsWith(p)), p + ' ' + g);
     for (const k of kodlar) {
       assert.equal(oran(k, g), null, k + ' ' + g);
@@ -46,4 +46,12 @@ test('kord bezi: özelgedeki ürün %10 seçeneğinin dışında, seçim her tar
 
 test('85.49: 2026 özelgesi önceki yıllarda yalnız yorum örneği olarak anlatılır', () => {
   for (const g of GUNLER) assert.match(vatGuidance('854999000000', g).message, /30\.04\.2026 .*önceki tarihler için yalnız yorum örneğidir/, g);
+});
+
+test('2024–2026 hurda: işlenmiş granül açıklanır, külçe cam %20 kalır', () => {
+  for (const g of GUNLER) {
+    assert.match(vatGuidance('400400000013', g).message, /toz ve granül istisna dışındadır/, g);
+    assert.match(vatGuidance('711291000000', g).message, /ayrı bir GİB görüşü bulunamadı/, g);
+    for (const k of ['700100910000', '700100991000', '700100999000', '390110100000', '480511000000']) assert.equal(oran(k, g), '20', k + ' ' + g);
+  }
 });
