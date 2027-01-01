@@ -2,7 +2,7 @@
 
 ## 02.01.2027 · 2027 deri, çanta ve hazır eşyada KDV
 
-- 41–43 ve 65. fasıllar, 63.05–63.10 ve 64.06’da 215 GTİP’in 2027 KDV oranı işlendi (136’sı %10, 79’u %20). 90 kodda oran eşyanın niteliğine göre seçilir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-41-65.md)
+- 41–43 ve 65. fasıllar, 63.05–63.10 ve 64.06’da 199 GTİP’in 2027 KDV oranı işlendi (123’ü %10, 76’sı %20). 106 kodda oran eşyanın niteliğine göre seçilir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-41-65.md)
 
 ## 01.01.2027 · 2027 tekstilde KDV
 

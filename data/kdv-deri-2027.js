@@ -16,7 +16,7 @@ export const KDV_DERI_SATIR = derle([
   on('4104 4105 4106 4107 4112 4113 4114 4115', DERI),
   // 42 · deri eşya, çanta
   yirmi('4201', DISI + ozelge('12.07.2011', '11-515-19-26')),
-  on('420211 420212 420221 420222 420229', CANTA),
+  on('420221 420222 420229', CANTA),
   sor('4202', CANTA, 'Bavul, valiz ve çantalar %10 KDV kapsamındadır. Cüzdan, gözlük kılıfı, silah kılıfı, müzik aleti mahfazası ve benzeri mahfazalarda genel oran %20 uygulanır.', 'Bavul, valiz veya çanta'),
   yirmi('420231 420232 420239 420292150000', 'm.1/1-a, s.1' + S + '5.8.6: cüzdan, kılıf ve mahfazalar hariç'),
   on('420292110000', CANTA),
@@ -27,6 +27,7 @@ export const KDV_DERI_SATIR = derle([
   yirmi('4301 4302 4303', 'm.1/1-a, s.1' + S + '5.8.4: kürkler ve kürkten eşya hariç'),
   sor('430219800000', KURK + ozelge('22.07.2011', 'KDV 28-1085'), 'GİB, tüyü üzerinde işlenmiş koyun ve kuzu postunu %10 KDV kapsamında saydı. Astragan, karakul ve benzerleri ile diğer hayvanların kürkleri hariçtir.', 'Tüyü üzerinde işlenmiş koyun veya kuzu postu'),
   sor('430219990019', '(II) 6-b, s.12' + S + '5.8.4', 'Karar yalnız sığırların (bufalo dahil) dabaklanmış ve aprelenmiş kürklerini sayar, eski kod 4302.19.95.00.19’dur. Diğer kürklerde genel oran %20 uygulanır.', 'Sığır veya bufalo kürkü'),
+  sor('430220 430230100000 430230990019', KURK, 'İşlenmiş postun parçası, kırpıntısı ve döküntüsü %10, kürkün parçası %20 KDV kapsamındadır. Hangi hayvanın postu veya kürkü olduğunu doğrulayın.', 'İşlenmiş post parçası veya kırpıntısı'),
   sor('430310900016', KURK, 'İşlenmiş posttan giyim eşyası %10, kürkten giyim eşyası %20 KDV kapsamındadır. Kuzu kürkünden giysinin niteliğini doğrulayın.', 'İşlenmiş posttan giyim eşyası'),
   sor('4304', KURK + ' · (II) 4–5', 'Taklit kürk deri taklidi veya mensucat niteliğindeyse %10 KDV kapsamında olabilir. Eşyanın yapısını doğrulayın.', 'Mensucat veya deri taklidi'),
   // 63.05–63.10 · diğer hazır eşya
