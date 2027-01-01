@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 01.01.2027 · 2027 tekstilde KDV
+
+- 50–56 ve 58–60. fasıllarda 1.003 GTİP’in 2027 KDV oranı işlendi (1.000’i %10, 3’ü %20). 140 kodda oran eşyanın niteliğine göre seçilir, 2 yeni kod doğrulanmadı. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-50-60.md)
+
 ## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
 
 - 12174 sayılı Kararla 97 fasılda 15.838 GTİP aramaya ve yıllara göre karşılaştırmaya eklendi. 154 kod açıldı, 79 kod kalktı, 36 kodun tanımında değişiklik görüldü. Karşılıklar resmî korelasyon olarak sunulmaz.

@@ -36,6 +36,9 @@ test('2026 arşivi kendi kaynağıyla kalır, 2028 için varsayım yapılmaz', (
     assert.equal(oran(v,k,'2028-01-01'),null);
   }
 });
+// KDV Sirküleri/60 ve özelgelerle 2026 kaydından farklı sonuç veren kodlar (kaynak/2027/kdv-50-60.md).
+const secimdenOrana = d => d === '510320000010' || d.startsWith('5505') || d === '560749190000';
+const genelOran = ['550340000011','590210100000','590220100000'];
 test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın kararından farklılaşmıyor', () => {
   const once=donemKodlari(donemBul('2026-12-31'));
   const sayac={ KDV:0, ÖTV:0 };
@@ -43,11 +46,13 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     const k=f(kod,tarih); if(!k)continue;
     assert.ok(once.has(kod),kod);
     const eski=f(kod,'2026-12-31');
+    if (v === 'KDV' && secimdenOrana(kod)) { assert.deepEqual([eski.durum,k.oran],['secim','10'],kod); sayac[v]++; continue; }
+    if (v === 'KDV' && genelOran.includes(kod)) { assert.deepEqual([eski.oran,k.oran],['10','20'],kod); sayac[v]++; continue; }
     assert.equal(k.durum,eski?.durum,kod);
     assert.equal(k.oran,eski?.oran,kod);
     sayac[v]++;
   }
-  assert.deepEqual(sayac,{KDV:3066,ÖTV:2495});
+  assert.deepEqual(sayac,{KDV:4069,ÖTV:2495});
 });
 
 test('48.02 indirimli KDV yalnız baskı ve yazı kâğıdı için; otomatik oran yok, koşullu rehber var', () => {
