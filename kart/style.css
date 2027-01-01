@@ -580,3 +580,10 @@
 .kod-liste-onlem>div{padding:7px;background:var(--sub);border-radius:5px;overflow-wrap:anywhere}
 .kod-liste-onlem a{white-space:normal}
 #liste-mense-not{font-size:.77rem;margin-bottom:8px}
+
+#atik-kodu { margin-block: 1rem; font-size: .92rem; line-height: 1.5; }
+#atik-kodu summary { color: var(--link); cursor: pointer; font-weight: 700; }
+#atik-kodu form { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+#atik-kodu label { flex-basis: 100%; font-weight: 600; }
+#atik-kodu input { min-width: 0; width: 10rem; flex-grow: 1; font-size: 1rem; }
+#atik-kodu input, #atik-kodu button { padding: .6rem; min-height: 44px; }
