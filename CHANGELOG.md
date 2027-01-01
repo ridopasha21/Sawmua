@@ -40,6 +40,11 @@
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
 - Listede koşula bağlanan diskler ve aküler seçimle gelir; oyun makinesi aksamı listenin notu gereği kapsam dışı. Termosifon, taklit kürk (2 kod) ve akıllı saat “Doğrulanmadı” olarak kapalı. [Kontrol kaydı](kaynak/2027/otv-iv.md)
 
+## 02.01.2027 · Mevzuat: gümrük müşavirliği asgari ücreti 2027
+
+- Asgari Ücret Tarifesi Tebliği'nin 5. maddesi RG 30.12.2026/33476 değişikliğiyle yenilendi: (b) bendindeki indirim %15, (ç) bendindeki tutarlar İTH-13 için 101.400 TL, ANT-1 için 33.800 TL. 2026 işleminin metni “eski hâli” bölümünde.
+- 2027 ücret tabloları (Ek-1 ve Ek-2) belge sayfasından, 2026 tabloları 2026 tarihli eski hâlin altından Resmî Gazete'de açılır.
+
 ## 02.01.2027 · Mevzuat: Muafiyet Kararı 2027 değişikliği ve yürürlük durumları
 
 - 12193 sayılı Karar (RG 31.12.2026/33477), 2009/15481 sayılı Kararın 62, 107 ve 126 ncı maddelerine işlendi; 01.01.2027'de yürürlüğe girdi. Yolcu ve Hızlı Kargo sayfalarında açılan madde metinleri de yenilendi.

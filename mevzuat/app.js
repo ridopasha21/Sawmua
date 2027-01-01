@@ -342,6 +342,7 @@ async function belgeAc(id, madde, gun) {
   if (b.r && b.r.length <= 4) { const p = el('p', '', 'mvz-cipler mvz-rejim-bag'); for (const n of b.r) p.append(Object.assign(el('a', D.rejimler[n].ad), { href: '#rejim=' + n })); bas.append(p); }
   const eylem = el('p', '', 'mvz-eylem'); eylem.append(link(b.u?.includes('resmigazete') ? 'Resmî Gazete’de aç' : 'Resmî metni aç', resmiAdres(b)));
   (b.e ?? []).forEach((u, i) => eylem.append(link('Ek ' + (i + 1), u)));
+  for (const [ad, u] of b.ek ?? []) eylem.append(link(ad, u));
   bas.append(eylem);
   const govde = el('div', '', 'mvz-govde'), metin = el('section', '', 'mvz-metin'), yan = harita(b);
   metin.setAttribute('aria-label', 'Belge metni');
@@ -380,6 +381,7 @@ function eskiHali(b, x, G, gun, maddeye) {
         : uyari ? 'Doğrulanmadı: Bu tarihte hangi metnin yürürlükte olduğu kesin değil, iki resmî kaynak ayrılıyor. Bu dönem için yazılan metin:'
         : olan.some(mahkeme) ? 'Bu tarihten önce verilmiş mahkeme kararı var; hangi gün uygulanmaya başladığı doğrulanmadı. Metni aşağıdaki kararla birlikte oku.' + (s.kod === 'bugunku' ? ' Yazılı metin bugünkü metinle aynı.' : ` ${donemi} yazılı olan metin:`)
         : s.kod === 'bugunku' ? s.fark ? 'Bu tarihteki metin bugünkü resmî metinden yalnız bir yerde ayrılıyor.' : 'Bu tarihte bugünkü metin yürürlükteydi.' : `${donemi} yürürlükte olan metin:`, 'mvz-eski-donem'));
+      if (s.ek) { const k = el('p', 'Bu dönemin eki: '); k.append(link(...s.ek)); sonuc.append(k); }
       if (s.kod === 'bugunku' && s.fark) sonuc.append(el('p', s.fark[2] + (uyari ? '' : ' Resmî Gazete’den kurulan metin:')));
       if (s.kod === 'eski' || s.kod === 'bugunku' && (s.fark || uyari)) { const k = el('blockquote'); if (s.b) k.append(el('p', s.b, 'mvz-eski-baslik')); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
       const kayit = (yazi, kaynak) => {
