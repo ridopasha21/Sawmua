@@ -18,3 +18,8 @@ test('12209 kaynak GTİP uyuşmazlıkları kesin indirim üretmez',async({page})
     await expect(host).not.toContainText('GV ve varsa EMY sıfır');
   }
 });
+
+test('12209 TTY: öncelik sahibi kurumlarda m.7/9 istisnası görünür',async({page})=>{
+ await page.goto('/kart/?gtip=100290000000&tarih=2027-01-01&mense=Ukrayna#onlem-bolum');
+ const host=page.locator('#onlemler'); await expect(host).toContainText('UKR019'); await expect(host).toContainText('Toprak Mahsulleri Ofisi'); await expect(host).toContainText('Ek-2 belgelerini tam ve eksiksiz ibraz şartı aranmaz');
+});

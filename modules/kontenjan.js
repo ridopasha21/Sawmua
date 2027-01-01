@@ -85,7 +85,7 @@ const ONCELIK_12209={ESK:'Et ve Süt Kurumu',TMO:'Toprak Mahsulleri Ofisi',YTTSK
 function ukraynaTarimMetni(r) {
   const bas=r.kontenjanKodu+' · yıllık ortak '+r.miktar+' ton · GV ve varsa EMY sıfır (yalnız geçerli kontenjan dahilinde) · '+r.yontem;
   const usul=r.yontem==='TTY' ?
-    ' · talep toplama: 2027’ye özel yayım tarihinden itibaren 20 iş günü içinde e-imzalı başvuru (TPS-0956); başvuruda en fazla 3 GTİP, tescilde geçerli ithal lisansı, devredilemez. Firma: '+r.firma.split(',').map(k=>FIRMA_12209[k]).join(' / ')+(r.oncelik?' · tahsis önceliği: '+r.oncelik.split(',').map(k=>ONCELIK_12209[k]).join(' / '):'') :
+    ' · talep toplama: 2027’ye özel yayım tarihinden itibaren 20 iş günü içinde e-imzalı başvuru (TPS-0956); başvuruda en fazla 3 GTİP, tescilde geçerli ithal lisansı, devredilemez. Firma: '+r.firma.split(',').map(k=>FIRMA_12209[k]).join(' / ')+(r.oncelik?' · tahsis önceliği: '+r.oncelik.split(',').map(k=>ONCELIK_12209[k]).join(' / ')+' · m.7/9: Bu öncelikli kurumlarda başvuru dönemi içinde müracaat ve Ek-2 belgelerini tam ve eksiksiz ibraz şartı aranmaz.': '') :
     ' · beyanname sırasına göre tahsis, tescilde ilgili muafiyet kodu başvuru sayılır'+(r.azami?' · beyanname başına azami '+r.azami+' ton; aynı firma tescili izleyen 7 gün içinde aynı kontenjandan yeniden yararlanamaz':' · Ek-1 azami miktar sütunu boş; kalan kontenjan kontrol edilir');
   return bas+usul+' · Kaynak: 12209 PDF s.'+r.kararSayfa+', uygulama Ek-1 PDF s.'+r.tebligSayfa;
 }

@@ -41,3 +41,10 @@ test('kaynakta olmayan 1207 ve 1909 istisnasının olası karşılığı kesin k
  const yeni=onlemOzeti('070200100000','2027-01-01',{kontenjan:v});
  assert.equal(yeni.kota,null); assert.equal(onlemFarki(eski,yeni).some(x=>x.id==='kota'),false);
 });
+
+test('m.7/9: yalnız tahsis öncelikli kurumlarda başvuru dönemi ve Ek-2 belge istisnası',()=>{
+ const rye=kontenjanSatiri(v,'100290000000',ua,'2027-01-01');
+ assert.match(rye.liste[0],/UKR019.*20 iş günü.*Toprak Mahsulleri Ofisi.*m\.7\/9.*başvuru dönemi içinde müracaat.*Ek-2 belgelerini tam ve eksiksiz ibraz şartı aranmaz/);
+ const butter=kontenjanSatiri(v,'040510110000',ua,'2027-01-01');
+ assert.doesNotMatch(butter.liste[0],/m\.7\/9/);
+});
