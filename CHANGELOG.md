@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 deri, çanta ve hazır eşyada KDV
+
+- 41–43 ve 65. fasıllar, 63.05–63.10 ve 64.06’da 199 GTİP’in 2027 KDV oranı işlendi (123’ü %10, 76’sı %20). 106 kodda oran eşyanın niteliğine göre seçilir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-41-65.md)
+
 ## 01.01.2027 · ÖTV (I), (II), (III) sayılı listeler 2027
 
 - 4 Ocak 2027'den itibaren sigara ve 12185 sayılı Karar'daki tütün ürünlerinde ÖTV %40, maktu vergi 28,05 TL. Akaryakıtta Aralık tutarları 30 Haziran'a kadar sürer (12186). Taşıtta en az vergi 127.800 TL, L sınıfında 38.300 TL (Seri No 18).
