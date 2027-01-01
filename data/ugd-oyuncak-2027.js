@@ -69,5 +69,5 @@ export const OYUNCAK_2027 = [
   ['960990900000',62,'Diğerleri','yalnızca çocukların kullanımına yönelik tebeşirler'],
   ['961511000000',63,'Sertleştirilmiş kauçuktan veya plastik maddelerden olanlar','oyuncak özelliği olanlar'],
   ['961519000000',64,'Diğerleri','oyuncak özelliği olanlar'],
-  ['961700001012',65,'Termoslar ve diğer vakumlu kaplar',benzer],
+  ['961700000012',65,'Termoslar ve diğer vakumlu kaplar',benzer],
 ];
