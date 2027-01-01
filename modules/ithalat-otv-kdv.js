@@ -17,8 +17,13 @@ const OTV_LISTELERI = 'https://www.gib.gov.tr/yardim-ve-kaynaklar/yararli-bilgil
 const digitsOf = code => String(code ?? '').replace(/\D/g, '');
 // Ayrı kısmi 2027 doğrulaması; önceki yılın tüm satırlarını ve bütün (I)–(IV) listeleri açmaz.
 const degisen2027 = new Set(TANIM_DEGISEN_2027);
+const tarihGecerli = tarih => {
+  if (typeof tarih !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(tarih)) return false;
+  const gun = new Date(tarih + 'T00:00:00Z');
+  return Number.isFinite(gun.valueOf()) && gun.toISOString().slice(0,10) === tarih;
+};
 function kismi2027(kind, d, tarih) {
-  if (!/^\d{12}$/.test(d) || typeof tarih !== 'string' || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
+  if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
   if (!donemKodlari(donemBul(tarih)).has(d) || !donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d)) return null;
   const satirlar = kind === 'KDV' ? KDV_2027_SATIR : kind === 'ÖTV' ? OTV_2027_SATIR : [];
   for (const [onekler,oran,dayanak,haric = []] of satirlar) {
@@ -125,6 +130,12 @@ export function exciseGuidance(code, date) {
 
 export function vatGuidance(code, date) {
   const d = digitsOf(code), k = kdvKarari(d, date), L = liste(date), { KAYNAKLAR } = L;
+  // 48.02'nin tamamı değil; (II) 13 yalnız baskı ve yazı kâğıtlarını kapsar.
+  if (d.startsWith('4802') && kismi2027('ÖTV',d,date)) return {
+    source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · (II) 13, s.12',
+    message:'48.02 pozisyonunda yalnız baskı ve yazı kâğıtları %10 KDV kapsamındadır. Diğer indirim veya istisnalar ayrıca kontrol edilmelidir. GTİP tek başına yeterli değil.',
+    choices:[{percent:'10',label:'Baskı veya yazı kâğıdı'},{percent:'20',label:'Genel oran (başka indirim veya istisna yoksa)'}],
+  };
   if (!k || !['secim', 'ozel'].includes(k.durum) || !ici(date, KAYNAKLAR.kdv.baslangic, L)) return null;
   const base = { source: KAYNAKLAR.kdv.url, authority: 'GİB · 2007/13033 sayılı Karar · ' + k.dayanak };
   if (k.durum === 'ozel') return { ...base, message: k.not };

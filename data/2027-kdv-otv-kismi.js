@@ -19,7 +19,8 @@ export const KDV_2027_SATIR = Object.freeze([
   ['61 62','10','(II) 5, s.12'],
   ['6301 6302 6303 6304','10','(II) 5, s.12'],
   ['6401 6402 6403 6404 6405','10','(II) 7, s.12'],
-  ['4801 4802','10','(II) 13, s.12'],
+  // (II) 13, 48.02'de sadece baskı ve yazı kâğıtlarını kapsar; 48.02 için otomatik KDV yok.
+  ['4801','10','(II) 13, s.12'],
   ['3303 3304 330520 330530 330590 8508 8509 851010 8516 8517 8518 8521 8528 950450','20','m.1/1-a: indirimli listede olmayan eşyanın standart ithalatı, s.1',['850980']],
 ]);
 // GİB IV sayılı liste (10521; yürürlük 24.10.2025) güncel resmî kaynak, s.1–5.

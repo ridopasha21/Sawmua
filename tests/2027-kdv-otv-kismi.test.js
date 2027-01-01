@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reviewedImportRate, kdvKarari, otvKarari } from '../modules/ithalat-otv-kdv.js';
+import { reviewedImportRate, kdvKarari, otvKarari, vatGuidance } from '../modules/ithalat-otv-kdv.js';
 import { donemBul, donemKodlari } from '../modules/donem.js';
 
 const tarih = '2027-01-01';
@@ -13,6 +13,7 @@ test('GİB: doğrulanan 2027 standart KDV ve IV ÖTV oranları', () => {
     ['640399930000','10','0'],
     ['070200100000','1','0'],
     ['570110100012','10','0'],
+    ['480100001000','10','0'],
     ['851640000011','20','0'],
     ['850870000000','20','0'],
   ]) {
@@ -46,5 +47,20 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     assert.equal(k.oran,eski?.oran,kod);
     sayac[v]++;
   }
-  assert.deepEqual(sayac,{KDV:2507,ÖTV:2495});
+  assert.deepEqual(sayac,{KDV:2427,ÖTV:2495});
+});
+
+test('48.02 indirimli KDV yalnız baskı ve yazı kâğıdı için; otomatik oran yok, koşullu rehber var', () => {
+  for (const kod of ['480240100000','480220000000']) {
+    assert.equal(oran('KDV',kod),null,kod);
+    assert.equal(kdvKarari(kod,tarih),null,kod);
+    assert.equal(oran('ÖTV',kod).notApplicable,true,kod);
+    assert.deepEqual(vatGuidance(kod,tarih).choices.map(s=>s.percent),['10','20']);
+  }
+});
+test('geçersiz takvim günü ve biçimde kısmi oran verilmez', () => {
+  for(const t of ['2027-02-29','2027-02-31','2027-04-31','2027-01-00','2027-1-01']) {
+    assert.equal(oran('KDV','851632000019',t),null,t);
+    assert.equal(oran('ÖTV','851632000019',t),null,t);
+  }
 });
