@@ -37,7 +37,7 @@ test('KDV: genel oran, (I) ve (II) sayılı liste, m.1/3 ve ÖTV’li tıbbi cih
   assert.match(r.authority, /2007\/13033/);
   assert.equal(r.start, '2024-11-15');
   assert.equal(reviewedImportRate('KDV', '847130000000', '2023-12-31'), null);
-  assert.equal(reviewedImportRate('KDV', '391710900000', '2027-01-01'), null);
+  assert.equal(reviewedImportRate('KDV', '390761100000', '2027-01-01'), null);
 });
 
 test('KDV seçim ve özel durumlar otomatik dolmaz, gerekçesiyle gösterilir', () => {
@@ -72,7 +72,7 @@ test('4015.12: tıbbi cihaz ve yalnız veterinerlik eldiveni ayrımı 2024–202
       assert.equal(vergiOzeti(kod, tarih).KDV.durum, 'secim');
     }
   }
-  assert.equal(vatGuidance('401512000011', '2027-01-01'), null);
+  assert.match(vatGuidance('401512000011', '2027-01-01').message, /veterinerlik/);
   assert.equal(reviewedImportRate('KDV', '401512000019', '2027-01-01'), null);
   assert.equal(reviewedImportRate('KDV', '401692000000', date).percent, '10');
 });
