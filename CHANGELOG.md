@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 deri, çanta ve hazır eşyada KDV
+
+- 41–43 ve 65. fasıllar, 63.05–63.10 ve 64.06’da 199 GTİP’in 2027 KDV oranı işlendi (123’ü %10, 76’sı %20). 106 kodda oran eşyanın niteliğine göre seçilir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-41-65.md)
+
 ## 02.01.2027 · Ortak çalışma notu sadeleşti
 
 - `docs/ortak-calisma.md` 71 KB'tan 22 KB'a indi: önce çalışma düzeni, sonra bölüm bölüm geçerli notlar. Eski metin olduğu gibi `docs/arsiv/` içinde.

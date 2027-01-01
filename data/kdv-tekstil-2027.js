@@ -2,19 +2,22 @@
 // 2007/13033 (II) 1, 3, 4, 9 (s.11–12) + KDV Sirküleri/60 bölüm 5.8 + GİB özelgeleri.
 // Yalnız standart ithalat. Bir satırda en uzun önek geçerlidir; `not` taşıyan satırda oran otomatik gelmez.
 const S = ' · KDV Sirküleri/60 ';
-const ozelge = (tarih, sayi) => ' · GİB özelgesi ' + tarih + ', ' + sayi;
+export const ozelge = (tarih, sayi) => ' · GİB özelgesi ' + tarih + ', ' + sayi;
 const L1 = '(II) 1, s.11', L3 = '(II) 3, s.12', L4 = '(II) 4, s.12', L9 = '(II) 9, s.12';
 const IPLIK = L3 + S + '5.8.1', MENSUCAT = L4 + S + '5.8.2', KAPLAMA = L9 + S + '5.8.7';
 
-const on = (kodlar, dayanak) => [kodlar, { oran: '10', dayanak }];
-const yirmi = (kodlar, dayanak) => [kodlar, { oran: '20', dayanak }];
-const sor = (kodlar, dayanak, not, etiket) => [kodlar, { dayanak, not, secenekler: [
+export const on = (kodlar, dayanak) => [kodlar, { oran: '10', dayanak }];
+export const yirmi = (kodlar, dayanak) => [kodlar, { oran: '20', dayanak }];
+export const sor = (kodlar, dayanak, not, etiket) => [kodlar, { dayanak, not, secenekler: [
   { percent: '10', label: etiket }, { percent: '20', label: 'Genel oran (başka indirim veya istisna yoksa)' }] }];
 
 const HAM_LIF = 'İplik imali için hazırlanmış lifler %10 KDV kapsamındadır. Ham lif, döküntü ve ditilmiş döküntünün bu kapsamda olduğunu doğrulayın.';
 const TEKNIK = 'Dokumaya elverişli mensucat ve keçe niteliğindeki eşya %10 KDV kapsamındadır. Mensucattan mamul teknik eşya listede ayrıca sayılmaz.';
 
-export const KDV_TEKSTIL_SATIR = Object.freeze([
+// Satırları öneke göre açar, uzun önek önce gelir.
+export const derle = satirlar => Object.freeze(satirlar.flatMap(([kodlar, sonuc]) => kodlar.split(' ').map(onek => [onek, Object.freeze(sonuc)])).sort((a, b) => b[0].length - a[0].length));
+
+export const KDV_TEKSTIL_SATIR = derle([
   // 50 · ipek
   sor('5001 5002 5003', L3, 'Koza, ham ipek ve ipek döküntüsünün iplik imali için hazırlanmış lif veya filament sayıldığını doğrulayın.', 'İplik imali için hazırlanmış lif veya filament'),
   on('5004 5005 5006', IPLIK), on('5007', MENSUCAT),
@@ -70,6 +73,6 @@ export const KDV_TEKSTIL_SATIR = Object.freeze([
   sor('5908 5909 5910 5911', L4, TEKNIK, 'Mensucat veya keçe'),
   // 60 · örme mensucat
   on('60', MENSUCAT),
-].flatMap(([kodlar, sonuc]) => kodlar.split(' ').map(onek => [onek, Object.freeze(sonuc)])).sort((a, b) => b[0].length - a[0].length));
+]);
 
 export const tekstilKdv2027 = d => KDV_TEKSTIL_SATIR.find(([onek]) => d.startsWith(onek))?.[1] ?? null;
