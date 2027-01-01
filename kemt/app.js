@@ -21,7 +21,7 @@ import { payMetni, tarimPayi } from '../modules/tarim-payi.js';
 import { ozgulMetni, ozgulSatir } from '../modules/ozgul-gv.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
-import { ucuncuListeBul, ucuncuListeMetni, maktuTabani, tagyirNedeni } from '../modules/ucuncu-liste.js';
+import { ucuncuListeBul, ucuncuListeMetni, maktuTabani, tagyirNedeni, TUTAR_YOK } from '../modules/ucuncu-liste.js';
 import { birimCarpimi, birimBolumu, birimToplami, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=toplam-birim';
 
 const $=id=>document.getElementById(id);
@@ -809,7 +809,7 @@ function otvOranKartlari(kap,kayit,satirlar){
     grup.append(kaynak);kap.append(grup);
   };
   if(kayit)kart('',taxRateText(kayit),taxPeriodText(kayit),kayit.source,kayit.authority);
-  else for(const x of satirlar)kart(satirlar.length>1?x.ad:'','Nispi '+ucuncuListeMetni(x),
+  else for(const x of satirlar.filter(x=>!x.tutarYok))kart(satirlar.length>1?x.ad:'','Nispi '+ucuncuListeMetni(x),
     'Otomatik kullanım: '+x.baslangic+' – '+x.bitis,x.kaynak,'Resmî liste / karar');
 }
 // Yeni yılın oranları işlenene kadar “2026 oranlarıyla doldur” düğmesi. Alanlar yalnız basınca dolar; elle yazılan ezilmez.
@@ -920,7 +920,8 @@ function otomatikAlanlar(code,date,matches,importing){
   };
   const secili=ozel.length>1?ozel.find(x=>form.dataset.ozelSecim===d+':'+x.secim):null;
   const tek=ozel.length===1?ozel[0]:secili;
-  if(tek&&ozelYaz(tek))not.push('Özel ÖTV (III sayılı liste '+tek.gtip+(secili?', '+tek.ad:'')+'): '+ucuncuListeMetni(tek)+' kayıttan dolduruldu'+(tek.maktu?'; maktu tutar '+maktuTabani(tek)+' '+tek.maktuBirim+' başına, birim sayısı miktardan hesaplanır; paketin kaç gram olduğu önemli değildir (ÖTV Kanunu m.12/2-b: farklı gramajda oranlanır)':'')+'.');
+  if(tek?.tutarYok)not.push('Dikkat: '+tek.ad+'. '+TUTAR_YOK+' Resmî listeden doğrulayıp yaz.');
+  else if(tek&&ozelYaz(tek))not.push('Özel ÖTV (III sayılı liste '+tek.gtip+(secili?', '+tek.ad:'')+'): '+ucuncuListeMetni(tek)+' kayıttan dolduruldu'+(tek.maktu?'; maktu tutar '+maktuTabani(tek)+' '+tek.maktuBirim+' başına, birim sayısı miktardan hesaplanır; paketin kaç gram olduğu önemli değildir (ÖTV Kanunu m.12/2-b: farklı gramajda oranlanır)':'')+'.');
   if(ozel.length>1){
     const kap=$('calc-ozel-guide');
     kap.append(tag('p','Özel ÖTV: bu kod III sayılı listede birden çok satırda. Eşyaya uyanı seç:'));

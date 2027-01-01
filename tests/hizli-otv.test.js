@@ -12,7 +12,8 @@ test('bira: nispi ile asgari maktu karşılaştırılır; Aralık 2026 tutarı',
   assert.deepEqual([a.nispi,a.asgari,a.maktu,a.total].map(x => fixed(x)), ['37.80','44.57','0.00','44.57']);
   assert.equal(fixed(hizliOtvHesapla(bira, { matrah:'100', litre:'0,5', derece:'5' }).total), '63.00');
   assert.equal(ucuncuListeBul('220300100000','2026-12-12')[0].asgari, '14.4937');
-  assert.equal(ucuncuListeBul('220300100000','2027-01-01').length,0);
+  assert.equal(ucuncuListeBul('220300100000','2027-01-03').length,1);
+  assert.equal(ucuncuListeBul('220300100000','2027-01-04').length,0);
 });
 test('sigara: toplam PSF, adet ve 20 adet başına maktu', () => {
   const sigara = { cetvel:'B', gtip:'2402.20', oran:'42', birim:'adet', asgari:'2.2953', maktu:'23.7404', maktuBirim:'adet' };

@@ -12,7 +12,12 @@ test('2402.20 sigarada nispi + maktu dalı, erkenden yuvarlama yok', () =>
 test('2402.20 kuralı yürürlükten bir gün önce ve pilot kapsamından sonra kullanılmaz', () => {
   assert.equal(getExciseRate('sigara','2026-07-02'),null);
   assert.equal(getExciseRate('sigara','2026-12-31').percent,'42');
-  assert.equal(getExciseRate('sigara','2027-01-01'),null);
+  assert.equal(getExciseRate('sigara','2027-01-03').percent,'42');
+  // 12185 sayılı Karar: 4.1.2027'den itibaren %40 + 28,05 TL; PSF 150 TL'de 60 + 28,05
+  assert.equal(getExciseRate('sigara','2027-01-04').percent,'40');
+  assert.equal(calculate({...tobacco,date:'2027-01-04',retail:'150'}).rows[0].amount,'88.05');
+  assert.equal(calculate({...tobacco,date:'2027-01-04'}).rows[0].amount,'73.96');
+  assert.equal(getExciseRate('sigara','2027-07-01'),null);
   assert.equal(calculate({...tobacco,date:'2026-12-16'}).rows.find(x=>x.key==='ÖTV').amount,'69.65');
   assert.equal(calculate({...tobacco,date:'2026-07-02'}).rows.length,0);
 });
@@ -181,7 +186,7 @@ test('GV/İGV kapsamı bittiğinde sigara ve bira ÖTV’si durmaz; doğrulanmam
   assert.equal(next.rows.find(r=>r.label.startsWith('ÖTV')).amount,'89.14');
   assert.match(next.unresolved.find(s=>s.startsWith('GV:')),/2026-12-17/);
   assert.equal(next.totals,null);
-  assert.equal(getExciseRate('bira','2027-01-01'),null);
+  assert.equal(getExciseRate('bira','2027-01-04'),null);
 });
 
 test('GV ve İGV kapsamları birbirinden bağımsızdır',()=>{
