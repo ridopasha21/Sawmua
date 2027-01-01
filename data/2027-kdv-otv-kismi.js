@@ -36,6 +36,11 @@ export const OTV3_2027_DUZELTME = Object.freeze([
   ['220210000019 220299', sec('22.02 içeceklerinden ambalajlanmış ve/veya toptan teslime konu edilenler %10’dur. Doğal mineralli doğal maden suyu ile üretilmiş meyveli gazlı içecekler, şalgam suyu, çeşnili ve aromalı içme sütleri, bebek ve devam sütleri hariçtir.',
     ['10', 'ÖTV’ye tabi içecek, ' + AMBALAJ_TOPTAN], ['yok', 'Hariç tutulan içecek ya da ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 22.02, s.1', 'otv3'],
 ]);
+// (I) B cetveli 38.24'ten yalnız 3824.99.96.90.68'i sayar (GİB 16.12.2026 metni, s.4). Geniş 3824.99 öneki 2027'de kullanılmaz.
+export const OTV1_2027_DUZELTME = Object.freeze([
+  ['382499', 'yok', 'I (B) · 38.24: listede yalnız 3824.99.96.90.68 var', 'otv1'],
+  ['382499969068', Object.freeze({ ozel: 'Bu kodda ÖTV kilogram başına maktu tutardır (I sayılı liste B cetveli). Doğrulanmış tutarı gir.' }), 'I (B) · 3824.99.96.90.68', 'otv1'],
+]);
 export const OTV4_2027_DUZELTME = Object.freeze([
   ['850710 850720 850730 850750 850760 850780', AKU, 'IV · 85.07, s.3'],
   ['852341900000', sec('Bu satırda yalnız lazer diskler listededir.', ['6.7', 'Lazer disk'], ['yok', 'Diğer optik mesnet']), 'IV · 85.23, s.4'],
