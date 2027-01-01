@@ -2,6 +2,7 @@
 // Veri: data/gumruk/tpsa.json (scripts/import-tpsa.py, Ticaret Bakanlığının yürürlükteki önlemler listeleri).
 // Kurallar: önlem yoksa “yok”, liste dışı tarih veya cetvelde olmayan kod için açık uyarı; oran tahmin edilmez.
 import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
+import { KORUNMA_12213 } from '../data/korunma-2027.js';
 
 let soz = null;
 export const tpsaYukle = (url = new URL('../data/gumruk/tpsa.json', import.meta.url)) =>
@@ -97,7 +98,7 @@ export function dampingSatiri(veri, gtip, tarih, ulke = null) {
       'Ürün tanımı tebliğin karar maddesindekidir; eşya tanıma uymuyorsa önlem uygulanmaz. ' + listeNotu };
 }
 
-export function korunmaSatiri(veri, gtip, tarih, ulke = null) {
+function eskiKorunmaSatiri(veri, gtip, tarih, ulke = null) {
   const kaynak = { ad: veri.meta.korunma.ad, url: veri.meta.korunma.url };
   const listeNotu = 'Bakanlık listesi ' + trTarih(veri.meta.korunma.listeTarihi) + ' tarihli.';
   const { kesin, olasi } = korunmaBul(veri, gtip);
@@ -121,4 +122,31 @@ export function korunmaSatiri(veri, gtip, tarih, ulke = null) {
   });
   return { durum, kaynak, liste,
     metin: 'Ek gümrük vergisi olarak alınır. Muaf tutulan ülkeler ve kontenjan koşulları Kararda yazar. ' + listeNotu };
+}
+
+// 2027 listesi henüz tamamlanmadığı için 2026 kaynaklı bir yok sonucu yeni yıla
+// taşınmaz. 12213'ün tarihli, resmî olarak doğrulanmış beş kodu ayrı gösterilir.
+export function korunmaSatiri(veri, gtip, tarih, ulke = null) {
+  const onceki = eskiKorunmaSatiri(veri, gtip, tarih, ulke);
+  if (!tarih || tarih < '2027-01-01') return onceki;
+  const d = rakam(gtip);
+  const k = KORUNMA_12213, eslesen = k.kodlar.includes(d);
+  const uyari = '2027 korunma önlemleri listesinin tamamı henüz doğrulanmadı; eşleşme yoksa önlem yok anlamına gelmez.';
+  if (eslesen) {
+    const donem = korunmaDonemi(k, tarih);
+    if (donem) return {durum:'var',kaynak:k.kaynak,
+      metin:'12213 m.2–4: ek mali yükümlülük olarak, gümrük vergilerinden ve diğer mali yükümlülüklerden ayrı tahsil edilir. ' + uyari,
+      liste:[k.madde + ' · ' + donem.miktar + ' · ' + trTarih(donem.bas) + '–' + trTarih(donem.bit) + ' (dahil)',
+        'Kontenjan: her dönem toplam ' + k.kontenjan.miktar + ' ton, ülke/gümrük bölgesi başına en çok ' + k.kontenjan.ulkeTavan + ' ton. ' + k.kontenjan.not,
+        'Muafiyet için ek ülke listesini, tahsis ve kullanım şartlarını kontrol et (m.4–5)']};
+    const metin = tarih < k.baslangic ? '12213 sayılı Karar ' + trTarih(k.baslangic) + ' tarihinde yürürlüğe girer (m.7); bu tarihten önce yeni tutar uygulanmaz.' :
+      '12213 sayılı Kararın üç yıllık dönemi ' + trTarih(k.bitis) + ' sonuna kadar; sonrasındaki durum doğrulanmadı.';
+    return {durum:'bilgi',kaynak:k.kaynak,metin:metin+' '+uyari,donemDisi:'kontrol'};
+  }
+  const filmasin = tarih >= '2027-01-07' && korunmaBul(veri,d).kesin.some(r=>r.madde==='FİLMAŞİN ÜRÜNLERİ');
+  if (filmasin) return {durum:'bilgi',kaynak:{ad:'12212 sayılı Cumhurbaşkanı Kararı · RG 31.12.2026/33477 (5. mük.)',url:'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-3.pdf'},
+    metin:'12212 sayılı yeni karar yayımlandı. Yeni kod tablosu doğrulanmadı; önceki filmaşin tutarı 06.01.2027 sonrasına taşınmaz. '+uyari,donemDisi:'kontrol'};
+  const olasi = onceki.durum==='var' || Boolean(onceki.liste?.length);
+  return {...onceki,durum:'bilgi',donemDisi:olasi?'olasi':'kontrol',
+    metin:uyari+(olasi?' Önceki Bakanlık listesinde: '+onceki.metin:'')};
 }

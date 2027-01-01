@@ -120,7 +120,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
       ...donemeGore(kos === null ? { durum: 'bilgi', metin: 'Liste yüklenemedi.' } : nihai.length ? { durum: 'var', metin: kosMetin(nihai) + ' · Nihai kullanım koşuluna bağlıdır.' } : { durum: 'yok', metin: 'Bu GTİP için nihai kullanım satırı yok.' }, kosullu, tarih) },
     { bolum: 'onlem', id: 'damping', ad: 'Damping ve telafi edici vergi',
       ...(tpsa ? guncelListe(dampingSatiri(tpsa, d, tarih, ulke), tarih) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.damping }) },
-    { bolum: 'onlem', id: 'korunma', ad: 'Korunma önlemi (ek gümrük vergisi)',
+    { bolum: 'onlem', id: 'korunma', ad: tarih >= '2027-01-01' ? 'Korunma önlemi (ek mali yükümlülük)' : 'Korunma önlemi (ek gümrük vergisi)',
       ...(tpsa ? guncelListe(korunmaSatiri(tpsa, d, tarih, ulke), tarih) : { durum: 'bilgi', metin: 'Önlem listesi yüklenemedi; resmî listeden kontrol et.', kaynak: RESMI.korunma }) },
     { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...guncelListe(ihtisasSatiri(d, ihtisas), tarih) },
     { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : donemeGore(ugdSatiri(ugd, d, tarih), ugd, tarih)) },

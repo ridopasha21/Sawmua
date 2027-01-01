@@ -50,7 +50,7 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
   return {
     gozetim: oku(veri.gozetim, v => gozetimBul(v, d, tarih).kesin.map(k => satir(gozetimSatiri(k), [k.kod, k.kosul, k.haric, k.merkez]))),
     damping: oku(veri.tpsa, v => dampingBul(v, d).kesin.map(r => satir(kisa(r.madde) + ', ' + menseAdi(r) + ': ' + (r.oran || 'oran tabloda yok') + ' (Tebliğ ' + r.teblig + ')', [r.tur, r.firma, r.gecici, r.abHaric]))),
-    korunma: oku(veri.tpsa, v => korunmaBul(v, d).kesin.map(r => korunmaMetni(r, tarih))),
+    korunma: tarih >= '2027-01-01' ? null : oku(veri.tpsa, v => korunmaBul(v, d).kesin.map(r => korunmaMetni(r, tarih))),
     // Tebliğ numarası her yıl değişir; aynı denetim yeni numarayla sürüyorsa haber sayılmaz.
     denetim: oku(veri.ugd, v => ugdBul(v, d, tarih).kesin.map(x => satir(x.teblig.ad + (x.ek.tur === 'yasak' ? ' (ithali yasak ürünler)' : ''), [x.ek.tur, x.kod, x.tanim ?? '', x.ek.kosul ?? '']))),
     izin: oku(veri.izin, v => [...izinBul(v, d).map(s => satir(s.teblig.ad + ': ' + kisa(s.tanim), [s.kod, s.tanim, s.cas])), ...izinGenel(v, d).map(g => g.ad)]),
