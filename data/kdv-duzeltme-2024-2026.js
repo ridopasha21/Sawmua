@@ -8,6 +8,7 @@ const KORD = Object.freeze({ secim: [{ oran: '10', etiket: '(II) 4 kapsamı doğ
   not: 'GİB, otomobil lastiğinde kullanılan, kauçuk lateksi emdirilmiş kord bezini 01.03.2017 tarihli özelgesinde (II) 4 kapsamında saymadı ve genel orana tabi tuttu (%20). %10 yalnız (II) 4 şartlarını karşıladığı ayrıca doğrulanan başka mensucat içindir.' });
 const HURDA = 'KDV Kanunu m.16/1-a ve m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2';
 const KANUN = 'KDV Kanunu m.16/1-a ve m.17/4-g';
+const CURUF = KANUN + ' · KDV Genel Uygulama Tebliği I/C-2.1.3.3.3.2';
 const ISTISNA = 'Metal hurda ve atığın ithali KDV’den istisnadır. ', ELLE = ' KDV’yi elle girin.';
 
 export const KDV_DUZELTME = Object.freeze([
@@ -29,4 +30,7 @@ export const KDV_DUZELTME = Object.freeze([
   // Külçe cam (7001.00.91 ve .99) hurda değildir, genel oranda kalır.
   ['700100100000', ozel('Cam hurda ve atığının ithali KDV’den istisnadır. İşlem sonucunda hurda niteliğini kaybedip hammaddeye dönüşmüş camda ya da istisnadan vazgeçilmişse genel oran %20 uygulanır.' + ELLE), KANUN + ' · GİB özelgesi 23.09.2024, E-36062021-130-107581'],
   ['7112', ozel('Metal hurda ve atığın ithali KDV’den istisnadır. Bu pozisyon için ayrı bir GİB görüşü bulunamadı. Kül, karışık atık ve ayrıştırılamayan maddelerde istisna uygulanmayabilir; eşyanın niteliğini doğrulayın. İstisna yoksa ya da istisnadan vazgeçilmişse oran ile matrah ayrı incelenir: genel oran %20’dir; külçe bedeli kendiliğinden düşülmez, ziynet, sikke veya gümüş eşya için özel matrah koşullarını kontrol edin.' + ELLE), HURDA + ' · özel matrah için m.23/e ve KDV Genel Uygulama Tebliği III/A-4.2'],
+  // 26.20 · metal içeren cüruf, kül ve kalıntı. Kaynak ve karşılaştırma: kaynak/2026/kdv-2620-2024-2026.md.
+  ['262019000000', ozel('GİB, başlıca muhtevası çinko olan bu cüruf, kül ve kalıntıların ithalini, hangi işlemle elde edildiğine bakmadan KDV’den istisna saydı. İşlem sonucunda atık niteliğini kaybedip hammaddeye dönüşmüşse ya da istisnadan vazgeçilmişse genel oran %20 uygulanır.' + ELLE), CURUF + ' · GİB özelgesi 08.04.2014, 84974990-130-336'],
+  ['2620', ozel('Metal cürufu “hurda metal” sayılır, metal hurda ve atığın ithali KDV’den istisnadır. Kül, tortu ve diğer kalıntıda bu GTİP için ayrı bir GİB görüşü bulunamadı; eşyanın metal atığı niteliğini doğrulayın. Nitelik yoksa, eşya işlenip hammaddeye dönüşmüşse ya da istisnadan vazgeçilmişse genel oran %20 uygulanır.' + ELLE), CURUF],
 ]);
