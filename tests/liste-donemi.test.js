@@ -20,15 +20,15 @@ test('dönem dışında hiçbir yıllık liste kesin “var” ya da “yok” d
     const s = digerSatirlar(g, sonra, v).filter(x => IDLER.includes(x.id));
     assert.equal(s.length, 5);
     for (const x of s) {
-      if (x.id === 'denetim' && g === '8516.32.00.00.11') {
+      if (x.id === 'denetim' && ['8516.32.00.00.11','9503.00.10.00.11'].includes(g)) {
         assert.equal(x.durum, 'var');
-        assert.equal(x.etiket, '2027/9');
+        assert.equal(x.etiket, g.startsWith('95') ? '2027/10' : '2027/9');
         assert.match(x.metin, /kapsam doğrulanmadı/);
         continue;
       }
       assert.equal(x.durum, 'bilgi', g + ' ' + x.id);
       if (x.id === 'denetim') {
-        assert.match(x.metin, /2027\/8, 2027\/9, 2027\/31 ve 2027\/33/);
+        assert.match(x.metin, /2027\/8, 2027\/9, 2027\/10, 2027\/31 ve 2027\/33/);
         assert.match(x.metin, /henüz doğrulanmadı/);
         assert.match(x.metin, /Eşleşme bulunmaması denetim olmadığı anlamına gelmez/);
       } else if (x.id === 'izin') assert.match(x.metin, /Diğer 2027 ithalat izin tebliğleri doğrulanmadı/);
@@ -36,12 +36,12 @@ test('dönem dışında hiçbir yıllık liste kesin “var” ya da “yok” d
     }
     for (const x of digerSatirlar(g, bitis, v).filter(x => IDLER.includes(x.id))) assert.equal(x.donemDisi, undefined);
   }
-  assert.equal(digerSatirlar('9503.00.10.00.11', sonra, v).find(x => x.id === 'denetim').donemDisi, 'olasi');
+  assert.equal(digerSatirlar('9503.00.10.00.11', sonra, v).find(x => x.id === 'denetim').etiket, '2027/10');
 });
 
-test('Sörf dönem dışında “yok” yerine “kontrol et” veya “olası” gösterir', () => {
+test('Sörf oyuncak eşleşmesi ile dönem dışı listeleri ayırır', () => {
   const o = satirOzeti('950300100011', sonra, v).onlem;
-  assert.equal(o.denetim.durum, 'olasi'); assert.equal(o.askiya.durum, 'kontrol'); assert.equal(o.izin.durum, 'kontrol');
+  assert.equal(o.denetim.durum, 'var'); assert.equal(o.askiya.durum, 'kontrol'); assert.equal(o.izin.durum, 'kontrol');
   assert.equal(satirOzeti('950300100011', bitis, v).onlem.denetim.durum, 'var');
 });
 

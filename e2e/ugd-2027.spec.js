@@ -32,3 +32,15 @@ for(const [gtip,no,pdf,kosul,belge] of [
   await expect(row).toContainText('(2026/'+no+')');
   await expect(row).not.toContainText('2027/'+no);
 });
+
+test('Oyuncak kartı, yıl geçişi, TAREKS ve çift kaynak',async({page})=>{
+  const row=page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
+  await page.goto('/kart/?gtip=950300100011&tarih=2026-12-31#tum-bilgiler');
+  await expect(row).toContainText('(2026/10)');
+  await page.goto('/kart/?gtip=950300100011&tarih=2027-01-01#tum-bilgiler');
+  for(const t of ['(2027/10)','sıra 25','Oyuncak bebekler için arabalar','KKDİK','20 iş günü','28.02.2027']) await expect(row).toContainText(t);
+  await expect(row).not.toContainText('(2026/10)');
+  await expect(row.getByRole('link',{name:/2027\/10/})).toHaveAttribute('href',/20261231M4-36.pdf$/);
+  await page.goto('/kart/?gtip=732393000011&tarih=2027-01-01#tum-bilgiler');
+  for(const t of ['(2027/9)','(2027/10)','yalnızca oyuncak benzeri olanlar']) await expect(row).toContainText(t);
+});

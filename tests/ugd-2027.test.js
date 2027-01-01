@@ -76,3 +76,33 @@ test('CE ve telsiz koşulları başka satırlara taşınmaz',()=>{
     assert.match(r.metin,/doğrulanmadı/);
   }
 });
+
+import { OYUNCAK_2027 } from '../data/ugd-oyuncak-2027.js';
+test('2027/10 Ek-1 tam kodları, sıraları ve dönem sınırı',()=>{
+  assert.equal(OYUNCAK_2027.length,65);
+  assert.equal(new Set(OYUNCAK_2027.map(x=>x[0])).size,65);
+  OYUNCAK_2027.forEach(([kod,sira,ad,kosul],i)=>{
+    assert.equal(sira,i+1);
+    assert.match(kod,/^\d{12}$/);
+    const eslesen=t=>ugd2027Bul(kod,t).find(x=>x.no==='2027/10');
+    assert.equal(eslesen('2026-12-31'),undefined);
+    assert.equal(eslesen('2028-01-01'),undefined);
+    for(const tarih of ['2027-01-01','2027-12-31']){
+      const r=eslesen(tarih);
+      assert.ok(r?.kosul.includes(ad),kod);
+      if(kosul) assert.ok(r.kosul.includes(kosul));
+    }
+  });
+  assert.equal(ugd2027Bul('950300','2027-01-01').length,0);
+  assert.equal(ugd2027Bul('961700000018','2027-01-01').length,0);
+});
+test('Oyuncak koşulları ve aynı koddaki CE kaynağı korunur',()=>{
+  const satir=k=>ugd2027Satiri(k,'2027-01-01');
+  assert.match(satir('871200300000').liste[0],/435 mm veya daha az/);
+  assert.match(satir('950300490011').liste[0],/Yüzme oturakları hariç/);
+  assert.match(satir('961700000012').liste[0],/sıra 65.*oyuncak benzeri/);
+  const r=satir('732393000011');
+  assert.equal(r.etiket,'2027/9, 2027/10');
+  assert.equal(r.kaynaklar.length,2);
+  assert.match(r.liste.join(' '),/2027\/10.*20 iş günü.*Ek-17.*28.02.2027/);
+});
