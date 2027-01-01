@@ -3,8 +3,7 @@
 // Bu bir yıllık yeni vergi kararı değildir. Sonraki kararlar izlendiğinde pencere yeniden değerlendirilir.
 export const KISMI_2027 = Object.freeze({
   start: '2027-01-01', checkedThrough: '2027-12-31', verifiedOn: '2027-01-01', verificationOnly: true,
-  kdv: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf',
-  otv: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf'
+  kdv: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf'
 });
 // Kaynak: GİB, 2007/13033 m.1 ve (I) A/1–9, B/3 (s.4–5), (II) 5, 7, 9, 13 (s.12).
 // Hariçler, eski 2006 cetvel kodlarıyla verilen istisnalar ve özel işlem/ÖTV bağımlı kayıtlar otomatik açılmaz.
@@ -32,6 +31,14 @@ const DISK = sec('Listede ses veya görüntü dışındaki içeriği, yalnız se
   ['6.7', 'Hariç tutulmayan disk (ör. film)'], ['yok', 'Hariç tutulan disk (ör. yalnız ses, bilgisayar yazılımı)']);
 const AKU = sec('Yalnız elektrik motorlu taşıt araçlarının motorunu çalıştırmaya mahsus akümülatörler %3’tür.',
   ['3', 'Elektrik motorlu taşıtın motorunu çalıştırmaya mahsus'], ['yok', 'Diğer akümülatör']);
+// (III) A, s.1: 20.09 ve 22.02 “Yalnız ambalajlanmış olanlar ve/veya toptan teslime konu edilenler” koşuluna bağlı.
+const AMBALAJ_TOPTAN = 'ambalajlanmış ya da toptan teslime konu edilmiş';
+export const OTV3_2027_DUZELTME = Object.freeze([
+  ['2009', sec('Ambalajlanmış ve/veya toptan teslime konu edilen meyve suları %10’dur; ambalajsız olup toptan teslime konu edilen de girer. Sebze suları ve Türk Gıda Kodeksine göre %100 meyve suyu sayılanlar hariçtir.',
+    ['10', 'Meyve suyu (%100 değil), ' + AMBALAJ_TOPTAN], ['yok', '%100 meyve suyu ya da sebze suyu; ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 20.09, s.1', 'otv3'],
+  ['220210000019 220299', sec('22.02 içeceklerinden ambalajlanmış ve/veya toptan teslime konu edilenler %10’dur. Doğal mineralli doğal maden suyu ile üretilmiş meyveli gazlı içecekler, şalgam suyu, çeşnili ve aromalı içme sütleri, bebek ve devam sütleri hariçtir.',
+    ['10', 'ÖTV’ye tabi içecek, ' + AMBALAJ_TOPTAN], ['yok', 'Hariç tutulan içecek ya da ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 22.02, s.1', 'otv3'],
+]);
 export const OTV4_2027_DUZELTME = Object.freeze([
   ['850710 850720 850730 850750 850760 850780', AKU, 'IV · 85.07, s.3'],
   ['852341900000', sec('Bu satırda yalnız lazer diskler listededir.', ['6.7', 'Lazer disk'], ['yok', 'Diğer optik mesnet']), 'IV · 85.23, s.4'],
@@ -54,9 +61,8 @@ export const OTV4_2027_DUZELTME = Object.freeze([
   // “(Katı yakıtlı)” ibaresinin koşul mu, açıklama mı olduğu listeden anlaşılmıyor.
   ['841919000011', null, 'IV · 84.19, s.2'],
 ]);
-// (I) 16.12.2026, (II) 31.07.2026, (III) 13.12.2026, (IV) 24.10.2025
-// Güncel dört listenin kapsamı karşılaştırıldı. 04.01.2027'de yürürlüğe giren 12185 (tütün) ve 12186 (akaryakıt) sayılı Kararlar (RG 31.12.2026/33477) bu grupları ve (IV) listeyi etkilemez.
-// ÖTV bulunmadığı doğrulanan sınırlı gruplar; diğer bilinmeyenler boş kalır.
-export const OTV_2027_YOK = '0101 0102 0103 0104 0105 02 03 04 0504 07 08 09 10 11 57 61 62 6301 6302 6303 6304 6401 6402 6403 6404 6405 4801 4802'.split(' ');
+// (I) 16.12.2026, (II) 31.07.2026, (III) 13.12.2026, (IV) 24.10.2025: dört listenin GİB dosyaları 01.01.2027'de aynı.
+// Hiçbir listede satırı olmayan kod 2027'de “uygulanmaz”dır; yeni (154) ve tanımı değişen (36) kodlar da listelerle karşılaştırıldı.
+// (I), (II) ve (III) listelerin tutarları süreleriyle data/otv-ozel-listeler.js, data/ucuncu-liste.js ve data/rates.js içindedir.
 // 2026–2027 karşılaştırmasında tanımı değişen 36 kod. Yeni kodları da ayrıca cetvel kümeleriyle denetle.
 export const TANIM_DEGISEN_2027 = Object.freeze(['030289310000','030389310000','030489210000','401512000011','401512000019','640610100000','640610901000','640610909000','640620100011','640620100012','640620900011','640620900012','640690300000','640690501011','640690501019','640690503011','640690503019','640690509011','640690509019','640690600000','640690901000','640690903000','640690909000','730890510000','841410811000','841410819000','846729510000','846729530000','846729590000','847730000000','853650800015','961511000000','961519000000','961590001000','961590002000','961590009000']);

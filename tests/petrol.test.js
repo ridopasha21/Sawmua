@@ -104,11 +104,15 @@ test('Vergi tutarı: eksik oran sıfır sayılmaz, elle yazılınca hesap tamaml
   for (const v of ['0', '4', '4,0']) assert.deepEqual(tasit({ otvTotal: v }, null).varsayim, ['ÖTV'], v);
   const kapsamDisi27 = tutarlar('870520000000', '2027-01-05', {}, '100.000,00', false);
   assert.deepEqual([kapsamDisi27.toplam.uretim, kapsamDisi27.varsayim], [null, []]);
-  assert.equal(tutarlar('870520000000', '2027-01-05').sorulacak.find(x => x.key === 'otvTotal').tescil, undefined);
+  assert.equal(tutarlar('870520000000', '2027-01-05').sorulacak.find(x => x.key === 'otvTotal').tescil, '4');
+  assert.equal(tutarlar('870520000000', '2028-01-05').sorulacak.find(x => x.key === 'otvTotal')?.tescil, undefined);
   assert.deepEqual(tutarlar('890520000000', '2026-12-26', { kdv: '20' }).varsayim, ['KDV']);
   assert.deepEqual(tutarlar('890520000000').sorulacak.map(x => x.key), ['kdv']);
-  const kapsamDisi = tutarlar('843049000000', '2027-01-05');
-  assert.deepEqual(kapsamDisi.toplam, { arama: null, uretim: null, muafiyetsiz: null });
+  const makine = tutarlar('843049000000', '2027-01-05');
+  assert.deepEqual([makine.toplam.uretim, makine.sorulacak], [tl(20000), []]); // 2027: yalnız genel oranda KDV
+  const kapsamDisi = tutarlar('890520000000', '2027-01-05');
+  assert.deepEqual(kapsamDisi.toplam, { arama: 0n, uretim: null, muafiyetsiz: null }); // ÖTV listelerinin dışında; aramada bütün vergiler alınmaz, KDV oranı hâlâ bilinmiyor
+  assert.deepEqual(kapsamDisi.sorulacak.map(x => x.key), ['kdv']);
 });
 
 test('Vergi tutarı: 26 kodun hepsinde sonuç var ya da eksik oran soruluyor; bozuk kıymet hata verir', () => {

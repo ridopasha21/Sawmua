@@ -79,17 +79,18 @@ test('2027 cetveli GV ve İGV dönemini açar, yalnız yeniden doğrulanan kısm
     for (const r of gtipTaxes(k, ilk)) {
       if (['GV','İGV'].includes(r.kind)) continue;
       assert.ok(['KDV','ÖTV'].includes(r.kind), k);
+      if (r.profile) { assert.match(k, /^(2203|240220)/); continue; } // bira ve sigara: kendi süreli kaydı (data/rates.js)
       assert.equal(r.verifiedOn, ilk, k);
       assert.equal(r.start, ilk, k);
     }
   }
   for (const k of Object.keys(fark.eklenen)) {
     assert.equal(kdvKarari(k, ilk), null, k);
-    assert.equal(otvKarari(k, ilk)?.liste, /^(85076|85098)/.test(k) ? 'otv4' : undefined, k);
+    assert.ok(otvKarari(k, ilk), k);
   }
-  assert.equal(kdvKarari('847130000000', ilk).oran, '20'); assert.equal(otvKarari('847130000000', ilk), null);
+  assert.equal(kdvKarari('847130000000', ilk).oran, '20'); assert.equal(otvKarari('847130000000', ilk).durum, 'yok');
   for (const k of ['391710900000','401512000011','240411000000']) {
-    assert.equal(kdvKarari(k, ilk),null,k); assert.equal(otvKarari(k,ilk),null,k);
+    assert.equal(kdvKarari(k, ilk),null,k); assert.equal(otvKarari(k,ilk)?.durum, k === '240411000000' ? 'ozel' : 'yok', k);
   }
   assert.deepEqual(gtipTaxes('851632000019', ilk).map(r => [r.kind, r.percent]), [['GV', '2.7'], ['İGV', '30'], ['ÖTV','6.7'], ['KDV','20']]);
   assert.equal(gtipTaxes('851632000019', son).length, 4);

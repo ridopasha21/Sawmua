@@ -23,12 +23,11 @@ test('GİB: doğrulanan 2027 standart KDV ve IV ÖTV oranları', () => {
     assert.equal(oran('KDV',kod).verifiedOn,tarih);
   }
 });
-test('2027 yeni/değişen kodlar, özel ÖTV ve doğrulanmayan gruplar boş kalır', () => {
+test('2027 yeni/değişen kodlarda KDV, özel ÖTV ve doğrulanmayan gruplar boş kalır', () => {
   for (const kod of ['401512000011','240411000000','240220900018','090961000011','030289310000','999999999999']) {
     assert.equal(oran('KDV',kod),null,kod);
-    assert.equal(oran('ÖTV',kod),null,kod);
   }
-  assert.equal(oran('ÖTV','851713000000'),null);
+  for (const kod of ['240411000000','851713000000','999999999999']) assert.equal(oran('ÖTV',kod),null,kod);
 });
 test('2026 arşivi kendi kaynağıyla kalır, 2028 için varsayım yapılmaz', () => {
   for(const [v,k] of [['KDV','851632000019'],['ÖTV','640399930000']]) {
@@ -56,11 +55,22 @@ test('(IV) sayılı liste 2027: tam açık, koşullu eşya seçime, aksam kapsam
   for(const k of ['841919000011','430400000011','430400000012','851713000011']) { assert.equal(o(k),null,k); assert.equal(exciseGuidance(k,tarih),null,k); assert.equal(oran('ÖTV',k),null,k); }
   assert.match(oran('ÖTV','852721300000').authority,/8527\.21\.20, \.52 ve \.59/);
   assert.match(exciseGuidance('490199000019',tarih).choices[1].label,/1117 sayılı Kanun/);
-  // Diğer listeler bu pakette açılmaz; 2028 için varsayım yok
-  for(const k of ['220300100000','240220900018','271012450011','870323191100']) assert.equal(o(k),null,k);
   for(const k of ['330720000000','850760100001']) { assert.equal(otvKarari(k,'2028-01-01'),null); assert.equal(exciseGuidance(k,'2028-01-01'),null); }
   // 2026 kayıtları değişmedi
   assert.equal(otvKarari('852349100000','2026-12-31').oran,'6.7');
+});
+test('(I)–(III) ve listelerin dışı 2027', () => {
+  const yok=k=>assert.equal(oran('ÖTV',k).notApplicable,true,k);
+  // Değişmeyen, yeni ve tanımı değişen kodlar; listede yalnız bir bölümü sayılan pozisyonlar
+  for(const k of ['847130000000','620342310000','020130100000','381010000013','401512000011','853650800015','940511900011','841912000000','845020000000','330510000000','290250000000']) yok(k);
+  const r=oran('ÖTV','847130000000'); assert.match(r.authority,/hiçbirinde/); assert.match(r.source,/ozel-tuketim-vergisi-oran/);
+  for(const k of ['271012450011','870323191111','870590801012']) { assert.equal(otvKarari(k,tarih).durum,'ozel',k); assert.equal(oran('ÖTV',k),null,k); assert.ok(exciseGuidance(k,tarih).message,k); }
+  // (III): nispi satırlar orana, maktu satırlar özel hesaba
+  assert.equal(oran('ÖTV','220210000013').percent,'35'); assert.match(oran('ÖTV','220210000013').source,/13122026_III/);
+  for(const k of ['220830300000','240311000000','481310008000']) { assert.equal(otvKarari(k,tarih).durum,'ozel',k); assert.equal(oran('ÖTV',k),null,k); }
+  assert.deepEqual(exciseGuidance('200911190000',tarih).choices.map(s=>s.percent),['10','0']);
+  assert.equal(oran('ÖTV','871160900011').percent,'37'); assert.match(oran('ÖTV','871160900011').source,/31072026_II_sayili/);
+  assert.equal(otvKarari('999999999999',tarih),null);
 });
 test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın kararından farklılaşmıyor', () => {
   const once=donemKodlari(donemBul('2026-12-31'));
@@ -68,7 +78,7 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
   for(const kod of donemKodlari(donemBul(tarih))) for(const [v,f] of [['KDV',kdvKarari],['ÖTV',otvKarari]]) {
     const k=f(kod,tarih); if(!k)continue;
     sayac[v]++;
-    if(v==='ÖTV' && OTV_FARKLI.test(kod))continue;
+    if(v==='ÖTV' && (OTV_FARKLI.test(kod) || !once.has(kod)))continue;
     assert.ok(once.has(kod),kod);
     const eski=f(kod,'2026-12-31');
     if (v === 'KDV' && secimdenOrana(kod)) { assert.equal(eski.durum,'secim',kod); assert.ok(eski.secenekler.some(s => s.oran === k.oran),kod); continue; }
@@ -76,7 +86,7 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     assert.equal(k.durum,eski?.durum,kod);
     assert.equal(k.oran,eski?.oran,kod);
   }
-  assert.deepEqual(sayac,{KDV:7857,ÖTV:2688});
+  assert.deepEqual(sayac,{KDV:7857,ÖTV:15834});
 });
 
 test('48.02 indirimli KDV yalnız baskı ve yazı kâğıdı için; otomatik oran yok, koşullu rehber var', () => {
