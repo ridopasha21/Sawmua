@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Tıbbi cihazların ithalat denetimi
+
+- Vergi Masası’nda 2027/16 Ek-1’in 71 GTİP’i için ürün koşulları, Ek-2 belgeleri, TAREKS ve geçiş hükümleri gösterilir. [Resmî kaynak](kaynak/2027/ugd-16.md)
+
 ## 02.01.2027 · 2024–2026 KDV düzeltmeleri
 
 - İnşaatta kullanılan polipropilen lif (5503.40.00.00.11) ve müzik aleti mahfazasında (4202.92.15) KDV %10 değil %20. Kauçuk emdirilmiş kord bezi (5902.10.10, 5902.20.10) ile 41.03’teki diğer ham derilerde (4103.90) oran eşyanın niteliğine göre seçilir.
