@@ -10,6 +10,7 @@
 - Metal hurda ve atıkta (73 kod) %20 artık kendiliğinden gelmez; ithalat istisnası ve koşulu açıklanır. [Kaynaklar ve karşılaştırma](kaynak/2026/kdv-duzeltme-2024-2026.md)
 - Plastik, kauçuk, kâğıt, cam ve kıymetli metal hurdasında da (26 kod) %20 kendiliğinden gelmez, istisna açıklanır. Külçe cam %20 kalır. [Kaynaklar](kaynak/2026/kdv-hurda-2024-2026.md)
 - Metal içeren cüruf, kül ve kalıntıda da (26.20, 14 kod) %20 kendiliğinden gelmez, istisna ve koşulu açıklanır. [Kaynaklar](kaynak/2026/kdv-2620-2024-2026.md)
+- Demir-çelik cürufu, tufal ve döküntüde de (26.18, 26.19, 7 kod) %20 kendiliğinden gelmez; istisna ve doğrulanacak nitelik açıklanır. [Kaynaklar](kaynak/2026/kdv-2618-2619-2024-2026.md)
 
 ## 02.01.2027 · Yapı malzemelerinin ithalat denetimi
 
