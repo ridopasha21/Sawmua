@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Anne ve bebek ürünlerinin ithalat denetimi
+
+- [ÜGD 2027/17](kaynak/2027/ugd-17.md) kapsamındaki 67 GTİP için ürün koşulları, standartlar, belgeler, TAREKS referansları ve başvuru geçişi gösterilir.
+
 ## 02.01.2027 · Tıbbi cihazların ithalat denetimi
 
 - Vergi Masası’nda 2027/16 Ek-1’in 71 GTİP’i için ürün koşulları, Ek-2 belgeleri, TAREKS ve geçiş hükümleri gösterilir. [Resmî kaynak](kaynak/2027/ugd-16.md)
