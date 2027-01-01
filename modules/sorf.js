@@ -110,12 +110,12 @@ export function satirOzeti(gtip, tarih, v) {
   const kkdfRozet = kkdfRozeti(gtip, tarih, KKDF.oran);
   for (const s of dig) {
     if (s.id === 'kkdf') continue;
-    const kaynakYok = VERI_ALANI[s.id] && !v[VERI_ALANI[s.id]];
+    const kaynakYok = !s.yil2027 && VERI_ALANI[s.id] && !v[VERI_ALANI[s.id]];
     // “bilgi”: damping, korunma, TRT ve ürün güvenliğinde olası eşleşme (cetvelde olmayan eski kod); ihtisas ve kullanılmışta “listede yok”;
     // EMY'de GV kaydı olmadığı için bakılamadı (sıfır sayılmaz).
     const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : (s.id === 'emy' || s.id === 'btb') ? 'kontrol' : 'yok';
     const durum = kaynakYok ? 'yuklenemedi' : s.donemDisi ? s.donemDisi : s.durum === 'bilgi' ? bilgi : s.durum;
-    onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum };
+    onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum, ...(s.etiket ? { etiket: s.etiket } : {}) };
   }
   if (v.ugd && onlem.denetim && !donemDisi(v.ugd, tarih)) {
     const { kesin } = ugdBul(v.ugd, gtip, tarih);
