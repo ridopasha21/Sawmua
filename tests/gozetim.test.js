@@ -140,3 +140,40 @@ test('2022/1 Ek 1 yeni satırları 1 Ocak 2027 öncesine taşınmaz; merkezleri 
   assert.ok(!gozetimBul(veri,'080719000000','2027-01-01').kesin.some(k=>k.degisiklik));
   assert.ok(gozetimBul(veri,'030213000000','2026-12-31').kesin.some(k=>k.teblig==='2022/1'));
 });
+
+test('31.12.2026 değişikliği: üç yeni tablo, önceki veri ve belirsiz tek gün', () => {
+  const bul = (k,t,n) => gozetimBul(veri,k,t).kesin.filter(x=>x.teblig===n);
+  for (const [k,v] of [['940511900011','17'],['940511900019','60'],['940519900011','17'],['940519900019','60'],['940511400000','8'],['940519400000','8'],['940550000000','10']]) {
+    const r=bul(k,'2027-01-01','2006/11');
+    assert.deepEqual(r.map(x=>[x.deger,x.birim]),[[v,'kg-brut']],k);
+    assert.match(r[0].degisiklik.url,/M4-5.pdf$/);
+  }
+  assert.deepEqual(bul('940511900000','2026-12-30','2006/11').map(x=>x.deger),['60','17']);
+  for (const [k,n] of [['940511900000','2006/11'],['940519900000','2006/11'],['850440839012','2023/10'],['850440959012','2023/10'],['730840000000','2026/40']]) {
+    assert.equal(bul(k,'2026-12-31',n).length,0);
+    assert.equal(gozetimBul(veri,k,'2026-12-31').gecis[0].teblig,n);
+    assert.ok(bul(k,'2026-12-30',n).length);
+  }
+  for (const k of ['850440839021','850440839022','850440839023','850440839024']) {
+    const r=bul(k,'2027-01-01','2023/10');
+    assert.equal(r[0].deger,'20000'); assert.equal(r[0].birim,'adet'); assert.match(r[0].kosul,/yalnız karayolu taşıtları/);
+    assert.match(r[0].degisiklik.url,/M4-15.pdf$/);
+  }
+  assert.equal(bul('850440959014','2027-01-01','2023/10')[0].deger,'1000');
+  assert.equal(bul('850440839029','2027-01-01','2023/10').length,0);
+  assert.equal(bul('730840000019','2027-01-01','2026/40')[0].deger,'4');
+  assert.equal(bul('730840000011','2027-01-01','2026/40').length,0);
+  const alt=bul('940549900000','2027-01-01','2006/11');
+  assert.deepEqual(alt.map(r=>r.deger),['20','8']); assert.match(alt[0].kosul,/hariç/); assert.match(alt[1].kosul,/Yalnız/);
+});
+
+test('üç yeni tabloda bütün kaynak kod/öneklerin 2027 cetvelinde karşılığı var', async()=>{
+ const {TGTC_KODLARI: t}=await import('../data/tgtc-kodlari.js');
+ const kodlar=t.split('|').flatMap(g=>{const [b,s]=g.split(':');return s.split(',').map(k=>b+k);});
+ const rs=['2006/11','2023/10','2026/40'].flatMap(n=>veri.tebligler[n].tabloDegisim.kurallar);
+ assert.equal(rs.length,27);
+ for(const [k,,,,,h] of rs){
+  assert.ok(kodlar.some(x=>x.startsWith(k)),k);
+  for(const ex of h||[])assert.ok(kodlar.includes(ex),ex);
+ }
+});
