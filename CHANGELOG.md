@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Yapı malzemelerinin ithalat denetimi
+
+- [ÜGD 2027/14](kaynak/2027/ugd-14.md) kapsamında 70 GTİP için CE ayrımı, standartlar, TAREKS belgeleri ve geçiş koşulları GTİP kartına eklendi.
+
 ## 02.01.2027 · 2027 kord bezinde KDV seçeneği
 
 - 59.02’de %10 seçeneğinin adı düzeltildi: artık GİB’in %20 dediği kauçuk emdirilmiş lastik kord bezini kapsamıyor. Oranlar değişmedi. [Kaynak](kaynak/2027/kdv-50-60.md)
