@@ -41,7 +41,12 @@ export function elektrikBul(kod) {
   if (telsiz.has(kod)) sonuc.push({
     no:'2027/8', ad:'Telsiz Ekipmanlarının İthalat Denetimi Tebliği',
     url:pdf+'34.pdf', kosul:'Ek-1 · '+telsiz.get(kod)+' · Telsiz Ekipmanları Yönetmeliği (2014/53/AB)',
-    detay:['m.12 · SMS hizmeti olan cihazlarda Kısa Mesaj Hizmetlerinde Türkçe Karakter Kullanımına Dair Yönetmeliğe uyum zorunludur. Elektronik kimlikli cihazların IMEI bilgilerini ve gümrük beyannamesini ithalatı izleyen 15 gün içinde elektronik ortamda BTK’ya sunun.', ...belgeler(false)],
+    detay:[
+      'm.5/4 · Kodlu veya kriptolu haberleşme yönetmeliği kapsamında TAREKS’te kriptolu olduğu beyan edilen tüm ürünler için BTK’dan alınan kurum onayının elektronik ortamda TAREKS’e yüklenmesi zorunludur.',
+      'm.9/3 · Fiili denetimde ürünün bu tebliğ dışında farklı bir teknik düzenlemeye tabi olduğu tespit edilirse o düzenleme kapsamında da denetim yapılabilir.',
+      'm.12 · SMS hizmeti olan cihazlarda Kısa Mesaj Hizmetlerinde Türkçe Karakter Kullanımına Dair Yönetmeliğe uyum zorunludur. Elektronik kimlikli cihazların IMEI bilgilerini ve gümrük beyannamesini ithalatı izleyen 15 gün içinde elektronik ortamda BTK’ya sunun.',
+      ...belgeler(false),
+    ],
   });
   return sonuc;
 }
@@ -57,7 +62,7 @@ function belgeler(isCE) {
       : ' (3–6) AB Uygunluk Beyanı (başka dildeyse onaylı Türkçe çeviriyle), gümrüklü sahada çekilmiş ürün görselleri ve Türkçe tanıtım ve kullanım kılavuzu. Gemi Teçhizatı Yönetmeliği kapsamındaki ürünlerde Ek-2/6 beyanı yalnız A.TR’siz üçüncü ülke menşeli ürünler için, başka dildeyse onaylı Türkçe çeviriyle.'),
     'm.9 · Fiili denetim belgelerini başvuru günü dahil 20 iş günü içinde TAREKS’e yükleyin. Sistemde talep üzerine ek süre verilir. İlave bilgi ve belge istenebilir. Talep edilirse yıldızlı belgelerin asılları veya onaylı örnekleri gerekir. Süre aşımı, mevzuata aykırılık veya ilgilisince düzenlenmemiş belge olumsuz sonuç doğurur.',
     'm.6–8 · A.TR beyanı, '+(isCE?'sanayicinin veya adına ithal eden tedarikçinin üretim girdisi için Sanayi ve Teknoloji Bakanlığı ya da yetkilendirdiği kuruluşun muafiyet yazısını TAREKS’e yüklemesi, ':'')+'kendi ihtiyacı için ithalat yapan sanayicinin TAREKS’te tanımlı '+(isCE?'AQAP veya GMP':'AQAP')+' belgesi doğrudan referans sağlayabilir. AQAP'+(isCE?' veya GMP':'')+' sahibi sanayici aynı ürün için bu referansı yıl sonuna kadar kullanır. Risk analiziyle bu hallerde de fiili denetim mümkündür. Fiili denetime seçilmeyen ürüne doğrudan referans verilir. Kapsam dışı beyanı başvuruda denetim birimine yapılır.',
-    ...(isCE ? ['Üretim girdisi muafiyetinde usulsüz belge veya kullanım tespitinde mevcut yazı iptal edilir ve Bakanlığın belirlediği süre boyunca yeni yazı düzenlenmez.'] : ['Fiili denetimde farklı bir teknik düzenleme tespit edilirse o düzenleme kapsamında da denetim yapılabilir.']),
+    ...(isCE ? ['Üretim girdisi muafiyetinde usulsüz belge veya kullanım tespitinde mevcut yazı iptal edilir ve Bakanlığın belirlediği süre boyunca yeni yazı düzenlenmez.'] : []),
     'm.11–12 · TAREKS referansı beyannamenin 44. hanesine yazılır. Genel geçerlilik süresi 1 yıldır. GY 446/1(a–c) geri gelen eşya ve 2009/15481 sayılı Karar’ın beşinci kısmında başvuru yapılmaz, 44. hanede sırasıyla m.11/5 ('+(isCE?'24090099909722693429626':'24080099908250780421812')+') ve m.11/4 ('+(isCE?'18090099109115014436576':'18080099108115014436576')+') referansları aranır. GTİP değişikliğiyle kapsama giren gözetim altındaki eşya denetime yönlendirilirse yeniden m.5 uygulanır. Referans uygunluk kanıtı değildir. Güvenlik ve belgelerden ithalatçı sorumludur.',
     'Yürürlük 01.01.2027 · Geçici m.1 · Bu tarihten önce çıkış ülkesinde Türkiye’ye ihracat için taşıma belgesi düzenlenmiş veya gümrüğe sunulmuş ürünlerde, 28.02.2027 dahil TAREKS başvurusu ve ithalatçının talebiyle '+onceki+' uygulanır.',
   ];

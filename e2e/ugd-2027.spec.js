@@ -23,6 +23,10 @@ for(const [gtip,no,pdf,kosul,belge] of [
   await page.goto('/kart/?gtip='+gtip+'&tarih=2027-01-01#tum-bilgiler');
   for(const t of [kosul,belge,'20 iş günü','28.02.2027','44. hanesine']) await expect(row).toContainText(t);
   await expect(row.getByRole('link',{name:'2027/'+no+' — Resmî Gazete, metin ve ekler'})).toHaveAttribute('href','https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-'+pdf+'.pdf');
+  for(const u of ['kriptolu olduğu beyan edilen','BTK’dan alınan kurum onayı','m.9/3 · Fiili denetimde']) {
+    if(no==='8') await expect(row).toContainText(u);
+    else await expect(row).not.toContainText(u);
+  }
   await expect(row).not.toContainText('(2026/'+no+')');
   await page.goto('/kart/?gtip='+gtip+'&tarih=2026-12-31#tum-bilgiler');
   await expect(row).toContainText('(2026/'+no+')');

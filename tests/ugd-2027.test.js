@@ -64,8 +64,9 @@ test('2027 eklerinde tüm satırlar tam kodla ve yalnız kendi döneminde eşle�
 test('CE ve telsiz koşulları başka satırlara taşınmaz',()=>{
   const satir=k=>ugd2027Satiri(k,'2027-01-01').liste.join(' ');
   assert.match(satir('8516.32.00.00.19'),/sıra 189 · Diğerleri · LVD, EMC/);
-  assert.doesNotMatch(satir('851632000019'),/RoHS|IMEI/);
+  assert.doesNotMatch(satir('851632000019'),/RoHS|IMEI|kurum onayı|m\.9\/3/);
   assert.match(satir('851632000011'),/RoHS/);
+  assert.match(satir('851830009011'),/m\.5\/4.*kriptolu.*BTK.*kurum onayı.*TAREKS.*m\.9\/3.*farklı bir teknik düzenleme/);
   assert.match(satir('851769909015'),/yüzer araç üzerinde gelenler hariç.*IMEI/);
   assert.match(satir('843131000019'),/hız regülatörü.*Yürüyen merdivenlere/);
   assert.match(satir('940569800000'),/75-1500 volt/);
