@@ -36,3 +36,17 @@ test('GTİP araştırması: kod girilince gözetim satırı gelir', async ({ pag
   await page.fill('#tariff-search', '0101.21.00.00.00');
   await expect(page.locator('#tariff-onlemler')).toContainText('yürürlükteki gözetim tebliğlerinde kayıt yok');
 });
+
+test('karpuz: 31 Aralık eski gözetim eşiği, 1 Ocak Kayıt Belgesi', async ({page}) => {
+  await page.goto('/kart/?gtip=080711000000&tarih=2026-12-31#tum-bilgiler');
+  const g = page.locator('#gozetim');
+  await expect(g).toContainText('300 ABD $/ton (brüt ağırlık)');
+  await expect(g).not.toContainText('Kayda alma');
+  await page.goto('/kart/?gtip=080711000000&tarih=2027-01-01#tum-bilgiler');
+  await expect(g).toContainText('Kayda alma');
+  await expect(g).toContainText('Kayıt Belgesi');
+  await expect(g).toContainText('Akdeniz İhracatçı Birlikleri');
+  await expect(g).not.toContainText('300 ABD $/ton');
+  await expect(g.getByRole('link',{name:'31.12.2026 tarihli değişiklik'})).toHaveAttribute('href', /20261231-21\.htm/);
+  await expect(g.locator('input')).toHaveCount(0);
+});

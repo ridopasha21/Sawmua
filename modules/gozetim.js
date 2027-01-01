@@ -28,11 +28,12 @@ export const trTarih = iso => iso ? iso.split('-').reverse().join('.') : '';
 function kayit(veri, k) {
   const [kod, teblig, deger, birim, kosul, haric, tgtcDisi] = k;
   const t = veri.tebligler[teblig] ?? {};
+  const degisiklik = t.tarihliEk?.kodlar.includes(kod) ? t.tarihliEk : null;
   const merkez = kosul?.startsWith('@') ? t.merkezler?.[kosul.slice(1)] ?? null : t.merkez ?? null;
   return {
     kod, teblig, deger, birim, tur: t.tur ?? 'kiymet', kiymet: t.kiymet ?? null,
     kosul: kosul && !kosul.startsWith('@') ? kosul : '', merkez,
-    haric: haric || [], tgtcDisi: Boolean(tgtcDisi), tb: t,
+    haric: haric || [], tgtcDisi: Boolean(tgtcDisi), degisiklik, tb: t,
   };
 }
 
@@ -41,16 +42,22 @@ function kayit(veri, k) {
  * kesin: kodu kapsayan yürürlükteki kurallar (her tebliğden en özel satır).
  * olasi: 2026 cetvelinde artık bulunmayan ama aynı alt pozisyondaki (ilk 6 hane) kodlar; eşleşme tahmin edilmez, yalnız uyarı.
  */
-export function gozetimBul(veri, gtip) {
+export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
   const d = rakam(gtip);
   if (!veri?.kurallar || d.length !== 12) return { kesin: [], olasi: [] };
-  const eslesen = veri.kurallar.filter(([kod, , , , , haric, disi]) => !disi && d.startsWith(kod) && !(haric || []).some(h => d.startsWith(h)));
+  const tarihli = veri.kurallar.filter(([kod, no]) => {
+    const t = veri.tebligler[no];
+    if (t?.kaldirma?.tarih && tarih >= t.kaldirma.tarih) return false;
+    const ek = t?.tarihliEk;
+    return !(ek?.kodlar.includes(kod) && tarih < ek.tarih);
+  });
+  const eslesen = tarihli.filter(([kod, , , , , haric, disi]) => !disi && d.startsWith(kod) && !(haric || []).some(h => d.startsWith(h)));
   const enOzel = new Map();
   for (const k of eslesen) enOzel.set(k[1], Math.max(enOzel.get(k[1]) ?? 0, k[0].length));
   const kesin = eslesen.filter(k => k[0].length === enOzel.get(k[1])).map(k => kayit(veri, k));
   // Cetvelde artık olmayan kodlardan, bu GTİP ile en uzun ortak başlangıcı (en az 6 hane) paylaşanlar
   const ortak = kod => { let i = 0; while (i < kod.length && kod[i] === d[i]) i++; return i; };
-  const adaylar = veri.kurallar.filter(k => k[6] && !enOzel.has(k[1]) && ortak(k[0]) >= 6);
+  const adaylar = tarihli.filter(k => k[6] && !enOzel.has(k[1]) && ortak(k[0]) >= 6);
   const enUzun = Math.max(0, ...adaylar.map(k => ortak(k[0])));
   const olasi = adaylar.filter(k => ortak(k[0]) === enUzun).map(k => kayit(veri, k));
   const sira = (a, b) => (b.tb.rg ?? '').localeCompare(a.tb.rg ?? '') || a.kod.localeCompare(b.kod);
@@ -105,7 +112,7 @@ export function kaynakSatiri(k) {
   return [
     'RG ' + trTarih(t.rg) + (t.sayi ? '/' + t.sayi : ''),
     t.yururluk ? 'yürürlük ' + trTarih(t.yururluk) : null,
-    t.sonDegisiklik ? 'son değişiklik ' + trTarih(t.sonDegisiklik) : null,
+    k.degisiklik ? 'ek satır ' + trTarih(k.degisiklik.rg) + '/' + k.degisiklik.sayi + ' · yürürlük ' + trTarih(k.degisiklik.tarih) : t.sonDegisiklik ? 'son değişiklik ' + trTarih(t.sonDegisiklik) : null,
   ].filter(Boolean).join(' · ');
 }
 

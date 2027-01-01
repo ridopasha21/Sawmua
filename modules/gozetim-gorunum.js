@@ -86,6 +86,9 @@ function tebligBlok(satirlar, { tarih, karsilastir }) {
   const kaynak = el('p', '', 'kaynak');
   kaynak.append(dis(tebligAdi(k.teblig), tb.url), el('span', ' · ' + kaynakSatiri(k)));
   if (tb.ek) kaynak.append(' · ', dis('ek', tb.ek));
+  if (k.degisiklik) kaynak.append(' · ', dis('31.12.2026 tarihli değişiklik', k.degisiklik.url));
+  if (tb.kaldirma) kaynak.append(' · ', dis('01.01.2027 itibarıyla yürürlükten kaldırıldı', tb.kaldirma.url));
+  if (tb.tarihliEk && tarih >= tb.tarihliEk.tarih) b.append(el('p', tb.tarihliEk.not_, 'gozetim-ek'));
   b.append(kaynak);
   if (tb.kaynakNotu) b.append(el('p', tb.kaynakNotu, 'gozetim-ek'));
   return b;
@@ -107,7 +110,7 @@ function olasiListe(olasi, acik) {
 
 // Ayrıntılı görünüm (GTİP kartı)
 export function gozetimCiz(kap, veri, gtip, { tarih = '', karsilastir = true } = {}) {
-  const sonuc = gozetimBul(veri, gtip);
+  const sonuc = gozetimBul(veri, gtip, tarih || veri?.meta?.kontrol);
   kap.replaceChildren();
   const gecmis = guncelListeUyarisi(tarih);
   if (gecmis) kap.append(el('p', gecmis, 'gozetim-yok'));
@@ -116,13 +119,14 @@ export function gozetimCiz(kap, veri, gtip, { tarih = '', karsilastir = true } =
     : 'Yürürlükteki gözetim tebliğlerinde bu GTİP için kayıt yok.', 'gozetim-yok'));
   for (const g of grupla(sonuc.kesin)) kap.append(tebligBlok(g, { tarih, karsilastir }));
   if (sonuc.olasi.length) kap.append(olasiListe(sonuc.olasi, !sonuc.kesin.length));
+  if (tarih >= '2027-01-01') kap.append(el('p', '31.12.2026 tarihli gözetim değişiklikleri işlendi; 2027’nin tüm önlemleri doğrulanmış değildir.', 'gozetim-ek'));
   kap.append(el('p', 'Kaynak: Mevzuat Bilgi Sistemi’nde yürürlükte görünen gözetim tebliğleri, kontrol ' + trTarih(veri.meta.kontrol) + '. Listede olmamak önlem olmadığı anlamına gelmez; TARA’dan da kontrol et.', 'muted gozetim-kaynak'));
   return sonuc;
 }
 
 // Kısa görünüm (GTİP araştırması sonuç satırları)
 export function gozetimSatirlari(veri, gtip, { tarih = '' } = {}) {
-  const { kesin, olasi } = gozetimBul(veri, gtip);
+  const { kesin, olasi } = gozetimBul(veri, gtip, tarih || veri?.meta?.kontrol);
   const satirlar = grupla(kesin).map(g => {
     const k = g[0], p = el('p', '', 'gozetim-satir');
     const esikler = g.map(s => esikMetni(s) + (g.length > 1 && s.kosul ? ' (' + s.kosul + ')' : '')).join('; ');
@@ -132,6 +136,7 @@ export function gozetimSatirlari(veri, gtip, { tarih = '' } = {}) {
     p.append('Gözetim · ' + ozet + ' · ', dis('Tebliğ ' + k.teblig, k.tb.url));
     const y = yururlukDurumu(k, tarih);
     if (y) p.append(el('small', y));
+    if (k.degisiklik) p.append(' · ', dis('31.12.2026 değişikliği', k.degisiklik.url));
     return p;
   });
   if (!kesin.length) satirlar.push(el('p', 'Gözetim · yürürlükteki gözetim tebliğlerinde kayıt yok (Mevzuat Bilgi Sistemi, kontrol ' + trTarih(veri.meta.kontrol) + ').' + (olasi.length ? ' Aynı alt pozisyonda kodu değişmiş ' + olasi.length + ' gözetim satırı var; GTİP kartında bak.' : ''), 'gozetim-satir muted'));

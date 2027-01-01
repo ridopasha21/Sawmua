@@ -200,6 +200,38 @@ def tgtc_kodlari():
     return kodlar
 
 
+# 31.12.2026/33477: güncel liste yenilense de tarihli iki kuralın
+# önceki hâli korunur. Yalnız bu değişiklikler kontrol edilmiştir.
+def rg33477(veri):
+    kaldirma = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-20.htm'
+    degisim = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-21.htm'
+    gun = '2027-01-01'
+    eski = veri['tebligler'].setdefault('2020/8', dict(
+        no=34520, url='https://www.resmigazete.gov.tr/eskiler/2020/05/20200515-12.htm',
+        rg='2020-05-15', sayi='31128', yururluk='2020-05-15',
+        sonDegisiklik=None, tur='kiymet', kiymet='gümrük'))
+    eski['kaldirma'] = dict(tarih=gun, rg='2026-12-31', sayi='33477', url=kaldirma)
+    eski['url'] = 'https://www.resmigazete.gov.tr/eskiler/2020/05/20200515-12.htm'
+    tarim = veri['tebligler']['2022/1']
+    yeni = {'030731':'A', '030732':'A', '030739':'A', '080711000000':'A',
+            '110412':'O', '230800110000':'E', '230800190000':'E'}
+    tarim['tarihliEk'] = dict(tarih=gun, rg='2026-12-31', sayi='33477',
+        url=degisim, kodlar=list(yeni),
+        not_='Ek 2, Kayıt Belgesi başvurusuna eklenecek belgeler bölümünün 3. maddesindeki 1 yıllık süre 3 yıla çıktı.')
+    # Konsolide liste yeni satırları zaten içeriyorsa iki kere ekleme.
+    kurallar = [k for k in veri['kurallar'] if not (k[1] == '2020/8' or
+        (k[1] == '2022/1' and k[0] in yeni))]
+    kurallar.append(['080711000000','2020/8','300','ton-brut','',0,0])
+    for kod, merkez in yeni.items():
+        kurallar.append([kod,'2022/1',None,None,'@'+merkez,0,0])
+    veri['kurallar'] = sorted(kurallar, key=lambda k: (k[0], k[1]))
+    veri['meta']['kuralSayisi'] = len(veri['kurallar'])
+    veri['meta']['tebligSayisi'] = len(veri['tebligler'])
+    veri['meta']['tarihliDegisiklikKontrol'] = '2026-12-31'
+    veri['meta']['not_'] = 'MBS güncel listesi ve ayrıca 31.12.2026/33477 tarihli değişiklikler. 2020/8 tarihçesi korunur. Listede olmamak gözetim olmadığı anlamına gelmez; TARA’dan kontrol edilmelidir.'
+    return veri
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kontrol', required=True, help='Kaynağın kontrol edildiği gün (YYYY-AA-GG)')
@@ -314,8 +346,9 @@ def main():
         tebligler=cikti_teblig,
         kurallar=kurallar,
     )
+    veri = rg33477(veri)
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    print(f'{len(cikti_teblig)} tebliğ, {len(kurallar)} kural, TGTC dışı {len(set(tgtc_disi))} kod → {CIKTI.relative_to(KOK)} ({CIKTI.stat().st_size} bayt)')
+    print(f'{len(veri["tebligler"])} tebliğ, {len(veri["kurallar"])} kural, TGTC dışı {len(set(tgtc_disi))} kod → {CIKTI.relative_to(KOK)} ({CIKTI.stat().st_size} bayt)')
     for u in uyarilar: print('UYARI', u)
 
 
