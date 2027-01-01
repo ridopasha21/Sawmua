@@ -14,7 +14,7 @@ test('aralık içinde uyarı yok; sonrasında ve öncesinde açık uyarı', () =
   assert.equal(kapsamUyarisi(''), '');
   assert.equal(kapsamUyarisi('2027-01-01'), '');
   assert.match(vergiKapsamNotu('2027-01-31'), /31 Ocak 2027 dahil/);
-  assert.match(vergiKapsamNotu('2027-02-01'), /ÖTV ve KDV 31.12.2026/);
+  assert.match(vergiKapsamNotu('2027-02-01'), /önceki tam listeleri 31.12.2026.*kısmi oranlar/);
   assert.doesNotMatch(vergiKapsamNotu('2027-02-01'), /31 Ocak/);
   assert.match(kapsamUyarisi('2028-01-01'), /31\.12\.2027 tarihine kadar doğrulandı/);
   assert.match(kapsamUyarisi('2028-01-01'), /önceki yıldan taşınmaz/);

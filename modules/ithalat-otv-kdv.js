@@ -1,5 +1,6 @@
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
+import { KISMI_2027, KDV_2027_SATIR, OTV_2027_SATIR, OTV_2027_YOK, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
 
 // Tarih verilmezse bu iki verginin kendi son doğrulanmış dönemi kullanılır.
 const sonKayit = DONEMLER.findLast(d => d.otvKdv.KONTROL.checkedThrough >= d.baslangic);
@@ -14,6 +15,19 @@ const listeDonemi = tarih => tarih ? donemBul(tarih) : sonKayit;
 // Dört listenin güncel hâllerinin yayımlandığı GİB sayfası (“hiçbir listede yok” kararının kaynağı).
 const OTV_LISTELERI = 'https://www.gib.gov.tr/yardim-ve-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oran-ve-tutarlari';
 const digitsOf = code => String(code ?? '').replace(/\D/g, '');
+// Ayrı kısmi 2027 doğrulaması; önceki yılın tüm satırlarını ve bütün (I)–(IV) listeleri açmaz.
+const degisen2027 = new Set(TANIM_DEGISEN_2027);
+function kismi2027(kind, d, tarih) {
+  if (!/^\d{12}$/.test(d) || typeof tarih !== 'string' || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
+  if (!donemKodlari(donemBul(tarih)).has(d) || !donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d)) return null;
+  const satirlar = kind === 'KDV' ? KDV_2027_SATIR : kind === 'ÖTV' ? OTV_2027_SATIR : [];
+  for (const [onekler,oran,dayanak,haric = []] of satirlar) {
+    if (onekler.split(' ').some(p => d.startsWith(p)) && !haric.some(p => d.startsWith(p))) return { durum:'oran', oran, dayanak, ...(kind === 'ÖTV' ? { liste:'otv4' } : {}) };
+  }
+  if (kind === 'ÖTV' && OTV_2027_YOK.some(p => d.startsWith(p))) return { durum:'yok', dayanak:'(I)–(IV) sayılı listelerin kapsamı dışında', liste:null };
+  return null;
+}
+
 const kodVar = (d, tarih) => {
   const donem = listeDonemi(tarih);
   if (tarih && (tarih < donem.baslangic || tarih > donem.bitis || tarih > donem.otvKdv.KONTROL.checkedThrough)) return false;
@@ -41,6 +55,7 @@ function durum(sonuc) {
 
 export function otvKarari(code, tarih) {
   const d = digitsOf(code);
+  const kismi = kismi2027('ÖTV',d,tarih); if (kismi) return kismi;
   if (!/^\d{12}$/.test(d) || !kodVar(d, tarih)) return null;
   const s = bul(liste(tarih).OTV, d);
   if (!s) return { durum: 'yok', dayanak: '(I)–(IV) sayılı listelerin hiçbirinde yer almıyor', liste: null };
@@ -49,6 +64,7 @@ export function otvKarari(code, tarih) {
 
 export function kdvKarari(code, tarih) {
   const d = digitsOf(code);
+  const kismi = kismi2027('KDV',d,tarih); if (kismi) return kismi;
   if (!/^\d{12}$/.test(d) || !kodVar(d, tarih)) return null;
   const s = bul(liste(tarih).KDV, d);
   const k = s ? { ...durum(s.sonuc), dayanak: s.dayanak } : { durum: 'oran', oran: '20', dayanak: 'm.1/1-a: indirimli listelerde yer almayan mallar (genel oran)' };
@@ -72,6 +88,12 @@ const listeKaynagi = (k, date) => k.sonraki && date >= k.sonraki.baslangic ? lis
 // Otomatik doldurulabilen kayıt (yalnız 'oran' ve ÖTV 'yok' durumları). Diğer durumlar için null.
 export function reviewedImportRate(kind, code, date) {
   const d = digitsOf(code), L = liste(date), { KAYNAKLAR } = L;
+  const kismi = kismi2027(kind,d,date);
+  if (kismi) {
+    const { kdv, otv, ...pencere2027 } = KISMI_2027;
+    return { kind, gtip: code, method:'nispi', percent:kismi.durum === 'yok' ? '0' : kismi.oran, ...(kismi.durum === 'yok' ? {notApplicable:true} : {}), source:kind === 'KDV' ? kdv : kismi.durum === 'yok' ? OTV_LISTELERI : otv,
+      authority:(kind === 'KDV' ? '2007/13033 sayılı Karar · ' : '4760 sayılı Kanun · ') + kismi.dayanak, ...pencere2027 };
+  }
   if (kind === 'KDV') {
     const k = kdvKarari(d, date), start = KAYNAKLAR.kdv.baslangic;
     if (k?.durum !== 'oran' || !ici(date, start, L)) return null;

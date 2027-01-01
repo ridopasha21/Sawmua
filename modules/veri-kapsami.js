@@ -42,7 +42,7 @@ export function vergiKapsamNotu(tarih) {
   if (uyari || !tarih) return uyari;
   const bitis = donemBul(tarih).otvKdv.KONTROL.checkedThrough;
   const notlar = [];
-  if (tarih > bitis) notlar.push('ÖTV ve KDV ' + tr(bitis) + ' tarihine kadar doğrulandı. Bu iki vergi için işlem tarihindeki oranları ayrıca doğrula.');
+  if (tarih > bitis) notlar.push('ÖTV ve KDV’nin önceki tam listeleri ' + tr(bitis) + ' tarihine kadar doğrulandı; 2027 için resmî kaynaktan yeniden doğrulanan kısmi oranlar gösterilir. Eksik oranları ayrıca doğrula.');
   if (tarih >= '2027-01-01' && tarih <= '2027-01-31') notlar.push('31 Ocak 2027 dahil tescillerde GV, EMY ve İGV artışları ile yeni EMY ve İGV için 12203 ve 12204 sayılı kararların geçici 1. maddeleri uygulanır. Değişen GTİP ve koşullu oranları ayrıca kontrol et.');
   return notlar.join(' ');
 }
