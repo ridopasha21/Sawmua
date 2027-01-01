@@ -1,3 +1,4 @@
+import { vergiHaddi, sartliHadTavani, HAD_KANUN, HAD_TAVAN_DAYANAK } from '../modules/vergi-haddi.js';
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
 import { kodOku, kodlaAra } from '../modules/tarife-calisma.js';
@@ -5,9 +6,9 @@ import { hizliOtvPanel, ozelListePanel } from '../modules/hizli-otv.js';
 import { komsular, vergiOzeti, oranImzasi, takipFarki, yaziTazele, guncellik, noktali, agacYolu } from '../modules/gtip-karti.js';
 import { onlemVerisi, onlemOzeti, onlemFarki, onlemBaslat, goruldu, koddanCikti, ONLEM_ADLARI } from '../modules/takip.js';
 import { agacKod, agacListesi } from '../modules/tarife-agaci.js';
-import { vergiKisa } from '../modules/sorf.js?v=ozel-otv-1';
+import { vergiKisa } from '../modules/sorf.js?v=474-haddi-2027';
 import { CETVEL } from '../data/cetvel.js';
-import { cetvelBul, donemBul, donemKodlari, kodGecerli, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
+import { cetvelBul, donemBul, kodGecerli, gvUlkeleriYukle, igvUlkeleriYukle } from '../modules/donem.js';
 import { ozgulMetni } from '../modules/ozgul-gv.js';
 import { GRUP_ADLARI, ulkeBul, menseOrani, menseIgv, kosulluUyarilar, dtoMetni, gtsDisiMetni, secenekMetni, tablodaGecerli, aralikDisiMetni } from '../modules/mense.js';
 import { gozetimYukle } from '../modules/gozetim.js';
@@ -186,7 +187,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   if (!gecerli()) return;
   const fasil = eski && fas ? { ...fas, tanimlar: { ...fas.tanimlar, ...eski.tanimlar } } : fas;
   const k = kodOku(d, { genel: eski?.genel ?? genel, fasil, satir });
-  if (eski && !guncel) $('eski-donem').textContent = noktali(d) + ' ' + CETVEL.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.';
+  if (eski && !guncel) $('eski-donem').textContent = noktali(d) + ' ' + CETVEL.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.'
+    + (eski.eskiSatir ? ' Tanım, 11507 öncesi cetvelin karşılaştırma arşivinden; soldaki tam ağaç 2026 yıl sonuna aittir.' : '');
   $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
@@ -235,6 +237,24 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     }
     return [dt, dd];
   }));
+  const had = vergiHaddi(d, tarih), hadBolum = $('vergi-haddi');
+  const h = el('p', ''), b = el('strong', '474 vergi haddi: ' + had.metin);
+  h.append(b);
+  hadBolum.replaceChildren(h, el('p', 'Bu had ayrı bir vergi değildir; ödenecek vergi tutarına eklenmez.', 'muted'));
+  if (had.durum === 'var') {
+    const kaynak = el('a', had.karar + ' sayılı Karar · RG ' + had.rg);
+    kaynak.href = had.kaynak; kaynak.target = '_blank'; kaynak.rel = 'noopener noreferrer';
+    const kanun = el('a', '474 sayılı Kanun m.2'); kanun.href = HAD_KANUN; kanun.target = '_blank'; kanun.rel = 'noopener noreferrer';
+    hadBolum.append(kaynak, el('span', ' · '), kanun);
+    const deger = sartliHadTavani(had);
+    if (deger !== null) {
+      const tavan = el('p', '3351 sayılı Karar kapsamına giren II ve III sayılı liste eşyası için GV + İGV oranı üst sınırı: %' + deger + '. ', 'muted');
+      const dayanak = el('a', '3351 m.2/3'); dayanak.href = HAD_TAVAN_DAYANAK; dayanak.target = '_blank'; dayanak.rel = 'noopener noreferrer';
+      tavan.append(dayanak); hadBolum.append(tavan);
+    } else {
+      hadBolum.append(el('p', 'Bu yılın GV + İGV üst sınırı doğrulanmadı.', 'muted'));
+    }
+  }
   ekBilgiler(d, tarih, mense, gecerli);
   menseHazirla(d);
   $('ozet-belge').textContent = 'Listeler yükleniyor…';
@@ -293,8 +313,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
 // Tarihin dönemindeki kod: tanım o yılın ağacından (data/tarife/yillar.json). Ağaçta yoksa tanım uydurulmaz.
 async function eskiDonemKaydi(d, tarih) {
   const donem = cetvelBul(tarih);
-  if (!donemKodlari(donem).has(d)) return null;
-  const { yillarYukle, veriOku } = await import('../modules/korelasyon.js');
+  if (!kodGecerli(d, tarih)) return null;
+  const { yillarYukle, veriOku, gecislerYukle } = await import('../modules/korelasyon.js');
   const y = (await yillarYukle().catch(() => ({ yillar: [] }))).yillar.find(x => x.yil === donem.yil);
   const fasNo = d.slice(0, 2), arsiv = y?.yil === 2026 && y.agac.startsWith('arsiv/');
   const [agac, fas, genel] = await Promise.all([
@@ -305,6 +325,16 @@ async function eskiDonemKaydi(d, tarih) {
   const s = agac?.satirlar ?? [], i = s.findIndex(r => r[0] === d);
   const tanimlar = Object.fromEntries(s.filter(r => /^\d{4,10}$/.test(r[0])).map(r => [r[0], r[2]]));
   const ust = i < 0 ? '' : [...agacYolu(s, i)].filter(j => j !== i && s[j][1] > 0).sort((a, b) => a - b).map(j => s[j][2]).join(' › ');
+  // Yıl sonu ağacında yıl içinde kaldırılan satır artık yoktur. Önceki tanım yolu
+  // 2026 içi resmî cetvellerin karşılaştırma arşivinde korunmuştur; yeni kodun tanımı kullanılmaz.
+  if (i < 0 && donem.yil === 2026 && Object.hasOwn(donem.degisiklik.kaldirilan, d) && tarih < donem.degisiklik.yururluk) {
+    const g = (await gecislerYukle(fasNo).catch(() => [])).find(x => x.id === '2026-ici');
+    const yol = g?.kalkan?.[d]?.t?.split(' › ') ?? [];
+    if (yol.length) {
+      return { yil: donem.yil, agac, fas, genel, tanimlar, eskiSatir: true,
+        satir: [d, yol.at(-1), yol.slice(0, -1).join(' › ')] };
+    }
+  }
   return { yil: donem.yil, agac, fas, genel, tanimlar, satir: [d, i < 0 ? donem.yil + ' tanımı arşivde bulunamadı' : s[i][2], ust] };
 }
 
@@ -617,7 +647,7 @@ async function agacCiz(d, fasilNo = d.slice(0, 2), eski = null) {
   const arac = el('p', '', 'agac-arac'), hepsi = el('button', 'Tümünü aç'); hepsi.type = 'button';
   hepsi.addEventListener('click', () => { const ac = hepsi.textContent === 'Tümünü aç'; liste.querySelectorAll(':scope > li > details').forEach(x => { x.open = ac; }); hepsi.textContent = ac ? 'Tümünü kapat' : 'Tümünü aç'; });
   arac.append(hepsi);
-  host.replaceChildren(bolumGezgini(fasilNo), arac, liste);
+  host.replaceChildren(bolumGezgini(fasilNo), ...(eski?.eskiSatir ? [el('p', '2026 yıl sonu ağacı. Seçili eski kodun 11.07.2026 öncesi tanımı kartta gösterilir.', 'muted')] : []), arac, liste);
   // Yalnız ağaç kutusunun içinde kaydır; sayfanın kendisi yerinde kalır.
   const kutu = host.closest('.kart-agac'), secili = host.querySelector('[aria-current="true"]:not(.agac-fasil-sec)');
   if (matchMedia('(max-width: 959px)').matches) { if (fasilNo === d.slice(0, 2)) $('agac-kap').open = false; }

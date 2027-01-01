@@ -98,3 +98,26 @@ test('Hızlı kargo: 12 Avro’luk telefon kılıfında detaylı beyan operatör
   await expect(cevap).toContainText('Ayşe işlemi kendisi veya gümrük müşaviri aracılığıyla da yürütebilir');
   await expect(cevap).toContainText('Beyanı operatör veriyorsa BS20 kodunu kontrol et');
 });
+
+test('Hızlı kargo: 12193 Ar-Ge hükmü genel alışveriş veya otomatik muafiyet değildir', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-01T09:00:00+03:00'));
+  await page.goto('/kargo/');
+  await page.selectOption('#yol-form [name=tur]', 'arge2027');
+  await page.selectOption('#yol-form [name=ticari]', '0');
+  await page.fill('#yol-form [name=kiymet]', '30');
+  await page.fill('#yol-form [name=kg]', '30');
+  await page.click('#yol-form button[type=submit]');
+  const sonuc = page.locator('#yol-sonuc');
+  await expect(sonuc).toContainText('Önce eksik bilgi tamamlanır');
+  await expect(sonuc).toContainText('Bakanlığın eşya/ithalatçı belirlemeleri');
+  await expect(sonuc.locator('[data-git=vergi]')).toHaveCount(0);
+  await sonuc.locator('[data-ref="ck12193:m.1"]').first().click();
+  await expect(sonuc.getByRole('link', { name: 'Resmî kaynağı aç' })).toHaveAttribute('href', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf#page=2');
+  await page.fill('#yol-form [name=kg]', '30,01');
+  await page.click('#yol-form button[type=submit]');
+  await expect(sonuc).toContainText('şartlarının en az biri sağlanmıyor');
+  await page.click('#t-mevzuat');
+  await page.fill('#ara-q', '12193');
+  await page.click('#ara-form button');
+  await expect(page.locator('#ara-sonuc')).toContainText('12193');
+});

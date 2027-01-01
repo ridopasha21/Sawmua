@@ -463,3 +463,10 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 
 - 2011/2304 m.4 genel vadeli ithalatta %6; [2015/7511 m.1 ve ek liste, s.1–2](https://www.resmigazete.gov.tr/eskiler/2015/04/20150410-21-1.pdf) 24.01, 27 ve 31 dahil listedeki eşya için vadeli ithalatta %0. Peşin ödeme ve işlem istisnaları ayrıca incelenir.
 - `modules/vergi-onlem.js` ortak satırı artık Sörf/Araştırma'nın mevcut `kkdfRozeti` denetimini kullanır. Doğrulanmayan kod/tarih için %6 veya %0 başlığı üretmez; ek listeye yönlendirir. Oran listesi, hesap motoru ve KEMT değişmedi. Bağımsız denetim ve CI sonrası yayımlanabilir.
+
+### 30.12.2026 · Maviş · 474 vergi hadleri
+
+- 10781 sayılı Kararın [2026 TGTC Excel ZIP'i](https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip), RG 30.12.2025/33123 birinci mükerrer; indirme 30.12.2026; SHA-256 073bef48ff2bcaf5f04bf2f48e17b26a4062b06ece30067249d635afb90a55f3.
+- 2026 paketinde 15.718 GTİP, 15.704 sayısal had; fasıl 99 içinde 14 satırda sütun yok. Aynı kodun devam satırındaki sayılar alınır. Betik: scripts/import-vergi-haddi.py.
+- [11507 sayılı Karar](https://resmigazete.gov.tr/eskiler/2026/07/20260711-8.pdf), RG 11.07.2026/33307, PDF s.2–16; dosyayı 30.12.2026'da indirdik, SHA-256 7d2888e92c434b61482bf4bcd0b0793453314d3e6615a1722543cf10ee1a6189. 239 satır görselden birebir okundu (95 yeni kod dahil). 3917.32.00.80.00 ve 3917.39.00.80.00 hadleri 11.07.2026'da 50'den 150'ye değişiyor. 3917.32/39 kapsamında 5 eski kod da yeni cetvelde yok; 474 haddi bu tarihten sonra gösterilmez. Ana tarife ağacı ve vergi hesap motoru bu PR'da değişmez.
+- [474 sayılı Kanun m.2](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.474.pdf); [3351 m.2/3](https://mevzuat.gov.tr/MevzuatMetin/20.5.3351.pdf#page=2). II ve III sayılı listelerdeki 3351 kapsamındaki eşya için açıklayıcı oran tavanı (had × 1,5) ayrı gösterilir. Had, ayrı bir tahakkuk kalemi veya otomatik GV oranı değildir. Araştırma, Sörf ve Sörf Excel'i dışında hesap, ceza, KEMT değiştirilmez. #405 ile 2027 resmî 12174 cetveli ayrı had tablosu olarak eklendi; #411 sonrası iki yıl güncel ana dal üzerinde birlikte test edilir.

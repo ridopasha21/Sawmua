@@ -43,7 +43,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
   const gv = gtipTaxes(nokta(d), tarih).find(r => r.kind === 'GV');
   const gzSonuc = veri.gozetim ? gozetimBul(veri.gozetim, d, tarih) : null, gz = gzSonuc && !gzSonuc.gecis && !gzSonuc.ocakGecis ? gzSonuc.kesin : null;
   const dmp = veri.tpsa ? dampingBul(veri.tpsa, d).kesin.filter(r => ulkeUyar(r, ulke)) : null;
-  const krn = veri.tpsa ? korunmaBul(veri.tpsa, d).kesin.filter(r => ulkeUyar(r, ulke) && korunmaDonemi(r, tarih)) : null;
+  const krn = veri.tpsa && tarih < '2027-01-01' ? korunmaBul(veri.tpsa, d).kesin.filter(r => ulkeUyar(r, ulke) && korunmaDonemi(r, tarih)) : null;
   return {
     kod: d, vergi, yuk, otvDurum: ozet['ÖTV'].durum,
     emy: gv?.emy && Number(gv.emy) > 0 ? Number(gv.emy) : 0,
