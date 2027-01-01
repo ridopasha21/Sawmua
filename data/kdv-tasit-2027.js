@@ -45,7 +45,8 @@ export const KDV_TASIT_SATIR = derle([
   tibbi('871680009018'),
   // 88, 89 · hava ve deniz taşıtları
   yirmi('88 89', DISI),
-  yirmi('8801 880220001000 880230001000 880260', gerekce('; balon, planör ve ilaçlama uçağı KDV Kanunu m.13/a istisnası dışındadır, uzay aracı sayılmaz (KDV Genel Uygulama Tebliği II/B-1.1)')),
+  yirmi('8801 880220001000 880230001000', gerekce('; balon, planör ve ilaçlama uçağı KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)')),
+  yirmi('880260', gerekce('; uydu, uzay aracı ve fırlatıcı, KDV Kanunu m.13/a istisnasının saydığı yük veya yolcu taşımaya elverişli hava taşıma aracı değildir (KDV Genel Uygulama Tebliği II/B-1.1)')),
   arac('8802', 'Yolcu veya yük taşıyan uçak ve helikopter kapsamdadır. Eğitim, ilaçlama ve yangın söndürme aracı ile kokpit dışında yolcu kapasitesi olmayan araç kapsam dışıdır.'),
   arac('8901 8902 8904 890520 890590 8906 8907', 'Yük ve yolcu gemisi, balıkçı gemisi, yüzer tesis ve araç kapsamdadır. Tarak, yangın söndürme ve petrol toplama gemisi, kılavuz ve palamar botu gibi hizmet araçları ile gövde boyu 24 metreye kadar özel tekne ve yat kapsam dışıdır.'),
   yirmi('890510', gerekce('; tarak gemisi KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)')),
