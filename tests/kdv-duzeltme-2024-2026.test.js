@@ -24,7 +24,7 @@ test('2024–2026 hurdada oran kendiliğinden gelmez, istisna açıklanır', () 
   const onekler = KDV_DUZELTME.filter(r => r[1].ozel).flatMap(r => r[0].split(' '));
   for (const g of GUNLER) {
     const kodlar = [...donemKodlari(donemBul(g))].filter(k => !k.startsWith('720450') && onekler.some(p => k.startsWith(p)));
-    assert.equal(kodlar.length, 99, g); // 73 metal (72–81, 85.49), 26 plastik, kauçuk, kâğıt, cam ve kıymetli metal
+    assert.equal(kodlar.length, 113, g); // 73 metal (72–81, 85.49), 14 metal kalıntısı (26.20), 26 plastik, kauçuk, kâğıt, cam ve kıymetli metal
     for (const p of onekler) assert.ok(kodlar.some(k => k.startsWith(p)), p + ' ' + g);
     for (const k of kodlar) {
       assert.equal(oran(k, g), null, k + ' ' + g);
@@ -58,5 +58,13 @@ test('2024–2026 hurda: işlenmiş granül açıklanır, külçe cam %20 kalır
       assert.ok(!kulceDusumluKdv(k, g), k + ' ' + g);
     }
     for (const k of ['700100910000', '700100991000', '700100999000', '390110100000', '480511000000']) assert.equal(oran(k, g), '20', k + ' ' + g);
+  }
+});
+
+test('26.20: çinko kalıntısında özelge, kalanında koşul açıklanır; 26.18, 26.19 ve 26.21 değişmez', () => {
+  for (const g of GUNLER) {
+    assert.match(vatGuidance('262019000000', g).message, /hangi işlemle elde edildiğine bakmadan KDV’den istisna saydı.*GTİP’i ve istisna koşullarını yeniden belirleyin; yalnız işlem türüne bakarak %20 uygulanmaz/, g);
+    for (const k of ['262011000000', '262021000000', '262040000000', '262060000000', '262099950000']) assert.match(vatGuidance(k, g).message, /ayrı bir GİB görüşü bulunamadı.*hurda\/atık niteliğini kaybedip mamul niteliğinde hammaddeye dönüşmüşse/, k + ' ' + g);
+    for (const k of ['261800000000', '261900970013', '262110000000']) assert.equal(oran(k, g), '20', k + ' ' + g);
   }
 });
