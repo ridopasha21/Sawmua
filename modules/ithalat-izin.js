@@ -62,6 +62,7 @@ export function izin2027Satiri(veri, gtip) {
     liste: [
       'IMEI varsa serbest dolaşıma giriş veya geçici ithalat öncesinde beyan sahibi Tek Pencere Sistemi üzerinden BTK’ya başvurur. BTK, GSMA verileriyle marka ve model uyumunu, kayıp, çalıntı ve değiştirilmiş IMEI durumlarını kontrol eder.',
       'Olumlu sonuçta IMEI Numarası Kontrol Yazısı verilir. IMEI gümrük beyan sistemine girilir. Tescilde yazı elektronik olarak kontrol edilir. Uygun işlemden ithalatçı sorumludur. Yazı, ÜGD ve diğer mevzuatın gerektirdiği izin ve belgelerin yerine geçmez.',
+      'Muayene görevinin sınırı (m.4/1) · IMEI beyan edilmediğinde gümrük idaresi eşyanın IMEI içerip içermediğini ayrıca araştırmaz. Bu bir beyan muafiyeti değildir. İthalatçının doğru beyan ve mevzuata uygun işlem sorumluluğu sürer.',
       '01.01.2027’de yürürlüğe girdi. İthalat 2026/7 kaldırıldı ve ona yapılan atıflar 2027/7’ye yöneltildi.',
       ...(onceki.length ? ['Yalnız 2026 karşılaştırması · İthalat ' + onceki.join(', ')] : []),
     ],

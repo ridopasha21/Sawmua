@@ -12,6 +12,7 @@ test('İthalat 2027/7 IMEI niteliğine bağlıdır, GTİP eşleşmesi üretmez',
       assert.equal(r.durum, 'bilgi');
       assert.match(r.metin, /GTİP tek başına.*doğrulanmadı/);
       assert.match(r.liste.join(' '), /geçici ithalat.*Tek Pencere.*BTK.*GSMA.*IMEI Numarası Kontrol Yazısı.*ÜGD/);
+      assert.match(r.liste.join(' '), /m\.4\/1.*ayrıca araştırmaz.*beyan muafiyeti değildir.*sorumluluğu sürer/);
       assert.match(r.kaynak.url, /M3-15.pdf$/);
     }
     for (const tarih of ['2026-12-31','2028-01-01']) assert.doesNotMatch(satir(tarih).metin,/2027\/7/);
