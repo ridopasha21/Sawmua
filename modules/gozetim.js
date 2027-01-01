@@ -27,7 +27,9 @@ export const trTarih = iso => iso ? iso.split('-').reverse().join('.') : '';
 
 function kayit(veri, k, tarih) {
   const [kod, teblig, deger, birim, kosul, haric, tgtcDisi] = k;
-  const t = veri.tebligler[teblig] ?? {};
+  const onceki = veri.tebligler[teblig] ?? {};
+  const aktifTablo = onceki.tabloDegisim && tarih >= onceki.tabloDegisim.tarih ? onceki.tabloDegisim : null;
+  const t = aktifTablo ? { ...onceki, ...(aktifTablo.kiymet ? { kiymet: aktifTablo.kiymet } : {}), ...(aktifTablo.muafiyet ? { muafiyet: aktifTablo.muafiyet } : {}) } : onceki;
   const degisiklik = t.tabloDegisim && tarih >= t.tabloDegisim.tarih ? t.tabloDegisim : t.tarihliEk?.kodlar.includes(kod) ? t.tarihliEk : null;
   const merkez = kosul?.startsWith('@') ? t.merkezler?.[kosul.slice(1)] ?? null : t.merkez ?? null;
   return {
@@ -55,6 +57,7 @@ export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
     if (belirsiz.has(no)) return false;
     const t = veri.tebligler[no];
     if (t?.kaldirma?.tarih && tarih >= t.kaldirma.tarih) return false;
+    if (t?.yeniTeblig && tarih < t.yururluk) return false;
     const ek = t?.tarihliEk;
     return !(ek?.kodlar.includes(kod) && tarih < ek.tarih);
   });
@@ -68,7 +71,9 @@ export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
   const enUzun = Math.max(0, ...adaylar.map(k => ortak(k[0])));
   const olasi = adaylar.filter(k => ortak(k[0]) === enUzun).map(k => kayit(veri, k, tarih));
   const sira = (a, b) => (b.tb.rg ?? '').localeCompare(a.tb.rg ?? '') || a.kod.localeCompare(b.kod);
-  return { kesin: kesin.sort(sira), olasi: olasi.sort(sira), ...(gecis.length ? { gecis } : {}) };
+  const ocakGecis = Object.entries(veri.tebligler).filter(([,t]) => tarih >= '2027-01-01' && tarih < (t.tabloDegisim?.tarih ?? '') && t.tabloDegisim?.ocakBelirsiz?.includes(d))
+    .map(([teblig,t]) => ({ teblig, tarih: t.tabloDegisim.tarih, url: t.tabloDegisim.url }));
+  return { kesin: kesin.sort(sira), olasi: olasi.sort(sira), ...(gecis.length ? { gecis } : {}), ...(ocakGecis.length ? { ocakGecis } : {}) };
 }
 
 // Eşik metni: "10 ABD $/kg (brüt ağırlık)"

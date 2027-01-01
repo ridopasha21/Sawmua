@@ -87,7 +87,7 @@ function tebligBlok(satirlar, { tarih, karsilastir }) {
   kaynak.append(dis(tebligAdi(k.teblig), tb.url), el('span', ' · ' + kaynakSatiri(k)));
   if (tb.ek) kaynak.append(' · ', dis('ek', tb.ek));
   if (k.degisiklik) kaynak.append(' · ', dis('31.12.2026 tarihli değişiklik', k.degisiklik.url));
-  if (tb.kaldirma) kaynak.append(' · ', dis('01.01.2027 itibarıyla yürürlükten kaldırıldı', tb.kaldirma.url));
+  if (tb.kaldirma) kaynak.append(' · ', dis(trTarih(tb.kaldirma.tarih) + ' itibarıyla yürürlükten kaldırıldı', tb.kaldirma.url));
   if (tb.tarihliEk && tarih >= tb.tarihliEk.tarih) b.append(el('p', tb.tarihliEk.not_, 'gozetim-ek'));
   b.append(kaynak);
   if (tb.kaynakNotu) b.append(el('p', tb.kaynakNotu, 'gozetim-ek'));
@@ -118,7 +118,11 @@ export function gozetimCiz(kap, veri, gtip, { tarih = '', karsilastir = true } =
     const p = el('p', 'Doğrulanmadı: 31.12.2026 tarihinde tebliğ tablosu, 01.01.2027 cetvelindeki yeni kodlara geçti. Eski koda otomatik eşik taşınmaz. Yeni listedeki ilgili kodlar: ' + g.kodlar.map(noktali).join(', ') + '. ', 'gozetim-ek');
     p.append(dis('Resmî değişiklik', g.url)); kap.append(p);
   }
-  if (!sonuc.kesin.length && !sonuc.gecis) kap.append(el('p', sonuc.olasi.length
+  if (sonuc.ocakGecis) for (const g of sonuc.ocakGecis) {
+    const p = el('p', 'Bu kod ' + g.teblig + ' tebliğinin ' + trTarih(g.tarih) + ' tarihinde yürürlüğe girecek yeni tablosunda yer alıyor; seçili tarihte yeni eşik uygulanmaz. Önceki tablonun kapsamı ayrıca teyit edilmeli. ', 'gozetim-ek');
+    p.append(dis('Resmî değişiklik', g.url)); kap.append(p);
+  }
+  if (!sonuc.kesin.length && !sonuc.gecis && !sonuc.ocakGecis) kap.append(el('p', sonuc.olasi.length
     ? 'Bu GTİP için doğrudan kayıt yok; ancak aynı alt pozisyonda kodu ' + SON_DONEM.yil + ' cetvelinde bulunmayan gözetim satırları var.'
     : tarih >= '2027-01-01' ? 'İşlenen kısmi listede kayıt yok; 2027 kapsamı doğrulanmadı.' : 'Yürürlükteki gözetim tebliğlerinde bu GTİP için kayıt yok.', 'gozetim-yok'));
   for (const g of grupla(sonuc.kesin)) kap.append(tebligBlok(g, { tarih, karsilastir }));
@@ -130,7 +134,7 @@ export function gozetimCiz(kap, veri, gtip, { tarih = '', karsilastir = true } =
 
 // Kısa görünüm (GTİP araştırması sonuç satırları)
 export function gozetimSatirlari(veri, gtip, { tarih = '' } = {}) {
-  const { kesin, olasi, gecis } = gozetimBul(veri, gtip, tarih || veri?.meta?.kontrol);
+  const { kesin, olasi, gecis, ocakGecis } = gozetimBul(veri, gtip, tarih || veri?.meta?.kontrol);
   const satirlar = grupla(kesin).map(g => {
     const k = g[0], p = el('p', '', 'gozetim-satir');
     const esikler = g.map(s => esikMetni(s) + (g.length > 1 && s.kosul ? ' (' + s.kosul + ')' : '')).join('; ');
@@ -144,7 +148,8 @@ export function gozetimSatirlari(veri, gtip, { tarih = '' } = {}) {
     return p;
   });
   if (gecis) for (const g of gecis) { const p = el('p', 'Gözetim · 31.12.2026 cetvel geçişinde eski kodun eşiği doğrulanmadı. ', 'gozetim-satir'); p.append(dis('Resmî değişiklik', g.url)); satirlar.push(p); }
-  if (!kesin.length && !gecis) satirlar.push(el('p', (tarih >= '2027-01-01' ? 'Gözetim · işlenen kısmi listede kayıt yok; 2027 kapsamı doğrulanmadı (Mevzuat Bilgi Sistemi, kontrol ' : 'Gözetim · yürürlükteki gözetim tebliğlerinde kayıt yok (Mevzuat Bilgi Sistemi, kontrol ') + trTarih(veri.meta.kontrol) + ').' + (olasi.length ? ' Aynı alt pozisyonda kodu değişmiş ' + olasi.length + ' gözetim satırı var; GTİP kartında bak.' : ''), 'gozetim-satir muted'));
+  if (ocakGecis) for (const g of ocakGecis) { const p = el('p', 'Gözetim · ' + g.teblig + ' yeni tablosu ' + trTarih(g.tarih) + ' tarihinde uygulanır; önceki kapsam ayrıca teyit edilmeli. ', 'gozetim-satir'); p.append(dis('Resmî değişiklik', g.url)); satirlar.push(p); }
+  if (!kesin.length && !gecis && !ocakGecis) satirlar.push(el('p', (tarih >= '2027-01-01' ? 'Gözetim · işlenen kısmi listede kayıt yok; 2027 kapsamı doğrulanmadı (Mevzuat Bilgi Sistemi, kontrol ' : 'Gözetim · yürürlükteki gözetim tebliğlerinde kayıt yok (Mevzuat Bilgi Sistemi, kontrol ') + trTarih(veri.meta.kontrol) + ').' + (olasi.length ? ' Aynı alt pozisyonda kodu değişmiş ' + olasi.length + ' gözetim satırı var; GTİP kartında bak.' : ''), 'gozetim-satir muted'));
   const gecmis = guncelListeUyarisi(tarih);
   return gecmis ? [el('p', 'Gözetim · ' + gecmis, 'gozetim-satir'), ...satirlar] : satirlar;
 }
