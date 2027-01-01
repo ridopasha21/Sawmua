@@ -134,7 +134,7 @@ test('GTİP araştırması: 2015/7511 liste kapsamındaki eşyada KKDF başlığ
 
 test('ÜGD: 2026 taşıt ve pamuk koşulları ve tarih', async ({ page }) => {
   const denetim = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
-  await page.goto('/kart/?gtip=870380100000&tarih=2026-12-31#tum-bilgiler');
+  await page.goto('/kart/?gtip=870380100021&tarih=2026-12-31#tum-bilgiler');
   await expect(denetim).toContainText('2026/33');
   await expect(denetim).toContainText('serbest dolaşıma giriş rejimine');
   await expect(denetim).toContainText('Go-kart');

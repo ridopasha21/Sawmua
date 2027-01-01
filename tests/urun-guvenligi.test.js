@@ -91,7 +91,7 @@ test('ÜGD tarihi: geçmişte bilinen eşleşme uyarıyla kalır, bulunmayan “
 
 
 test('2026/33 ve 2023/24: rejim, kapsam dışı hâller ve doğru başlangıç günü', () => {
-  const arac = ugdSatiri(veri, '8703.80.10.00.00', '2026-12-31');
+  const arac = ugdSatiri(veri, '8703.80.10.00.21', '2026-12-31');
   assert.ok(arac.liste.some(x => x.includes('2026/33') && x.includes('serbest dolaşıma giriş rejimine') && x.includes('Tip onayına tabi')));
   const pamuk = ugdSatiri(veri, '5201.00.90.00.11', '2026-12-31');
   assert.ok(pamuk.liste.some(x => x.includes('2023/24') && x.includes('ikincil işlem görmüş ürünlerin ithalatı ve ihracatı kapsam dışıdır') && x.includes('1.1.2023')));
@@ -115,4 +115,15 @@ test('2026/33 ve 2023/24: ilk yürürlük, sürüm sınırı ve koşullu hariç'
   assert.ok(!k.kesin.some(x => x.teblig.no === '2026/33'));
   assert.ok(k.olasi.some(x => x.teblig.no === '2026/33' && x.kosulluHaric));
   assert.ok(ugdSatiri(veri,'870310110000','2026-01-01').liste.some(x => x.includes('arama kurtarma/acil müdahale')));
+});
+
+test('ÜGD özeti: geçmiş sürüm ve koşullu istisna kesin denetim sayılmaz', () => {
+  const has = (kod, tarih, no) => ugdOzeti(veri, kod, tarih).denetim.some(x => x.startsWith(no));
+  assert.equal(has('870380100021','2025-12-31','2026/33'),false);
+  assert.equal(has('870380100021','2026-01-01','2026/33'),true);
+  assert.equal(has('870121000000','2025-02-28','2026/33'),false);
+  assert.equal(has('870121000000','2025-03-01','2026/33'),false);
+  assert.equal(has('870310110000','2026-12-31','2026/33'),false);
+  assert.equal(has('520100900011','2022-12-31','2023/24'),false);
+  assert.equal(has('520100900011','2023-01-01','2023/24'),true);
 });
