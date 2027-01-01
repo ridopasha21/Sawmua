@@ -76,3 +76,22 @@ test('474 kanuni had ayrı gösterilir; tarih değişince değişiklik satırı 
   await expect(had).toContainText('üst sınırı doğrulanmadı');
   await expect(had).not.toContainText('%225');
 });
+
+test('11507 öncesi kaldırılan GTİP kartı ve eski tanımı açılır; yürürlükten sonra açılmaz', async ({ page }) => {
+  for (const [kod, tanim, had] of [
+    ['391732002000', 'Sosis,sucuk,salam için suni kılıflar', '%50'],
+    ['285000200000', 'Hidrürler; nitrürler', '%15'],
+  ]) {
+    await page.goto('/kart/?gtip=' + kod + '&tarih=2026-07-10');
+    await expect(page.locator('#icerik')).toBeVisible();
+    await expect(page.locator('#tanim')).toHaveText(tanim);
+    await expect(page.locator('#eski-donem')).toContainText('11507 öncesi');
+    await expect(page.locator('#vergi-haddi')).toContainText('474 vergi haddi: ' + had);
+    await page.locator('#tarih').fill('2026-07-11');
+    await expect(page.locator('#icerik')).toBeHidden();
+    await expect(page.locator('#bos')).toContainText('kaldırıldı');
+    await page.locator('#tarih').fill('2026-07-10');
+    await expect(page.locator('#tanim')).toHaveText(tanim);
+    await expect(page.locator('#icerik')).toBeVisible();
+  }
+});

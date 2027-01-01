@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { VERGI_HADDI_2026 } from '../data/vergi-haddi-2026.js';
 import { VERGI_HADDI_2027 } from '../data/vergi-haddi-2027.js';
 import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
-import { donemBul, donemKodlari } from '../modules/donem.js';
+import { donemBul, donemKodlari, kodGecerli } from '../modules/donem.js';
 import { kodlariCoz } from '../modules/kod-paketi.js';
 import { vergiHaddi, sartliHadTavani } from '../modules/vergi-haddi.js';
 
@@ -21,15 +21,22 @@ test('474 sütunu ayrı veridir: farklı fasıllar ve gerçek sıfır', () => {
   assert.equal(sartliHadTavani(vergiHaddi('8516.32.00.00.19','2026-12-22')), '90');
   assert.equal(sartliHadTavani(vergiHaddi('051199851000','2026-12-22')), '0');
 });
-test('11507: yeni 95 kodun tamamı ve 239 satır, tarih ve kaynak doğru', () => {
+test('11507: 94 ekleme, 49 kaldırma ve 239 kaynak satırı, tarih ve kaynak doğru', () => {
   const rows = VERGI_HADDI_2026.degisiklik;
   assert.equal(rows.length, 239);
   assert.equal(new Set(rows.map(([k]) => k)).size, 239);
+  assert.equal(TGTC_DEGISIKLIK.eklenen.length, 94);
+  assert.equal(Object.keys(TGTC_DEGISIKLIK.kaldirilan).length, 49);
   for (const k of TGTC_DEGISIKLIK.eklenen) {
     assert.notEqual(vergiHaddi(k,'2026-07-10').durum,'var');
     assert.equal(vergiHaddi(k,'2026-07-11').durum,'var');
   }
-  for (const k of Object.keys(TGTC_DEGISIKLIK.kaldirilan)) assert.notEqual(vergiHaddi(k,'2026-07-11').durum,'var');
+  for (const k of Object.keys(TGTC_DEGISIKLIK.kaldirilan)) {
+    assert.equal(kodGecerli(k,'2026-07-10'), true);
+    assert.equal(vergiHaddi(k,'2026-07-10').durum,'var');
+    assert.equal(kodGecerli(k,'2026-07-11'), false);
+    assert.notEqual(vergiHaddi(k,'2026-07-11').durum,'var');
+  }
   for (const k of ['391732008000','391739008000']) {
     assert.equal(vergiHaddi(k,'2026-07-10').had,'50');
     const yeni = vergiHaddi(k,'2026-07-11');
