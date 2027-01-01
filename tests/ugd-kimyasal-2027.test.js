@@ -54,3 +54,8 @@ test('Ürün tanımları ve aynı koddaki iki ayrı yasak',()=>{
   assert.match(detay('382769000012'),/R514A/);
   assert.match(detay('382763000020'),/R410A/);
 });
+test('Ek-5 ve Ek-6 iade süresi, halon tarihleri ve Ek-7 alanları',()=>{
+  assert.match(detay('290376100000'),/30 gün.*2018–2040.*2014–2025/);
+  assert.match(detay('290341000000'),/CO₂.*30 gün/);
+  assert.match(detay('252410000000'),/Ek-7.*ton\/yıl/);
+});
