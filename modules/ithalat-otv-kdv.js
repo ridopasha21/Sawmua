@@ -1,8 +1,9 @@
 import { gidaKdv2027 } from '../data/kdv-gida-2027.js';
 import { tekstilKdv2027 } from '../data/kdv-tekstil-2027.js';
+import { deriKdv2027 } from '../data/kdv-deri-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
-import { KISMI_2027, KDV_2027_SATIR, OTV4_2027_DUZELTME, OTV_2027_YOK, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
+import { KISMI_2027, KDV_2027_SATIR, OTV3_2027_DUZELTME, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
 
 // Tarih verilmezse bu iki verginin kendi son doğrulanmış dönemi kullanılır.
 const sonKayit = DONEMLER.findLast(d => d.otvKdv.KONTROL.checkedThrough >= d.baslangic);
@@ -24,29 +25,31 @@ const tarihGecerli = tarih => {
   const gun = new Date(tarih + 'T00:00:00Z');
   return Number.isFinite(gun.valueOf()) && gun.toISOString().slice(0,10) === tarih;
 };
-// (IV) sayılı liste 2027'de tam açıktır; yeni ve tanımı değişen kodlar da 2027 cetveliyle karşılaştırıldı. undefined: kod bu listede değil.
-function otv4_2027(d, tarih) {
-  if (!donemKodlari(donemBul(tarih)).has(d)) return undefined;
-  otv4Duzeltme ??= tablo(OTV4_2027_DUZELTME);
+// 2027 ÖTV kararı. null: doğrulanmadı (tek tek kapatılan kodlar). 'ozel' yalnız verginin türünü söyler; tutarın süresi kendi dosyasındadır.
+function otv2027(d, tarih) {
+  if (!donemKodlari(donemBul(tarih)).has(d)) return null;
+  otv4Duzeltme ??= tablo([...OTV3_2027_DUZELTME, ...OTV4_2027_DUZELTME]);
   const s = bul(otv4Duzeltme, d) ?? bul(liste(tarih).OTV, d);
-  if (!s || s.liste && s.liste !== 'otv4') return undefined;
-  return s.sonuc === null ? null : { ...durum(s.sonuc), dayanak:s.dayanak, liste:'otv4' };
+  if (!s) return { durum:'yok', dayanak:'(I)–(IV) sayılı listelerin hiçbirinde yer almıyor', liste:null };
+  const ad = s.liste ?? 'otv4';
+  if (s.sonuc === null) return null;
+  return { ...durum(s.sonuc), dayanak:s.dayanak, liste:ad };
 }
 let otv4Duzeltme;
+const satirKdv2027 = d => tekstilKdv2027(d) ?? deriKdv2027(d);
 function kismi2027(kind, d, tarih) {
   if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
-  if (kind === 'ÖTV') { const o = otv4_2027(d, tarih); if (o !== undefined) return o; }
+  if (kind === 'ÖTV') return otv2027(d, tarih);
   if (!donemKodlari(donemBul(tarih)).has(d) || !donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d)) return null;
   if (kind === 'KDV') {
     const gida = gidaKdv2027(d);
     if (gida) return gida.oran ? { durum:'oran', ...gida } : null;
-    const tekstil = tekstilKdv2027(d);
-    if (tekstil) return tekstil.oran ? { durum:'oran', ...tekstil } : null;
+    const satir = satirKdv2027(d);
+    if (satir) return satir.oran ? { durum:'oran', ...satir } : null;
   }
   if (kind === 'KDV') for (const [onekler,oran,dayanak,haric = []] of KDV_2027_SATIR) {
     if (onekler.split(' ').some(p => d.startsWith(p)) && !haric.some(p => d.startsWith(p))) return { durum:'oran', oran, dayanak };
   }
-  if (kind === 'ÖTV' && OTV_2027_YOK.some(p => d.startsWith(p))) return { durum:'yok', dayanak:'(I)–(IV) sayılı listelerin kapsamı dışında', liste:null };
   return null;
 }
 
@@ -113,8 +116,8 @@ export function reviewedImportRate(kind, code, date) {
   const kismi = kismi2027(kind,d,date);
   if (kismi && !['oran','yok'].includes(kismi.durum)) return null;
   if (kismi) {
-    const { kdv, otv, ...pencere2027 } = KISMI_2027;
-    return { kind, gtip: code, method:'nispi', percent:kismi.durum === 'yok' ? '0' : kismi.oran, ...(kismi.durum === 'yok' ? {notApplicable:true} : {}), source:kind === 'KDV' ? kdv : kismi.durum === 'yok' && !kismi.liste ? OTV_LISTELERI : otv,
+    const { kdv, ...pencere2027 } = KISMI_2027;
+    return { kind, gtip: code, method:'nispi', percent:kismi.durum === 'yok' ? '0' : kismi.oran, ...(kismi.durum === 'yok' ? {notApplicable:true} : {}), source:kind === 'KDV' ? kdv : kismi.durum === 'yok' && !kismi.liste ? OTV_LISTELERI : KAYNAKLAR[kismi.liste].url,
       authority:(kind === 'KDV' ? '2007/13033 sayılı Karar · ' : '4760 sayılı Kanun · ') + kismi.dayanak, ...pencere2027 };
   }
   if (kind === 'KDV') {
@@ -152,9 +155,9 @@ export function vatGuidance(code, date) {
   if (tarihGecerli(date) && date >= KISMI_2027.start && date <= KISMI_2027.checkedThrough && donemKodlari(donemBul(date)).has(d)) {
     const gida = gidaKdv2027(d);
     if (gida?.message) return { source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · ' + gida.dayanak, message:gida.message };
-    const tekstil = tekstilKdv2027(d), authority = '2007/13033 sayılı Karar · ' + tekstil?.dayanak;
-    if (tekstil?.not) return { source:KISMI_2027.kdv, authority, message:tekstil.not + ' GTİP tek başına yeterli değil.', choices:tekstil.secenekler };
-    if (tekstil && !kismi2027('KDV',d,date)) return { source:KISMI_2027.kdv, authority, message:'Bu kod 2027’de açıldı veya tanımı değişti. Önceki kodla eşleşmesi doğrulanmadı.' };
+    const satir = satirKdv2027(d), authority = '2007/13033 sayılı Karar · ' + satir?.dayanak;
+    if (satir?.not) return { source:KISMI_2027.kdv, authority, message:satir.not + ' GTİP tek başına yeterli değil.', choices:satir.secenekler };
+    if (satir && !kismi2027('KDV',d,date)) return { source:KISMI_2027.kdv, authority, message:'Bu kod 2027’de açıldı veya tanımı değişti. Önceki kodla eşleşmesi doğrulanmadı.' };
   }
   if (d.startsWith('4802') && kismi2027('ÖTV',d,date)) return {
     source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · (II) 13, s.12',

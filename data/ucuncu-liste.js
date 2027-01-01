@@ -11,13 +11,18 @@
 //    diğer A cetveli malları: içerdiği alkolün (saf alkol) her bir litresi.
 //  - B cetveli: asgari maktu sigara ve makaronda adet, diğer tütün mamullerinde gram başına; maktu 20 adet sigara,
 //    50 adet makaron veya 50 gram tütün başına.
-// Tutarlar her yıl Ocak ve Temmuz'da Yİ-ÜFE ile güncellenir (12/3). Bu kayıtlar 31.12.2026'ya kadar kontrol edildi;
-// 2027 Ocak güncellemesi işlenmeden sonraki tarihlere taşınmaz.
+// Tutarlar her yıl Ocak ve Temmuz'da Yİ-ÜFE ile güncellenir (12/3). 2027 (01.01.2027'de kontrol edildi):
+//  - Güncelleme endeksin ilanı gününden geçerlidir; ilan 4.1.2027'de bekleniyor. Bu yüzden Temmuz tutarları 3.1.2027'de biter,
+//    alkol, puro, nargilelik ve sarmalık tütün ile makaronun yeni tutarları GİB listesi yayımlanmadan yazılmaz.
+//  - 12185 sayılı Karar (RG 31.12.2026, 33477): sigara, 24.03 genel satırı ve 2403.99.10 için 4.1.2027'den itibaren %40 ve 28,0500 TL maktu;
+//    bu mallarda Ocak–Haziran 2027 güncellemesi yapılmaz, asgari maktu 2,2953 TL'de kalır.
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F03072026_3sayili.pdf';
 const RG_12129 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-2.pdf';
 const GIB_ARALIK = 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=PAGE/UNIVERSAL/2026/13122026_IIIsayili.pdf';
 const GIB_AD = 'GİB, III sayılı liste (4760/12-3 güncellemesi, yürürlük 3.7.2026; 13.12.2026 listesinde aynı)';
-const TEMMUZ = { baslangic: '2026-07-03', bitis: '2026-12-31', dayanak: GIB_AD, kaynak: GIB_ARALIK };
+const TEMMUZ = { baslangic: '2026-07-03', bitis: '2027-01-03', dayanak: GIB_AD, kaynak: GIB_ARALIK };
+const OCAK_2027 = { oran: '40', maktu: '28.0500', baslangic: '2027-01-04', bitis: '2027-06-30',
+  dayanak: '12185 sayılı Cumhurbaşkanı Kararı (RG 31.12.2026, 33477); asgari maktu GİB III sayılı liste', kaynak: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf' };
 
 // [gtip, mal ismi, oran %, asgari maktu, asgari birimi, maktu, maktu birimi (adet/gram), ek alan]
 const A = (gtip, ad, asgari, birim, ek = {}) => ({ cetvel: 'A', gtip, ad, oran: '0', asgari, birim, maktu: null, maktuBirim: null, ...TEMMUZ, ...ek });
@@ -45,11 +50,14 @@ export const UCUNCU_LISTE = Object.freeze([
   B('2402.10', 'Purolar, uçları açık purolar ve sigarillolar', '45', '2.1643', 'gram', '3.1238', 'gram'),
   B('2402.90', 'Tütün yerine geçen maddelerden yapılmış purolar, uçları açık purolar ve sigarillolar', '45', '2.1643', 'gram', '3.1238', 'gram', { secim: 'puro' }),
   B('2402.90', 'Tütün yerine geçen maddelerden yapılmış sigaralar', '42', '2.2953', 'adet', '23.7404', 'adet', { secim: 'sigara' }),
+  B('2402.90', 'Tütün yerine geçen maddelerden yapılmış sigaralar', '42', '2.2953', 'adet', '23.7404', 'adet', { ...OCAK_2027, secim: 'sigara' }),
   B('24.03', 'Diğer mamul tütün ve mamul tütün yerine geçen maddeler; homojenize veya yeniden tertip edilmiş tütün; tütün hülasa ve esansları', '42', '2.2953', 'gram', '23.7404', 'gram'),
+  B('24.03', 'Diğer mamul tütün ve mamul tütün yerine geçen maddeler; homojenize veya yeniden tertip edilmiş tütün; tütün hülasa ve esansları', '42', '2.2953', 'gram', '23.7404', 'gram', OCAK_2027),
   B('2403.11.00.00.00', 'Nargile tütünleri', '0', '0.8135', 'gram', '3.0257', 'gram'),
   B('2403.19.10.00.19', 'Diğerleri (net muhtevası 500 gramı geçmeyen ambalajlarda)', '55', '0.3078', 'gram', '3.0257', 'gram'),
   B('2403.19.90.00.19', 'Diğerleri (net muhtevası 500 gramı geçen ambalajlarda)', '55', '0.3078', 'gram', '3.0257', 'gram'),
   B('2403.99.10.00.00', 'Enfiye ve çiğnemeye mahsus tütün', '42', '2.2953', 'gram', '23.7404', 'gram'),
+  B('2403.99.10.00.00', 'Enfiye ve çiğnemeye mahsus tütün', '42', '2.2953', 'gram', '23.7404', 'gram', OCAK_2027),
   B('4813.10.00.80.00', 'Makaron', '0', '0.3321', 'adet', null, null),
 ].map(Object.freeze));
 

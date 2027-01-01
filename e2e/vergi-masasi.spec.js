@@ -75,6 +75,21 @@ test('Eksik oran sıfır görünmez; kalem eklenir ama genel toplam kesinleşmez
   await expect(page.locator('#bildirim')).toContainText('1. kalem aktarılamaz');
 });
 
+test('4 Ocak 2027: 2402.90’da tür sorulur; puroda ÖTV tutarı yazılmaz', async ({ page }) => {
+  await page.goto('/hesap/');
+  await alan(page, 'tarih').evaluate((x, v) => { x.value = v; x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); }, '2027-01-04');
+  await alan(page, 'gtip').fill('2402.90.00.00.00');
+  await alan(page, 'kiymet').fill('1000');
+  const secim = page.locator('#ozel-secim');
+  await expect(secim.getByRole('button')).toHaveCount(2);
+  await expect(page.locator('#ozel-not')).toHaveText('');
+  await secim.getByRole('button', { name: /purolar/ }).click();
+  await expect(page.locator('#ozel-not')).toContainText('tutar doğrulanmadı');
+  await expect(page.getByLabel('ÖTV tutarı (TL)')).toHaveValue('');
+  await secim.getByRole('button', { name: /sigaralar/ }).click();
+  await expect(page.locator('#ozel-not')).toContainText('28,0500');
+});
+
 test('Denatüre etil alkolde içki ÖTV’si yazılmaz, neden görünür', async ({ page }) => {
   await page.goto('/hesap/');
   await alan(page, 'gtip').fill('2207.20.00.10.01');

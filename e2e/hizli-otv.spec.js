@@ -120,3 +120,25 @@ test('2027: telefonda en az 582 TL; (IV) listedeki koşullu diskte seçim, aksam
   await page.goto('/kart/?gtip=950430900000&tarih=2027-01-04');
   await expect(otv).toContainText('aksam ve parçalar kapsam dışı');
 });
+
+test('4 Ocak 2027: sigarada %40 ve 28,05 TL; karma kodda satır yalnız sigaraya ait; alkolde eski tutar taşınmaz', async ({ page }) => {
+  await page.goto('/kart/?gtip=240220900018&tarih=2027-01-04');
+  const otv = page.locator('#vergiler .vergi-ozel').filter({ hasText: 'III sayılı liste' });
+  await expect(otv).toContainText('28,0500');
+  await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await otv.getByLabel('Toplam perakende satış fiyatı (TL)').fill('150');
+  await otv.getByLabel('Toplam miktar (adet)').fill('20');
+  await otv.getByRole('button', { name: 'Hesapla', exact: true }).click();
+  await expect(otv.locator('.hizli-otv-tutarlar dd').last()).toHaveText('88,05 TL');
+  await page.goto('/kart/?gtip=240290000000&tarih=2027-01-04');
+  await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await expect(otv.locator('.hizli-otv-form')).toHaveCount(0);
+  await otv.getByLabel('Eşya türü').selectOption({ label: 'Tütün yerine geçen maddelerden yapılmış purolar, uçları açık purolar ve sigarillolar' });
+  await expect(otv.locator('.hizli-otv-govde')).toContainText('tutarı bu tarih için doğrulanmadı');
+  await expect(otv.locator('.hizli-otv-form')).toHaveCount(0);
+  await otv.getByLabel('Eşya türü').selectOption({ label: 'Tütün yerine geçen maddelerden yapılmış sigaralar' });
+  await expect(otv.locator('.hizli-otv-form')).toHaveCount(1);
+  await page.goto('/kart/?gtip=220830300000&tarih=2027-01-04');
+  await expect(page.locator('#vergiler')).toContainText('ÖTV');
+  await expect(page.locator('#vergiler')).not.toContainText('2.227,9277');
+});

@@ -187,6 +187,15 @@ test('Tütün yerine geçen maddeden üründe III sayılı liste satırı seçil
   await expect(field('ozelOran')).toHaveValue('42');
   await expect(field('ozelBirim')).toHaveValue('adet');
   await expect(field('ozelMaktu')).toHaveValue('23.7404');
+  // 4.1.2027: yalnız sigaranın tutarı belli; tür seçilmeden ya da puro seçilince hiçbir alan dolmaz
+  await field('taxDate').fill('2027-01-04');
+  await dialog.locator('#calc-ozel-guide').getByRole('button',{name:/purolar.*tutar doğrulanmadı/}).click();
+  await expect(field('ozelOtv')).not.toBeChecked();
+  await expect(field('ozelOran')).toHaveValue('');
+  await expect(dialog.getByText(/ÖTV tutarı bu tarih için doğrulanmadı/).first()).toBeVisible();
+  await dialog.locator('#calc-ozel-guide').getByRole('button',{name:/sigaralar/}).click();
+  await expect(field('ozelOran')).toHaveValue('40');
+  await expect(field('ozelMaktu')).toHaveValue('28.0500');
 });
 
 test('KEMT: dört imza aynı satırda, tahakkuk yalnız muayene memurunun altında',async({page},testInfo)=>{
@@ -286,6 +295,6 @@ test('KEMT ÖTV kartı doğrulanmış bileşenleri gösterir ve dönem dışına
   await expect(f('otvTotal-rate')).toHaveValue('');
   await f('gtip').fill('2208.30.30.00.00');
   await expect(kart).toContainText('2.227,9277 TL/saf alkol litresi');
-  await f('taxDate').fill('2027-01-01');
+  await f('taxDate').fill('2027-01-04');
   await expect(kart).toBeHidden();
 });
