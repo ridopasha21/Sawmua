@@ -20,5 +20,9 @@ test('müşavirlik asgari ücret: 2027 metni ve 2026 işleminin eski metni', () 
 });
 
 test('müşavirlik asgari ücret: 2027 tarifesinin Resmî Gazete eki bağlı', () => {
-  assert.deepEqual(oku('mevzuat/dizin.json').belgeler.find(b => b.i === ID).e, ['https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf']);
+  assert.deepEqual(oku('mevzuat/dizin.json').belgeler.find(b => b.i === ID).ek, [['2027 ücret tarifesi (Ek-1 ve Ek-2)', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf']]);
+  assert.deepEqual(L.map(x => [x.bas, ...x.ek]), [
+    ['2026-01-01', '2026 ücret tarifesi (Ek-1 ve Ek-2)', 'https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-17-1.pdf'],
+    ['2027-01-01', '2027 ücret tarifesi (Ek-1 ve Ek-2)', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf'],
+  ]);
 });

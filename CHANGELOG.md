@@ -37,7 +37,7 @@
 ## 02.01.2027 · Mevzuat: gümrük müşavirliği asgari ücreti 2027
 
 - Asgari Ücret Tarifesi Tebliği'nin 5. maddesi RG 30.12.2026/33476 değişikliğiyle yenilendi: (b) bendindeki indirim %15, (ç) bendindeki tutarlar İTH-13 için 101.400 TL, ANT-1 için 33.800 TL. 2026 işleminin metni “eski hâli” bölümünde.
-- 2027 ücret tabloları (Ek-1 ve Ek-2) belge sayfasından Resmî Gazete'de açılır.
+- 2027 ücret tabloları (Ek-1 ve Ek-2) belge sayfasından, 2026 tabloları 2026 tarihli eski hâlin altından Resmî Gazete'de açılır.
 
 ## 02.01.2027 · Mevzuat: Muafiyet Kararı 2027 değişikliği ve yürürlük durumları
 

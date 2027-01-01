@@ -83,7 +83,7 @@ def baslik(s):
 # --- belgeler ---
 
 # Ekleri tebliğ metnine girmeyen, Resmî Gazete'de ayrı PDF olan belgeler (elle).
-RG_EKLERI = {'9.5.21333': ['https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf']}   # 2027 asgari ücret tarifesi
+RG_EKLERI = {'9.5.21333': [['2027 ücret tarifesi (Ek-1 ve Ek-2)', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf']]}   # [görünen ad, adres]
 
 
 def mevzuat_belgeleri(k):
@@ -107,7 +107,7 @@ def mevzuat_belgeleri(k):
         s = r[1] if r and int(r[1]) else ''
         muk = int(r[2] or 1) if r and re.search('kerrer', r[0], re.I) else 1 if v['muk'] == 'EVET' else 0
         out.append({'i': i, 't': 'teblig' if teblig else TUR[v['t']], 'n': n, 'a': baslik(v['ad']), 'k': konu, 'g': iso(v['rg']), 's': s, 'm': muk,
-                    '_kabul': iso(v['kabul']), **({'u': v['u'], '_pdf': v['u']} if 'u' in v else {}), **({'e': RG_EKLERI[i]} if i in RG_EKLERI else {})})
+                    '_kabul': iso(v['kabul']), **({'u': v['u'], '_pdf': v['u']} if 'u' in v else {}), **({'ek': RG_EKLERI[i]} if i in RG_EKLERI else {})})
     return out
 
 
