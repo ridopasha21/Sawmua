@@ -6,6 +6,7 @@ export const KONTROL = '2026-12-24';
 const MEVZUAT = 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?';
 export const URL = Object.freeze({
   kargo: MEVZUAT + 'MevzuatNo=39511&MevzuatTur=9&MevzuatTertip=5',
+  ck12193: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf#page=2',
   karar: MEVZUAT + 'MevzuatNo=200915481&MevzuatTur=20&MevzuatTertip=5',
   kanun: 'https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4458.htm',
   k5607: MEVZUAT + 'MevzuatNo=5607&MevzuatTertip=5&MevzuatTur=1',
@@ -80,7 +81,7 @@ export const DUZENLEMELER = [
   { id: 'karar', katman: 'duzenleyici', ad: '2009/15481 sayılı Karar', tur: 'Cumhurbaşkanı kararı (Bakanlar Kurulu Kararı)', rg: '7/10/2009 · 27369 mükerrer', url: URL.karar, maddeler: [
     m('m.45', 'Bir kişiye posta ya da hızlı kargoyla gelen, gönderi başına 150 Avro’yu geçmeyen kişisel kitap ve basılı yayın muaftır.', 'Süreklilik arz eden kullanımda sınırlama getirilebilir.', { alt: ['kargo:m.10/10'] }),
     m('m.58', 'Ek-9 listesindeki kişisel eşya muaftır. (B) bölümündeki eşya yolcunun gelişinden bir ay önce ya da üç ay sonra da gelebilir; (A) bölümü yalnız yolcunun yanında gelir.'),
-    m('m.62', 'Posta ve kargoda tek ve maktu vergi: raporlu ya da reçeteli ilaç ve takviye edici gıda 1500 Avro’ya kadar (1), kitap %0 (2), tüzel kişiye 22 Avro’ya kadar eşya (3). AB’den doğrudan gelişte %30, diğer ülkelerde %60, ÖTV (IV) sayılı liste eşyasında ilave %20. Bu grupta brüt 30 kg sınırı vardır (5).', 'Birinci fıkra 7.1.2026 tarihli Resmî Gazete ile değişti; öteki alışverişler artık bu vergiyle gelmez.', { alt: ['g22:II', 'kargo:m.10/10'] }),
+    m('m.62', 'Posta ve kargoda tek ve maktu vergi: raporlu ya da reçeteli ilaç ve takviye edici gıda 1500 Avro’ya kadar (1), kitap %0 (2), tüzel kişiye 22 Avro’ya kadar eşya (3). AB’den doğrudan gelişte %30, diğer ülkelerde %60, ÖTV (IV) sayılı liste eşyasında ilave %20. Bu grupta brüt 30 kg sınırı vardır (5).', 'Birinci fıkra 7.1.2026 tarihli Resmî Gazete ile değişti; öteki genel alışverişler artık bu vergiyle gelmez. 1 Ocak 2027’den itibaren sınırlı Ar-Ge eşyasına ilişkin yeni hüküm için 12193 sayılı değişikliği ayrıca incele.', { alt: ['g22:II', 'kargo:m.10/10'] }),
     m('m.63/3', 'Kıymet fatura, satış fişi ya da ödeme belgesinden belirlenir; belge yoksa ya da kıymet düşükse idare belirler. Giriş yerine kadar nakliye kıymete eklenir.'),
     m('m.69', 'Ek-10 listesindeki eğitim, bilim ve kültür amaçlı kitap, yayın ve belgede gümrük vergisi aranmaz.'),
     m('m.70', 'Kamu eğitim, bilim ve kültür kuruluşlarının ek-11 listesindeki görsel ve işitsel malzemesi muaftır.'),
@@ -91,9 +92,15 @@ export const DUZENLEMELER = [
     m('m.100/1-ö', 'Kamu kurumlarına, kütüphanelere, müzelere, eğitim ve araştırma kuruluşlarına gelen, ticari değer taşımayan kitap ve basılı yayın muaftır.'),
     m('m.112', 'Karardaki muafiyet hükümleri uygulanırken diğer mevzuatın kısıtlayıcı hükümleri dikkate alınmaz.', 'Yalnız basitleştirilmiş beyandaki eşya için geçerlidir (Tebliğ m.18/1); detaylı beyanda uygulanmaz (Genelge I/2).'),
     m('m.113', 'Geri gelen eşyaya, yalnız görünümünü korumak için bakım yapılmış olsa da muafiyet tanınır.', null, { ust: ['kanun:m.169'] }),
-    m('m.126/1', 'Operatörün yetkisi: (a) basitleştirilmiş beyanla ithalat, sekiz grup; (b) gerçek kişiye gelen, ticari olmayan, 1500 Avro’yu aşmayan eşyada detaylı beyan; (c) basitleştirilmiş beyanla ihracat.', '(b) bendindeki “30 Avro’yu aşan” ibaresi kaldırıldı; artık en ucuz alışveriş de detaylı beyan ister. (c) bendindeki sınırı Bakanlık on katına kadar artırabilir; bugünkü sınır Tebliğ m.10/7’dedir.', { ust: ['kanun:m.225/1'], alt: ['kargo:m.10/7'] }),
+    m('m.126/1', 'Operatörün yetkisi: (a) basitleştirilmiş beyanla ithalat: 2026’da sekiz grup, 1 Ocak 2027’de kapsam 12193 sayılı Kararla genişletildi; (b) gerçek kişiye gelen, ticari olmayan, 1500 Avro’yu aşmayan eşyada detaylı beyan; (c) basitleştirilmiş beyanla ihracat.', '(b) bendindeki “30 Avro’yu aşan” ibaresi kaldırıldı; artık en ucuz alışveriş de detaylı beyan ister. (c) bendindeki sınırı Bakanlık on katına kadar artırabilir; bugünkü sınır Tebliğ m.10/7’dedir.', { ust: ['kanun:m.225/1'], alt: ['kargo:m.10/7'] }),
     m('m.127', 'Basitleştirilmiş beyanda operatör müşavirlik, ordino, terminal gibi ek ücret alamaz; alıcıya haber verildikten sonraki ilk üç gün ardiye isteyemez.'),
     m('m.128', 'Operatör, yurt dışından gelen belgelerdeki bilgiler nedeniyle bildiği ya da bilmesi gerektiği vergi kaybından alıcı ya da göndericiyle birlikte müteselsilen sorumludur. Belirli yöneticilerin kaçakçılık mahkûmiyetinde yetki iptal edilir ve üç yıl verilmez.'),
+  ] },
+  { id: 'ck12193', katman: 'duzenleyici', ad: '12193 sayılı Cumhurbaşkanı Kararı · 2009/15481 değişikliği', tur: 'Cumhurbaşkanı kararı', rg: '31/12/2026 · 33477', kontrol: '2026-12-31', url: URL.ck12193, maddeler: [
+    m('m.1', '2009/15481 sayılı Kararın 62. maddesine eklenen yedinci ve sekizinci fıkralar: 1 Ocak 2027’den itibaren araştırma ve geliştirme amaçlı ticari miktar ve mahiyette olmayan, brüt 30 kg ve 30 Avro sınırlarını aşmayan posta/hızlı kargo eşyasına 62. maddenin birinci fıkrasındaki oranlarla tek ve maktu vergi öngörülür. Bakanlık eşya türlerini ve ithal edebilecek kişileri belirlemeye yetkilidir.', 'Genel tüketici alışverişi değildir. Uygulama belirlemesini ve amaç/kapsamı kontrol et; MODEL ve TEST muafiyetleri ayrıdır.', { ust: ['karar:m.62'] }),
+    m('m.2', '2009/15481 sayılı Kararın 107. maddesine eklenen onuncu fıkra uyarınca, bu maddeye aykırı işlemde o eşya için aynı Kararın 112. maddesi uygulanmaz.', 'Muafiyet ve kısıtlayıcı hüküm koşullarını ayrı incele; genel bir serbestlik sonucu çıkarma.', { alt: ['karar:m.112'] }),
+    m('m.3', '2009/15481 sayılı Kararın 126. maddesinin birinci fıkrasının (a) bendi genişletildi: 62. maddenin yedinci fıkrasındaki eşya, 100. maddenin birinci fıkrasının (i) ve (ö) bentleri, 65. madde, 104. maddenin birinci fıkrasının (a) bendi ve Bakanlıkça belirlenen diğer Beşinci Kısım muafiyet/istisna eşyası. Bunlar ilgili koşullarla dolaylı temsil kapsamıdır.', 'Bakanlığın basitleştirilmiş beyan ve ilgili uygulama koşullarını ayrıca teyit et.', { alt: ['karar:m.126/1'] }),
+    m('m.4', 'Yürürlük tarihi 1 Ocak 2027. Önceki tarihlere uygulanmaz.'),
   ] },
   { id: 'yonetmelik', katman: 'duzenleyici', ad: 'Gümrük Yönetmeliği', tur: 'Yönetmelik', rg: '7/10/2009 · 27369 mükerrer', url: URL.yonetmelik, maddeler: [
     m('m.87', 'Eşya, beyandan önce idarenin izniyle incelenebilir ve numune alınabilir.', 'Operatörde bu izin yıllık verilir (Tebliğ m.9/6).'),

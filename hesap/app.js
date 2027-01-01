@@ -14,7 +14,7 @@ import { kapsamUyarisi } from '../modules/veri-kapsami.js';
 import { TARIM_EKSIK, GECEN_YIL, gecenYilKaydi, gecenYilOranlari, gecenYilUyarisi } from '../modules/gecen-yil.js';
 import { payMetni, tarimPayiSarti } from '../modules/tarim-payi.js';
 import { kurAlani } from '../modules/kur.js';
-import { toplamdanCif } from '../modules/cif-onhesap.js?v=cetvel-tarihi';
+import { toplamdanCif, cifGirdiDogrula } from '../modules/cif-onhesap.js?v=cetvel-oncelikli';
 import { katmanlar, kuleCiz, pay, RENK } from './kule.js';
 
 const $ = id => document.getElementById(id);
@@ -317,6 +317,7 @@ function cifHesapCiz(aktif, onlem) {
   }
   let s, mesaj = '';
   try {
+    cifGirdiDogrula(girdi);
     if (onlem.olasi) throw new Error('Bu GTİP’te ek ticaret önlemi olabilir. Önlem netleşmeden CIF hesaplanmaz.');
     if (tpsaHata || !tpsa) throw new Error(tpsaHata ? 'Ticaret önlemleri kontrol edilemedi. CIF hesaplanmadı.' : 'Ticaret önlemleri yükleniyor.');
     s = toplamdanCif(girdi, cifHedef.value.trim(), hesapla);

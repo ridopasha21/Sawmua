@@ -25,10 +25,10 @@ export function sayiTr(s) {
 
 export const trTarih = iso => iso ? iso.split('-').reverse().join('.') : '';
 
-function kayit(veri, k) {
+function kayit(veri, k, tarih) {
   const [kod, teblig, deger, birim, kosul, haric, tgtcDisi] = k;
   const t = veri.tebligler[teblig] ?? {};
-  const degisiklik = t.tarihliEk?.kodlar.includes(kod) ? t.tarihliEk : null;
+  const degisiklik = t.tabloDegisim && tarih >= t.tabloDegisim.tarih ? t.tabloDegisim : t.tarihliEk?.kodlar.includes(kod) ? t.tarihliEk : null;
   const merkez = kosul?.startsWith('@') ? t.merkezler?.[kosul.slice(1)] ?? null : t.merkez ?? null;
   return {
     kod, teblig, deger, birim, tur: t.tur ?? 'kiymet', kiymet: t.kiymet ?? null,
@@ -45,7 +45,14 @@ function kayit(veri, k) {
 export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
   const d = rakam(gtip);
   if (!veri?.kurallar || d.length !== 12) return { kesin: [], olasi: [] };
-  const tarihli = veri.kurallar.filter(([kod, no]) => {
+  const yenilenen = Object.entries(veri.tebligler).filter(([, t]) => t.tabloDegisim && tarih >= t.tabloDegisim.tarih);
+  const yeniNo = new Set(yenilenen.map(([no]) => no));
+  const gecis = yenilenen.flatMap(([no, t]) => tarih === '2026-12-31' && t.tabloDegisim.gecis?.[d]
+    ? [{ teblig: no, kodlar: t.tabloDegisim.gecis[d], url: t.tabloDegisim.url }] : []);
+  const belirsiz = new Set(gecis.map(x => x.teblig));
+  const adayKurallar = [...veri.kurallar.filter(k => !yeniNo.has(k[1])), ...yenilenen.flatMap(([, t]) => t.tabloDegisim.kurallar)];
+  const tarihli = adayKurallar.filter(([kod, no]) => {
+    if (belirsiz.has(no)) return false;
     const t = veri.tebligler[no];
     if (t?.kaldirma?.tarih && tarih >= t.kaldirma.tarih) return false;
     const ek = t?.tarihliEk;
@@ -54,14 +61,14 @@ export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
   const eslesen = tarihli.filter(([kod, , , , , haric, disi]) => !disi && d.startsWith(kod) && !(haric || []).some(h => d.startsWith(h)));
   const enOzel = new Map();
   for (const k of eslesen) enOzel.set(k[1], Math.max(enOzel.get(k[1]) ?? 0, k[0].length));
-  const kesin = eslesen.filter(k => k[0].length === enOzel.get(k[1])).map(k => kayit(veri, k));
+  const kesin = eslesen.filter(k => k[0].length === enOzel.get(k[1])).map(k => kayit(veri, k, tarih));
   // Cetvelde artık olmayan kodlardan, bu GTİP ile en uzun ortak başlangıcı (en az 6 hane) paylaşanlar
   const ortak = kod => { let i = 0; while (i < kod.length && kod[i] === d[i]) i++; return i; };
   const adaylar = tarihli.filter(k => k[6] && !enOzel.has(k[1]) && ortak(k[0]) >= 6);
   const enUzun = Math.max(0, ...adaylar.map(k => ortak(k[0])));
-  const olasi = adaylar.filter(k => ortak(k[0]) === enUzun).map(k => kayit(veri, k));
+  const olasi = adaylar.filter(k => ortak(k[0]) === enUzun).map(k => kayit(veri, k, tarih));
   const sira = (a, b) => (b.tb.rg ?? '').localeCompare(a.tb.rg ?? '') || a.kod.localeCompare(b.kod);
-  return { kesin: kesin.sort(sira), olasi: olasi.sort(sira) };
+  return { kesin: kesin.sort(sira), olasi: olasi.sort(sira), ...(gecis.length ? { gecis } : {}) };
 }
 
 // Eşik metni: "10 ABD $/kg (brüt ağırlık)"
@@ -112,7 +119,7 @@ export function kaynakSatiri(k) {
   return [
     'RG ' + trTarih(t.rg) + (t.sayi ? '/' + t.sayi : ''),
     t.yururluk ? 'yürürlük ' + trTarih(t.yururluk) : null,
-    k.degisiklik ? 'ek satır ' + trTarih(k.degisiklik.rg) + '/' + k.degisiklik.sayi + ' · yürürlük ' + trTarih(k.degisiklik.tarih) : t.sonDegisiklik ? 'son değişiklik ' + trTarih(t.sonDegisiklik) : null,
+    k.degisiklik ? (k.degisiklik.kurallar ? 'tablo değişikliği ' : 'ek satır ') + trTarih(k.degisiklik.rg) + '/' + k.degisiklik.sayi + ' · yürürlük ' + trTarih(k.degisiklik.tarih) : t.sonDegisiklik ? 'son değişiklik ' + trTarih(t.sonDegisiklik) : null,
   ].filter(Boolean).join(' · ');
 }
 

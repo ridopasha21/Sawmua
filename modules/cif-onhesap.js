@@ -2,8 +2,8 @@ import { asTl, cents } from '../kemt/model.js';
 import { validDate } from '../hesaplama.js';
 import { donemBul, kodGecerli } from './donem.js';
 
-// Aynı tutar için ileri Vergi Masası motoru kullanılır; bağımsız bir vergi formülü yok.
-export function toplamdanCif(girdi, hedefMetni, hesapla) {
+// Tarih ve kod doğrulanmadan ticaret önlemi kontrolü veya ters hesap yapılmaz.
+export function cifGirdiDogrula(girdi) {
   if (girdi.ikiKat) throw new Error('CIF ön hesabı yalnız normal ithalat içindir. GK 235/3 seçimini kapat.');
   if (!/^(?:\d{12}|\d{4}(?:\.\d{2}){4})$/.test(String(girdi.gtip ?? '').trim()))
     throw new Error('Önce 12 haneli GTİP’i seç.');
@@ -14,6 +14,11 @@ export function toplamdanCif(girdi, hedefMetni, hesapla) {
     throw new Error('Bu tarih için tarife cetveli doğrulanmadı. CIF ön hesabı verilmedi.');
   if (!kodGecerli(String(girdi.gtip).replaceAll('.', '').trim(), girdi.tarih))
     throw new Error('Seçilen GTİP bu tarihte tarife cetvelinde geçerli değil.');
+}
+
+// Aynı tutar için ileri Vergi Masası motoru kullanılır; bağımsız bir vergi formülü yok.
+export function toplamdanCif(girdi, hedefMetni, hesapla) {
+  cifGirdiDogrula(girdi);
   let hedef;
   try { hedef = cents(hedefMetni); }
   catch { throw new Error('Hedef toplamı TL olarak yaz (ör. 1.500,00).'); }
