@@ -24,6 +24,11 @@ for (const width of [390, 1366]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     }
     expect(errors).toEqual([]);
+  });
+
+  test('ÜGD 2027/14 · arşiv, silindirler ve liste dışı kod · ' + width, async ({ page }) => {
+    await page.setViewportSize({width, height: 844});
+    const row = page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
     const kart = (k, t) => page.goto('/kart/?gtip='+k+'&tarih='+t+'#tum-bilgiler');
     await kart('252329000011','2026-12-31');
     await expect(row).toContainText('2026/14');
