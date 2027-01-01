@@ -7,6 +7,11 @@ export const KAYNAK = 'https://raw.githubusercontent.com/ridopasha21/Sawmua/kur-
 export const ILK_GUN = '2024-01-01';
 const gunEkle = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const haftaSonu = iso => [0, 6].includes(new Date(iso + 'T00:00:00Z').getUTCDay());
+// 2429 m.2/C: 1 Ocak yılbaşı tatili. TCMB resmî tatillerde gösterge kuru belirlemez.
+// https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.htm
+// https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banka%2BHakkinda/Sikca%2BSorulan%2BSorular
+// Diğer 404/hafta içi günler otomatik tatil sayılmaz.
+const bultenYokKesin = iso => haftaSonu(iso) || iso.slice(5) === '01-01';
 const gecerli = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso ?? '') && Number.isFinite(Date.parse(iso + 'T00:00:00Z')) && gunEkle(iso, 0) === iso;
 const trTarih = s => s.split('-').reverse().join('.');
 
@@ -14,20 +19,31 @@ const trTarih = s => s.split('-').reverse().join('.');
 export function kurSec(veri, tarih, birim) {
   if (!veri?.kontrol || !gecerli(tarih) || tarih < ILK_GUN) return null;
   // Son kontrol ile işlem günü arasında hafta içi gün varsa o günün bülteni eksik olabilir; eski kur verilmez.
-  for (let g = gunEkle(veri.kontrol, 1), i = 0; g < tarih; g = gunEkle(g, 1), i++) if (i > 3 || !haftaSonu(g)) return null;
+  for (let g = gunEkle(veri.kontrol, 1), i = 0; g < tarih; g = gunEkle(g, 1), i++) if (i > 3 || !bultenYokKesin(g)) return null;
   const gun = Object.keys(veri.kurlar).filter(g => g < tarih).sort().at(-1);
   const kur = gun && veri.kurlar[gun][birim];
   return kur ? { kur, gun, no: veri.kurlar[gun].no } : null;
 }
 
 const yillar = new Map();
+// Yeni yıl dosyası henüz oluşmadıysa aynı oturumdaki sonraki çağrıyı engelleme.
+// Başarılı veri de gün içindeki yeni bülten için kısa aralıkla yeniden doğrulanır.
+const KUR_ONBELLEK_MS = 60_000;
 function yilYukle(yil) {
-  if (!yillar.has(yil)) yillar.set(yil, fetch(KAYNAK + yil + '.json').then(r => {
-    if (r.status === 404) return null;
+  const onceki = yillar.get(yil);
+  if (onceki && (!onceki.tamam || Date.now() - onceki.kontrol < KUR_ONBELLEK_MS)) return onceki.promise;
+  const yeni = { tamam:false, kontrol:0, promise:null };
+  const sil = () => { if (yillar.get(yil) === yeni) yillar.delete(yil); };
+  yeni.promise = fetch(KAYNAK + yil + '.json', { cache:'no-cache' }).then(async r => {
+    if (r.status === 404) { sil(); return null; }
     if (!r.ok) throw new Error('Kur verisi alınamadı.');
-    return r.json();
-  }).catch(e => { yillar.delete(yil); throw e; }));
-  return yillar.get(yil);
+    const veri = await r.json();
+    yeni.tamam = true;
+    yeni.kontrol = Date.now();
+    return veri;
+  }).catch(e => { sil(); throw e; });
+  yillar.set(yil,yeni);
+  return yeni.promise;
 }
 export async function kurGetir(tarih, birim) {
   if (!gecerli(tarih) || tarih < ILK_GUN) return null;

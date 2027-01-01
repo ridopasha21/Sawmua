@@ -60,3 +60,38 @@ test('güncelleme: eski yılın son günündeki eksik bülten yeni yılın ilk n
   const { k, getir, son } = kur(['2024-12-31']);
   await assert.rejects(guncelle(k, '2025-01-02', getir, son('2025-01-02')), /okunamayan bülten/); assert.equal(oku(k, 2024).kontrol, '2024-12-30');
 });
+
+
+// TCMB 31.12.2026 bülteni 2026/248, ForexSelling:
+// https://www.tcmb.gov.tr/kurlar/202612/31122026.xml
+const son2026 = { kontrol:'2026-12-31',kurlar:{'2026-12-31':{no:'2026/248',USD:'51.6922',EUR:'54.7361',GBP:'65.7827',CHF:'59.4646',CNY:'7.7973',JPY:'0.318877'}} };
+test('2027 yılbaşı ve hafta sonu: 1–4 Ocak önceki gerçek bülten, 5 Ocak bilinmeyen iş gününde boş', () => {
+  for (const tarih of ['2027-01-01','2027-01-02','2027-01-03','2027-01-04']) {
+    for (const [birim,kur] of Object.entries(son2026.kurlar['2026-12-31']).filter(([k])=>k!=='no')) {
+      assert.deepEqual(kurSec(son2026,tarih,birim),{kur,gun:'2026-12-31',no:'2026/248'});
+    }
+  }
+  assert.equal(kurSec(son2026,'2027-01-05','USD'),null);
+  assert.equal(kurSec({...son2026,kontrol:'2026-12-30'},'2027-01-04','USD'),null);
+});
+test('2027 dosyası 404 ise sonraki çağrı yeni bülteni alabilir; eski kur kalıcılaşmaz', async () => {
+  const {kurGetir}=await import('../modules/kur.js?test=2027-cache');
+  const old=globalThis.fetch;
+  let attempts=0;
+  try {
+    globalThis.fetch=async url=>{
+      if(url.endsWith('2026.json'))return {ok:true,json:async()=>son2026};
+      if(url.endsWith('2027.json')){
+        if(++attempts===1)return {ok:false,status:404};
+        // Kurgusal test bülteni; gerçek 04.01.2027 verisi olduğu iddia edilmiyor.
+        return {ok:true,json:async()=>({kontrol:'2027-01-04',kurlar:{'2027-01-04':{no:'2027/1',USD:'52.1234'}}})};
+      }
+      throw Error('beklenmeyen URL');
+    };
+    assert.equal(await kurGetir('2027-01-05','USD'),null);
+    assert.deepEqual(await kurGetir('2027-01-05','USD'),{kur:'52.1234',gun:'2027-01-04',no:'2027/1'});
+    assert.equal(attempts,2);
+    assert.deepEqual(await kurGetir('2027-01-04','USD'),{kur:'51.6922',gun:'2026-12-31',no:'2026/248'});
+    assert.equal(attempts,2);
+  }finally{globalThis.fetch=old;}
+});

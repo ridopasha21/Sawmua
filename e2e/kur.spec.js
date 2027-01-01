@@ -89,3 +89,39 @@ test('Kıymet, TEV ve Yolcu sayfalarında kur dolar', async ({ page }) => {
   await page.goto('/yolcu/#vergi'); await expect(page.locator('#tm-kur')).toHaveValue('45,2000');
   await expect(page.locator('#yolcu-alanlar [name=kur]')).toHaveValue('45,2000');
 });
+
+test('Vergi Masası: yılbaşı tatili, 404 sonrası aynı sayfada yeni yıl bülteni', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00+03:00'));
+  await page.goto('/hesap/');
+  await page.evaluate(() => {
+    const onceki = window.fetch;
+    window.fetch = (...args) => {
+      const url = String(args[0]?.url ?? args[0]);
+      if (url.endsWith('/kur-verisi/2026.json')) return Promise.resolve(Response.json({
+        kontrol:'2026-12-31',kurlar:{'2026-12-31':{no:'2026/248',USD:'51.6922',EUR:'54.7361'}}
+      }));
+      if (url.endsWith('/kur-verisi/2027.json')) return Promise.resolve(window.kur27Aktif
+        ? Response.json({kontrol:'2027-01-04',kurlar:{'2027-01-04':{no:'2027/1',USD:'52.1234'}}})
+        : new Response('',{status:404}));
+      return onceki.apply(window,args);
+    };
+  });
+  const kur = page.locator('[name=kur]'), not = page.locator('#kur-not');
+  await page.fill('[name=kiymet]', '100');
+  await page.selectOption('[name=doviz]','USD');
+  await expect(kur).toHaveValue('51,6922');
+  await expect(not).toContainText('31.12.2026 bülteni');
+  await page.locator('[name=tarih]').evaluate(e=>{e.closest('details')?.setAttribute('open','');});
+  await page.fill('[name=tarih]','2027-01-04');
+  await expect(kur).toHaveValue('51,6922');
+  await page.fill('[name=tarih]','2027-01-05');
+  await expect(kur).toHaveValue('');
+  await expect(not).toContainText('kur kaydı yok');
+  // Test için kurgusal 4 Ocak bülteni; gerçek TCMB bülteni değildir.
+  await page.evaluate(()=>{window.kur27Aktif=true;});
+  await page.fill('[name=tarih]','2027-01-04');
+  await expect(kur).toHaveValue('51,6922');
+  await page.fill('[name=tarih]','2027-01-05');
+  await expect(kur).toHaveValue('52,1234');
+  await expect(not).toContainText('04.01.2027 bülteni');
+});
