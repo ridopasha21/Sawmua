@@ -11,9 +11,9 @@ const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 
 // [fasıl, GTİP, %10, %20, koşullu, hurda istisnası, yeni veya tanımı değişen kod]
 for (const [f, adet, on, yirmi, kosul, istisna, yeni] of [
-  [72,786,0,769,0,17,0], [73,340,0,331,0,0,9], [74,83,0,80,0,3,0], [75,30,0,28,0,2,0], [76,87,0,79,1,7,0], [78,11,0,10,0,1,0],
+  [72,786,0,769,0,17,0], [73,340,0,331,0,0,9], [74,83,0,80,0,3,0], [75,30,0,28,0,2,0], [76,87,0,78,2,7,0], [78,11,0,10,0,1,0],
   [79,22,0,21,0,1,0], [80,18,0,17,0,1,0], [81,97,0,71,0,26,0], [82,168,1,155,0,0,12], [83,68,1,63,4,0,0],
-  [84,1391,114,1244,11,0,22], [85,788,1,724,1,23,39],
+  [84,1391,114,1237,20,0,20], [85,788,1,722,3,23,39],
 ]) test('2027 sanayi KDV · fasıl ' + f, () => {
   const say = { on:0, yirmi:0, kosul:0, istisna:0, yeni:0 };
   const satirlar = kodlar.filter(d => d.startsWith(f));
@@ -21,6 +21,7 @@ for (const [f, adet, on, yirmi, kosul, istisna, yeni] of [
     const r = kdv(d), g = vatGuidance(d, gun);
     if (r) {
       assert.equal(g, null, d);
+      if (r.percent === '20') assert.match(r.authority, /standart ithalat; özel koşullar hariç.*oran elle değiştirilebilir/, d);
       assert.match(r.authority, r.percent === '10' ? /\(II\) (5|14|28|29)\b/ : /m\.1\/1-a/, d);
       say[{ 10:'on', 20:'yirmi' }[r.percent]]++;
       continue;
@@ -47,6 +48,20 @@ test('hurda oran getirmez, hurdadan elde edilen külçe genel orandadır', () =>
     assert.equal(vatGuidance(d, gun).choices, undefined, d);
   }
   for (const d of ['720450001000','811100110000','810610100011']) assert.equal(kdv(d).percent, '20', d);
+});
+test('tıbbi olabilen cihazda GTİP tek başına oran üretmez, finansal kiralama %1 getirmez', () => {
+  for (const d of ['842310900011','842310900019','841410899011','841989989019','851310009000','853669900018','761699909019']) {
+    assert.equal(kdv(d), null, d);
+    const g = vatGuidance(d, gun);
+    assert.match(g.authority, /\(II\) 22/, d);
+    assert.match(g.message, /belgelenen.*GTİP tek başına yeterli değil/, d);
+    assert.deepEqual(g.choices.map(c => c.percent), ['10','20'], d);
+  }
+  assert.equal(kdv('842310100000').percent, '20');
+  for (const d of kodlar.filter(k => /^(7[2-689]|8[0-5])/.test(k))) {
+    assert.notEqual(kdv(d)?.percent, '1', d);
+    assert.ok(!vatGuidance(d, gun)?.choices?.some(c => c.percent === '1'), d);
+  }
 });
 test('her önek cetvelde karşılık bulur, tekildir ve dönem dışına taşmaz', () => {
   assert.equal(new Set(KDV_SANAYI_SATIR.map(([o]) => o)).size, KDV_SANAYI_SATIR.length);
