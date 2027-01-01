@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 taşıt, cihaz, mobilya ve çeşitli eşyada KDV
+
+- 86–97. fasıllarda 1.012 GTİP’in 2027 KDV oranı işlendi (927’si %20, 85’i %10). 266 kodda oran eşyanın niteliğine göre seçilir, 23 yeni veya tanımı değişen kod doğrulanmadı.
+- Zirai traktörde yeni (%10) ve kullanılmış (%1) ayrımı sorulur. Uçak, gemi ve demiryolu aracında istisna koşulu, tekerlekli sandalye ve işitme cihazında engelli istisnası açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-86-97.md)
+
 ## 02.01.2027 · 2027 plastik, kâğıt, cam ve mücevherde KDV
 
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.394 GTİP’in 2027 KDV oranı işlendi (1.379’u %20, 15’i %10). 163 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
