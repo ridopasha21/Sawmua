@@ -4,6 +4,7 @@
 
 - İnşaatta kullanılan polipropilen lif (5503.40.00.00.11) ve müzik aleti mahfazasında (4202.92.15) KDV %10 değil %20. Kauçuk emdirilmiş kord bezi (5902.10.10, 5902.20.10) ile 41.03’teki diğer ham derilerde (4103.90) oran eşyanın niteliğine göre seçilir.
 - Metal hurda ve atıkta (73 kod) %20 artık kendiliğinden gelmez; ithalat istisnası ve koşulu açıklanır. [Kaynaklar ve karşılaştırma](kaynak/2026/kdv-duzeltme-2024-2026.md)
+- Plastik, kauçuk, kâğıt, cam ve kıymetli metal hurdasında da (26 kod) %20 kendiliğinden gelmez, istisna açıklanır. Külçe cam %20 kalır. [Kaynaklar](kaynak/2026/kdv-hurda-2024-2026.md)
 
 ## 02.01.2027 · 2027 kord bezinde KDV seçeneği
 
