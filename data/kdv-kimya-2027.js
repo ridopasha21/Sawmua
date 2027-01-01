@@ -1,6 +1,7 @@
 // İthalatta KDV · 25–38. fasıllar. Kaynak ve karşılaştırma: kaynak/2027/kdv-25-38.md.
 // 2007/13033 m.1/1-a, (I) A/20 ve B/10, (II) 14, 17–20, 22, 31, 34, 37 + KDV Kanunu m.13/ı ve m.17/4-g + GİB özelgeleri. Kurallar kdv-tekstil-2027.js ile aynıdır.
 import { derle, on, ozelge, sor, yirmi } from './kdv-tekstil-2027.js';
+import { KDV_DUZELTME } from './kdv-duzeltme-2024-2026.js';
 import { KANUN, tibbi } from './kdv-sanayi-2027.js';
 
 const ORAN = 'm.1/1-a, s.1: ', YOK = ORAN + '(I) ve (II) sayılı listelerde yok';
@@ -25,9 +26,8 @@ const hammadde = (kodlar, ek = '') => [kodlar, { dayanak: GUBRE + '.2 · 2007/13
   not: 'Lisanslı gübre üreticisinin, vergi dairesinden aldığı istisna belgesi ve eki listeyle yaptığı hammadde ithalatı KDV’den istisnadır. Belge yoksa genel oran %20 uygulanır.',
   secenekler: [{ percent: '20', label: 'Genel oran, m.13/ı istisna belgesi yoksa' }] }];
 
-const CURUF = 'KDV Kanunu m.16/1-a ve m.17/4-g · KDV Genel Uygulama Tebliği I/C-2.1.3.3.3.2';
-const curuf = (kodlar, not, ek = '') => [kodlar, { dayanak: CURUF + ek, kaynak: KANUN, not: not + ' KDV’yi elle girin.' }];
-const VAZGEC = ' İstisnadan vazgeçilmişse genel oran %20 uygulanır.';
+// Metal cürufu, külü ve tufali: metinler 2024–2026 kayıtlarıyla ortaktır, tek yerden okunur.
+const CURUF = KDV_DUZELTME.filter(([k]) => /^26(18|19|20)/.test(k)).map(([k, sonuc, dayanak]) => [k, { dayanak, not: sonuc.ozel, kaynak: KANUN }]);
 
 export const KDV_KIMYA_SATIR = derle([
   // 25 · tuz, kükürt, taş, çimento
@@ -37,9 +37,7 @@ export const KDV_KIMYA_SATIR = derle([
   yirmi('253090', kimya(ozelge('19.07.2019', '21152195-130[28.2017/746]-274349') + ': gübre olarak tescil edilmemiş leonardit')),
   // 26 · cevher, cüruf, kül
   yirmi('26', DISI),
-  curuf('2618 2619', 'Metal cürufu “hurda metal” sayılır, metal hurda ve atığın ithali KDV’den istisnadır. Demir-çelik cürufu, tufal ve döküntü için bu GTİP’te ayrı bir GİB görüşü bulunamadı. Metal atığı niteliği yoksa, örneğin eşya işlenip yapı veya aşındırma malzemesine dönüşmüşse, genel oran %20 uygulanır.' + VAZGEC),
-  curuf('2620', 'Metal cürufu “hurda metal” sayılır, metal hurda ve atığın ithali KDV’den istisnadır. Kül, tortu ve diğer kalıntıda bu GTİP için ayrı bir GİB görüşü bulunamadı. Metal atığı niteliği yoksa ya da eşya işlenip mamul niteliğinde hammaddeye dönüşmüşse genel oran %20 uygulanır.' + VAZGEC),
-  curuf('262019000000', 'GİB, başlıca muhtevası çinko olan cüruf, kül ve kalıntının ithalini, hangi işlemle elde edildiğine bakmadan KDV’den istisna saydı. Eşya artık atık niteliğinde değilse GTİP’i ve istisnayı yeniden belirleyin.' + VAZGEC, ozelge('08.04.2014', '84974990-130[17-2013/15]-336')),
+  ...CURUF,
   // 27 · yakıt, petrol, elektrik
   yirmi('27', DISI),
   yirmi('270300', gerekce(ozelge('03.05.2011', 'B.07.1.GİB.4.41.15.01-KDV-2010/17-44') + ': torf')),
