@@ -5,7 +5,7 @@
 //  - 10794 (aynı RG): 1.1.2026–31.12.2026, İGV; yalnız girdi olarak kullanan sanayiciler. RG görüntüsünden elle aktarıldı.
 //  - 11487 (RG 1.7.2026, 33297): 1.7.2026–15.2.2027, GV. RG görüntüsünden elle aktarıldı.
 // Dipnot *: vergi yalnız tanımda özellikleri belirtilen ürüne indirilmiştir. (a): yalnız tanımdaki amaç için; nihai kullanım hükümlerine tabidir.
-// 12205–12207 (RG 31.12.2026/33477 3. Mük.) ayrı tarihli kararlar; 12208/12209 Ukrayna kararları henüz bu listede yok.
+// 12205–12207 (RG 31.12.2026/33477 3. Mük.) ayrı tarihli kararlar; 12208 Ukrayna kararı ayrı ülke tablosunda, 12209 henüz doğrulanmadı.
 // Kontenjandan yararlanma Ticaret Bakanlığının ithal lisansına bağlıdır; kontenjan dışında İthalat Rejimi Kararındaki vergi uygulanır.
 const RG = 'https://www.resmigazete.gov.tr/eskiler/';
 const K = {

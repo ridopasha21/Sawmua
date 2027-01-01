@@ -1,6 +1,7 @@
 // Tarım ürünlerinde açılan tarife kontenjanları (serbest ticaret anlaşmaları; Ticaret Bakanlığı konsolide Karar metinleri).
 // Veri: data/gumruk/kontenjan.json (scripts/import-kontenjan.py). Oran ve miktar Karar tablosundaki gibi; dipnotlar aynen.
 import { SANAYI_KONTENJAN, SANAYI_KAYNAK } from '../data/sanayi-kontenjan.js';
+import { UKRAYNA_KONTENJAN_2027, UKRAYNA_KAYNAK } from '../data/ukrayna-kontenjan-2027.js';
 
 let soz = null;
 export const kontenjanYukle = (url = new URL('../data/gumruk/kontenjan.json', import.meta.url)) =>
@@ -53,12 +54,29 @@ function oncekiKontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
       ' · ' + vergiMetni(r) + (r.ortak ? ' · üst satırla ortak kontenjan' : '') + (r.karar.rg ? ' · Karar RG ' + r.karar.rg[0] + '/' + r.karar.rg[1] : ''))] };
 }
 
+// 12208 m.1–4,6: Ukrayna menşeli eşya. Miktar her takvim yılı içindir;
+// 2028 ve sonrası güncel veri henüz doğrulanmadığından otomatik sonuç verilmez.
+export function ukraynaKontenjanBul(gtip, ulke, tarih) {
+  const d = rakam(gtip);
+  if (d.length !== 12 || !tarih || tarih < '2027-01-01' || tarih > '2027-12-31' || (ulke && ulke.ad !== 'Ukrayna')) return [];
+  return UKRAYNA_KONTENJAN_2027.filter(r => d.startsWith(r.kod) && !r.haric.some(h=>d.startsWith(h)));
+}
+const ukraynaMetni = r => 'Yalnız Ukrayna menşeli: ' + r.tanim + ' · yılda ' + r.miktar + ' ton · GV %' + r.oran +
+  ' · ortak miktar grubu: ' + r.grup + ' (her alt koda ayrı kota değildir) · 12208 sayılı Karar, PDF s.' + r.sayfa;
+
 /** 2027'nin tüm tarım/sanayi kontenjanları aktarılmadan, eski veriyle kesin yok sonucu verme. */
 export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
   const satir = oncekiKontenjanSatiri(veri, gtip, ulke, tarih);
   if (!tarih || tarih < '2027-01-01') return satir;
   const yeni = sanayiBul(gtip, tarih).filter(r => [12205, 12206, 12207].includes(r.kararNo));
   const uyari = '2027 ve sonraki dönemlerin diğer tarife kontenjanı kararları ve uygulama tebliğleri henüz tam aktarılmadı; seçilen tarihteki resmî kaynaktan kontrol edin.';
+  const ukrayna = ukraynaKontenjanBul(gtip, ulke, tarih);
+  if (ukrayna.length) {
+    const bilgi = '12208 m.1–4,6: 01.01.2027’den itibaren yalnız Ukrayna STA menşeli eşya; dağıtım, başvuru ve kullanım usulü ayrıca tebliğden kontrol edilir. Kontenjan dışında normal GV ve varsa EMY uygulanır. Gösterilen yıllık toplam kalan hakkı göstermez; ortak grup miktarı toplanmaz.';
+    return { ...satir, durum: ulke ? 'var' : 'bilgi', ...(ulke ? {} : {donemDisi:'olasi'}), kaynak:UKRAYNA_KAYNAK,
+      metin: bilgi + (ulke ? '' : ' Ukrayna menşeini seç ve menşe ispatını kontrol et.') + ' ' + uyari,
+      liste:[...ukrayna.map(ukraynaMetni), ...(satir.liste ?? []).map(s=>'Diğer liste kaydı (tarih ve şartları ayrıca kontrol et): '+s)] };
+  }
   if (yeni.length) {
     const kararlar = [...new Map(yeni.map(r => [r.kararNo, r.karar])).values()];
     const eskiSanayi = sanayiBul(gtip, tarih).filter(r => ![12205, 12206, 12207].includes(r.kararNo));
