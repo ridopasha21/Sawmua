@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 01.01.2027 · 2027 tekstilde KDV
+
+- 50–56 ve 58–60. fasıllarda 998 GTİP’in 2027 KDV oranı işlendi (997’si %10, 1’i %20). 145 kodda oran eşyanın niteliğine göre seçilir, 2 yeni kod doğrulanmadı. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-50-60.md)
+
 ## 01.01.2027 · ÖTV (IV) sayılı liste 2027
 
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
