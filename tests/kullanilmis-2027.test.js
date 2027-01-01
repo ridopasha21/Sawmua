@@ -56,3 +56,11 @@ test('Dönem, geçiş, yaş ve kademeli kıymet',()=>{
   assert.equal(degerlendir(veri,k,tarih,{uretim:'2017',tesvik:'evet'}).durum,'basvur');
   assert.equal(degerlendir(veri,'842641001000',tarih,{tesvik:'hayir',agirlik:'110000'}).asgari.toplam,770000000n);
 });
+
+test('Takip listesinde işaretsiz grup ve özel kıymet ayrı gösterilir',async()=>{
+  const {onlemOzeti}=await import('../modules/takip.js');
+  const takip=k=>onlemOzeti(k,tarih,{kullanilmis:veri}).kullanilmis.join(' ');
+  assert.match(takip('392690979025'),/Doğrulanmadı/);
+  assert.match(takip('848340519029'),/15 ton ve üzerinde 15/);
+  assert.match(takip('852581000000'),/Uygunluk yazısıyla kıymet aranmaz/);
+});

@@ -791,7 +791,7 @@ let takipNo = 0;
 async function takipCiz() {
   const no = ++takipNo, ul = $('takip-liste');
   if (!Object.keys(takipOku()).length) { takipSayisi(0); ul.replaceChildren(el('li', 'Henüz takip ettiğin kod yok. Bir kartı açıp “Takibe al”a dokun.', 'muted')); return; }
-  const [veri] = await Promise.all([onlemVerisi(), cetvel()]);
+  const [veri] = await Promise.all([onlemVerisi(bugun), cetvel()]);
   if (no !== takipNo) return;   // bu arada liste yeniden çizilmeye başlandı
   const t = takipOku(), satirlarLi = []; let degisen = 0, yazilacak = false;
   for (const kod of Object.keys(t)) {

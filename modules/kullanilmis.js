@@ -12,7 +12,10 @@ export function kullanilmisYukle(tarih = '') {
     return r.json();
   }).then(veri => {
     if (veri.meta?.donem?.baslangic !== yil + '-01-01' ||
-        (yil === 2027 && veri.satirlar?.length !== 1338)) throw new Error('Ek-1 eksik veya dönem farklı.');
+        (yil === 2027 && (veri.satirlar?.length !== 1338 ||
+          new Set(veri.satirlar.map(x => x[0])).size !== 1338 ||
+          veri.satirlar.some(x => x.length !== 9 || !/^\d{12}$/.test(x[0]) ||
+            x[1].split('+').some(d => d && !veri.dipnotlar[d]))))) throw new Error('Ek-1 eksik veya dönem farklı.');
     return veri;
   }).catch(e => { listeler.delete(yil); throw e; }));
   return listeler.get(yil);
@@ -67,9 +70,11 @@ export function kullanilmisSatiri(veri, gtip) {
   ] : [];
   if (!x) return { ...(kosullar.length ? {liste:kosullar} : {}), durum: 'bilgi', kaynak, ...(KULLANILMAZ_FASILLAR.includes(rakam(gtip).slice(0, 2)) ? { gizli: true } : {}),
     metin: 'Kullanılmış veya yenileştirilmiş ise ithalatı izne tabidir: beyannamede “0962-TPS-İzin Belgesi (Kullanılmış Eşya-Liste Dışı)” aranır.' };
+  const disli = donem2027(veri) && x.dipnot.includes('ç');
   const liste = [];
   if (x.grup1) liste.push('Grup 1 (belirli eşya): ' + (x.yas ? 'eşya yaşı en çok ' + x.yas + ' yıl; ' : '') +
-    (x.kiymet ? 'yatırım teşvik belgesi yoksa birim gümrük kıymeti en az ' + x.kiymet + ' ABD doları/' + x.birim.toLocaleLowerCase('tr-TR') + ' (diğer yurt dışı giderler dâhil)' : 'birim kıymet şartı yok') +
+    (disli ? 'yatırım teşvik belgesi yoksa tek dişli kutusu 15 tonun altında en az 25 ABD doları/kg, 15 ton ve üzerinde en az 15 ABD doları/kg (diğer yurt dışı giderler dahil)' :
+      x.kiymet ? 'yatırım teşvik belgesi yoksa birim gümrük kıymeti en az ' + x.kiymet + ' ABD doları/' + x.birim.toLocaleLowerCase('tr-TR') + ' (diğer yurt dışı giderler dâhil)' : 'birim kıymet şartı yok') +
     '; teşvik belgesi varsa birim kıymete bakılmaz.');
   if (x.sivil) liste.push('Grup 2 (sivil havacılık eşyası): sivil hava taşıtı veya onda kullanılmaya mahsus ise Ulaştırma ve Altyapı Bakanlığı (SHGM) uygunluk yazısı aranır, birim kıymete bakılmaz.' +
     (x.grup1 ? ' Değilse Grup 1 şartları uygulanır.' : ' Değilse 0970 düzenlenmez; liste dışı (0962) işlem görür.'));

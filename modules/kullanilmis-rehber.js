@@ -179,6 +179,7 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
       else kontroller.push({ ad: 'Asgari kıymet', sonuc: beyan >= asgari.toplam ? 'tamam' : 'olmaz', metin: yazi + ' ' + (beyan >= asgari.toplam ? 'Yazdığın kıymet yeterli.' : 'Yazdığın kıymet ' + dolarYaz(asgari.toplam - beyan) + ' düşük.') });
     }
   }
+  if (tesvikli && donem2027(veri)) notlar.push('Yatırım teşvik belgesinin kendi kapsam ve şartlarını ayrıca doğrulayın. Belge yaş şartını kaldırmaz.');
   if (tesvikli && !donem2027(veri)) notlar.push('Teşvik belgesinin kendi kuralı da var. 9903 sayılı Karar m.23’e göre kullanılmış makine orta-yüksek ve yüksek teknolojili yatırımların belgesinde temin edilebilir; Karar’ın ek-4’ündeki makineler kullanılmış olarak belgeye giremez. Belge başka bir karara göre düzenlendiyse o karara bak.',
     'Kullanılmış makine vergi indirimi, makine desteği ve faiz veya kâr payı desteğinden yararlanamaz (9903 m.23/5).');
   const temel = { izin: '0970', belge: BELGE_0970, satir: x, asgari, kontroller, belgeler: basvuruBelgeleri('0970', { tesvik: tesvikli, konteyner: x.kod.startsWith('8609') }) };
