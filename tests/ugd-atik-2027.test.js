@@ -54,7 +54,7 @@ test('Atık · arşiv ayrımı ve Ek-2/B dönem sınırı',()=>{
   const yeni=satir('251720000011');
   assert.equal(yeni.durum,'var');
   assert.doesNotMatch(yeni.liste.join(' '),/2026 karşılaştırması.*2026\/3.*Ek-2/);
-  assert.match(yeni.metin,/Ek-2\/A atık kodu listesi doğrulanmadı/);
+  assert.match(yeni.metin,/Ek-2\/A’da yalnız 01 bölümü işlendi. 02–20 bölümleri doğrulanmadı/);
   const eski=digerSatirlar('251720000011','2026-12-31',{ugd}).find(x=>x.id==='denetim');
   assert.match(eski.liste.join(' '),/2026\/3.*Ek-2\/B/);
   assert.doesNotMatch(eski.liste.join(' '),/2027\/3/);

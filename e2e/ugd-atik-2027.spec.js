@@ -7,7 +7,7 @@ test('Atıklar · Ek-1 arşivi, koşullu pozisyon ve Ek-2/B ve atık kodu ayrım
   await expect(row).toContainText('(2026/3)');
   await expect(row).not.toContainText('(2027/3)');
   await kart('262011000000');
-  for(const s of ['(2027/3)','>%90 Zn','<%90 Zn','tam eşitse veya nitelikler örtüşüyor ya da çelişiyorsa kapsam doğrulanmadı','yetkili idare incelemesi gereklidir','Uygunluk Yazısı','3 iş günü','45 gün','Avrupa Atık Kataloğu','Ek-2/A atık kodu listesi doğrulanmadı']) await expect(row).toContainText(s);
+  for(const s of ['(2027/3)','>%90 Zn','<%90 Zn','tam eşitse veya nitelikler örtüşüyor ya da çelişiyorsa kapsam doğrulanmadı','yetkili idare incelemesi gereklidir','Uygunluk Yazısı','3 iş günü','45 gün','Avrupa Atık Kataloğu','Ek-2/A’da yalnız 01 bölümü işlendi. 02–20 bölümleri doğrulanmadı']) await expect(row).toContainText(s);
   await expect(row).not.toContainText('(2026/3) · Ek-1');
   await expect(row.getByRole('link',{name:/2027\/3 —/})).toHaveAttribute('href',/20261231M4-29.pdf$/);
   await kart('390110100000');
@@ -15,7 +15,7 @@ test('Atıklar · Ek-1 arşivi, koşullu pozisyon ve Ek-2/B ve atık kodu ayrım
   await kart('251720000011');
   await expect(row).toContainText('m.12/3’ün ilk cümlesi yalnız Ek-1 atıklarına uygulanır');
   await expect(row).toContainText('m.7/4 · Yasak atık tespitinde');
-  await expect(row).toContainText('Ek-2/A atık kodu listesi doğrulanmadı');
+  await expect(row).toContainText('Ek-2/A’da yalnız 01 bölümü işlendi. 02–20 bölümleri doğrulanmadı');
   await expect(row).toContainText('Ek-2/B, sıra 1 · Moloz');
   await expect(row).not.toContainText('(2026/3) · Ek-2/B');
   await kart('262190009000');
@@ -23,4 +23,34 @@ test('Atıklar · Ek-1 arşivi, koşullu pozisyon ve Ek-2/B ve atık kodu ayrım
   await kart('854999900000');
   for(const s of ['Ek-1, sıra 39','Ek-2/B, sıra 62','Yalnızca baskı devre kartları','Baskı devre kartları hariç']) await expect(row).toContainText(s);
   await expect(row.getByRole('link',{name:/2027\/3 —/})).toHaveCount(1);
+});
+
+test('Ek-2/A · mobil kartta GTİP’ten bağımsız tam kod, yıldız ve doğrulanmamış bölüm', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const kart=t=>page.goto('/kart/?gtip=251720000011&tarih='+t+'#tum-bilgiler');
+  const panel=page.locator('#atik-kodu');
+  const satir=page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
+  await kart('2026-12-31');
+  await expect(satir).toContainText('(2026/3)');
+  await expect(panel).toBeHidden();
+  await kart('2027-01-01');
+  await expect(satir).toContainText('Ek-2/B, sıra 1');
+  await panel.locator('summary').click();
+  const alan=panel.getByLabel(/Avrupa Atık Kataloğu kodu/);
+  const sonuc=panel.getByRole('status');
+  await expect(alan).toHaveValue('');
+  await alan.fill('010304');
+  await alan.press('Enter');
+  for(const s of ['01 03 04*','Sülfürlü cevherlerin','Tehlikeli atık','girişi yasaktır','Transit izni','45 gün']) await expect(sonuc).toContainText(s);
+  await alan.fill('01 05 07');
+  await expect(sonuc).toBeEmpty();
+  await panel.getByRole('button',{name:'Atık kodu ara'}).click();
+  await expect(sonuc).toContainText('Yıldızsız kayıt');
+  await expect(sonuc).toContainText('Ek-2/A s.10');
+  await alan.fill('19 12 04');
+  await alan.press('Enter');
+  await expect(sonuc).toContainText('Doğrulanmadı');
+  await expect(sonuc).toContainText('izin veya muafiyet sağlamaz');
+  await expect(satir).toContainText('Ek-2/B, sıra 1');
+  await expect(panel.locator('a')).toHaveAttribute('href',/20261231M4-29.pdf$/);
 });

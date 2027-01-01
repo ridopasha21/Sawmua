@@ -1,3 +1,4 @@
+import { atikKoduPaneli } from './atik-kodu.js';
 import { vergiHaddi, sartliHadTavani, HAD_KANUN, HAD_TAVAN_DAYANAK } from '../modules/vergi-haddi.js';
 import { dayanakKodu, vergiDayanaklari, vergiDayanagiPanel, vergiKunyeOzeti } from '../modules/vergi-dayanagi.js?v=dogrudan-kunye';
 import { adaGoreAra, cetvelIndeksi } from '../modules/gtip-ad-arama.js';
@@ -270,6 +271,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const dayanakYeri = $('vergi-dayanaklari');
   dayanakYeri.replaceChildren(...(dayanak ? [dayanak] : []));
   dayanakYeri.hidden = !dayanak;
+  atikKoduPaneli(tarih);
   vergiOnlemCiz($('belgeler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'damping', 'korunma', 'kota'], bolumler: [['onlem', '']], sira: ['denetim', 'izin', 'ihtisas', 'kullanilmis'], dipnot: false, kullanilmisSor: true })
     .then(() => { if (gecerli()) $('ozet-belge').textContent = kontrolOzeti($('belgeler')); }, () => { if (gecerli()) $('ozet-belge').textContent = 'Liste doğrulanamadı'; });
   Promise.all([gozetimIstek, vergiOnlemCiz($('onlemler'), d, tarih, { ...ortak, atla: [...ortak.atla, 'denetim', 'izin', 'ihtisas', 'kullanilmis'], bolumler: [['onlem', 'Ticaret politikası önlemleri']], sira: ['damping', 'korunma', 'kota'] })])

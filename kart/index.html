@@ -142,6 +142,18 @@
       <section class="kart-panel bolum-karti ton-belge" id="belge-bolum" tabindex="-1" aria-labelledby="belge-baslik">
         <div class="panel-bas"><h2 id="belge-baslik">Belgeler ve izinler</h2></div>
         <div id="belgeler" class="onlemler"></div>
+        <details id="atik-kodu" hidden>
+          <summary>Atık kodu ara · ÜGD 2027/3 Ek-2/A</summary>
+          <p class="atik-kapsam"></p>
+          <p>Arama karttaki GTİP’ten bağımsızdır. Eşleşme bulunmaması izin veya muafiyet sağlamaz.</p>
+          <form>
+            <label for="atik-girdi">Avrupa Atık Kataloğu kodu (6 hane)</label>
+            <input id="atik-girdi" name="atik" placeholder="Ör. 01 03 04*" autocomplete="off">
+            <button type="submit">Atık kodu ara</button>
+          </form>
+          <div role="status"></div>
+          <a target="_blank" rel="noopener noreferrer">Resmî Gazete · Ek-2/A s.9–42</a>
+        </details>
       </section>
 
       <section class="kart-panel bolum-karti ton-onlem" id="onlem-bolum" tabindex="-1" aria-labelledby="onlem-bolum-baslik">
