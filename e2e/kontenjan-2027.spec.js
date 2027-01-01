@@ -1,7 +1,8 @@
 import { test, expect } from './ortak.js';
 
 test('12205: aynı tarihli iki karar ayrı miktar, eski ve yeni tarih sınırı', async ({page}) => {
-  await page.goto('/kart/?gtip=291521000000&tarih=2027-01-01#onlem-bolum');
+  await page.goto('/kart/?gtip=291521000011&tarih=2027-01-01#onlem-bolum');
+  await expect(page.locator('#tanim')).toContainText('Glasiyel asetikasit');
   const host=page.locator('#onlemler');
   await expect(host).toContainText('250.000 Ton');
   await expect(host).toContainText('70.000 Ton');
