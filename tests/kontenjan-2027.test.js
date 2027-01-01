@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SANAYI_KONTENJAN } from '../data/sanayi-kontenjan.js';
 import { sanayiBul, kontenjanSatiri } from '../modules/kontenjan.js';
+import { onlemOzeti, onlemFarki } from '../modules/takip.js';
 const by=(kod,tarih,no)=>sanayiBul(kod,tarih).filter(r=>r.kararNo===no);
 test('12206 Ek-1: 8 kayıt, tarih ve miktar, GV',()=>{
   const r=SANAYI_KONTENJAN.filter(r=>r.kararNo===12206);
@@ -38,4 +39,16 @@ test('2027 tamamlanmamış listede “yok” denmez; doğrulanmış yeni satır 
   assert.equal(kontenjanSatiri(v,'851632000019',null,'2027-01-01').durum,'bilgi');
   assert.equal(kontenjanSatiri(v,'590310909000',null,'2027-01-01').durum,'var');
   assert.match(kontenjanSatiri(v,'590310909000',null,'2027-01-01').metin,/tam aktarılmadı/);
+});
+
+
+test('Takip: gelecekteki sanayi kontenjanı geçmişe taşınmaz; kısmi yeni dönem fark üretmez', () => {
+  const veri = { kontenjan: { meta: { kaynak: 'eski' }, kararlar: [] } };
+  const eski = onlemOzeti('590310909000', '2026-12-31', veri);
+  assert.equal(eski.kota.length, 1);
+  assert.match(eski.kota[0], /31\.12\.2026/);
+  assert.equal(onlemOzeti('292145000000', '2026-12-31', veri).kota.some(x => x.includes('160.000')), false);
+  const yeni = onlemOzeti('590310909000', '2027-01-01', veri);
+  assert.equal(yeni.kota, null);
+  assert.equal(onlemFarki(eski, yeni).some(x => x.id === 'kota'), false);
 });

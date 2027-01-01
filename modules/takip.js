@@ -55,9 +55,10 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
     denetim: oku(veri.ugd, v => ugdBul(v, d, tarih).kesin.map(x => satir(x.teblig.ad + (x.ek.tur === 'yasak' ? ' (ithali yasak ürünler)' : ''), [x.ek.tur, x.kod, x.tanim ?? '', x.ek.kosul ?? '']))),
     izin: oku(veri.izin, v => [...izinBul(v, d).map(s => satir(s.teblig.ad + ': ' + kisa(s.tanim), [s.kod, s.tanim, s.cas])), ...izinGenel(v, d).map(g => g.ad)]),
     ihtisas: oku(veri.ihtisas, v => ihtisasBul(v, d).map(x => satir(x.ad + (x.kosul ? ' (' + kisa(x.kosul) + ')' : '') + ': ' + x.idareler.length + ' yetkili müdürlük', [...x.idareler].sort()))),
-    kota: oku(veri.kontenjan, v => [
+    // 2027 kontenjan listesi kısmi: eksik kayıtlar kaldırılmış önlem olarak izlenmemeli.
+    kota: tarih >= '2027-01-01' ? null : oku(veri.kontenjan, v => [
       ...kontenjanBul(v, d).map(r => satir(kararUlkesi(r.karar) + ': ' + kisa(r.madde || r.gtipMetni) + ', ' + (r.miktar || 'miktar tabloda yok') + ', ' + kisa(vergiMetni(r)), [r.madde, r.donem, vergiMetni(r)])),
-      ...sanayiBul(d).map(r => satir('Sanayi: ' + kisa(r.tanim) + ', ' + r.miktar + ' ' + r.birim + ', %' + r.oran + ' (' + trTarih(r.karar.baslangic) + ' – ' + trTarih(r.karar.bitis) + ')', [r.tanim, r.dipnot])),
+      ...sanayiBul(d, tarih).map(r => satir('Sanayi: ' + kisa(r.tanim) + ', ' + r.miktar + ' ' + r.birim + ', %' + r.oran + ' (' + trTarih(r.karar.baslangic) + ' – ' + trTarih(r.karar.bitis) + ')', [r.tanim, r.dipnot])),
     ]),
     kullanilmis: oku(veri.kullanilmis, v => {
       const x = kullanilmisBul(v, d);
