@@ -73,7 +73,7 @@ a.mvz-cip{display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;b
 .mvz-yazi p{margin:0 0 .6em;line-height:1.62;font-size:.94rem;max-width:72ch}
 .mvz-secili{border-top:2px solid var(--link)}
 .mvz-bag{margin:0 0 10px;padding:0 12px;border-radius:8px;background:var(--sub);font-size:.86rem}
-.mvz-bag>summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--link);font-weight:650}
+.mvz-gecis p{margin:.4em 0}.mvz-gecis>summary,.mvz-bag>summary{min-height:40px;display:flex;align-items:center;cursor:pointer;color:var(--link);font-weight:650}
 /* Maddenin eski hâli */
 .mvz-eskiler{margin-top:28px;padding-top:16px;border-top:2px solid var(--line)}.mvz-eskiler>h2{font-size:1.05rem;margin:0 0 6px}
 .mvz-eski{scroll-margin-top:96px}.mvz-eski>button{min-height:40px;margin:4px 0 14px}

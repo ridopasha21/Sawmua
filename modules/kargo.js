@@ -56,6 +56,12 @@ export function ithalatYolu(g = {}) {
     return bitir(sec('inceleme', 'Temel kıymet, ağırlık ve ticari olmama sınırları sağlanıyor. Araştırma amacı ve Bakanlığın eşya/ithalatçı belirlemeleri ayrıca doğrulanmalı. Bu aşamada otomatik vergi, muafiyet veya beyan kodu önerilmez.', refs));
   }
 
+  if (t.yol === 'kontrol2027') return bitir(sec('inceleme', g.tarih && g.tarih < '2027-01-01'
+    ? 'Bu grupların basitleştirilmiş beyan kapsamı 1 Ocak 2027’de başlar. Önceki tarihteki işlemi o günkü hükümlere göre incele.'
+    : 'Elle inceleme gerekir. 1 Ocak 2027’den beri bu gruplar operatörün basitleştirilmiş beyan kapsamında; muafiyetin şartlarını ve Bakanlığın uygulama belirlemesini doğrula. Bu aşamada otomatik muafiyet, vergi veya beyan kodu önerilmez.', t.dayanak));
+  const yeniMuaf = t.id === 'genel' && !(g.tarih && g.tarih < '2027-01-01');
+  if (yeniMuaf) dikkat.push('1 Ocak 2027’den itibaren: eşya ödül ya da madalya, yurt dışı kurumun sınav belgesi, engellinin kendi kullanacağı özel yapım eşya ya da Bakanlığın belirlediği başka bir muaf eşyaysa bu sonucu kullanma; ilgili grubu seçip elle incele (12193 m.3).');
+
   // Kıymet ve ağırlık sınırı olmayan, doğrudan muaf gruplar
   if (t.yol === 'kosulsuz') return bitir(sec('bgb-muaf', t.kural, t.dayanak, { kodu: t.kodu }));
 

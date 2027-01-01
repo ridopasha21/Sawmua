@@ -16,6 +16,7 @@ const RG_PIL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261215-8.htm';
 const RG_AKARYAKIT = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf#page=1';
 const RG_SOGAN = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261217-3.htm';
 
+const RG_12193 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf';
 const RG_GSM_20261225 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-3.htm';
 const RG_12153 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-16.pdf';
 
@@ -24,6 +25,9 @@ const RG_12139 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-11.pdf
 const RG_SERI_219 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-12.htm';
 
 export const BELGELER = Object.freeze([
+  b({ id: '12193', tur: 'Cumhurbaşkanı Kararı', ad: 'Muafiyet Kararında değişiklik: araştırma eşyası, muafiyet yaptırımı ve hızlı kargoda temsil', no: '12193', kabul: '2026-12-30',
+      rg: { tarih: '2026-12-31', sayi: '33477', mukerrer: false }, yururluk: '2027-01-01',
+      url: RG_12193, konu: ['2009/15481', 'muafiyet', 'hızlı kargo', 'posta', 'tek ve maktu vergi', 'dolaylı temsil'], kontrol: '2027-01-02' }),
   b({ id: 'gsm-2026-12-25', tur: 'Yönetmelik', ad: 'Gümrüksüz satış mağazalarında eşya sevki ve iadesi',
       rg: { tarih: '2026-12-25', sayi: '33471', mukerrer: false }, yururluk: '2027-01-25', no: null,
       url: RG_GSM_20261225, konu: ['gümrüksüz satış mağazaları', 'depo', 'sevkiyat', 'iade', 'elektronik bildirim'], kontrol: '2026-12-25' }),
@@ -112,6 +116,9 @@ export const BELGELER = Object.freeze([
 
 // Resmî Gazete'de yayımlanan ve uygulamayı etkileyen değişiklikler. Yalnız resmî kaynağı görülen kayıtlar.
 export const DEGISIKLIKLER = Object.freeze([
+  { tarih: '2026-12-31', yururluk: '2027-01-01', belge: '12193',
+    ozet: '2009/15481 sayılı Kararın 62, 107 ve 126 ncı maddeleri değişti. Posta ya da hızlı kargoyla gelen, brüt 30 kilogramı ve 30 Avro’yu geçmeyen, ticari olmayan araştırma ve geliştirme eşyasında tek ve maktu vergi uygulanır (m.62/7). m.107’ye aykırılıkta m.112 uygulanmaz (m.107/10). Hızlı kargo şirketinin basitleştirilmiş beyanla temsil edebileceği eşya genişledi (m.126/1-a).',
+    url: RG_12193, durum: 'elle-kontrol', uygulamada: 'm.62/7’deki eşyanın cinsini ve kimlerin getirebileceğini Ticaret Bakanlığı belirler (m.62/8); bu belirleme yapılmadan eşyanın kapsama girdiği kesin sayılmaz. m.126/1-a’nın 11 numaralı alt bendindeki eşya da Bakanlıkça belirlenir.' },
   { tarih: '2026-12-25', yururluk: '2027-01-25', belge: 'gsm-2026-12-25',
     ozet: 'Yönetmeliğin m.15/4 ve m.17/2 hükümleri değişti, m.15/7 kaldırıldı. Aynı gümrük müdürlüğünün denetimindeki firma depo ve mağazaları arasındaki sevk veya iade ile mağazalar arası sevkte elektronik bildirim yapılır; gün içi sevkler en geç izleyen iş günü sonunda elektronik onayla tamamlanır.',
     url: RG_GSM_20261225, durum: 'kapsam-disi', uygulamada: 'Depo giriş ve çıkışında yetkilendirilmiş gümrük müşaviri tespiti yapılır, işletmeci stok kayıtlarını düzeltir. Düzenleme 25.01.2027’de yürürlüğe girer. Yolcu muafiyetini veya genel ithalat vergisi hesabını değiştirmez.' },

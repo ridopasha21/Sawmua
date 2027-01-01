@@ -309,6 +309,17 @@ function harita(b) {
   return box;
 }
 
+/** Kaldıran belge, maddesi, günü ve geçiş hükmü (data/mevzuat-kaldiran.json). */
+async function kaldiranYaz(host, id) {
+  let x; try { x = (await bir('../mevzuat-kaldiran.json'))[id]; } catch { host.textContent = 'Kaldıran belgenin bilgisi yüklenemedi.'; return; }
+  if (!x) return;
+  if (x.d) { const p = el('p', x.g); if (x.a) p.append(' Yenisi: ', link(x.a, x.u)); host.append(p); return; }
+  const p = el('p', tr(x.t) + ' tarihinde kalktı. Kaldıran: '); p.append(link(x.a, x.u), `, madde ${x.m}.`); host.append(p);
+  if (!x.g) return;
+  const d = el('details', '', 'mvz-gecis'); d.append(el('summary', 'Geçiş hükmü: eski tebliğ hangi işlemde uygulanır?'), ...x.g.split('\n').map(t => el('p', t)), el('p', '“Bu Tebliğ” burada yukarıdaki kaldıran tebliğdir.', 'muted'));
+  host.append(d);
+}
+
 async function belgeAc(id, madde, gun) {
   const b = K.belge(id), host = $('belge-gorunum');
   if (!$('liste-gorunum').hidden) listeYeri = scrollY;
@@ -323,12 +334,15 @@ async function belgeAc(id, madde, gun) {
   if (d) {
     const p = el('p', '', 'mvz-yururluk'); p.append(durumu(b), ' ', d.dayanak);
     const kaldiran = K.gruplar(b.i).find(x => x.yon === 'giren' && x.tur === 'k' && d.kod === 'kalkti')?.liste[0];
-    if (kaldiran) p.append(' Kaldıran: ', belgeSatiri(kaldiran.belge));
-    bas.append(p);
+    if (b.kl) { const yer = el('div', '', 'mvz-yururluk'); bas.append(p, yer); kaldiranYaz(yer, b.i); } else {
+      if (kaldiran) p.append(' Kaldıran: ', belgeSatiri(kaldiran.belge));
+      bas.append(p);
+    }
   }
   if (b.r && b.r.length <= 4) { const p = el('p', '', 'mvz-cipler mvz-rejim-bag'); for (const n of b.r) p.append(Object.assign(el('a', D.rejimler[n].ad), { href: '#rejim=' + n })); bas.append(p); }
   const eylem = el('p', '', 'mvz-eylem'); eylem.append(link(b.u?.includes('resmigazete') ? 'Resmî Gazete’de aç' : 'Resmî metni aç', resmiAdres(b)));
   (b.e ?? []).forEach((u, i) => eylem.append(link('Ek ' + (i + 1), u)));
+  for (const [ad, u] of b.ek ?? []) eylem.append(link(ad, u));
   bas.append(eylem);
   const govde = el('div', '', 'mvz-govde'), metin = el('section', '', 'mvz-metin'), yan = harita(b);
   metin.setAttribute('aria-label', 'Belge metni');
@@ -359,7 +373,7 @@ function eskiHali(b, x, G, gun, maddeye) {
       if (yaz) history.replaceState(history.state, '', adres(b, x.n) + (s.sira >= 0 ? '&t=' + g.value : ''));
       if (s.kod === 'bos') { sonuc.append(el('p', 'İşlem tarihini yaz ya da bir dönem seç.', 'muted')); return; }
       if (s.kod === 'gelecek') { sonuc.append(el('p', 'Bu tarih henüz gelmedi. Bugün ya da daha eski bir tarih yaz.', 'warning')); return; }
-      if (s.kod === 'once') { sonuc.append(el('p', `Bu ${b.t === 'kanun' ? 'Kanun' : 'Yönetmelik'} ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
+      if (s.kod === 'once') { sonuc.append(el('p', G.kismi ? `Maddenin ${tr(L[0].bas)} gününden önceki metni burada yok. Daha eski tarih için resmî metne bak.` : `Bu ${b.t === 'kanun' ? 'Kanun' : 'Yönetmelik'} ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
       if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
       const olan = olaylar.filter(o => o.gun && o.gun <= g.value), gunsuz = olaylar.filter(o => !o.gun);
       const uyari = s.uyari && !(s.uyari.bit < g.value) ? s.uyari : null, donemi = s.bit ? `${tr(s.bas)} ile ${tr(s.bit)} arasında` : `${tr(s.bas)} gününden beri`;
@@ -367,6 +381,7 @@ function eskiHali(b, x, G, gun, maddeye) {
         : uyari ? 'Doğrulanmadı: Bu tarihte hangi metnin yürürlükte olduğu kesin değil, iki resmî kaynak ayrılıyor. Bu dönem için yazılan metin:'
         : olan.some(mahkeme) ? 'Bu tarihten önce verilmiş mahkeme kararı var; hangi gün uygulanmaya başladığı doğrulanmadı. Metni aşağıdaki kararla birlikte oku.' + (s.kod === 'bugunku' ? ' Yazılı metin bugünkü metinle aynı.' : ` ${donemi} yazılı olan metin:`)
         : s.kod === 'bugunku' ? s.fark ? 'Bu tarihteki metin bugünkü resmî metinden yalnız bir yerde ayrılıyor.' : 'Bu tarihte bugünkü metin yürürlükteydi.' : `${donemi} yürürlükte olan metin:`, 'mvz-eski-donem'));
+      if (s.ek) { const k = el('p', 'Bu dönemin eki: '); k.append(link(...s.ek)); sonuc.append(k); }
       if (s.kod === 'bugunku' && s.fark) sonuc.append(el('p', s.fark[2] + (uyari ? '' : ' Resmî Gazete’den kurulan metin:')));
       if (s.kod === 'eski' || s.kod === 'bugunku' && (s.fark || uyari)) { const k = el('blockquote'); if (s.b) k.append(el('p', s.b, 'mvz-eski-baslik')); for (const p of s.t.split('\n')) k.append(el('p', p)); sonuc.append(k); }
       const kayit = (yazi, kaynak) => {

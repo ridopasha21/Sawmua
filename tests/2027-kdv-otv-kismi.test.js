@@ -40,7 +40,6 @@ test('2026 arşivi kendi kaynağıyla kalır, 2028 için varsayım yapılmaz', (
 const secimdenOrana = d => /^(510320000010|5505|42023|43|630[56]|630710|650[15]|8424(4|82)|4802|701810)/.test(d) || ['650699100000','830810000011'].includes(d);
 // Özelge ve Sirküler 5.8.1: vulkanize kauçuktan iplik; 2026 kaydında genel oran duruyor.
 const indirimliye = ['400700000000'];
-const genelOran = ['550340000011','420292150000'];
 // 2027'de açılan ya da liste metnindeki koşula göre düzeltilen (IV) kodları
 const OTV_FARKLI=/^(850760|850980|852341900000|852349|851989|950430900000)/;
 test('(IV) sayılı liste 2027: tam açık, koşullu eşya seçime, aksam kapsam dışına', () => {
@@ -84,7 +83,6 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     assert.ok(once.has(kod),kod);
     const eski=f(kod,'2026-12-31');
     if (v === 'KDV' && secimdenOrana(kod)) { assert.equal(eski.durum,'secim',kod); assert.ok(eski.secenekler.some(s => s.oran === k.oran),kod); continue; }
-    if (v === 'KDV' && genelOran.includes(kod)) { assert.deepEqual([eski.oran,k.oran],['10','20'],kod); continue; }
     if (v === 'KDV' && indirimliye.includes(kod)) { assert.deepEqual([eski.oran,k.oran],['20','10'],kod); continue; }
     assert.equal(k.durum,eski?.durum,kod);
     assert.equal(k.oran,eski?.oran,kod);

@@ -5,6 +5,12 @@
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.394 GTİP’in 2027 KDV oranı işlendi (1.379’u %20, 15’i %10). 163 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
 - Hurda, basılı kitap, külçe altın ve gümüş ile kıymetli taşta (72 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-39-71.md)
 
+## 02.01.2027 · 2024–2026 KDV düzeltmeleri
+
+- İnşaatta kullanılan polipropilen lif (5503.40.00.00.11) ve müzik aleti mahfazasında (4202.92.15) KDV %10 değil %20. Kauçuk emdirilmiş kord bezi (5902.10.10, 5902.20.10) ile 41.03’teki diğer ham derilerde (4103.90) oran eşyanın niteliğine göre seçilir.
+- Metal hurda ve atıkta (73 kod) %20 artık kendiliğinden gelmez; ithalat istisnası ve koşulu açıklanır. [Kaynaklar ve karşılaştırma](kaynak/2026/kdv-duzeltme-2024-2026.md)
+- Plastik, kauçuk, kâğıt, cam ve kıymetli metal hurdasında da (26 kod) %20 kendiliğinden gelmez, istisna açıklanır. Külçe cam %20 kalır. [Kaynaklar](kaynak/2026/kdv-hurda-2024-2026.md)
+
 ## 02.01.2027 · 2027 kord bezinde KDV seçeneği
 
 - 59.02’de %10 seçeneğinin adı düzeltildi: artık GİB’in %20 dediği kauçuk emdirilmiş lastik kord bezini kapsamıyor. Oranlar değişmedi. [Kaynak](kaynak/2027/kdv-50-60.md)
@@ -38,6 +44,19 @@
 
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
 - Listede koşula bağlanan diskler ve aküler seçimle gelir; oyun makinesi aksamı listenin notu gereği kapsam dışı. Termosifon, taklit kürk (2 kod) ve akıllı saat “Doğrulanmadı” olarak kapalı. [Kontrol kaydı](kaynak/2027/otv-iv.md)
+
+## 02.01.2027 · Mevzuat: gümrük müşavirliği asgari ücreti 2027
+
+- Asgari Ücret Tarifesi Tebliği'nin 5. maddesi RG 30.12.2026/33476 değişikliğiyle yenilendi: (b) bendindeki indirim %15, (ç) bendindeki tutarlar İTH-13 için 101.400 TL, ANT-1 için 33.800 TL. 2026 işleminin metni “eski hâli” bölümünde.
+- 2027 ücret tabloları (Ek-1 ve Ek-2) belge sayfasından, 2026 tabloları 2026 tarihli eski hâlin altından Resmî Gazete'de açılır.
+
+## 02.01.2027 · Mevzuat: Muafiyet Kararı 2027 değişikliği ve yürürlük durumları
+
+- 12193 sayılı Karar (RG 31.12.2026/33477), 2009/15481 sayılı Kararın 62, 107 ve 126 ncı maddelerine işlendi; 01.01.2027'de yürürlüğe girdi. Yolcu ve Hızlı Kargo sayfalarında açılan madde metinleri de yenilendi.
+- Üç maddenin 31.12.2026'ya kadarki metni belgenin altındaki “eski hâli” bölümünde, işlem tarihiyle açılır.
+- 2027 tebliğlerinin kaldırdığı 48 tebliğ (25 ürün güvenliği, 19 ithalat, 4 kota) “Yürürlükten kaldırılmış” görünür. Belge sayfasında kaldıran tebliğ, maddesi, günü ve varsa geçiş hükmünün resmî metni açılır. Kaldırma hükmü bulunmayan 2026/19 ve 2026/35 “Doğrulanmadı” yazar.
+- 7 belge yürürlüğe girdi, 4 belgenin dönemi doldu. Ürün güvenliği ceza tutarı tebliğleri (2012–2026) kendi yılından sonra “Dönemi geçmiş” yazar.
+- 2027 envanteri: `docs/mevzuat-2027-envanter.md`. Hızlı Kargo sayfası m.126/1-a'nın yeni alt bentlerindeki eşya için otomatik sonuç vermez, elle inceleme ister.
 
 ## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
 
