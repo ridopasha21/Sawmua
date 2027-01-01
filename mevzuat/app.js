@@ -359,7 +359,7 @@ function eskiHali(b, x, G, gun, maddeye) {
       if (yaz) history.replaceState(history.state, '', adres(b, x.n) + (s.sira >= 0 ? '&t=' + g.value : ''));
       if (s.kod === 'bos') { sonuc.append(el('p', 'İşlem tarihini yaz ya da bir dönem seç.', 'muted')); return; }
       if (s.kod === 'gelecek') { sonuc.append(el('p', 'Bu tarih henüz gelmedi. Bugün ya da daha eski bir tarih yaz.', 'warning')); return; }
-      if (s.kod === 'once') { sonuc.append(el('p', `Bu ${b.t === 'kanun' ? 'Kanun' : 'Yönetmelik'} ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
+      if (s.kod === 'once') { sonuc.append(el('p', G.kismi ? `Maddenin ${tr(L[0].bas)} gününden önceki metni burada yok. Daha eski tarih için resmî metne bak.` : `Bu ${b.t === 'kanun' ? 'Kanun' : 'Yönetmelik'} ${tr(L[0].bas)} tarihinde yürürlüğe girdi. Daha eski tarihin metni burada yok.`, 'warning')); return; }
       if (s.kod === 'dogrulanmadi') { sonuc.append(el('p', `Doğrulanmadı: Madde ${tr(s.bas)} gününden sonra yeniden değişti, bu değişiklik buraya henüz işlenmedi. Bu tarihte hangi metnin yürürlükte olduğu için resmî metne bak.`, 'warning')); return; }
       const olan = olaylar.filter(o => o.gun && o.gun <= g.value), gunsuz = olaylar.filter(o => !o.gun);
       const uyari = s.uyari && !(s.uyari.bit < g.value) ? s.uyari : null, donemi = s.bit ? `${tr(s.bas)} ile ${tr(s.bit)} arasında` : `${tr(s.bas)} gününden beri`;
@@ -397,6 +397,9 @@ function eskiHali(b, x, G, gun, maddeye) {
 function metinCiz(host, b, m, madde, G, gun) {
   host.replaceChildren(el('h2', 'Metin'));
   if (b.x === 2) host.append(el('p', 'Bu metin taranmış belgeden okundu; harf hataları olabilir. Resmî belgeyle karşılaştır.', 'warning'));
+  for (const e of b.ek ?? []) {   // Resmî Gazete'de çıkan, mevzuat.gov.tr'nin birleştirilmiş metnine girmeden işlenen değişiklik
+    const p = el('p', '', 'muted mvz-rg-ek'); p.append(link(e.ad, e.url), ` (RG ${tr(e.rg)}/${e.sayi}) bu metne işlendi; ${tr(e.yururluk)} gününden beri yürürlükte. mevzuat.gov.tr’deki birleştirilmiş metin değişikliği henüz göstermeyebilir.`); host.append(p);
+  }
   const sayi = K.maddeSayilari(b.i), numarali = m.filter(x => x.n);
   if (m.length > 6 || JSON.stringify(m).length > 9000) {
     const ara = el('div', '', 'mvz-ic-ara'), l = el('label', numarali.length > 6 ? 'Belge içinde ara ya da madde numarası yaz' : 'Belge içinde ara'), i = el('input'); i.type = 'search'; i.id = 'ic-ara'; l.htmlFor = 'ic-ara';

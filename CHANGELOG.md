@@ -5,6 +5,14 @@
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
 - Listede koşula bağlanan diskler ve aküler seçimle gelir; oyun makinesi aksamı listenin notu gereği kapsam dışı. Termosifon, taklit kürk (2 kod) ve akıllı saat “Doğrulanmadı” olarak kapalı. [Kontrol kaydı](kaynak/2027/otv-iv.md)
 
+## 02.01.2027 · Mevzuat: Muafiyet Kararı 2027 değişikliği ve yürürlük durumları
+
+- 12193 sayılı Karar (RG 31.12.2026/33477), 2009/15481 sayılı Kararın 62, 107 ve 126 ncı maddelerine işlendi; 01.01.2027'de yürürlüğe girdi. Yolcu ve Hızlı Kargo sayfalarında açılan madde metinleri de yenilendi.
+- Üç maddenin 31.12.2026'ya kadarki metni belgenin altındaki “eski hâli” bölümünde, işlem tarihiyle açılır.
+- Yıl değişince 61 belgenin yürürlük durumu yenilendi: 7 belge yürürlüğe girdi, 2026 numaralı 50 tebliğ artık kesin “Yürürlükte” yazmıyor, 4 belgenin dönemi doldu.
+- Akşam güncellemesi, resmî birleştirilmiş metin değişikliği gösterene kadar eski metni geri getirmez (`scripts/mevzuat_rg_degisiklik.py`).
+- 2027 envanteri: `docs/mevzuat-2027-envanter.md`. Hızlı Kargo sayfasının karar yolu m.62/7 ve m.126/1-a'nın yeni alt bentleri için henüz değişmedi.
+
 ## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
 
 - 12174 sayılı Kararla 97 fasılda 15.838 GTİP aramaya ve yıllara göre karşılaştırmaya eklendi. 154 kod açıldı, 79 kod kalktı, 36 kodun tanımında değişiklik görüldü. Karşılıklar resmî korelasyon olarak sunulmaz.
