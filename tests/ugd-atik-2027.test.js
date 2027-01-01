@@ -88,7 +88,7 @@ test('Ek-2/B · tanım, istisna ve benzer kod ayrımları',()=>{
     assert.match(detay(k),/Baskı devre kartları hariç/);
   }
   assert.match(bul('854931000000').kosul,/montajlar ve baskılı devre kartları/);
-  assert.match(detay('262011000000'),/<%90 Zn.*ISO-11126-5.*tam eşit değerde kapsam doğrulanmadı/);
+  assert.match(detay('262011000000'),/<%90 Zn.*ISO-11126-5.*tam eşitse.*örtüşüyor ya da çelişiyorsa kapsam doğrulanmadı.*yetkili idare incelemesi/);
   assert.match(bul('261800000000').kosul,/ISO-11126-6/);
   assert.match(bul('262190009000').kosul,/ISO-11126-4.*93924-19-7.*71630-92-7/);
   assert.match(detay('262190009000'),/TÜRKAK.*CAS numarası.*kapsam dışı yazısı/);
@@ -97,4 +97,13 @@ test('Ek-2/B · tanım, istisna ve benzer kod ayrımları',()=>{
   assert.match(bul('271091100000').kosul,/50 mg\/kg veya daha fazla/);
   assert.match(bul('854999200000').kosul,/%5.*rotor parçaları/);
   assert.equal(bul('262190900000'),undefined);
+});
+
+test('Atık · m.12/3 ilk cümlesi Ek-1 ile sınırlı, yasak atıkta m.7/4 ayrı',()=>{
+  for(const k of ['470710000000','251720000011','262011000000']){
+    assert.match(detay(k),/m\.12\/3’ün ilk cümlesi yalnız Ek-1 atıklarına uygulanır.*girişte uygunluk denetiminden geçmediği/);
+  }
+  assert.match(detay('251720000011'),/m\.7\/4 · Yasak atık tespitinde/);
+  assert.match(bul('262011000000').kosul,/>%90 Zn.*>%92 Zn.*>%85 Zn.*>%92 Zn/);
+  assert.match(detay('262011000000'),/<%90 Zn.*<%92 Zn.*<%85 Zn.*<%92 Zn.*çinko traşları hariç.*birbirini otomatik olarak tamamlamaz/i);
 });

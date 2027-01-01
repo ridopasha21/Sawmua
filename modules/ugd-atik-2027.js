@@ -71,7 +71,7 @@ function ortakKosullar(ek1 = true) {
       'm.9/3, 11/5 · Transit geçiş ithalattan ayrıdır. Transit Tebliğ dışındadır ancak Ek-2/A ve Ek-2/B için Basel Sözleşmesi kapsamında Çevre, Şehircilik ve İklim Değişikliği Bakanlığı İzin Yazısı sınır giriş gümrüğüne ibraz edilir. Transit izni ithalat izni sağlamaz.',
       'm.10 · Serbest bölgede oluşan atık için bölgede yönetim veya geri dönüşüm tesisi yoksa veya üretici atığı bu tesise vermiyorsa üretici veya ilgili atık firması Atık Komisyonuna başvurur. Bölgede üretim/tüketimden doğduğunu gösteren belge, faaliyet, atık türü ve miktarı, Geçici Faaliyet Belgesi, Çevre İzin ve Lisans Belgesi veya Yan Ürün/Alternatif Hammadde Onay Yazısından uygun olanı ve belgeli tesise gönderim sözleşmesi gerekir.',
       'Komisyon uygun görüşü ve İl Müdürlüğü onayıyla bölgeden çıkarılıp belgeli tesise gönderilen bu atıklarda ayrıca Uygunluk Yazısı aranmaz. Serbest Bölge Müdürlüğü kayıtları saklar. Bu işlem dışarıdan serbest bölgeye girişten ayrıdır.',
-      'm.12–14 · Aykırılıklar çevre, dış ticaret ve gümrük yaptırımlarına, yasa dışı trafik 2872 sayılı Kanun m.20 cezalarına tabidir. Denetimsiz girişte cezalar saklı tutularak Bakanlık gözetiminde işlem yapılır. Tasfiye için İl Müdürlüğü uygunluk denetimi gerekir. m.9/2 teslim veya geri kazanım ihlalinde çevre yaptırımları uygulanır. Denetim verileri Ocak, Temmuz ve Aralıkta Ticaret Bakanlığına iletilir. Uygulamada Ürün Güvenliği ve Denetimi Genel Müdürlüğü yetkilidir.',
+      'm.12–14 · Aykırılıklar çevre, dış ticaret ve gümrük yaptırımlarına, yasa dışı trafik 2872 sayılı Kanun m.20 cezalarına tabidir. m.12/3’ün ilk cümlesi yalnız Ek-1 atıklarına uygulanır. Gümrük işlemleri sırasında bu atıkların girişte uygunluk denetiminden geçmediği tespit edilirse cezai hükümler saklı tutularak Bakanlığın gözetim ve denetiminde işlem yapılır. Tasfiye için İl Müdürlüğü uygunluk denetimi gerekir. m.9/2 teslim veya geri kazanım ihlalinde çevre yaptırımları uygulanır. Denetim verileri Ocak, Temmuz ve Aralıkta Ticaret Bakanlığına iletilir. Uygulamada Ürün Güvenliği ve Denetimi Genel Müdürlüğü yetkilidir.',
       'm.15–17, Geçici m.1 · Yürürlük 01.01.2027. Daha önce çıkış ülkesinde ihraç amacıyla taşıma belgesi düzenlenmiş veya gümrüğe sunulmuş atıklar yürürlükten itibaren 45 gün süreyle kaldırılan 2026/3 hükümlerine tabidir. 2027/3’ün lehteki hükümleri uygulanır.',
   ];
 }
@@ -84,7 +84,7 @@ function yasakKosullari({sira, iso}, ortak) {
   ];
   if (ortak) {
     detay.push(sira === 10
-      ? 'Ek-1 ve Ek-2/B farklı çinko oranları belirtir. İlgili dros eşiğine tam eşit değerde kapsam doğrulanmadı. Analiz ve yetkili idare değerlendirmesi gerekir.'
+      ? 'Ek-1’deki çinko alt sınırları ile Ek-2/B’deki “hariç” ifadesi birbirini otomatik olarak tamamlamaz. Çinko oranı ilgili dros eşiğine tam eşitse veya nitelikler örtüşüyor ya da çelişiyorsa kapsam doğrulanmadı. İzin veya yasak kararı için analiz ve yetkili idare incelemesi gereklidir.'
       : 'Ek-1 yalnız baskı devre kartlarını kapsar. Bu Ek-2/B satırında baskı devre kartları hariçtir. Diğer bileşenler için satırdaki nitelikler ayrıca aranır.');
   }
   if (iso) {
