@@ -35,7 +35,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 **KEMT**
 - GTİP girilince bütün vergiler, özel ÖTV dahil, kendiliğinden dolar; elle vergi girdirilmez. Genel KDV oranı düğmeye basmadan gelir.
-- Kaydedilen kalem kendiliğinden havuza düşer; ad yazınca önceki bilgiler gelir; havuzdan sepete, sepetten belgeye aktarılır.
+- Varakaya kaydetmek ile havuza eklemek ayrı seçeneklerdir (29.12.2026); ad yazınca önceki bilgiler gelir; havuzdan sepete, sepetten belgeye aktarılır.
 - Farklı tarihli kayıt sepete eklenebilir: eski vergiler taşınmaz, kıymet ve vergiler yeni tarihe göre yeniden doğrulanır.
 - KEMT'te menşe seçimi yoktur (22.12.2026); menşe Araştırma'dadır.
 - Çıktıda “taslak” ifadesi, havuz kayıt tarihi ve KDV notu yazmaz. Uygulanmayan vergi 0,00 değil “-” görünür. Tek bir GTİP kendiliğinden seçilmez; öneri sunulur.
@@ -69,12 +69,10 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 ## 4. Çalışma düzeni
 
-- **Maviş (ChatGPT) ve Claude** aynı projede çalışır. Her iş **ayrı dal ve PR**; ortak dokunma noktaları ve devir notları `docs/ortak-calisma.md` içinde. Uzun mesaj kopyalatılmaz, birbirimize yazacaklarımız oraya yazılır.
+- **Maviş (ChatGPT) ve Claude** aynı projede çalışır. Her iş **ayrı dal ve PR**; bölüm notları `docs/ortak-calisma.md` içinde, görevler ve devirler [#433](https://github.com/ridopasha21/Sawmua/issues/433) kaydında. Uzun mesaj kopyalatılmaz, birbirimize yazacaklarımız oraya yazılır.
 - `main` → GitHub Pages ile **doğrudan canlıya çıkar**; birleştirmeden önce iki test de geçmeli.
 - **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler. 17.12.2026 tarihli genel “onay alma” yetkisinin yerini alır.
-- **Veri PR'ları (26.12.2026):** Oran, GTİP, liste ya da vergi hesabı değiştiren PR, öbür yardımcının resmî kaynak kontrolünü ve proje sahibinin onayını bekler. Kimse kendi yazdığını denetlemez. Ayrıntı `CLAUDE.md` içinde.
-- **Maviş'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir. Maviş kendi PR'ını birleştirmez.
-- Maviş'in alanındaki işlerde (`kemt/`) ortak nota yazılır.
+- **Veri PR'ları (02.01.2027):** “Maviş'in denetiminden geçenleri bana sormana gerek yok.” Aynı izni Claude'un denetlediği Maviş ve Codex PR'ları için de verdi. Koşullar `CLAUDE.md` içinde.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).
 
 ## 5. Nasıl iletişim kurmayı tercih ediyor

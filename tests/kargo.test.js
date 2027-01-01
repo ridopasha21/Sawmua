@@ -105,3 +105,12 @@ test('12193: 1 Ocak sınırı, 30 Avro ve 30 kg; Ar-Ge otomatik tercih veya muaf
   assert.equal(sonuc({ ...G,tur:'model',sart:true,kiymet:'20',tarih:'2027-01-01' }).kod, 'bgb-muaf');
   assert.equal(maddeBul('ck12193:m.1').duzenleme.url,'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf#page=2');
 });
+
+test('12193 m.3: m.126’nın yeni alt bentlerinde otomatik karar yok; 1 Ocak 2027’den itibaren elle inceleme', () => {
+  const s = (tur, tarih) => ithalatYolu({ ...G, tur, tarih, kiymet: '20', kg: '1' });
+  for (const t of ['2026-12-31', '2027-01-01']) { const r = s('muaf2027', t); assert.equal(r.secenekler[0].kod, 'inceleme'); assert.equal(r.secenekler[0].kodu, undefined); }
+  assert.match(s('muaf2027', '2026-12-31').secenekler[0].neden, /1 Ocak 2027’de başlar/);
+  assert.match(s('muaf2027', '2027-01-01').secenekler[0].neden, /Elle inceleme gerekir/);
+  const uyari = t => s('genel', t).dikkat.some(x => /12193 m\.3/.test(x));
+  assert.equal(uyari('2027-01-01'), true); assert.equal(uyari(undefined), true); assert.equal(uyari('2026-12-31'), false);
+});

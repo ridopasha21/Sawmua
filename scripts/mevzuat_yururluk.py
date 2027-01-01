@@ -85,6 +85,9 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
     yil = [int(x) for x in re.findall(r'\b(20\d\d)\s*(?:yılı|yılında|mali yılı|takvim yılı)', ad)]
     if yil and max(yil) < int(bugun[:4]):
         return 'donem', None
+    son = re.search(r'1/\d+/20\d\d tarihinden 31/12/(20\d\d) tarihine kadar geçerli olmak üzere', metin)   # yıllık ceza tutarları
+    if son and b['t'] == 'teblig' and son[1] < bugun[:4]:
+        return 'donem', None
     if konu == ONLEM and b['t'] in ('teblig', 'karar') and re.search(r'ithalatta|geçici önlem|korunma önlemi|dampin', ad) and not re.search(r'usul|esas', ad):
         if ('haksız rekabet' in ad, b.get('n')) in onlem:
             return 'onlem', None
@@ -97,6 +100,11 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
     return ('mbs' if guncel or b['t'] not in ('teblig', 'karar') or b['i'] in TEMEL else 'mbs2'), None
 
 
+def kaldiranlar(bugun):
+    """Kaldıran maddesi resmî metinden tek tek okunan belgeler (data/mevzuat-kaldiran.json, elle işlenir). Günü gelmeyen kayıt uygulanmaz."""
+    return {i: x for i, x in json.load(open(KLASOR + '/mevzuat-kaldiran.json')).items() if x['t'] <= bugun}
+
+
 def calistir(klasor=None, bugun=None):
     klasor = klasor or KLASOR + '/mevzuat'
     oku = lambda y: json.load(open(y))  # noqa: E731
@@ -105,10 +113,13 @@ def calistir(klasor=None, bugun=None):
     tpsa, goz = oku(KLASOR + '/gumruk/tpsa.json'), oku(KLASOR + '/gumruk/gozetim.json')
     onlem, gozetim = onlem_kayitlari(tpsa), set(goz['tebligler'])
     kontenjan = {x['rg'][1] for x in oku(KLASOR + '/gumruk/kontenjan.json')['kararlar'] if len(x.get('rg') or ()) > 1}
-    kod = list(DURUM)
+    kod, elle = list(DURUM), kaldiranlar(bugun)
     for b in d['belgeler']:
         m = oku(f"{klasor}/metin/{b['i']}.json") if b.get('x') and MBS.match(b['i']) else []
         v, t = belirle(b, d['konular'][b['k']], m, onlem, tpsa['meta']['damping']['listeTarihi'], gozetim, kontenjan, bugun, set(d.get('sta') or ()))
+        b.pop('kl', None)
+        if b['i'] in elle and v != 'cikti':   # kaynağı ve geçiş hükmü sayfada gösterilir
+            v, t, b['kl'] = elle[b['i']].get('d', 'kalkti'), None, 1
         b['v'] = kod.index(v)
         b.pop('vt', None)
         if t:

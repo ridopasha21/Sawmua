@@ -1,6 +1,6 @@
 # Bilgi kontrolü çizelgesi
 
-Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunur (24.12.2026, proje sahibinin isteğiyle). Hiç kontrol edilmeyenden, sonra en eski kontrol edilenden başlanır; bulunan hata resmî metne göre düzeltilir, sonuç buraya yazılır.
+Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunur (24.12.2026, proje sahibinin isteğiyle; 27.12.2026’dan beri duraklatılmış durumda). Hiç kontrol edilmeyenden, sonra en eski kontrol edilenden başlanır; bulunan hata resmî metne göre düzeltilir, sonuç buraya yazılır.
 
 - Yalnız baştan sona okunan ders ya da bölüm “kontrol edildi” sayılır. Otomatik tarama kontrol yerine geçmez.
 - Emin olunamayan soru yayından çıkarılır, nedeni bulgu sütununa yazılır.
