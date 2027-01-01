@@ -5,12 +5,17 @@
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.392 GTİP’in 2027 KDV oranı işlendi (1.378’i %20, 14’ü %10). 165 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
 - Hurda, basılı kitap, külçe altın ve gümüş ile kıymetli taşta (72 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-39-71.md)
 
+## 02.01.2027 · Tıbbi cihazların ithalat denetimi
+
+- Vergi Masası’nda 2027/16 Ek-1’in 71 GTİP’i için ürün koşulları, Ek-2 belgeleri, TAREKS ve geçiş hükümleri gösterilir. [Resmî kaynak](kaynak/2027/ugd-16.md)
+
 ## 02.01.2027 · 2024–2026 KDV düzeltmeleri
 
 - İnşaatta kullanılan polipropilen lif (5503.40.00.00.11) ve müzik aleti mahfazasında (4202.92.15) KDV %10 değil %20. Kauçuk emdirilmiş kord bezi (5902.10.10, 5902.20.10) ile 41.03’teki diğer ham derilerde (4103.90) oran eşyanın niteliğine göre seçilir.
 - Metal hurda ve atıkta (73 kod) %20 artık kendiliğinden gelmez; ithalat istisnası ve koşulu açıklanır. [Kaynaklar ve karşılaştırma](kaynak/2026/kdv-duzeltme-2024-2026.md)
 - Plastik, kauçuk, kâğıt, cam ve kıymetli metal hurdasında da (26 kod) %20 kendiliğinden gelmez, istisna açıklanır. Külçe cam %20 kalır. [Kaynaklar](kaynak/2026/kdv-hurda-2024-2026.md)
 - Metal içeren cüruf, kül ve kalıntıda da (26.20, 14 kod) %20 kendiliğinden gelmez, istisna ve koşulu açıklanır. [Kaynaklar](kaynak/2026/kdv-2620-2024-2026.md)
+- Demir-çelik cürufu, tufal ve döküntüde de (26.18, 26.19, 7 kod) %20 kendiliğinden gelmez; istisna ve doğrulanacak nitelik açıklanır. [Kaynaklar](kaynak/2026/kdv-2618-2619-2024-2026.md)
 
 ## 02.01.2027 · Yapı malzemelerinin ithalat denetimi
 
