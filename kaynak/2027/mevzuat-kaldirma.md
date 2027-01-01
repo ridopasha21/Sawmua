@@ -153,3 +153,11 @@ Yıllık değildir; metinlerinde bitiş günü yoktur ve mevzuat.gov.tr listesin
 | Veteriner Biyolojik Ürün ve Hayvan Tanımlama Araçlarının Bedelleri ile Uygulama Ücretlerinin Tahsiline İlişkin Usul ve Esaslar Hakkında Tebliğ (Tebliğ No: 2026/2), RG 18.04.2026/33228 | [HTML](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.45108.htm) | `b7e21486c04b3a05eb0019f3c38165185d5fe2199330c197a9235fb75bb92540` |
 | Yaprak Sigara Kağıdının Teknik Düzenlemelere Uygunluğunun Belirlenmesine İlişkin Usul ve Esaslar Hakkında Tebliğ (Tebliğ No: 2026/21), RG 16.09.2026/33372 | [HTML](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.46291.htm) | `87dbbd8263a4ae7cc727f7368f10320784a6c7e411b596de5823a6d541e0b3b5` |
 | Türk Gıda Kodeksi Distile Alkollü İçkiler Tebliği (Tebliğ No: 2026/18), RG 01.10.2026/33387 | [HTML](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/9.5.46316.htm) | `ca642708ce7eb42855e75228896df2ce6afc0d4eecc51b2dddaae6d8a230c019` |
+
+## Kota tebliğleri: özgün Resmî Gazete dosyaları
+
+| Tebliğ | Özgün PDF | PDF SHA-256 | Kaldırma maddesinin sayfası |
+|---|---|---|---|
+| Kota 2027/1 | [20261231M3-28.pdf](mevzuat-kaldirma/20261231M3-28.pdf) ([kaynağı](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-28.pdf)) | `709edd5fbeddc4bea54778f3b7d2e8b1ef448d90304c1bb0be7de0f69f8efb72` | [s.3 görüntüsü](mevzuat-kaldirma/20261231M3-28-s3.png) |
+| Kota 2027/2 | [20261231M3-29.pdf](mevzuat-kaldirma/20261231M3-29.pdf) ([kaynağı](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-29.pdf)) | `0b352bc86ed4ac9aae40f717cb77ab499637904b304e18567d75c060df242988` | [s.2 görüntüsü](mevzuat-kaldirma/20261231M3-29-s2.png) |
+| Kota 2027/3 | [20261231M3-30.pdf](mevzuat-kaldirma/20261231M3-30.pdf) ([kaynağı](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-30.pdf)) | `52b413518e13eae13deecd8318c5e11268886546a43ac3869d066b19b7d464e5` | [s.2 görüntüsü](mevzuat-kaldirma/20261231M3-30-s2.png) |
