@@ -2,13 +2,13 @@ import { ATIK_EK2A_2027 } from '../data/ugd-atik-ek2a-2027.js';
 
 const basliklar = new Map();
 const kodlar = new Map();
-for (const [etiket, ad] of ATIK_EK2A_2027) {
+for (const [etiket, ad, sayfa] of ATIK_EK2A_2027) {
   const kod = etiket.replace(/[ *]/g, '');
   if (kod.length < 6) basliklar.set(kod, etiket + ' · ' + ad);
-  else kodlar.set(kod, { etiket, ad, tehlikeli: etiket.endsWith('*') });
+  else kodlar.set(kod, { etiket, ad, sayfa, tehlikeli: etiket.endsWith('*') });
 }
 
-export const ek2aKapsam = 'Ek-2/A’da yalnız 01 bölümü işlendi. 02–20 bölümleri doğrulanmadı.';
+export const ek2aKapsam = 'Ek-2/A’da 01–05 bölümleri işlendi. 06–20 bölümleri doğrulanmadı.';
 export const ek2aDonemi = tarih => /^2027-\d\d-\d\d$/.test(tarih) && tarih >= '2027-01-01' && tarih <= '2027-12-31';
 
 // Bu arama GTİP, GTİP ön eki veya ürün tanımı kabul etmez.
@@ -26,14 +26,13 @@ export function atikKoduAra(girdi, tarih) {
     bolum: basliklar.get(kod.slice(0,2)),
     grup: basliklar.get(kod.slice(0,4)),
     yildizFarki: metin.endsWith('*') && !satir.tehlikeli,
-    sayfa: kod <= '010504' ? 9 : 10,
   };
 }
 
 export function ek2aKosullari(tehlikeli) {
   return [
     'm.4/1 · Ek-2/A tanımındaki atıkların serbest bölgeler dahil Türkiye gümrük bölgesine girişi yasaktır. Kaynak faaliyet, atık tanımı ve belgeler doğrulanmalıdır. Kod tek başına işlem kararı vermez.',
-    'm.5/6 · Özel hüküm yalnız 19 12 04 kodlu atığın kaynağında ayrı toplanmış ve mekanik olarak ayrıştırılmış 15 01 02 plastik ambalaj atığı olduğunun belgelenmesi ve 3915.10.10.00.00, 3915.10.20.00.00, 3915.90.20.00.00 veya 3915.90.70.00.16 GTİP koşuluyla m.5/1’e yönlendirir. 01 bölümüne uygulanmaz. Bu iki kodun Ek-2/A satırları henüz doğrulanmadı.',
+    'm.5/6 · Özel hüküm yalnız 19 12 04 kodlu atığın kaynağında ayrı toplanmış ve mekanik olarak ayrıştırılmış 15 01 02 plastik ambalaj atığı olduğunun belgelenmesi ve 3915.10.10.00.00, 3915.10.20.00.00, 3915.90.20.00.00 veya 3915.90.70.00.16 GTİP koşuluyla m.5/1’e yönlendirir. 01–05 bölümlerine uygulanmaz. Bu iki kodun Ek-2/A satırları henüz doğrulanmadı.',
     'm.8 · MARPOL 73/78 kapsamındaki yabancı bayraklı gemilerin normal sefer atıkları atık alma gemisine veya kabul tesisine boşaltılınca ya da teslim edilince gemi atıkları mevzuatına tabidir. Daha önce ihraç edilip Gümrük Yönetmeliği 446/1(a–c) kapsamında geri gelen atıkta sınır gümrüğünün Çevre, Şehircilik ve İklim Değişikliği Bakanlığından uygun görüş alması ve m.11/7 giriş kapısı veya radyasyon kontrol altyapılı yetkili terminal şartı gerekir.',
     'm.9/1 ve 11/3 · Tesis numunesi hükmü yalnız Ek-1 içindir. '+(tehlikeli
       ? 'Yıldızlı atığa tehlikesiz atıklar için öngörülen üniversite araştırması hükmü uygulanmaz.'
