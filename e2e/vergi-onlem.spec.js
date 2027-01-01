@@ -131,3 +131,14 @@ test('GTİP araştırması: 2015/7511 liste kapsamındaki eşyada KKDF başlığ
   await expect(kkdf).toContainText('2015/7511');
   await expect(kkdf.getByRole('link')).toHaveAttribute('href', /20150410-21-1\.pdf/);
 });
+
+test('ÜGD: 2026 taşıt ve pamuk koşulları ve tarih', async ({ page }) => {
+  const denetim = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
+  await page.goto('/kart/?gtip=870380100021&tarih=2026-12-31#tum-bilgiler');
+  await expect(denetim).toContainText('2026/33');
+  await expect(denetim).toContainText('serbest dolaşıma giriş rejimine');
+  await expect(denetim).toContainText('Go-kart');
+  await page.goto('/kart/?gtip=520100900011&tarih=2026-12-31#tum-bilgiler');
+  await expect(denetim).toContainText('2023/24');
+  await expect(denetim).toContainText('ikincil işlem görmüş ürünlerin ithalatı ve ihracatı kapsam dışıdır');
+});
