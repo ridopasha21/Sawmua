@@ -42,5 +42,20 @@ test('yıl geçişi: günü gelen belge “henüz yürürlükte değil” kalmaz
   const d = oku('mevzuat/dizin.json'), kod = b => d.yururluk[b.v].kod, bul = i => d.belgeler.find(b => b.i === i);
   for (const b of d.belgeler) if (kod(b) === 'ileri') assert.ok(b.vt > '2027-01-02', b.a);
   assert.notEqual(kod(bul('9.5.47413')), 'ileri');
-  assert.notEqual(kod(bul('9.5.42854')), 'mbs');   // Kullanılmış eşya (İthalat: 2026/9); yerine 2027/9 çıktı
+});
+
+test('kaldıran hükmü okunan 2026 tebliği “kaldırılmış”, bulunamayan “doğrulanmadı” görünür', () => {
+  const d = oku('mevzuat/dizin.json'), K = oku('mevzuat-kaldiran.json'), kod = b => d.yururluk[b.v].kod, bul = i => d.belgeler.find(b => b.i === i);
+  for (const [i, x] of Object.entries(K)) {
+    const b = bul(i); assert.ok(b, i); assert.equal(kod(b), x.d ?? 'kalkti', b.a); assert.equal(b.kl, 1);
+    if (x.d !== 'belirsiz') assert.match(x.u, /^https:\/\/www\.(resmigazete|mevzuat)\.gov\.tr\//);
+    if (!x.d) { assert.match(x.m, /^\d+$/); assert.equal(x.t, '2027-01-01'); assert.match(x.a, /2027\/\d+\)$/); }
+    // Geçiş hükmü başka tebliğe ait olmasın: andığı 2026 numarası bu belgenin numarasıdır.
+    for (const [no] of x.g?.matchAll(/2026\/\d+/g) ?? []) assert.equal(no, b.n, b.a);
+  }
+  assert.equal(d.belgeler.filter(b => b.kl).length, Object.keys(K).length);
+  // Yıllık İthalat ve ÜGD tebliğlerinin 2026 hâllerinden hiçbiri yürürlükte görünmez.
+  for (const b of d.belgeler) if (/\((İthalat|Ürün Güvenliği ve Denetimi): ?2026\//.test(b.a)) assert.ok(!['mbs', 'mbs2'].includes(kod(b)), b.a);
+  assert.match(K['9.5.42867'].g, /28\/2\/2027 tarihine kadar[^]*TAREKS/); assert.equal(K['9.5.42867'].m, '15');
+  assert.match(K['9.5.42869'].g, /kırk beş gün/); assert.equal(K['9.5.42869'].m, '15');
 });
