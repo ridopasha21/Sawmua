@@ -29,6 +29,6 @@ export function atikKoduPaneli(tarih) {
     yaz('strong', kayit.etiket+' · '+kayit.ad);
     if (kayit.yildizFarki) yaz('p', 'Girilen yıldız resmî kayıtla uyuşmuyor. Atığın kimliğini doğrulayın.');
     yaz('p', (kayit.tehlikeli ? 'Yıldızlı kayıt · Tehlikeli atık.' : 'Yıldızsız kayıt · Yıldız bulunmaması ithalat izni sağlamaz.')+' Ek-2/A s.'+kayit.sayfa+', yıldız açıklaması s.42.');
-    for (const kosul of ek2aKosullari(kayit.tehlikeli)) yaz('p', kosul);
+    for (const kosul of ek2aKosullari(kayit.tehlikeli, kayit.etiket)) yaz('p', kosul);
   };
 }
