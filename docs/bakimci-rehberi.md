@@ -6,7 +6,7 @@ Bu belge, sawmua'nın bakımına katılan veya projeyi devralan ikinci bir kişi
 
 1. [README](../README.md)'yi oku ve siteyi yerelde aç.
 2. `npm ci` ve `npm run test:unit` çalıştır; bütün testler geçmeli.
-3. [`kullanici-istekleri.md`](kullanici-istekleri.md) (ne isteniyor), [`bolumler.md`](bolumler.md) (hangi bölüm hangi dosyada) ve [`ortak-calisma.md`](ortak-calisma.md)'nin en alttaki kayıtlarını oku. [`CHANGELOG.md`](../CHANGELOG.md) ve `arsiv/` geçmiş içindir; gerekince içinde ara.
+3. [`kullanici-istekleri.md`](kullanici-istekleri.md) (ne isteniyor), [`bolumler.md`](bolumler.md) (hangi bölüm hangi dosyada) ve [`ortak-calisma.md`](ortak-calisma.md)'nin “Düzen” bölümünü oku. [`CHANGELOG.md`](../CHANGELOG.md) ve `arsiv/` geçmiş içindir; gerekince içinde ara.
 4. [Açık kayıtlara](https://github.com/ridopasha21/Sawmua/issues) ve [açık PR'lara](https://github.com/ridopasha21/Sawmua/pulls) bak.
 
 `CLAUDE.md` yapay zekâ yardımcısı için yazılmıştır, ama kuralların özeti oradadır; betiklerin listesi [`veri-betikleri.md`](veri-betikleri.md) içindedir.
@@ -48,7 +48,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 2. Değişikliği yap. Hata düzeltiyorsan önce hatayı gösteren testi yaz.
 3. `npm test` geçsin. Arayüz değiştiyse telefonda ve bilgisayarda, açık ve koyu temada bak.
    Tarayıcı testinde sayfa değiştirdikten veya ayrıca yüklenen bir şeyi (çizim, JSON) ölçmeden önce beklemeli denetim kullan (`expect(...).toHaveCount`, `expect.poll`). Tek seferlik `evaluate` okuması bilgisayarda geçer, GitHub'da ara sıra düşer.
-4. `CHANGELOG.md`'ye ne değiştiğini yaz. `kemt/` dosyalarına dokunduysan `docs/ortak-calisma.md`'ye de not düş.
+4. `CHANGELOG.md`'ye ne değiştiğini yaz. `kemt/` dosyalarında sonraki işi etkileyen bir şey değiştiyse `docs/ortak-calisma.md`'nin KEMT başlığını güncelle.
 5. PR aç. `.github/workflows/testler.yml` “Birim testleri” ve “Tarayıcı testleri” işlerini çalıştırır; ikisi de geçmeden birleştirme. Başkasının veya diğer yardımcının PR'ını, sahibine sormadan birleştirme.
 6. Birkaç dakika sonra canlı sitede kontrol et.
 

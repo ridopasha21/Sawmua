@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Ortak çalışma notu sadeleşti
+
+- `docs/ortak-calisma.md` 71 KB'tan 22 KB'a indi: önce çalışma düzeni, sonra bölüm bölüm geçerli notlar. Eski metin olduğu gibi `docs/arsiv/` içinde.
+- Denetimden geçen veri PR'larının yayını, görevlerin yeri (#433) ve süresi geçmiş sınırlar `CLAUDE.md` ile uyumlu hâle getirildi. Sitede değişiklik yok.
+
 ## 01.01.2027 · ÖTV (I), (II), (III) sayılı listeler 2027
 
 - 4 Ocak 2027'den itibaren sigara ve 12185 sayılı Karar'daki tütün ürünlerinde ÖTV %40, maktu vergi 28,05 TL. Akaryakıtta Aralık tutarları 30 Haziran'a kadar sürer (12186). Taşıtta en az vergi 127.800 TL, L sınıfında 38.300 TL (Seri No 18).

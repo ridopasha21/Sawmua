@@ -15,7 +15,7 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - Canlı site: https://ridopasha21.github.io/Sawmua/ (GitHub Pages, **main = canlı**). Durağan site, ES modülleri, derleme yok.
 - Hedef (18.12.2026): Kullanan kişi işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
 - Çalışma yerleri `docs/bolumler.md` içinde. Yeni bir ana bölüm açık istekle eklenir. İstek yoksa yeni özellik var olan yerlerden birine girer. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
-- İki yardımcı var: Claude ve Maviş (ChatGPT). Ortak not defteri `docs/ortak-calisma.md`.
+- İki taraf var: Claude; Maviş (ChatGPT) ve onun yönettiği Codex. Görevler ve sahipleri [#433](https://github.com/ridopasha21/Sawmua/issues/433) kaydında, bölüm notları `docs/ortak-calisma.md` içinde.
 
 ## Proje sahibinin kuralları (değişmez)
 
@@ -24,19 +24,20 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - **Bilinmeyen oran sıfır sayılmaz, manuel giriş korunur.** Kayıt yoksa “yok/işlenmedi” yazılır; tahmin edilmez, önceki yıldan taşınmaz. Tek istisna (22.12.2026, proje sahibinin kararı): yeni yılın oranları işlenene kadar KEMT ve Vergi Masası’nda “2026 oranlarıyla doldur” düğmesi; yalnız basınca, uyarıyla (`modules/gecen-yil.js`).
 - **Proje sahibinin sözleri** belgelere ve PR'lara olduğu gibi yapıştırılmaz; Türkçe editörü gibi düzeltilerek yazılır.
 - **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler.
-- **Veri PR'ları (26.12.2026):** Oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR, testler geçse de iki şeyi bekler: hazırlayanın dışındaki yardımcının resmî kaynak kontrolü ve proje sahibinin onayı.
-  - Claude'un PR'ını Maviş, Maviş'inkini Claude denetler; kimse kendi yazdığını denetlemez. Sonuç PR'a yorum olarak yazılır (“5/5 uyuştu”, uyuşmayan ya da kontrol edilemeyen kayıt ayrıca).
-  - “Uyuştu” yorumu yayın onayı değildir. Denetimden sonra veri değişirse denetim yenilenir.
+- **Veri PR'ları (26.12.2026, değişiklik 02.01.2027):** Oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR, testler geçse de öbür tarafın resmî kaynak kontrolünü bekler.
+  - Claude'un PR'ını Maviş, Maviş'in ve Codex'inkini Claude denetler; kimse kendi yazdığını denetlemez. Sonuç PR'a yorum olarak yazılır (“5/5 uyuştu”, uyuşmayan ya da kontrol edilemeyen kayıt ayrıca).
+  - Maviş'in denetiminden engelsiz geçen Claude PR'ı, iki test de geçtiyse ve çakışma yoksa proje sahibine sorulmadan yayımlanır; sonuç ona yazılır. Maviş'in ve Codex'in PR'ları onun onayını bekler.
+  - Denetimden sonra veri değişirse denetim yenilenir.
   - Denetim 24 saatte gelmezse ya da bir kayıt kontrol edilemezse proje sahibine sorulur; kendiliğinden birleştirilmez.
   - Mevzuat kitaplığının akşam güncellemesi (`scripts/mevzuat-guncelle.py`) bu kurala girmez.
-- Her değişiklik dal ve PR ile girer, `CHANGELOG.md`'ye ve gerekirse `docs/`'a yazılır; `kemt/` dosyalarına dokunulursa `docs/ortak-calisma.md`'ye not düşülür.
-- **Maviş'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir.
+- Her değişiklik dal ve PR ile girer, `CHANGELOG.md`'ye ve gerekirse `docs/`'a yazılır. `kemt/` dosyalarında sonraki işi etkileyen bir şey değişirse `docs/ortak-calisma.md` içindeki KEMT başlığı güncellenir.
+- **Maviş'in ve Codex'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir; Maviş kendi PR'ını birleştirmez.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).
 - **KEMT'in sütunları ve hesap yapısı** proje sahibinin anlattığı gibi kalır; vergilerin kendiliğinden dolması 19.12.2026'da onun isteğiyle eklendi. Tam vergi ve önlem listesi yalnız GTİP araştırması ve GTİP kartında.
 - **KEMT çıktısı imzalanacak belgedir (19.12.2026):** çıktıda taslak, “resmî değildir” gibi ifadeler olmaz; uyarılar yalnız ekranda. Kişi bilgileri (ad, soyad, pasaport no) yalnız çıktıya yazılır, kaydedilmez ve gönderilmez.
 - **Vergiye esas tarih** kendiliğinden dolar: KEMT'te olay tarihi, yoksa bugün; diğer sayfalarda bugün (Europe/Istanbul). Elle yazılan tarih ezilmez.
 - **Daha iyi yol (26.12.2026):** Proje sahibinin söylediğinden daha iyi bir yöntem varsa başlamadan önce söylenir.
-- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, veri PR'ını birleştirmek, vergi hesabını değiştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
+- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, vergi hesabını değiştirmeye başlamak, denetimden geçmemiş veri PR'ını birleştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
 - **Düzeltme (26.12.2026):** Proje sahibinin bir düzeltmesi yalnız o işe uygulanır; aynı şeyi ikinci kez söylerse kural yapmak önerilir.
 - Dosya indirmek, form göndermek, ücret ödemek gibi işlerde güvenlik kuralları geçerli; tarayıcıya uzak kütüphane enjekte edilmez.
 
