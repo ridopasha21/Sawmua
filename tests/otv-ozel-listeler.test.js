@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dilimBul, eskiKod, neZaman, ozelListeBul, ozelListeHesapla, sonucAdi, sorular } from '../modules/otv-ozel-listeler.js';
+import { dilimBul, eskiKod, neZaman, ozelListeBul, ozelListeHesapla, sonucAdi, sorular, tarifeMetni } from '../modules/otv-ozel-listeler.js';
 import { TASIT_DILIM } from '../data/otv-ozel-listeler.js';
 import { decimal, fixed } from '../modules/decimal.js';
 
@@ -28,8 +28,9 @@ test('karşılığı kesin olmayan ya da listede olmayan kodda hesap yok, sebep 
   assert.match(ozelListeBul('870321109011', T).yok, /uygulanmaz/);
   assert.equal(ozelListeBul('851762000000', T), null);
 });
-test('dönem dışında hiçbir tutar verilmez; 2027’ye taşınmaz', () => {
-  for (const k of ['271012450011', '870323191100', '851713000019']) assert.ok(ozelListeBul(k, '2027-01-01').yok, k);
+test('dönem dışında hiçbir tutar verilmez; 2027’ye yalnız telefon taşındı', () => {
+  for (const k of ['271012450011', '870323191100', '851713000011']) assert.ok(ozelListeBul(k, '2027-01-01').yok, k);
+  assert.ok(ozelListeBul('851713000019', '2028-01-01').yok);
   assert.ok(ozelListeBul('271012450011', '2026-12-15').yok);
   assert.ok(ozelListeBul('870323191100', '2026-07-30').yok);
   assert.ok(ozelListeBul('851713000019', '2025-12-31').yok);
@@ -103,6 +104,9 @@ test('kod bağı doğrulanmamışsa sonuç “ön hesap” diye adlandırılır'
 test('telefon: dilim, cihaz başına en az 456 TL ve adet', () => {
   const t = (matrah, adet = '1') => tutar('851713000019', { matrah, adet });
   assert.deepEqual([t('4500'), t('4500.01'), t('9000'), t('9001'), t('1000', '2'), t('1824')], ['1125.00', '1800.00', '3600.00', '4500.50', '912.00', '456.00']);
+  const yeni = ozelListeBul('851713000019', '2027-01-01'), y = (matrah, adet) => ozelListeHesapla(yeni, { matrah, adet }).toplam;
+  assert.match(tarifeMetni(yeni), /en az 582 TL/);
+  assert.deepEqual([fixed(y('1000', '2')), fixed(y('2328', '1')), fixed(y('4500', '1'))], ['1164.00', '582.00', '1125.00']);
   assert.throws(() => t('1000', '1,5'), /tam sayı/);
   assert.equal(tutar('851714000019', { cihaz: 'mobil', matrah: '1000', adet: '1' }), '200.00');
   assert.ok(hesap('851714000019', { cihaz: 'haric' }).uygulanmaz);

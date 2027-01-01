@@ -85,7 +85,7 @@ test('2027 cetveli GV ve İGV dönemini açar, yalnız yeniden doğrulanan kısm
   }
   for (const k of Object.keys(fark.eklenen)) {
     assert.equal(kdvKarari(k, ilk), null, k);
-    assert.equal(otvKarari(k, ilk), null, k);
+    assert.equal(otvKarari(k, ilk)?.liste, /^(85076|85098)/.test(k) ? 'otv4' : undefined, k);
   }
   for (const k of ['847130000000','401512000011','240411000000']) {
     assert.equal(kdvKarari(k, ilk),null,k); assert.equal(otvKarari(k,ilk),null,k);

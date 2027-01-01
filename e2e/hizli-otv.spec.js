@@ -107,3 +107,16 @@ test('Sörf: 2207.20 alkollü içki kodlarının ikisinde de ithal notu hesabın
     await expect(row.locator('.hizli-otv-ithal')).toContainText('ithal edilemeyecek ürünler');
   }
 });
+
+test('2027: telefonda en az 582 TL; (IV) listedeki koşullu diskte seçim, aksamda kapsam dışı', async ({ page }) => {
+  await page.goto('/kart/?gtip=851713000019&tarih=2027-01-04');
+  const otv = page.locator('#vergiler');
+  await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
+  await otv.getByLabel('Bir cihazın ÖTV matrahı (TL)').fill('1000');
+  await otv.getByLabel('Adet').fill('1');
+  await expect(otv).toContainText('582');
+  await page.goto('/kart/?gtip=852349100000&tarih=2027-01-04');
+  await expect(otv).toContainText('Hariç tutulmayan disk (ör. film) · %6,7');
+  await page.goto('/kart/?gtip=950430900000&tarih=2027-01-04');
+  await expect(otv).toContainText('aksam ve parçalar kapsam dışı');
+});
