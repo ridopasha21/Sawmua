@@ -48,3 +48,9 @@ test('Gazlarda kap, belge, kota ayrımı ve Ek-3 istisnaları',()=>{
   assert.match(detay('293190009054'),/%0,1 ve üzeri.*referans standart.*Ek-7/);
   assert.match(detay('290499000019'),/PFHxS.*bilimsel araştırma.*Ek-7/);
 });
+test('Ürün tanımları ve aynı koddaki iki ayrı yasak',()=>{
+  assert.match(detay('380852000000'),/aerosoller.*300 gramı aşmayan.*Ek-7/);
+  assert.match(detay('290379300028'),/Triflortetraklorpropan/);
+  assert.match(detay('382769000012'),/R514A/);
+  assert.match(detay('382763000020'),/R410A/);
+});

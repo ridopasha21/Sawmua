@@ -1,4 +1,4 @@
-import { ekler } from '../data/ugd-kimyasal-2027.js';
+import { ekler, gazAdlari, otimAdlari } from '../data/ugd-kimyasal-2027.js';
 
 const satirlar = new Map();
 for (const [ek, kodlar] of Object.entries(ekler)) {
@@ -6,7 +6,7 @@ for (const [ek, kodlar] of Object.entries(ekler)) {
   kodlar.forEach((kod, i) => satirlar.set(kod, { ek, n: i + 1 }));
 }
 const izin = 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı izni';
-const halon = 'Ek-9 (s.23–24) · Ekipman, amaç, sabit veya taşınabilir sistem ve halon tipini birlikte doğrulayın. Son verme yılının 31 Aralığından itibaren yeni tasarım, araç, gemi vb. üretimi, bitiş yılının 31 Aralığından itibaren mevcut cihazda kullanım yasaktır. 2020 ve 2025 bitişleri geçmiştir.';
+const halon = 'Ek-9 (s.23–24) · Ekipman, amaç, sabit veya taşınabilir sistem ve halon tipini birlikte doğrulayın. Son verme yılının 31 Aralığından itibaren halonlu cihazlarla tasarlanmış araç, gemi vb. üretimi, bitiş yılının 31 Aralığından itibaren mevcut cihazda kullanım yasaktır. 2020 ve 2025 bitişleri geçmiştir. Askerî kara araçlarında motor için 2035, sabit mürettebat korumasında 2040, askerî su üstü gemilerinde bölüme göre 2030, 2035 veya 2040, askerî denizaltılarda ve listedeki süresi dolmamış hava taşıtı uygulamalarında 2040 bitişini kontrol edin.';
 const urun = ['Saç spreyleri','Yalnız tıraş jelleri','Yalnız tıraş köpükleri','Vücut ve ter kokusu deodorantları','Yalnız spreyler','Yalnız sprey boya ve cilalar','Yalnız sprey aerosoller','Diğerleri','Yalnız sprey silikon aerosoller','Yangın söndürme cihazları (boş veya dolu)'];
 function otim(ek,n) {
   if (ek === '1/C') return [
@@ -17,20 +17,21 @@ function otim(ek,n) {
     if (n === 10) bilgi.push('m.5/2 · 2903.76.10.00.00 veya 2903.76.20.00.00 içeren cihazda yalnız Ek-9 kritik kullanımı için '+izin+' gerekir.',halon);
     return bilgi;
   }
-  const bilgi = [(n===2?'Yalnız 1,1,1-trikloroetan (metilkloroform). ':'')+'m.4 · Ek-1/A tanımına giren ozon tabakasını incelten maddenin (OTİM) ithalatı yasaktır.'];
+  const bilgi = [otimAdlari[n-1]+'. '+'m.4 · Ek-1/A tanımına giren ozon tabakasını incelten maddenin (OTİM) ithalatı yasaktır.'];
   if (![1,2,3,8,9,10,11,12,43].includes(n)) return bilgi;
   bilgi.push('m.5–8, 14 · İstisna için '+izin+' ve tescilde Ek-5 OTİM Kontrol Belgesi gerekir. Yalnız laboratuvar veya zorunlu kullanım (Ek-8) ya da kritik halon kullanımı (Ek-9) değerlendirilir.',
     'Ek-8 (s.21–22) hidrokloroflorokarbonları dışarıda tutar. Referans, kalibrasyon, araştırma ve alternatif yokluğu koşullarını kontrol edin. Temizlik veya makul alternatif bulunan analizler uygun değildir. Zorunlu kullanımda 3 litreden küçük yüksek basınçlı silindir veya 10 mm kalınlıkta cam ampul ve piyasaya arz öncesi “laboratuvar ve analitik amaç dışında kullanılamaz” ibaresi gerekir.',
-    'İhracatçı ülkedeki çıkış işlemleri bitmeden Bakanlığa bir form, proforma fatura ve analiz belgesi asılları ile noter tasdikli çevirileri, orijinal yapışkan etiket (üretici, CAS, açık ad, Türkçe uyarılar) ve ödeme dekontu sunulur. Kaşe, yetkili adı, ıslak imza, bileşim ve saflık bilgilerini m.7 ile karşılaştırın. Tescilden önce denetim istenebilir. Belge elektronik olabilir ve düzenlendiği yıl sonunda sona erer, süre değişmez.');
+    'İhracatçı ülkedeki çıkış işlemleri bitmeden Bakanlığa bir form, proforma fatura ve analiz belgesi asılları ile noter tasdikli çevirileri, orijinal yapışkan etiket (üretici, CAS, açık ad, Türkçe uyarılar) ve ödeme dekontu sunulur. Proformada tarih, numara, menşe, GTİP, kg ve toplam değer, analizde proforma tarih ve numarası gerekir. Kaşe, yetkili adı, ıslak imza, bileşim ve saflık bilgilerini m.7 ile karşılaştırın. Tescilden önce denetim istenebilir. Belge elektronik olabilir ve düzenlendiği yıl sonunda sona erer, süre değişmez.');
   if ([8,9,10].includes(n)) bilgi.push(halon);
   return bilgi;
 }
 
 function gaz(n) {
   const bolum = n<=19?1:n<=26?2:n===27?3:n<=61?4:5;
-  const bilgi = ['Ek-2 bölüm '+bolum+' · '+(n===19?'Yalnız floroetan (HFC-161). ':n===61?'Yalnız PFPMIE. ':'')+'m.9 · Tek kullanımlık kapta ithalat yasaktır. Yalnız laboratuvar ve zorunlu kullanım istisnasını kontrol edin.'];
+  const bilgi = ['Ek-2 bölüm '+bolum+' · '+gazAdlari[n-1]+'. '+'m.9 · Tek kullanımlık kapta ithalat yasaktır. Yalnız laboratuvar ve zorunlu kullanım istisnasını kontrol edin.'];
+  bilgi.push('m.3 · Yeniden kullanılamayan veya doldurulmak üzere piyasaya sunulamayan, kullanımdan sonra atık sayılan kapları kontrol edin. Bölüm 5 karışımında en az bir bölüm 1 maddesi bulunup bulunmadığını doğrulayın.');
   if (n===104) bilgi.push('m.10/4 · 3827.69.00.00.12 için Kontrol Belgesi aranmaz. Bu istisna kap yasağını kaldırmaz.');
-  else bilgi.push('m.10/3 · Tek kullanımlık kapta laboratuvar ve zorunlu kullanım için FARAVET’e giriş yapılmaz. Bakanlığa iki Ek-6, proforma fatura ve analiz sertifikasının asılları, noter tasdikli çevirileri, fotokopileri ve banka dekontuyla başvurun. Kaşe ve ıslak imzaları kontrol edin.');
+  else bilgi.push('m.10/3 · Tek kullanımlık kapta laboratuvar ve zorunlu kullanım için FARAVET’e giriş yapılmaz. Bakanlığa iki Ek-6, proforma fatura ve analiz sertifikasının asılları, noter tasdikli çevirileri, fotokopileri ve banka dekontuyla başvurun. Proformada menşe, GTİP, kg ve ihracatçı kaşesini, analizde proforma tarih ve numarası ile üretici kaşesini, her ikisinde yetkili ıslak imzasını kontrol edin.');
   if (bolum===1 || bolum===5) {
     bilgi.push('m.10/5 · Tek kullanımlık kapta laboratuvar ve zorunlu kullanım hariç Bakanlığın yıllık ülke kotası uygulanır.');
     if (n!==104) bilgi.push(

@@ -60,3 +60,46 @@ export const ekler = {
     '28', '29',
   ],
 };
+
+// Ek-2, sıra 1–106. Karışımlardaki oranlar bileşen sırasıyla yüzde olarak verilir.
+export const gazAdlari = [
+  'HFC-23','HFC-32','HFC-41','1,2-difloroetan','HFC-152a','HFC-125','HFC-143a','HFC-143',
+  'HFC-134a','HFC-134','HFC-227ea','HFC-236cb','HFC-236ea','HFC-236fa','HFC-245fa',
+  'HFC-245ca','HFC-365mfc','HFC-43-10mee','Yalnız floroetan (HFC-161)',
+  'Perfloroetan','Perfloropropan','Perflorobütan','Perfloropentan','Perflorohekzan','Perflorometan','Perflorosiklobütan',
+  'Sülfür hegzaflorür','HFO-1234yf, HFO-1234ze veya HFO-1336mzz','HCFC-1233zd','HFC-1233xf',
+  'HFE-125','HFE-134','HFE-143a','İzofloran','HFE-245cb2','HFE-245fa2','HFE-254cb2',
+  'HFE-347mcc3','HFE-347pcf2','HFE-356pcc3','HFE-449s1','HFE-569sf2','HFE-338pcc13',
+  'HFE-347mmy1','HFE-227ea','Desflurane','HFE-236fa','HFE-245fa1','HFE-329mcc2',
+  'HFE-338mcf2','HFE-338mmz1','HFE-356mec3','HFE-356mm1','HFE-356pcf3','HFE-365mcf3',
+  'HFE-374pc2','Diğerleri','Azot triflorür','Perflorosiklopropan','Triflorometil kükürt pentaflorür','Yalnız perfloropolimetilizopropil-eter (PFPMIE)',
+  'R508A · PFC-116/HFC-23 (%61/39)','R508B · PFC-116/HFC-23 (%46/54)','Diğerleri','Diğerleri',
+  'R507A · HFC-125/143a (%50/50)','R404A · HFC-143a/125/134a (%52/44/4)','Diğerleri',
+  'Yalnız HFC-143a/125','Yalnız HFC-143a/125/134a','Yalnız HFC-32/125','Yalnız HFC-32/125/134a',
+  'R422D · HFC-125/134a ve izobütan (%65,1/31,5/3,4)','R419A · HFC-125/134a ve dimetil eter (%77/19/4)','Diğerleri',
+  'Yalnız HFC-143a/125','Yalnız HFC-143a/125/134a','R410A · HFC-125/32 (%50/50)','Diğerleri',
+  'R407A · HFC-125/134a/32 (%40/40/20)','Diğerleri','R452A · HFC-125, HFC-1234yf, HFC-32 (%59/30/11)','Diğerleri',
+  'R417A · HFC-134a/125 ve bütan (%50/46,6/3,4)','Diğerleri','Yalnız HFC-143a/125/134a',
+  'R407C · HFC-134a/125/32 (%52/25/23)','R407F · HFC-134a/32/125 (%40/30/30)','R407H · HFC-134a/32/125 (%52,5/32,5/15)','Diğerleri','Diğerleri',
+  'Yalnız HFC-32/125/134a','R448A · HFC-32/125/134a ve HFC-1234yf/1234ze (%26/26/21/20/7)',
+  'R449A · HFC-134a, HFC-1234yf, HFC-125/32 (%25,7/25,3/24,7/24,3)','Diğerleri','Diğerleri',
+  'R452B · HFC-32, HFC-1234yf, HFC-125 (%67/26/7)','R455A · HFC-1234yf, HFC-32 ve karbondioksit (%75,5/21,5/3)',
+  'Yalnız HFC-365mfc/227ea','Yalnız HFC-365mfc/245fa','R450A · HFC-1234ze ve HFC-134a (%58/42)',
+  'R513A · HFC-1234yf ve HFC-134a (%56/44)','Diğerleri','R514A · HFC-1336mzz ve trans-1,2-dikloroetilen (%74,7/25,3)','Diğerleri','Diğerleri',
+];
+
+export const otimAdlari = [
+  'Karbon tetraklorür','Yalnız 1,1,1-trikloroetan (metilkloroform)','HCFC-22','HCFC-123','HCFC-141 ve 141b',
+  'HCFC-142 ve 142b','HCFC-225, 225ca ve 225cb','Halon-1211','Halon-1301','Halon-2402',
+  'Trikloroflorometan, diklorodiflorometan, triklorotrifloroetanlar, diklorotetrafloroetanlar ve kloropentafloroetan',
+  'Diğerleri','Diğer perhalojenli türevler','Flordiklormetan','Klorflormetan',
+  ...['Flortetrakloretan','Diflortrikloretan','Klortetrafloretan','Flortrikloretan','Diklordifloretan','Klortrifloretan',
+    'Klorfloretan','Florhekzaklorpropan','Diflorpentaklorpropan','Triflortetraklorpropan','Triklortetraflorpropan',
+    'Klorhekzaflorpropan','Florpentaklorpropan','Diflortetraklorpropan','Triklortriflorpropan','Diklortetraflorpropan',
+    'Klorpentaflorpropan','Flortetraklorpropan','Diflortriklorpropan','Diklortriflorpropan','Klortetraflorpropan',
+    'Flortriklorpropan','Diflordiklorpropan','Klortriflorpropan','Flordiklorpropan','Klordiflorpropan','Klorflorpropan'
+  ].map(ad=>ad+' (tüm izomerleri)'),
+  'Diğerleri','Diğerleri','Tris (2,3-dibrompropil) fosfat içerenler','R-502 (R-115 ve R-22 karışımı)','Diğerleri',
+  'HBFC içerenler','Karbon tetraklorür içerenler','1,1,1-trikloroetan içerenler','Halon-1211, 1301 veya 2402 içerenler',
+  '2903.41–2903.48 maddelerini içerenler','142B ve R-22 karışımı','Diğerleri','Diğerleri','Bromometan veya bromoklorometan içerenler',
+];
