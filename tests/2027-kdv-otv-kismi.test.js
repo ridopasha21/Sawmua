@@ -52,7 +52,7 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     assert.equal(k.oran,eski?.oran,kod);
     sayac[v]++;
   }
-  assert.deepEqual(sayac,{KDV:4065,ÖTV:2495});
+  assert.deepEqual(sayac,{KDV:4064,ÖTV:2495});
 });
 
 test('48.02 indirimli KDV yalnız baskı ve yazı kâğıdı için; otomatik oran yok, koşullu rehber var', () => {

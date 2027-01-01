@@ -31,7 +31,7 @@ export const KDV_TEKSTIL_SATIR = Object.freeze([
   on('5204 5205 5206 5207', IPLIK), on('5208 5209 5210 5211 5212', MENSUCAT),
   // 53 · diğer bitkisel lifler
   sor('5301 5302 5303 5305', IPLIK, HAM_LIF, 'İplik imali için hazırlanmış lif'),
-  on('530129000000', L3 + ozelge('20.05.2014', '39044742-KDV.28-1392')),
+  sor('530129000000', IPLIK + ozelge('20.05.2014', '39044742-KDV.28-1392'), 'İplik imali için hazırlanmış keten lifi %10 KDV kapsamındadır. GİB bu koddaki keten lifini, tesisatta kullanılsa da %10 kapsamında saydı.', 'İplik imali için hazırlanmış keten lifi'),
   on('5306 5307 5308', IPLIK),
   sor('530890500000', L3, 'Kâğıt ipliği Sirkülerde ayrıca sayılmaz. Dokumaya elverişli maddeden iplik sayıldığını doğrulayın.', 'Dokumaya elverişli maddeden iplik'),
   on('5309 5310 531100100000', MENSUCAT),
