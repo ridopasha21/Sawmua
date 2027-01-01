@@ -97,11 +97,13 @@ test('KEMT: yıl değişince arşiv oranları ve kültür kesintisi sıfırı ak
   const d=page.locator('#row-dialog'),f=n=>d.locator('input[name="'+n+'"]');
   await expect(f('taxDate')).toHaveValue('2027-01-01');
   await expect(f('directValue')).toHaveValue('3500.00');
-  await expect(page.locator('[data-archive-value-preview]').last()).toBeHidden();
+  await expect(page.locator('[data-archive-value-preview]').last()).toContainText('5.813,50 TL · CIF onaysız');
   await expect(f('cif')).toHaveValue('');
   await expect(f('gv-rate')).toHaveValue('12');
   await expect(f('igv-rate')).toHaveValue('39');
-  for(const key of ['otvTotal-rate','kdv-rate','culture-amount'])await expect(f(key)).toHaveValue('');
+  await expect(f('otvTotal-rate')).toHaveValue('0');
+  await expect(f('kdv-rate')).toHaveValue('10');
+  await expect(f('culture-amount')).toHaveValue('');
 });
 
 test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri taslak kaydeder',async({page},testInfo)=>{

@@ -68,18 +68,28 @@ test('2026 arşivi ve 2027 cetveli arasındaki bütün GTİP farkları doğru ta
   assert.equal(kdvKarari('401512000011', son)?.durum, 'secim');
 });
 
-test('2027 cetveli GV ve İGV dönemini açar, ÖTV ve KDV taşınmaz', () => {
+test('2027 cetveli GV ve İGV dönemini açar, yalnız yeniden doğrulanan kısmi ÖTV/KDV gelir', () => {
   assert.equal(cetvelBul(ilk).yil, 2027);
   assert.equal(donemBul(ilk).yil, 2027);
   assert.match(kontrolGirdisi('020130000000', ilk).hata, /2027/);
   assert.equal(kontrolGirdisi('020130100000', ilk).kapsandi, true);
   for (const k of Object.keys(fark.kalkan)) assert.deepEqual(gtipTaxes(k, ilk), [], k);
   for (const k of donemKodlari(cetvelBul(ilk))) {
+    assert.equal(gecenYilOranlari(k, ilk), null, k);
+    for (const r of gtipTaxes(k, ilk)) {
+      if (['GV','İGV'].includes(r.kind)) continue;
+      assert.ok(['KDV','ÖTV'].includes(r.kind), k);
+      assert.equal(r.verifiedOn, ilk, k);
+      assert.equal(r.start, ilk, k);
+    }
+  }
+  for (const k of Object.keys(fark.eklenen)) {
     assert.equal(kdvKarari(k, ilk), null, k);
     assert.equal(otvKarari(k, ilk), null, k);
-    assert.equal(gecenYilOranlari(k, ilk), null, k);
-    assert.ok(gtipTaxes(k, ilk).every(x => ['GV', 'İGV'].includes(x.kind)), k);
   }
-  assert.deepEqual(gtipTaxes('851632000019', ilk).map(r => [r.kind, r.percent]), [['GV', '2.7'], ['İGV', '30']]);
+  for (const k of ['847130000000','401512000011','240411000000']) {
+    assert.equal(kdvKarari(k, ilk),null,k); assert.equal(otvKarari(k,ilk),null,k);
+  }
+  assert.deepEqual(gtipTaxes('851632000019', ilk).map(r => [r.kind, r.percent]), [['GV', '2.7'], ['İGV', '30'], ['ÖTV','6.7'], ['KDV','20']]);
   assert.equal(gtipTaxes('851632000019', son).length, 4);
 });
