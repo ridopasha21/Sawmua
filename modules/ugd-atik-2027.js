@@ -1,7 +1,8 @@
+import { ek2aKapsam } from './ugd-atik-ek2a-2027.js';
 import { ATIK_EK2B_2027 } from '../data/ugd-atik-ek2b-2027.js';
 import { ATIK_EK1_2027, ATIK_URL } from '../data/ugd-atik-2027.js';
 
-export const atikUyari = '2027/3 için Ek-1 ve Ek-2/B işlendi. Ek-2/A atık kodu listesi doğrulanmadı. Atık kodu ve eşya tanımı ayrıca kontrol edilmeli. Eşleşme olmaması izin veya muafiyet anlamına gelmez.';
+export const atikUyari = '2027/3 için Ek-1 ve Ek-2/B işlendi. '+ek2aKapsam+' Atık kodu ve eşya tanımı ayrıca kontrol edilmeli. Eşleşme olmaması izin veya muafiyet anlamına gelmez.';
 const tablo = new Map(ATIK_EK1_2027.map(([kod, ad], i) => [kod, { kod, ad, sira: i + 1 }]));
 const dir = 'Dahilde İşleme İzin Belgesi veya Dahilde İşleme İzni kapsamında ihraç kaydıyla';
 const belge = 'Geçici Faaliyet Belgesi veya Çevre İzin ve Lisans Belgesi';

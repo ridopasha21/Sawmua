@@ -7,7 +7,7 @@ test('Atıklar · Ek-1 arşivi, koşullu pozisyon ve Ek-2/B ve atık kodu ayrım
   await expect(row).toContainText('(2026/3)');
   await expect(row).not.toContainText('(2027/3)');
   await kart('262011000000');
-  for(const s of ['(2027/3)','>%90 Zn','<%90 Zn','tam eşitse veya nitelikler örtüşüyor ya da çelişiyorsa kapsam doğrulanmadı','yetkili idare incelemesi gereklidir','Uygunluk Yazısı','3 iş günü','45 gün','Avrupa Atık Kataloğu','Ek-2/A atık kodu listesi doğrulanmadı']) await expect(row).toContainText(s);
+  for(const s of ['(2027/3)','>%90 Zn','<%90 Zn','tam eşitse veya nitelikler örtüşüyor ya da çelişiyorsa kapsam doğrulanmadı','yetkili idare incelemesi gereklidir','Uygunluk Yazısı','3 iş günü','45 gün','Avrupa Atık Kataloğu','Ek-2/A’da yalnız 01 bölümü işlendi. 02–20 bölümleri doğrulanmadı']) await expect(row).toContainText(s);
   await expect(row).not.toContainText('(2026/3) · Ek-1');
   await expect(row.getByRole('link',{name:/2027\/3 —/})).toHaveAttribute('href',/20261231M4-29.pdf$/);
   await kart('390110100000');
@@ -15,7 +15,7 @@ test('Atıklar · Ek-1 arşivi, koşullu pozisyon ve Ek-2/B ve atık kodu ayrım
   await kart('251720000011');
   await expect(row).toContainText('m.12/3’ün ilk cümlesi yalnız Ek-1 atıklarına uygulanır');
   await expect(row).toContainText('m.7/4 · Yasak atık tespitinde');
-  await expect(row).toContainText('Ek-2/A atık kodu listesi doğrulanmadı');
+  await expect(row).toContainText('Ek-2/A’da yalnız 01 bölümü işlendi. 02–20 bölümleri doğrulanmadı');
   await expect(row).toContainText('Ek-2/B, sıra 1 · Moloz');
   await expect(row).not.toContainText('(2026/3) · Ek-2/B');
   await kart('262190009000');
