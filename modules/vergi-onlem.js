@@ -1,7 +1,6 @@
 // GTİP araştırması ve GTİP kartı için tam liste: dört vergi dışındaki mali yükümlülükler ve ticaret politikası önlemleri.
 // Her satırın durumu açıkça yazılır: kayıt var, kayıt yok ya da bu sitede henüz işlenmedi (resmî listeye bağlantıyla).
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
-import { SON_DONEM } from './donem.js';
 import { gtipTaxes } from './gtip-tax.js';
 import { payMetni, tarimPayi } from './tarim-payi.js';
 import { ozgulSatir } from './ozgul-gv.js';
@@ -21,7 +20,9 @@ import { gozetimYukle, gozetimBul } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
 
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
+import { kkdfRozeti } from './kkdf.js';
+import { KKDF_EK_URL } from '../data/kkdf-vadeli.js';
 
 // Listedeki kod → önek. "8517.13.00.00.00" gibi ulusal hanesi sıfır olan kod, o tarihte bölünmemiş alt pozisyonun tamamıdır (851713).
 export const trtOnek = k => { let d = k.replace(/\D/g, ''); if (d.length === 12) d = d.replace(/(00)+$/, ''); return d.length < 6 ? k.replace(/\D/g, '') : d; };
@@ -103,10 +104,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
       },
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
     trtSatiri(d),
-    { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi', oran: KKDF.oran,
-      metin: 'Kabul kredili, vadeli akreditif veya mal mukabili ödemeyle yapılan ithalatta %' + KKDF.oran + ' (' + KKDF.dayanak + '). ' +
-        'GTİP’e değil ödeme şekline bağlıdır; beyannamedeki ödeme şekline bak. Bu üç ödeme şekli dışında bu oran uygulanmaz.',
-      kaynak: { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url } },
+    kkdfSatiri(d, tarih),
   ];
   if (d.startsWith('24')) satirlar.push({ bolum: 'vergi', id: 'tutunfon', ad: 'Tütün Fonu', durum: 'yok',
     metin: 'Tutarı sıfır: purolar, sigaralar ve diğer mamul tütünde (24.02, 24.03) 0 TL; harmanlanmış sigaraya giren yabancı tütünde 0 $/ton (1.1.2019’dan beri). KEMT’teki “Tütün fonu” satırı boş kalabilir.',
@@ -134,6 +132,21 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
   return satirlar;
 }
 
+function kkdfSatiri(kod, tarih) {
+  const ortak = { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi' };
+  const rozet = kkdfRozeti(kod, tarih, KKDF.oran);
+  // Aynı doğrulanmış kapsamı Sörf ve Araştırma ile paylaş; rozetin yokluğu %0 değildir.
+  return {
+    ...ortak,
+    ...(rozet ? { oran: rozet.oran, metin: rozet.ipucu + ' Genel oran dayanağı: ' + KKDF.dayanak + '.' } : {
+      metin: 'Bu GTİP ve tarih için otomatik KKDF oranı doğrulanmadı. 2011/2304 sayılı Karar m.4’teki genel vadeli ithalat oranı %6 olmakla birlikte 2015/7511 sayılı Kararın ekindeki eşya için oran %0’dır. Ödeme şekli, eşyanın liste kapsamı ve işlem bazlı istisnalar ayrıca kontrol edilir.',
+    }),
+    kaynak: rozet
+      ? { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url }
+      : { ad: 'Resmî Gazete 10.04.2015 · 2015/7511 sayılı Karar ve ek liste', url: KKDF_EK_URL },
+  };
+}
+
 function ihtisasSatiri(d, veri) {
   const kaynak = { ad: 'Ticaret Bakanlığı · İhtisas gümrükleri', url: 'https://ticaret.gov.tr/gumruk-islemleri/gumruk-idareleri/ihtisas-gumrukleri-uygulamasi/ihtisas-gumrukleri' };
   if (!veri) return { durum: 'bilgi', metin: 'İhtisas listesi yüklenemedi; resmî sayfadan kontrol et.', kaynak };
@@ -150,7 +163,7 @@ function trtSatiri(d) {
   if (!s.length) {
     const o = trtOlasi(d);
     if (o.length) return { ...ortak, durum: 'bilgi', metin: 'Listede bu alt pozisyondan ' + o.map(x => x.kod + ' (' + x.cihaz + ' ' + oran(x.oran) + ')').join(', ') +
-      ' var; bu kod ' + SON_DONEM.yil + ' cetvelinde yok. Eşya o cihazsa satır uygulanabilir; yeni koda karşılığını kontrol et.' };
+      ' var; bu kod 2026 cetvelinde yok. Eşya o cihazsa satır uygulanabilir; yeni koda karşılığını kontrol et.' };
     return { ...ortak, durum: 'yok', metin: 'Bandrole tabi cihaz listesinde bu GTİP yok. Listede adı geçmeyen ve yayın alabilen diğer cihazlarda oran %0.' };
   }
   return { ...ortak, durum: 'var',
@@ -160,9 +173,16 @@ function trtSatiri(d) {
 
 export const DURUMLAR = Object.freeze({ var: 'Var', yok: 'Yok', islenmedi: 'İşlenmedi', bilgi: 'Bilgi' });
 
-let kosulluSoz = null;
-export const kosulluYukle = (url = new URL('../data/gumruk/kosullu.json', import.meta.url)) =>
-  kosulluSoz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { kosulluSoz = null; throw e; });
+const kosulluSoz = new Map();
+export function kosulluYukle(tarih) {
+  const yol = tarih && tarih < '2027-01-01' ? 'arsiv/2026' : 'gumruk';
+  const url = new URL('../data/' + yol + '/kosullu.json', import.meta.url);
+  if (!kosulluSoz.has(yol)) kosulluSoz.set(yol, fetch(url).then(r => {
+    if (!r.ok) throw new Error(url + ' ' + r.status);
+    return r.json();
+  }).catch(e => { kosulluSoz.delete(yol); throw e; }));
+  return kosulluSoz.get(yol);
+}
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 
@@ -188,7 +208,7 @@ function satirCiz(s) {
 export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = false, mense = '', gecerli = () => true,
   bolumler = [['vergi', 'Diğer vergi ve yükümlülükler'], ['onlem', 'Ticaret politikası önlemleri']], sira = [], dipnot = true, kullanilmisSor = false, emyKarsilastirma = false } = {}) {
   let kosullu = null, gzVeri = null, tpsa = null, ihtisas = null;
-  try { kosullu = await kosulluYukle(); } catch {}
+  try { kosullu = await kosulluYukle(tarih); } catch {}
   try { tpsa = await tpsaYukle(); } catch {}
   try { ihtisas = await ihtisasYukle(); } catch {}
   let kontenjan = null, ugd = null, kullanilmis = null, izin = null;
@@ -217,7 +237,8 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   for (const [bolum, baslik] of bolumler) {
     const ul = el('ul', '', 'onlem-liste');
     if (bolum === 'onlem' && gozetim) {
-      const durum = gzVeri ? (gozetimBul(gzVeri, gtip).kesin.length ? 'var' : 'yok') : 'bilgi';
+      const gz = gzVeri && gozetimBul(gzVeri, gtip, tarih);
+      const durum = gz?.kesin.length ? 'var' : !gz || gz.olasi.length ? 'bilgi' : 'yok';
       const li = el('li', '', 'onlem-satir onlem-' + durum);
       const bas = el('p', '', 'onlem-bas'); bas.append(el('strong', 'Gözetim'), el('span', DURUMLAR[durum], 'onlem-durum'));
       li.append(bas, ...(gzVeri ? gozetimSatirlari(gzVeri, gtip, { tarih }) : [el('p', 'Gözetim verisi yüklenemedi.', 'onlem-metin')]));

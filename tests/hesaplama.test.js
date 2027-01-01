@@ -172,7 +172,7 @@ test('GV/İGV kapsamı bittiğinde sigara ve bira ÖTV’si durmaz; doğrulanmam
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-16').percent,'2.7');
   assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-12-16').percent,'30');
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2026-12-18').percent,'2.7');
-  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2027-01-01'),null);
+  assert.equal(getCustomsRate('GV','8516.32.00.00.19','2028-01-01'),null);
   assert.equal(getCustomsRate('GV','8516.32.00.00.19','2024-01-30'),null);
   assert.equal(getCustomsRate('İGV','8516.32.00.00.19','2026-07-11').percent,'30');
   // Kapsamı bitmiş GV/İGV kayıtlarıyla (17.12.2026'da biten eski pencere) bira ÖTV'si yine hesaplanır.

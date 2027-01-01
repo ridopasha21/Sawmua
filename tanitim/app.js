@@ -98,7 +98,7 @@ const PANEL = {
 async function cetvelCiz(k, gtip) {
   try {
     const f = gtip.slice(0, 2), [agac, genel] = await Promise.all([json('agac/' + f + '.json'), json('genel.json')]), yol = cetvelYolu(agac.satirlar, gtip);
-    if (!yol.length) { k.replaceChildren(el('p', noktali(gtip) + ' 2026 cetvelinde yok. Kodu kontrol et.')); return; }
+    if (!yol.length) { k.replaceChildren(el('p', noktali(gtip) + ' 2027 cetvelinde yok. Kodu kontrol et.')); return; }
     const bolum = genel.bolumler.find(b => b.fasillar.some(x => x.no === f)), o = el('ol', '', 'cetvel-yolu');
     o.append(kap('li', '', el('b', 'Fasıl ' + f), el('span', bolum?.fasillar.find(x => x.no === f)?.baslik ?? '')), ...yol.map((s, i) => { const li = kap('li', '', el('b', s.kod ? noktali(s.kod) : '—'), el('span', s.metin)); if (i === yol.length - 1) li.className = 'son'; return li; }));
     k.replaceChildren(el('h3', 'Cetveldeki yeri'), o);

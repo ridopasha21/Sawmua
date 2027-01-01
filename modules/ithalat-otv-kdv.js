@@ -1,4 +1,9 @@
 import { donemBul, donemKodlari } from './donem.js';
+import { DONEMLER } from '../data/donemler.js';
+
+// Tarih verilmezse bu iki verginin kendi son doğrulanmış dönemi kullanılır.
+const sonKayit = DONEMLER.findLast(d => d.otvKdv.KONTROL.checkedThrough >= d.baslangic);
+const listeDonemi = tarih => tarih ? donemBul(tarih) : sonKayit;
 
 // Bütün 12 haneli GTİP'ler için ithalatta ÖTV ve KDV kararı.
 // Durumlar: 'oran' (kesin, otomatik) · 'yok' (ÖTV listelerde yok → uygulanmaz) · 'secim' (GTİP tek başına yetmez;
@@ -9,7 +14,11 @@ import { donemBul, donemKodlari } from './donem.js';
 // Dört listenin güncel hâllerinin yayımlandığı GİB sayfası (“hiçbir listede yok” kararının kaynağı).
 const OTV_LISTELERI = 'https://www.gib.gov.tr/yardim-ve-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oran-ve-tutarlari';
 const digitsOf = code => String(code ?? '').replace(/\D/g, '');
-const kodVar = (d, tarih) => donemKodlari(donemBul(tarih)).has(d);
+const kodVar = (d, tarih) => {
+  const donem = listeDonemi(tarih);
+  if (tarih && (tarih < donem.baslangic || tarih > donem.bitis || tarih > donem.otvKdv.KONTROL.checkedThrough)) return false;
+  return donemKodlari(donem).has(d);
+};
 
 function tablo(rows) {
   const t = [];
@@ -18,7 +27,7 @@ function tablo(rows) {
 }
 const listeler = new Map();
 function liste(tarih) {
-  const { otvKdv: v } = donemBul(tarih);
+  const { otvKdv: v } = listeDonemi(tarih);
   if (!listeler.has(v)) listeler.set(v, { KDV: tablo(v.KDV_SATIRLARI), OTV: tablo(v.OTV_SATIRLARI), KAYNAKLAR: v.KAYNAKLAR, KONTROL: v.KONTROL, GEC: v.OTV_YOK_GEC_FASILLAR });
   return listeler.get(v);
 }
@@ -117,7 +126,8 @@ export const requiresSpecialExcise = (code, tarih) => Boolean(bul(liste(tarih).O
 
 // Kapsam raporu (test ve belgeler için): her durumda kaç GTİP var.
 export function kapsam(tarih) {
-  const known = donemKodlari(donemBul(tarih));
+  const donem = listeDonemi(tarih);
+  const known = tarih && (tarih < donem.baslangic || tarih > donem.otvKdv.KONTROL.checkedThrough) ? new Set() : donemKodlari(donem);
   const say = { KDV: {}, ÖTV: {} };
   for (const d of known) {
     const k = kdvKarari(d, tarih).durum, o = otvKarari(d, tarih).durum;

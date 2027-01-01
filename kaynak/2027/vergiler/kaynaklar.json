@@ -1,0 +1,37 @@
+{
+  "rg": "31.12.2026/33477 (3. Mükerrer)",
+  "kontrol": "2026-12-31",
+  "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3.htm",
+  "dosyalar": [
+    {
+      "dosya": "20261231M3-1.pdf",
+      "baslik": "İthalat Rejimi Kararında Değişiklik Yapılmasına İlişkin Karar (Karar Sayısı: 12203)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-1.pdf",
+      "sha256": "3518ada68531c16b350b0ae25345bcfae8186750268e63f4c783838b0f0ce27e",
+      "bayt": 13085671,
+      "sayfa": 590
+    },
+    {
+      "dosya": "20261231M3-2.pdf",
+      "baslik": "İthalatta İlave Gümrük Vergisi Uygulanmasına İlişkin Kararda Değişiklik Yapılmasına Dair Karar (Karar Sayısı: 12204)",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-2.pdf",
+      "sha256": "ad3c5128e07990b02135c3752b4ab2a4a9e109247ac7f85c195a384f6c5a5ccf",
+      "bayt": 1629061,
+      "sayfa": 116
+    },
+    {
+      "dosya": "gv-2027.zip",
+      "baslik": "İthalat Rejimi Kararı 2027 ekleri",
+      "url": "https://ticaret.gov.tr/data/68d2951f13b876c2509a480b/2027%20%C4%B0thalat%20Rejimi.zip",
+      "sha256": "1273cff3fdbddc96206b3b76c35721da3ae1e1a3b17ad4c408d92cb33daa7e55",
+      "bayt": 1568318
+    },
+    {
+      "dosya": "igv-2027.zip",
+      "baslik": "İlave Gümrük Vergisi Kararı 2027 ekleri",
+      "url": "https://ticaret.gov.tr/data/63bd486013b8763b44f9da6c/2027%20%C4%B0GV.zip",
+      "sha256": "c77bb25536a5e364d79d567679e0be6c893edc73a532c26f6eb3e9598796cb4a",
+      "bayt": 274119
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-// GTİP Görsel Tanıtım içerikleri. Anlatımlar bu projenin kendi metnidir. Dayanak: 2026 cetvelinin pozisyon metinleri, bölüm ve fasıl
-// notları, genel yorum kuralları (data/tarife) ve Bakanlığın geçerli BTB kayıtları (data/btb). Kod önerisi kesin sınıflandırma değildir.
+// GTİP Görsel Tanıtım içerikleri. Anlatımlar bu projenin kendi metnidir. Dayanak: 2027 cetvelinin pozisyon metinleri, bölüm ve fasıl
+// notları, genel yorum kuralları (data/tarife) ve Bakanlığın tarihli BTB kayıtları (data/btb). Kod önerisi kesin sınıflandırma değildir.
 // kapsam: bu anlatımın gösterileceği kod önekleri (en uzun önek kazanır). ornek: vitrindeki 12 haneli kod. olcu: mm, yaklaşık.
 // parcalar: [x, y, ad, neden önemli]; x-y, tanitim/cizim.js içindeki 240×180 çizimin koordinatıdır.
 // seviye: aynı bilginin dört anlatımı; kod ve sonuç dördünde de aynıdır.
@@ -20,7 +20,7 @@ export const TANITIM = Object.freeze([
     karisan: [
       { ad: 'SSD', cizim: 'ssd', kod: '847170989000', benzer: 'İkisi de aynı yuvaya takılır ve veri saklar.', fark: 'SSD’de dönen parça yoktur; veri flash yongada durur.', baska: 'Plak ve motor yoksa hard disk satırına değil, diğer bellek birimlerine bakılır.' },
       { ad: 'Oyun veya yazılım diski', cizim: 'oyuncd', kod: '852349200000', benzer: 'İkisine de “disk” denir.', fark: 'CD veya DVD yalnız kayıt ortamıdır; okumak için ayrı bir sürücü gerekir.', baska: 'Tek başına plastik disk geldiğinde 85.23’e bakılır.' },
-      { ad: 'Taşınabilir şarj cihazı', cizim: 'powerbank', kod: '850760000040', benzer: 'Harici diskle aynı boyda, düz ve USB’li kutudur.', fark: 'Etikette mAh yazar; veri değil elektrik depolar.', baska: 'Kapasite TB yerine mAh ise 85.07’ye bakılır.' }],
+      { ad: 'Taşınabilir şarj cihazı (dört silindirik hücreli, 21 × 70 mm)', cizim: 'powerbank', kod: '850760900005', benzer: 'Harici diskle aynı boyda, düz ve USB’li kutudur.', fark: 'Etikette mAh yazar; veri değil elektrik depolar.', baska: 'Kapasite TB yerine mAh ise 85.07’ye bakılır.' }],
     hata: ['SSD’yi “hard disk” diye beyan etmek', '“Bilgisayar parçası” diyerek 84.73’e koymak', 'Boş disk kutusunu dolu disk saymak'],
     muayene: { nasil: 'Etikette HDD veya RPM ibaresi, ağırlık ve metal gövde. Şüphede kutu içi diskin etiketi okunur.', fiziksel: 'Boyut (2,5 veya 3,5 inç), ağırlık, bağlantı ucu, kutu içinde gerçekten disk olup olmadığı', etiket: 'Kapasite (TB), RPM, model, seri numarası, “HDD” veya “SSD”', katalog: 'Kayıt türü (manyetik mi flash mı), arabirim, ağ veya kayıt gibi ek işlev', ayrim: 'RPM varsa hard disk, NAND veya flash yazıyorsa SSD', ticari: 'Evet. “Harici disk” adı altında hem HDD hem SSD satılır.', foto: 'Harici kutuda içerideki sürücünün türü fotoğraftan anlaşılmaz.' },
     dayanak: ['8471.70 altındaki “Hard disk sürücü” satırı', '84. fasıl, 6(C) notu ve disk bellekler hakkındaki son cümlesi', '84. fasıl, 6(E) notu (kendine özgü işlevi olan cihazlar)'],
@@ -108,16 +108,16 @@ export const TANITIM = Object.freeze([
   },
   {
     id: 'telefon-aksesuari', ad: 'Elektronik aksesuarlar (kablo, adaptör, kulaklık, powerbank, kılıf)', grup: 'Elektronik', halk: ['elektronik aksesuar', 'telefon aksesuarı', 'şarj kablosu', 'şarj aleti', 'adaptör', 'kulaklık', 'powerbank', 'telefon kılıfı', 'usb kablo'], cizim: 'powerbank', sahne: 'masa', olcu: [68, 140],
-    ornek: '850760000040', kapsam: ['85076000', '85183000', '854442', '85044060', '42029219'],
+    ornek: '850760900005', kapsam: ['85076090', '85183000', '854442', '85044060', '42029219'],
     kisa: '“Aksesuar” tek bir eşya değildir; her birinin işi ve kodu ayrıdır.', gorunum: 'Aynı poşette kablo, priz adaptörü, kulaklık, pil ve kılıf bir arada gelebilir.', neden: '“Telefon aksesuarı” diye bir pozisyon yok; her parça kendi işlevine göre ayrılır.',
     nedir: { teknik: 'Telefonla kullanılan, işlevleri farklı eşya grubu', islev: 'Şarj etmek, ses vermek, enerji depolamak veya korumak', malzeme: 'Plastik, bakır iletken, pil hücresi, devre; kılıfta plastik veya deri', yer: 'Telefon, tablet ve bilgisayar yanında' },
     parcalar: [[120, 81, 'Enerji simgesi', 'Powerbank’te asıl iş enerji depolamaktır.'], [120, 103, 'mAh değeri', 'Pil kapasitesi. Bu yazı akümülatör olduğunu gösterir.'], [138, 18, 'Çıkış soketi', 'Telefonu besleyen USB çıkışı.'], [120, 140, 'Doluluk ışıkları', 'Yardımcı parça; sınıfı değiştirmez.']],
-    tipler: [['kablo', 'Şarj ve veri kablosu', 'Uçları takılı, izoleli iletken', '854442900019'], ['adaptor', 'Priz adaptörü', 'Şebeke elektriğini şarj gerilimine çevirir', '850440609019'], ['kulaklik', 'Kablosuz kulaklık', 'Sesi kulağa verir', '851830009011'], ['powerbank', 'Powerbank', 'Lityum iyon pil; enerji depolar', '850760000040'], ['kilif', 'Telefon kılıfı', 'Korur; elektronik değildir', '420292190000']],
+    tipler: [['kablo', 'Şarj ve veri kablosu', 'Uçları takılı, izoleli iletken', '854442900019'], ['adaptor', 'Priz adaptörü', 'Şebeke elektriğini şarj gerilimine çevirir', '850440609019'], ['kulaklik', 'Kablosuz kulaklık', 'Sesi kulağa verir', '851830009011'], ['powerbank', 'Powerbank', 'Dört silindirik lityum iyon hücre (21 × 70 mm), muhafaza ve şarj devresi', '850760900005'], ['kilif', 'Telefon kılıfı', 'Korur; elektronik değildir', '420292190000']],
     seviye: {
       basit: 'Telefonun yanında gelen parçalar. Kablo elektriği taşır, adaptör prizdeki elektriği küçültür, powerbank elektriği saklar, kulaklık ses verir, kılıf korur. Beşi de ayrı eşyadır.',
       memur: 'Faturada “aksesuar” yazıyorsa ayır ve say. Kablo 85.44, adaptör 85.04, kulaklık 85.18, powerbank 85.07 yönündedir. Kılıfta malzeme ve kapanır biçim belirleyicidir: BTB’de plastik, askılı bir telefon kılıfı 4202.92.19’dadır.',
       teknik: 'XVI. Bölüm 2(a) notu: kendi pozisyonu olan eşya, telefonla kullanılsa da kendi pozisyonunda kalır. Bu yüzden “telefon aksamı” (8517.7) yolu çoğu aksesuar için kapalıdır.',
-      uzman: 'GYK 1, 3(b) ve 6; XVI. Bölüm 2 ve 3 no.lu notlar. Powerbank’te lityum iyon alt satırları hücre biçimine göre ayrılır (silindirik, kese, diğer); hücre bilgisi olmadan 12 hane kesinleşmez. Telefonla aynı perakende kutusunda gelen kablo ve adaptör takım olarak değerlendirilebilir. Arkası açık, yalnız sırta geçen kılıfta 42.02 ile 39.26 yönleri tartışılır.' },
+      uzman: 'GYK 1, 3(b) ve 6; XVI. Bölüm 2 ve 3 no.lu notlar. 85. faslın 3 no.lu notu uyarınca önce tekil hücre ile devreli batarya paketini ayır. Bu örnekteki powerbank 21 mm çapında ve 70 mm uzunluğunda dört silindirik lityum iyon hücre içerir. 8507.60.90.00.05 bu örnek içindir. Farklı yapıda bir ürünün kodunu teknik belgesiyle kontrol et. Telefonla aynı perakende kutusunda gelen kablo ve adaptör takım olarak değerlendirilebilir. Arkası açık, yalnız sırta geçen kılıfta 42.02 ile 39.26 yönleri tartışılır.' },
     ozellik: { esas: 'Her parçanın kendi işlevi', islev: 'Kablo: iletim; adaptör: çevirme; powerbank: depolama; kulaklık: ses; kılıf: koruma', bilesim: 'Parçaya göre değişir', amac: 'Telefonla birlikte kullanım (kodu tek başına belirlemez)', teknik: 'Gerilim, akım, mAh, pil hücresi türü, kablosuz bağlantı', parca: 'Çoğu tamam eşyadır; “telefon parçası” değildir' },
     karisan: [
       { ad: 'Adaptör ile powerbank', cizim: 'adaptor', kod: '850440609019', benzer: 'İkisi de telefonu şarj eder.', fark: 'Adaptör prize takılır ve enerji saklamaz.', baska: 'İçinde pil yoksa 85.04’e bakılır.' },
@@ -125,7 +125,7 @@ export const TANITIM = Object.freeze([
       { ad: 'Harici disk', cizim: 'hdd', kod: '847170509000', benzer: 'Powerbank gibi düz, USB’li kutudur.', fark: 'TB yazar, veri saklar.', baska: 'mAh yerine GB veya TB varsa 84.71’e bakılır.' }],
     hata: ['Hepsini “telefon aksesuarı” diye tek kaleme yazmak', 'Powerbank’i şarj adaptörü satırına koymak', 'Pil hücresi türünü sormadan 12 haneyi kesinleştirmek'],
     muayene: { nasil: 'Poşeti aç, türe göre ayır; her türün etiketini ayrı oku.', fiziksel: 'Uçlar, priz ayağı, ağırlık (pil ağırdır), kılıfın malzemesi ve kapanma biçimi', etiket: 'Giriş ve çıkış gerilimi, mAh ve Wh, CE işareti, model', katalog: 'Pil hücresinin biçimi ve gerilimi, kablonun telekom için olup olmadığı', ayrim: 'Priz ayağı varsa adaptör, mAh varsa powerbank, iki ucu da fişse kablo', ticari: 'Evet. “Şarj cihazı” adaptör, powerbank veya kablo olabilir.', foto: 'Pil hücresinin türü ve kılıfın malzemesi fotoğraftan belirlenemez.' },
-    dayanak: ['85.04, 85.07, 85.18 ve 85.44 pozisyon metinleri', 'XVI. Bölüm, 2(a) notu', 'Geçerli BTB’ler: TR340000250154 (powerbank, 8507.60.00.00.05), TR340000210145 (plastik telefon kılıfı, 4202.92.19)'],
+    dayanak: ['85.04, 85.07, 85.18 ve 85.44 pozisyon metinleri', 'XVI. Bölüm, 2(a) notu', '85. fasıl, 3 no.lu not ve 8507.60.90 alt açılımları', '20.08.2025 tarihli TR340000250154 sayılı BTB’deki powerbank teknik örnektir. Kararın eski kodu 2027’ye taşınmaz.', 'TR340000210145 sayılı BTB (plastik telefon kılıfı, 4202.92.19)'],
   },
   {
     id: 'parfum', ad: 'Parfüm ve tester şişesi', grup: 'Kozmetik ve bakım', halk: ['parfüm', 'tester', 'tester parfüm', 'edp', 'edt', 'tuvalet suyu', 'eau de parfum', 'kolonya'], cizim: 'parfum', sahne: 'bilekparfum', olcu: [60, 110],

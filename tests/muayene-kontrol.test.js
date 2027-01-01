@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { kontrolGirdisi, muayeneKontrolListesi } from '../modules/muayene-kontrol.js';
 
-const oku = async p => JSON.parse(await readFile(new URL('../data/gumruk/' + p + '.json', import.meta.url)));
+const oku = async p => JSON.parse(await readFile(new URL('../data/' + (p === 'kosullu' ? 'arsiv/2026/' : 'gumruk/') + p + '.json', import.meta.url)));
 const [izin, ugd, kosullu] = await Promise.all(['ithalat-izin', 'urun-guvenligi', 'kosullu'].map(oku));
 const kaynaklar = { izin, ugd, kosullu };
 const bul = (rows, id) => rows.find(r => r.id === id);

@@ -17,7 +17,7 @@ export function aracPaketi(ad) {
   const ilk = [url(ad ? ad + '/' : '')];
   const ekle = (...dizi) => ilk.push(...dizi.map(url));
   if (kod.includes(ad)) ekle(indeks, ...Array.from({ length: 10 }, (_, n) => 'data/tgtc/' + n + '.json'));
-  if (ulkeler.includes(ad)) ekle(...DONEMLER.flatMap(d => [d.ulkeler, d.igvUlkeler]).filter(Boolean).map(p => 'data/' + p));
+  if (ulkeler.includes(ad)) ekle('data/arsiv/2026/kosullu.json', 'data/gumruk/kosullu.json', ...DONEMLER.flatMap(d => [d.ulkeler, d.igvUlkeler]).filter(Boolean).map(p => 'data/' + p));
   if (['avci', 'gtip', 'kart', 'karsilastir-tarih', 'muayene-kontrol'].includes(ad)) ekle(btbIndeks);
   if (ad === 'avci') ekle('data/tarife/karistirma.json', 'data/ebti/index.json', 'data/cross/kararlar.json');
   if (emsal.includes(ad)) ekle('data/ebti/index.json', 'data/ebti/fotograf.json', 'data/cross/kararlar.json');
@@ -38,6 +38,12 @@ export function aracPaketi(ad) {
       const y = await oku('data/tarife/yillar.json');
       if (ad === 'tarife-yil') dosya.push(...y.gecisler.map(g => 'data/' + g.dosya));
       else dosya.push(...y.fasillar.map(f => 'data/tarife/korelasyon/fasil/' + f + '.json'));
+      if (ad === 'kart') {
+        const arsiv = y.yillar.find(x => x.yil === 2026 && x.agac.startsWith('arsiv/'));
+        if (arsiv) dosya.push('data/' + arsiv.genel, ...y.fasillar.flatMap(f => [
+          'data/' + arsiv.agac + f + '.json', 'data/arsiv/2026/tarife/fasil/' + f + '.json'
+        ]));
+      }
       if (ad === 'tarife-yil') for (const x of y.yillar) {
         const g = await oku('data/' + x.genel);
         dosya.push('data/' + x.genel, ...g.bolumler.flatMap(b => b.fasillar).filter(f => f.dosya && !/saklı tutulmuştur/.test(f.baslik)).map(f => 'data/' + x.agac + f.no + '.json'));

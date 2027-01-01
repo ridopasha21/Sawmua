@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gozetimBul, esikMetni, kuralCumlesi, esikKarsilastir, kiymetOku, sayiTr, yururlukDurumu, eskiMi, kaynakSatiri } from '../modules/gozetim.js';
-import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 
 const veri = JSON.parse(readFileSync(new URL('../data/gumruk/gozetim.json', import.meta.url)));
 const bul = g => gozetimBul(veri, g);

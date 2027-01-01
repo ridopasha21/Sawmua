@@ -341,7 +341,7 @@ function tazelikCiz() {
 (async () => {
   $('durum').textContent = 'Listeler yükleniyor…';
   const uyari = kapsamUyarisi(tarih); if (uyari) $('durum').before(el('p', uyari, 'warning'));
-  [veri, genel] = await Promise.all([veriYukle(), fetch(new URL('../data/tarife/genel.json', import.meta.url)).then(r => r.json())]);
+  [veri, genel] = await Promise.all([veriYukle(tarih), fetch(new URL('../data/tarife/genel.json', import.meta.url)).then(r => r.json())]);
   for (const f of fasillar()) $('fasil').append(Object.assign(el('option', f.no + ' · ' + f.baslik), { value: f.no }));
   $('cross-suz').disabled = !veri.cross;
   $('cross-durum').textContent = veri.cross ? veri.cross.adet + ' doğrulanmış karar · seçki, tam arşiv değil' : 'ABD karar seçkisi yüklenemedi; süzgeç kullanılamıyor.';

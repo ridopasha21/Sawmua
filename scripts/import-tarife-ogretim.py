@@ -1,4 +1,4 @@
-"""Tarife çalışma bölümü için resmî 2026 TGTC paketinden öğretim verisi üretir.
+"""Tarife çalışma bölümü için resmî TGTC paketinden öğretim verisi üretir.
 
 Kullanım:
   python3 scripts/import-tarife-ogretim.py kaynak/2026/10781-tgtc-2026.zip \
@@ -94,15 +94,21 @@ def chapter_notes(z, name):
 
 
 def chapter_codes(z, name):
-    desc, units, last = {}, {}, None
+    desc, units, last, leaf = {}, {}, None, None
     for r in rows(z, name):
         code, text = (r + ['', ''])[0], (r + ['', ''])[1]
         unit = (r + ['', '', ''])[2]
         digits = kod_oku(code)
+        # Çok satırlı tanımlarda ölçü kodla aynı satırda olmayabilir.
+        if code:
+            leaf = digits if len(digits) == 12 else None
+        if leaf and unit:
+            if leaf in units:
+                raise ValueError(f'{leaf} için birden fazla ölçü birimi: {units[leaf]}, {unit}')
+            units[leaf] = unit
         if digits:
             clean = DASH.sub('', text).strip()
             if len(digits) == 12:
-                if unit: units[digits] = unit
                 last = None
             else:
                 desc[digits] = clean; last = digits
@@ -121,12 +127,13 @@ def chapter_codes(z, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('zip')
+    ap.add_argument('--arsiv', help='ZIP dönüşümünden önceki özgün Bakanlık arşivi (SHA-256 için)')
     # Her yıl değişir; öntanımlı değer yok, yeni cetvele eski dayanak yazılmasın.
     ap.add_argument('--karar', required=True, type=int); ap.add_argument('--rg', required=True, help='ör. "30.12.2025 / 33123 (1. Mükerrer)"')
     ap.add_argument('--yururluk', required=True); ap.add_argument('--url', required=True)
     ap.add_argument('--not', dest='aciklama', default='Yıl içi değişiklikler dahil değildir.')
     a = ap.parse_args(); zip_path = a.zip
-    sha = hashlib.sha256(Path(zip_path).read_bytes()).hexdigest()
+    sha = hashlib.sha256(Path(a.arsiv or zip_path).read_bytes()).hexdigest()
     with zipfile.ZipFile(zip_path) as z:
         names = z.namelist()
         find = lambda suffix: next(n for n in names if n.endswith(suffix))

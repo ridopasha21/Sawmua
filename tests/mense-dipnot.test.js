@@ -6,7 +6,7 @@ import { gunlukUlkeVerisi } from '../modules/gumruk-tablosu.js';
 import { ULKELER, menseIgv, menseOrani, satirCoz, ulkeBul, ulkeDipnotu, ulkeGruplari } from '../modules/mense.js';
 import { bosGirdi, kalemHesapla, menseKurali, rejimUygula } from '../modules/hesap-motoru.js';
 
-const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
+const T = '2026-12-01', oku = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2026/' + ad, import.meta.url)));
 const gv = gunlukUlkeVerisi(oku('ulkeler.json'), 'GV', T), igv = gunlukUlkeVerisi(oku('igv-ulkeler.json'), 'İGV', T);
 const oku25 = ad => JSON.parse(readFileSync(new URL('../data/arsiv/2025/' + ad, import.meta.url)));
 const gv25 = oku25('ulkeler.json'), igv25 = oku25('igv-ulkeler.json');

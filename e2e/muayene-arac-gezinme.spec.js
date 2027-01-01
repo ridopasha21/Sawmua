@@ -34,6 +34,6 @@ test('Araştırma araçları dar ekranda taşmaz, eşleşmeyen kod için görün
   expect(kutular.every(x => x.left >= 0 && x.right <= 320)).toBe(true);
   expect(kutular[1].top).toBeGreaterThan(kutular[0].top);
   await page.goto('/kart/?gtip=999999999999');
-  await expect(page.getByText(/2026 cetvelinde yok/)).toBeVisible();
+  await expect(page.getByText(/2027 cetvelinde yok/)).toBeVisible();
   await expect(araclar).toBeHidden();
 });

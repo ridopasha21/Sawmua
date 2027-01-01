@@ -97,3 +97,22 @@ test('2026/33 ve 2023/24: rejim, kapsam dışı hâller ve doğru başlangıç g
   assert.ok(pamuk.liste.some(x => x.includes('2023/24') && x.includes('ikincil işlem görmüş ürünlerin ithalatı ve ihracatı kapsam dışıdır') && x.includes('1.1.2023')));
   assert.ok(!pamuk.liste.some(x => x.includes('31.12.2022')));
 });
+
+test('2026/33 ve 2023/24: ilk yürürlük, sürüm sınırı ve koşullu hariç', () => {
+  const kod = '870323191111', t = d => ugdBul(veri,kod,d);
+  assert.ok(t('2024-12-31').baslamadi.some(x => x.teblig.no === '2026/33'));
+  assert.ok(t('2025-01-01').eskiEk.some(x => x.teblig.no === '2026/33'));
+  assert.ok(t('2025-12-31').eskiEk.some(x => x.teblig.no === '2026/33'));
+  assert.ok(t('2026-01-01').kesin.some(x => x.teblig.no === '2026/33'));
+  assert.ok(ugdSatiri(veri,kod,'2026-01-01').liste.some(x => x.includes('Go-kart')));
+  const diger = d => ugdBul(veri,'870121000000',d);
+  assert.ok(diger('2025-02-28').baslamadi.some(x => x.teblig.no === '2026/33'));
+  assert.ok(diger('2025-03-01').eskiEk.some(x => x.teblig.no === '2026/33'));
+  assert.ok(diger('2026-01-01').kesin.some(x => x.teblig.no === '2026/33'));
+  assert.ok(ugdBul(veri,'520100900011','2022-12-31').baslamadi.some(x => x.teblig.no === '2023/24'));
+  assert.ok(ugdBul(veri,'520100900011','2023-01-01').kesin.some(x => x.teblig.no === '2023/24'));
+  const k = ugdBul(veri,'870310110000','2026-01-01');
+  assert.ok(!k.kesin.some(x => x.teblig.no === '2026/33'));
+  assert.ok(k.olasi.some(x => x.teblig.no === '2026/33' && x.kosulluHaric));
+  assert.ok(ugdSatiri(veri,'870310110000','2026-01-01').liste.some(x => x.includes('arama kurtarma/acil müdahale')));
+});

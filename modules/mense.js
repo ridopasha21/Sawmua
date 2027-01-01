@@ -2,11 +2,12 @@
 // Ülke grupları resmî “İçindekiler ve Kısaltmalar” belgesinden ve EK-1'den (GTS ülkeleri) alınmıştır.
 // Tercihli oran yalnız geçerli dolaşım veya menşe belgesiyle uygulanır; belge yoksa Diğer Ülkeler oranı geçerlidir.
 
+import { belgeyeGore, tarihliGruplar } from './ulke-gruplari.js';
 import { payMetni, tarimPayi } from './tarim-payi.js';
 import { duzOran, ozgulMetni, ozgulSatir } from './ozgul-gv.js';
 
 export const GRUP_ADLARI = Object.freeze({
-  S1: 'AB, EFTA ve serbest ticaret anlaşması ülkeleri (sanayi listesi 1. sütun)', KATAR: 'Katar (sanayi listesi 2. sütun)', BAE: 'Birleşik Arap Emirlikleri',
+  S1: 'AB, EFTA ve serbest ticaret anlaşması ülkeleri (sanayi listesi 1. sütun)', KATAR: 'Katar (sanayi listesi 2. sütun)', BAE: 'Birleşik Arap Emirlikleri', UKR: 'Ukrayna',
   EAGÜ: 'En Az Gelişmiş Ülkeler (GTS)', ÖTDÜ: 'Özel Teşvik Düzenlemesi Ülkeleri (GTS)', GYÜ: 'Gelişme Yolundaki Ülkeler (GTS)', DÜ: 'Diğer Ülkeler',
   AB: 'Avrupa Birliği', BK: 'Birleşik Krallık', EFTA: 'EFTA', 'B-HER': 'Bosna-Hersek', 'F.ADA': 'Faroe Adaları', 'G.KORE': 'Güney Kore', MLZ: 'Malezya',
   KOS: 'Kosova', İRAN: 'İran', SNG: 'Singapur', VNZ: 'Venezuela', GÜR: 'Gürcistan', 'TPS-OIC': 'TPS-OIC (İİT tercihli ticaret sistemi)', 'D-8': 'D-8 (Gelişen Sekiz Ülke)',
@@ -20,7 +21,7 @@ const EAGU = ['Afganistan', 'Angola', 'Benin', 'Burkina Faso', 'Burundi', 'Butan
   'Tanzanya', 'Timor-Leste', 'Togo', 'Tuvalu', 'Uganda', 'Yemen', 'Zambiya'];
 const GYU = ['Bolivya', 'Cape Verde', 'Cook Adaları', 'Filipinler', 'Kenya', 'Kırgızistan', 'Kongo', 'Mikronezya', 'Niue', 'Özbekistan', 'Tacikistan'];
 const DIGER = ['ABD', 'Arjantin', 'Avustralya', 'Azerbaycan', 'Belarus', 'Brezilya', 'Çin', 'Hindistan', 'Hong Kong', 'Japonya', 'Kanada', 'Kazakistan',
-  'Meksika', 'Rusya Federasyonu', 'Güney Afrika', 'Tayland', 'Tayvan', 'Türkmenistan', 'Ukrayna', 'Vietnam', 'Yeni Zelanda', 'Irak', 'Lübnan', 'Suriye', 'Libya', 'Cezayir'];
+  'Meksika', 'Rusya Federasyonu', 'Güney Afrika', 'Tayland', 'Tayvan', 'Türkmenistan', 'Ukrayna', 'Vanuatu', 'Vietnam', 'Yeni Zelanda', 'Irak', 'Lübnan', 'Suriye', 'Libya', 'Cezayir'];
 
 // [ülke, gruplar, GTS hariç sektörleri]
 const LISTE = [
@@ -61,8 +62,6 @@ export const dtoMetni = (ulke, metin) => ulke.ad + ' DTÖ üyesi değilse tablo 
 export const ulkeBul = ad => ULKELER.find(u => u.ad === ad) ?? null;
 
 // Eldeki belgenin açtığı gruplar: 'ikili' (serbest ya da tercihli ticaret anlaşması), 'd8', 'tps', 'gts'; '' belge yok. Belge verilmediyse hepsi.
-const REJIM = { 'D-8': 'd8', 'TPS-OIC': 'tps', EAGÜ: 'gts', ÖTDÜ: 'gts', GYÜ: 'gts' };
-const belgeyeGore = (gruplar, belge) => belge === undefined ? gruplar : gruplar.filter(g => g === 'DÜ' || (REJIM[g] ?? 'ikili') === belge);
 /** Ülkenin yalnız eldeki belgeyle yararlanabileceği hâli. Ülkeyi adıyla anan indirim dipnotları ikili anlaşmaya bağlıdır. */
 export const belgeliUlke = (ulke, belge) => ulke && { ...ulke, belge, gruplar: belgeyeGore(ulke.gruplar, belge), adsiz: belge !== 'ikili' };
 
@@ -75,7 +74,7 @@ const satirYeri = (veri, satir, karar, d, sutun = []) => {
   return { yer: k ? k.ad + ', RG ' + k.rg + ' ' + satir.replace(/^s\./, 's. ') : 'satır ' + satir, kaynak: k?.url ?? veri.meta?.url };
 };
 // Ülkenin o yılki grupları: yıllık tablo farklı gruplama kullanıyorsa (meta.ulkeGruplari) o geçerlidir.
-export const ulkeGruplari = (veri, ulke) => belgeyeGore(veri?.meta?.ulkeGruplari?.[ulke.ad] ?? ulke.gruplar, ulke.belge);
+export const ulkeGruplari = (veri, ulke) => tarihliGruplar(ulke, veri?.tarih ?? veri?.meta?.baslangic, veri?.meta);
 // ulkeler.json satırını çöz: [{gruplar, tur, oran}]
 export function satirCoz(veri, gtip) {
   const d = String(gtip).replace(/\D/g, ''), s = veri?.satirlar?.[d];
@@ -101,13 +100,17 @@ const ogeEslesir = (d, o) => {
 
 // Bu GTİP, ülkenin hariç sektörlerinden birine giriyorsa o GTS grubunun (GYÜ/EAGÜ) tercihi uygulanmaz.
 // Sektörler 3350 EK-2 (GYÜ) ve EK-4 (EAGÜ) listelerinden gelir (ulkeler.json → gtsSektor).
-export function gtsHaricGruplar(veri, gtip, ulke) {
+// 12203 EK-1, ** ve *** yalnız II sayılı listede EAGÜ gümrük vergisini geri verir.
+const BANGLADES_GV = new Set(['570299000011', '570390200000', '570390800000', '620339900000', '620439900000',
+  '620449900000', '620590800018', '620690900011', '620690900012', '620690900013', '630510903000']);
+export function gtsHaricGruplar(veri, gtip, ulke, tur = 'GV') {
   const d = String(gtip).replace(/\D/g, '');
+  if (tur === 'GV' && ulke?.ad === 'Bangladeş' && veri?.meta?.baslangic?.startsWith('2027-') && BANGLADES_GV.has(d)) return [];
   const kurallar = haricCoz(ulke?.haric);
   if (!kurallar.length || !veri?.gtsSektor) return null;
   const out = [];
   for (const grup of ['GYÜ', 'EAGÜ']) {
-    if (!ulke.gruplar.includes(grup)) continue;
+    if (!ulkeGruplari(veri, ulke).includes(grup)) continue;
     const liste = veri.gtsSektor[grup] ?? {};
     const vuran = kurallar.filter(k => k.yalniz ? k.yalniz.some(p => d.startsWith(p)) : (liste[k.sektor] ?? []).some(o => ogeEslesir(d, o)));
     if (vuran.length) out.push({ grup, sektorler: vuran.map(k => k.sektor) });
@@ -242,11 +245,11 @@ function ozgulMense(veri, oz, d, ulke, c) {
   return { GV: { oran: duzOran(deger) ? deger : null, ifade: deger === null || duzOran(deger) ? null : deger, gruplar: grup, digerUlkeler: null, digerIfade: ozgulMetni(du), tercihli, dipnot },
     dto, tercihli, secenekler: [], ozelNotlar: [...sd.notlar, ...(ozel?.notlar ?? [])], liste: oz.liste, sayfa: oz.sayfa, yer: 'satır ' + oz.satir, kaynak: oz.url, karar: oz.karar,
     gtsHaric: null, gtsDisi: haric?.length ? haric : null,
-    tarimdaSutunYok: !gv.some(s => s.gruplar.includes('S1')) && ulke.gruplar.length > 1 && !dipnot && !gv.some(s => s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g))) };
+    tarimdaSutunYok: !gv.some(s => s.gruplar.includes('S1')) && ulkeGruplari(veri, ulke).length > 1 && !dipnot && !gv.some(s => s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g))) };
 }
 
 // Seçilen ülke için GV ve EMY: rejimlerden toplamı en düşük olan; Diğer Ülkeler ve öbür rejimler (`secenekler`) ayrıca verilir.
-export function menseOrani(veri, gtip, ulke) {
+function yillikMenseOrani(veri, gtip, ulke) {
   const islenmis = ulke && veri?.tarih ? tarimPayi(gtip, veri.tarih, ulke) : null;
   if (islenmis) return islenmisTarim(islenmis, ulke);
   const c = satirCoz(veri, gtip);
@@ -290,7 +293,41 @@ export function menseOrani(veri, gtip, ulke) {
     gtsHaric: haric === null && ulke.haric && sonuc.GV?.gruplar.some(g => gts.includes(g)) ? ulke.haric : null,
     gtsDisi: haric?.length ? haric : null,
     tarimdaSutunYok: c.sayfa.liste !== 'II sayılı Liste' || !c.sayfa.sutunlar.some(s => s.gruplar.includes('S1')) ?
-      ulke.gruplar.length > 1 && !c.sutunlar.some(s => s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g))) : false };
+      ulkeGruplari(veri, ulke).length > 1 && !c.sutunlar.some(s => s.gruplar.some(g => g !== 'DÜ' && gruplar.includes(g))) : false };
+}
+
+// 12203 ve 12204, geçici m.1. 31 Ocak dahil eski ve yeni sütunlar aynı ülke ve
+// aynı belgeyle ayrı ayrı okunur. Sütun sırası ve GTS üyeliği yılla değişebilir.
+const ocak = v => v?.oncekiYil && v.tarih >= '2027-01-01' && v.tarih <= '2027-01-31';
+const artis = (yeni, eski) => yeni != null && eski != null && Number(yeni) > Number(eski);
+const duseniAl = (yeni, eski) => artis(yeni, eski) ? eski : yeni;
+const gecisNotu = (karar, tur) => ({ no: karar + ' geçici m.1', metin: tur + ' için 31 Ocak 2027 dahil tescillerde 1 Ocak öncesi tutar veya oran uygulanır.' });
+
+export function menseOrani(veri, gtip, ulke) {
+  const yeni = yillikMenseOrani(veri, gtip, ulke);
+  if (!yeni?.GV || !ocak(veri)) return yeni;
+  const eski = yillikMenseOrani(veri.oncekiYil, gtip, ulke);
+  if (!eski?.GV) {
+    // Ayrılan ve birleştirilen GTİP'lerde eski kodu tahmin etmiyoruz.
+    return { ...yeni, GV: { ...yeni.GV, oran: null, ifade: null }, EMY: undefined, secenekler: [],
+      ozelNotlar: [{ no: '12203 geçici m.1', metin: '2026 karşılığı doğrulanamadı. GV ve varsa EMY tutarını elle doğrula.' }] };
+  }
+  const gv = artis(yeni.GV.oran, eski.GV.oran);
+  const emy = !eski.EMY?.elle && artis(yeni.EMY?.oran, eski.EMY?.oran ?? '0');
+  const sonuc = { ...yeni };
+  for (const [tur, artan] of [['GV', gv], ['EMY', emy]]) {
+    if (!yeni[tur]) continue;
+    const du = duseniAl(yeni[tur].digerUlkeler, eski[tur]?.digerUlkeler ?? (tur === 'EMY' ? '0' : null));
+    const secim = artan ? eski[tur] ?? { oran: '0', gruplar: [] } : yeni[tur];
+    sonuc[tur] = { ...secim, digerUlkeler: du, tercihli: dusuk(secim.oran, du) || Boolean(secim.ifade && secim.tercihli) };
+  }
+  if (!gv && !emy) return sonuc;
+  const tur = [gv && 'GV', emy && 'EMY'].filter(Boolean).join(' ve ');
+  const not = gecisNotu(12203, tur);
+  return { ...sonuc, tercihli: Boolean(sonuc.GV.tercihli || sonuc.EMY?.tercihli),
+    ...(gv ? { yer: eski.yer + ' · ' + not.no, kaynak: eski.kaynak, gtsDisi: eski.gtsDisi } : {}),
+    ...(yeni.tarimPayi ? { tarimPayi: { ...yeni.tarimPayi, gv: sonuc.GV.oran } } : {}),
+    ozelNotlar: [...yeni.ozelNotlar, not] };
 }
 
 // Ülke tabloları tek dönemliktir: vergiye esas tarih tablonun doğrulama aralığı dışındaysa oran gösterilmez, başka yıla taşınmaz.
@@ -301,25 +338,62 @@ export const aralikDisiMetni = veri => 'Ülke tablosu ' + [veri.meta.baslangic, 
 // V (askıya alınan), VI ve VII (nihai kullanım) sayılı listeler: eşya tanımına veya kullanıma bağlı uyarılar.
 // İGV (3351 Ek-1/2/3): seçilen ülke için uyan sütunlardan en düşük oran; GTS hariç sektörü GV'deki gibi dışlanır.
 // Satırdaki dipnot (Pakistan, Azerbaycan, DTÖ üyesi olmayanlar gibi ülkeye özgü oranlar) otomatik uygulanmaz, metniyle döner.
-export function menseIgv(igvVeri, gvVeri, gtip, ulke) {
+function yillikMenseIgv(igvVeri, gvVeri, gtip, ulke) {
   const d = String(gtip).replace(/\D/g, ''), s = igvVeri?.satirlar?.[d];
   if (!s || !ulke) return null;
   // Oranın otomatik verilmediği gün (geçiş maddesinin yoruma açık günü ya da eski kodu tek olmayan yeni kod)
   if (s === 'elle') return { oran: null, elle: true, gruplar: [], digerUlkeler: null, dipnotlar: [], tercihli: false };
   const [sayfa, satir, degerler, dipnot, karar] = s.split('|'), sema = igvVeri.sayfalar[+sayfa], v = degerler.split(',');
   const sutun = sema.sutunlar.map((c, i) => ({ ...c, oran: v[i] || null }));
-  const disla = new Set((gtsHaricGruplar(gvVeri, gtip, ulke) ?? []).map(h => h.grup));
+  const disla = new Set((gtsHaricGruplar(gvVeri, gtip, ulke, 'İGV') ?? []).map(h => h.grup));
   const gruplar = ulkeGruplari(igvVeri, ulke).filter(g => !disla.has(g));
   const du = sutun.find(c => c.gruplar.length === 1 && c.gruplar[0] === 'DÜ') ?? null;
-  const en = sutun.filter(c => c.oran !== null && c.gruplar.some(g => gruplar.includes(g))).reduce((a, c) => kucuk(a, c), null);
+  let en = sutun.filter(c => c.oran !== null && c.gruplar.some(g => gruplar.includes(g))).reduce((a, c) => kucuk(a, c), null);
   const dipnotlar = (dipnot || '').split(/[,;.]/).map(x => x.replace(/[()]/g, '').trim()).filter(Boolean)
     .map(n => ({ no: n, metin: igvVeri.gunDipnot?.[d]?.[n] ?? igvVeri.dipnotlar?.[sayfa]?.[n] ?? null }));
+  // Oranın yanında duran not bütün satıra değil yalnız o sütuna aittir.
+  const hucre = igvVeri.oranDipnotlari?.[d];
+  let emyElle = '', asgari = '';
+  for (const grup of en?.gruplar ?? []) for (const no of hucre?.[grup] ?? []) {
+    const metin = igvVeri.dipnotlar[sayfa][no];
+    if (/Venezuela Cumhuriyeti için Diğer Ülkeler/.test(metin)) {
+      if (ulke.ad !== 'Venezuela') continue;
+      en = du;
+    }
+    if (/DTÖ üyesi olmayan/.test(metin) && !DTO_BELIRSIZ.has(ulke.ad)) continue;
+    if (/^A[.]TR/.test(metin) && gruplar.includes('AB')) continue;
+    if (/veya minimum/.test(metin)) {
+      // Bu asgari yükümlülük 2027'de ihdas edildi (12204 geçici m.1).
+      if (ocak(igvVeri) && igvVeri.oncekiYil.satirlar[d]) {
+        dipnotlar.push(gecisNotu(12204, 'Asgari EMY'));
+        continue;
+      }
+      asgari = metin;
+    }
+    if (/^[0-9].+ek mali yükümlülük/.test(metin)) emyElle = metin;
+    dipnotlar.push({ no, metin });
+  }
   // Dipnot ülkeyi adıyla anıyorsa (“Pakistan İslam Cumhuriyeti menşeli olanlar için %19,09 uygulanır”) o oran uygulanır.
   const ozel = ulkeDipnotu(dipnotlar.filter(x => x.metin), ulke, gruplar)?.gv ?? null;
   if (ozel !== null) return { oran: ozel, gruplar: [], dipnotUygulandi: true, digerUlkeler: du?.oran ?? null, ek: sema.liste, ...satirYeri(igvVeri, satir, karar), dipnotlar,
     tercihli: Boolean(du && Number(ozel) < Number(du.oran)) };
   const tercihli = Boolean(en && du && en !== du && Number(en.oran) < Number(du.oran)), dto = DTO_BELIRSIZ.has(ulke.ad) ? igvVeri.dto?.[d] ?? null : null;
-  return { oran: dto?.oran && !tercihli ? null : en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, ek: sema.liste, ...satirYeri(igvVeri, satir, karar, d, en?.gruplar), dipnotlar, dto, tercihli };
+  return { ...(emyElle && { emyElle }), ...(asgari && { asgari }), oran: dto?.oran && !tercihli ? null : en?.oran ?? null, gruplar: en?.gruplar ?? [], digerUlkeler: du?.oran ?? null, ek: sema.liste, ...satirYeri(igvVeri, satir, karar, d, en?.gruplar), dipnotlar, dto, tercihli };
+}
+
+export function menseIgv(igvVeri, gvVeri, gtip, ulke) {
+  const yeni = yillikMenseIgv(igvVeri, gvVeri, gtip, ulke);
+  if (!yeni || yeni.oran == null || !ocak(igvVeri)) return yeni;
+  const d = String(gtip).replace(/\D/g, '');
+  const eski = yillikMenseIgv(igvVeri.oncekiYil, gvVeri?.oncekiYil, d, ulke);
+  const bilinen = gvVeri?.oncekiYil?.satirlar[d] || tarimPayi(d, '2026-12-31');
+  if (eski ? eski.oran == null : !bilinen) return { ...yeni, oran: null, elle: true, tercihli: false };
+  const oran = eski?.oran ?? '0', du = duseniAl(yeni.digerUlkeler, eski?.digerUlkeler ?? '0');
+  if (!artis(yeni.oran, oran)) return { ...yeni, digerUlkeler: du, tercihli: dusuk(yeni.oran, du) };
+  const not = gecisNotu(12204, 'İGV');
+  return { ...(eski ?? yeni), oran, digerUlkeler: du, tercihli: dusuk(oran, du),
+    yer: (eski?.yer ?? '2026 eklerinde yer almıyor') + ' · ' + not.no,
+    kaynak: igvVeri.oncekiYil.meta.url, dipnotlar: [...(eski?.dipnotlar ?? []), not] };
 }
 
 // Bütün ülkeler için GV, İGV ve EMY; aynı oranları alan ülkeler bir satırda toplanır (en düşük toplam önce).

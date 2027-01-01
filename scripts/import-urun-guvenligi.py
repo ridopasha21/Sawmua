@@ -166,9 +166,9 @@ MADDE_TEBLIGLERI = [
       'satirlar': [[k, None] for k in ['870121', '870122', '870123', '870124', '870129', '87019110', '87019210', '87019310',
                                        '87019410', '87019510', '8702', '8703', '8704', '8705', '8711', '8716']],
       'haric': ['870310110000', '871680', '871690']},
-     ['Tip onayına tabi elektrikli veya haricen şarj edilebilir hibrit araçlardan AB veya STA imzalanan ülke menşeli olmayanlar serbest dolaşıma giriş rejimine tabi tutulduğunda İzin Belgesi aranır (m.1, 3/1). Muafiyet için A.TR veya ilgili STA menşe ispat belgesi şartı, tip onayına tabi olmayanlarda TSE kapsam dışı/muafiyet yazısı ve diğer şartlar ayrıca kontrol edilir (m.3).',
+     ['Tip onayına tabi elektrikli veya haricen şarj edilebilir hibrit araçlardan AB veya STA imzalanan ülke menşeli olmayanlar serbest dolaşıma giriş rejimine tabi tutulduğunda İzin Belgesi aranır (m.1, 3/1). Muafiyet için A.TR veya ilgili STA menşe ispat belgesi şartı, tip onayına tabi olmayanlarda TSE kapsam dışı/muafiyet yazısı ve diğer şartlar ayrıca kontrol edilir (m.3). Go-kart ile yalnız 8703.10.11.00.00 kodlu arama kurtarma/acil müdahale amaçlı paletli araçlar kapsam dışı; 8716.80 ve 8716.90 hariçtir (m.3/1).',
       'İzin belgesi muafiyeti için eşyanın A.TR veya ilgili serbest ticaret anlaşmasına göre menşe ispat belgesiyle gelmesi gerekir. Tip onayına tabi olmayanlarda TSE’nin muafiyet/kapsam dışı yazısı aranır (madde 3/3).',
-      'Go-kart araçları ve 8703.10.11.00.00 arama kurtarma paletli araçlar kapsam dışı; 8716’da yalnız 8716.80 ve 8716.90 hariç.']),
+      'Go-kart araçları ve 8703.10.11.00.00 kodlu arama kurtarma/acil müdahale amaçlı paletli araçlar kapsam dışı; 8716’da yalnız 8716.80 ve 8716.90 hariç.']),
     ('2023/24', 'Pamukların Kontrolüne İlişkin Tebliğ', 39962,
      'Aşağıda tanımlanan pamuklar ihracatta ve ithalatta ayrıca kontrole tabidir',
      {'ek': 'Madde 26', 'baslik': 'İhracatta ve ithalatta kontrole tabi pamuklar', 'tur': 'denetim',
@@ -184,8 +184,24 @@ def madde_tebligi(no, ad, mno, cumle, ek, notlar):
     for k, _ in ek['satirlar']:
         nokta = k[:4] + ('.' + '.'.join(k[i:i + 2] for i in range(4, len(k), 2)) if len(k) > 4 else '')
         if nokta not in t and k[:2] + '.' + k[2:4] not in t: raise SystemExit(f'{no}: {nokta} metinde yok')
-    return {'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in t,
-            'belgeler': [], 'notlar': notlar, 'ekler': [{**ek, 'kosul': notlar[0]}]}   # ilk not GTİP satırında koşul olarak gösterilir
+    kayit = {'no': no, 'ad': ad, 'mevzuatNo': mno, 'url': MEVZUAT.format(mno), 'tareks': 'TAREKS' in t,
+             'belgeler': [], 'notlar': notlar, 'ekler': [{**ek, 'kosul': notlar[0]}]}
+    if no == '2023/24':
+        kayit['yururluk'] = '2023-01-01'  # m.41/1-b
+    if no == '2026/33':
+        # İlk metin İthalat 2025/7 (31.12.2024); m.7 a/b farklı başlangıçlar.
+        # 1.1.2026'da adı ve m.1-2 değişti; daha eski sürüm kesin sayılmaz.
+        kayit['yururluk'] = '2025-01-01'
+        ortak = {**ek, 'kosul': notlar[0], 'surumBaslangici': '2026-01-01',
+                 'ilkTeblig': 'İthalat 2025/7 (sonraki adı 2026/33)',
+                 'surumNotu': '2026/33 adı ve m.1-2, 1.1.2026 tarihinde yürürlüğe girdi; önceki tarih için İthalat 2025/7 metnini kontrol et.'}
+        kayit['ekler'] = [
+            {**ortak, 'satirlar': [s for s in ek['satirlar'] if s[0] in ('8703', '8704')],
+             'yururluk': '2025-01-01', 'kosulluHaric': ['870310110000']},
+            {**ortak, 'satirlar': [s for s in ek['satirlar'] if s[0] not in ('8703', '8704')],
+             'yururluk': '2025-03-01'},
+        ]
+    return kayit
 
 
 # Ticari kalite (2026/21): Ek-1/A–D (Türk standartlarına göre) ve Ek-2 (diğer ürünler); ithalatta da uygulanır (madde 2, 17).

@@ -1,4 +1,7 @@
 // Vergiye esas tarihe göre veri dönemi (data/donemler.js).
+import { CETVEL } from '../data/cetvel.js';
+import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
+import { TGTC_DEGISIKLIK } from '../data/tgtc-degisiklik.js';
 import { DONEMLER } from '../data/donemler.js';
 import { gunlukUlkeVerisi, gvKodlari } from './gumruk-tablosu.js';
 import { kodlariCoz } from './kod-paketi.js';
@@ -19,9 +22,16 @@ export function donemKodlari(donem) {
   return kumeler.get(donem);
 }
 
+// Yeni cetvel, GV/İGV ve ÖTV/KDV kayıtlarından önce hazır olabilir.
+// Bu kaydın vergi tablosu yoktur. Oranlar için yalnız donemBul kullanılır.
+const sonCetvel = { yil: CETVEL.yil, kodlar: TGTC_KODLARI, degisiklik: TGTC_DEGISIKLIK };
+export const cetvelBul = tarih => CETVEL.yil > SON_DONEM.yil && tarih?.slice(0, 4) === String(CETVEL.yil)
+  ? sonCetvel : donemBul(tarih);
+export const cetvelYili = tarih => cetvelBul(tarih).yil;
+
 /** Kod o tarihte cetvelde var mıydı? Yıl içinde eklenen kod önceki günde, kaldırılan kod sonraki günde geçersizdir. */
 export function kodGecerli(d, tarih) {
-  const donem = donemBul(tarih), g = donem.degisiklik, once = Boolean(g?.yururluk) && tarih < g.yururluk;
+  const donem = cetvelBul(tarih), g = donem.degisiklik, once = Boolean(g?.yururluk) && tarih < g.yururluk;
   return donemKodlari(donem).has(d) ? !(once && g.eklenen.includes(d)) : once && Object.hasOwn(g.kaldirilan, d);
 }
 
@@ -32,5 +42,13 @@ const birKez = yol => {
   return tablolar.get(yol);
 };
 /** Ülke sütunları (GV ve EMY; İGV), tarihin döneminden ve o günkü oranlarla. Dönen tablo yalnız o gün için kullanılır. */
-export const gvUlkeleriYukle = tarih => birKez(donemBul(tarih).ulkeler).then(v => gunlukUlkeVerisi(v, 'GV', tarih));
-export const igvUlkeleriYukle = tarih => birKez(donemBul(tarih).igvUlkeler).then(v => gunlukUlkeVerisi(v, 'İGV', tarih));
+async function ulkeTablosu(tarih, alan, tur) {
+  const donem = donemBul(tarih);
+  const tablo = gunlukUlkeVerisi(await birKez(donem[alan]), tur, tarih);
+  if (tarih < '2027-01-01' || tarih > '2027-01-31' || !tarih) return tablo;
+  // Geçici m.1 için iki yılın sütun ve ülke grupları ayrı ayrı çözülür.
+  const son = '2026-12-31';
+  return { ...tablo, oncekiYil: gunlukUlkeVerisi(await birKez(donemBul(son)[alan]), tur, son) };
+}
+export const gvUlkeleriYukle = tarih => ulkeTablosu(tarih, 'ulkeler', 'GV');
+export const igvUlkeleriYukle = tarih => ulkeTablosu(tarih, 'igvUlkeler', 'İGV');
