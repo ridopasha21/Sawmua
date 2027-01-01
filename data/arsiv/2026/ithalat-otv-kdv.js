@@ -8,6 +8,8 @@
 // Hiçbir önek uymazsa: KDV genel oran %20 (Karar m.1/1-a), ÖTV “uygulanmaz” (kod (I)–(IV) sayılı listelerde yok).
 // Kod 2026 TGTC'de yoksa hiçbir sonuç verilmez; bilinmeyen oran asla 0 sayılmaz.
 
+import { KDV_DUZELTME } from '../../kdv-duzeltme-2024-2026.js';
+
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/';
 export const KAYNAKLAR = Object.freeze({
   kdv: { ad: '2007/13033 sayılı Karar · güncel KDV oranları (GİB)', url: GIB+'getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf',
@@ -33,6 +35,7 @@ const TIBBI = (ne = 'Tıbbi cihaz') => Object.freeze({ ...secim('“Tıbbi Cihaz
   ['10', ne + ' (yönetmelik kapsamında)'], ['20', 'Tıbbi cihaz değil']), tibbi: true });
 
 export const KDV_SATIRLARI = [
+  ...KDV_DUZELTME,
   // (I) SAYILI LİSTE · A) GIDA MADDELERİ (%1)
   ['0101 0102 0103 0104 0105', '1', '(I) A/1-a'],
   ['0106', secim('(I) A/1-a yalnız tavşan, geyik, dağ keçisi, keklik, devekuşu, bıldırcın, çulluk, yabani ördek ve kaz, sülün ve beç tavuğunu sayar.',
