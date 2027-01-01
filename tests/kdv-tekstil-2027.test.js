@@ -35,7 +35,13 @@ for (const [f, adet, on, yirmi, kosul, yeni] of [
 test('özelgeyle genel orana bağlanan kod ve komşuları', () => {
   assert.equal(kdv('550340000011').percent, '20');
   assert.equal(kdv('550340000019').percent, '10');
-  for (const d of ['590210100000','590220100000']) { assert.equal(kdv(d), null, d); assert.match(vatGuidance(d, gun).message, /%20/, d); }
+  for (const d of ['590210100000','590220100000']) {
+    assert.equal(kdv(d), null, d);
+    const g = vatGuidance(d, gun);
+    assert.match(g.message, /%20/, d);
+    assert.deepEqual(g.choices, [{ percent:'10', label:'(II) 4 kapsamı doğrulanmış, özelgedeki ürün dışındaki mensucat' }, { percent:'20', label:'Kauçuk emdirilmiş otomobil lastiği kord bezi veya genel oran' }], d);
+  }
+  for (const d of kodlar.filter(k => k.startsWith('5902'))) assert.doesNotMatch(vatGuidance(d, gun).choices[0].label, /Kaplanmış|sentetik/, d);
 });
 test('ürün niteliğine bağlı satırlarda oran kendiliğinden gelmez', () => {
   for (const d of ['500200000000','530110000000','530129000000','560122100011','560500009000','540490900000','560749190000','560749900000','590410000000','591190990019']) assert.equal(kdv(d), null, d);

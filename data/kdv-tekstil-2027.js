@@ -8,8 +8,8 @@ const IPLIK = L3 + S + '5.8.1', MENSUCAT = L4 + S + '5.8.2', KAPLAMA = L9 + S + 
 
 export const on = (kodlar, dayanak) => [kodlar, { oran: '10', dayanak }];
 export const yirmi = (kodlar, dayanak) => [kodlar, { oran: '20', dayanak }];
-export const sor = (kodlar, dayanak, not, etiket) => [kodlar, { dayanak, not, secenekler: [
-  { percent: '10', label: etiket }, { percent: '20', label: 'Genel oran (başka indirim veya istisna yoksa)' }] }];
+export const sor = (kodlar, dayanak, not, etiket, genel = 'Genel oran (başka indirim veya istisna yoksa)') => [kodlar, { dayanak, not, secenekler: [
+  { percent: '10', label: etiket }, { percent: '20', label: genel }] }];
 
 const HAM_LIF = 'İplik imali için hazırlanmış lifler %10 KDV kapsamındadır. Ham lif, döküntü ve ditilmiş döküntünün bu kapsamda olduğunu doğrulayın.';
 const TEKNIK = 'Dokumaya elverişli mensucat ve keçe niteliğindeki eşya %10 KDV kapsamındadır. Mensucattan mamul teknik eşya listede ayrıca sayılmaz.';
@@ -65,7 +65,8 @@ export const KDV_TEKSTIL_SATIR = derle([
   sor('5809', L4, 'Metal iplikten ve gerçek metalize iplikten mensucat Sirkülerde ayrıca sayılmaz. Dokumaya elverişli mensucat sayıldığını doğrulayın.', 'Dokumaya elverişli mensucat'),
   // 59 · kaplanmış mensucat, teknik eşya
   on('5901 5903 5906 5907', MENSUCAT),
-  sor('5902', L4 + ozelge('01.03.2017', '39044742-130-59466'), 'GİB, 5902.10.10 ve 5902.20.10 altındaki kauçuk emdirilmiş kord bezini genel orana tabi tuttu (%20). Diğer kord bezleri için görüş bulunamadı.', 'Kaplanmış veya sentetik mensucat'),
+  sor('590210100000 590220100000', L4 + ozelge('01.03.2017', '39044742-130-59466'), 'GİB, otomobil lastiğinde kullanılan, kauçuk lateksi emdirilmiş kord bezini bu kodda (II) 4 kapsamında saymadı ve genel orana tabi tuttu (%20). %10 yalnız (II) 4 şartlarını karşıladığı ayrıca doğrulanan başka mensucat içindir.', '(II) 4 kapsamı doğrulanmış, özelgedeki ürün dışındaki mensucat', 'Kauçuk emdirilmiş otomobil lastiği kord bezi veya genel oran'),
+  sor('5902', L4 + ozelge('01.03.2017', '39044742-130-59466'), 'GİB, 5902.10.10 ve 5902.20.10 altındaki kauçuk emdirilmiş kord bezini genel orana tabi tuttu (%20). Bu koddaki kord bezi için görüş bulunamadı.', '(II) 4 kapsamı doğrulanmış mensucat'),
   sor('590410', KAPLAMA + ozelge('22.07.2014', '39044742-130-1920'), 'Mensucat, vatka veya keçe içeren linoleum %10 KDV kapsamındadır. Dokumaya elverişli mesnedi olmayanda genel oran %20 uygulanır.', 'Dokumaya elverişli mesnetli'),
   on('590490', KAPLAMA),
   sor('5905', L4, 'Listede yer kaplamaları sayılır, duvar kaplamaları ayrıca sayılmaz. Eşyanın mensucat niteliğini doğrulayın.', 'Kaplanmış mensucat'),
