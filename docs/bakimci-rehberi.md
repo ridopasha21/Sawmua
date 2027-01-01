@@ -49,7 +49,7 @@ Derleme adımı ve sunucu yoktur. `main` dalına giren değişiklik GitHub Pages
 3. `npm test` geçsin. Arayüz değiştiyse telefonda ve bilgisayarda, açık ve koyu temada bak.
    Tarayıcı testinde sayfa değiştirdikten veya ayrıca yüklenen bir şeyi (çizim, JSON) ölçmeden önce beklemeli denetim kullan (`expect(...).toHaveCount`, `expect.poll`). Tek seferlik `evaluate` okuması bilgisayarda geçer, GitHub'da ara sıra düşer.
 4. `CHANGELOG.md`'ye ne değiştiğini yaz. `kemt/` dosyalarında sonraki işi etkileyen bir şey değiştiyse `docs/ortak-calisma.md`'nin KEMT başlığını güncelle.
-5. PR aç. `.github/workflows/testler.yml` “Birim testleri” ve “Tarayıcı testleri” işlerini çalıştırır; ikisi de geçmeden birleştirme. Başkasının veya diğer yardımcının PR'ını, sahibine sormadan birleştirme.
+5. PR aç. `.github/workflows/testler.yml` “Birim testleri” ve “Tarayıcı testleri” işlerini çalıştırır; ikisi de geçmeden birleştirme. Yapay zekâ yardımcılarının PR'ları için kural `CLAUDE.md` içindedir; başkasının PR'ını sahibine sormadan birleştirme.
 6. Birkaç dakika sonra canlı sitede kontrol et.
 
 **Geri alma:** GitHub'da birleştirilen PR'ın sayfasındaki “Revert” düğmesi geri alan yeni bir PR açar. `main`'de silme ve force-push kapalıdır; “Birim testleri” ve “Tarayıcı testleri” geçmeden GitHub birleştirmeye izin vermez, doğrudan `main`'e gönderimi de reddeder. Bu iki testin adı değişirse Settings → Rules → “ilerii” kural setindeki adlar da değişmeli; yoksa hiçbir PR birleştirilemez.

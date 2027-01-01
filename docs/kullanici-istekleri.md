@@ -72,7 +72,7 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 - **Maviş (ChatGPT) ve Claude** aynı projede çalışır. Her iş **ayrı dal ve PR**; bölüm notları `docs/ortak-calisma.md` içinde, görevler ve devirler [#433](https://github.com/ridopasha21/Sawmua/issues/433) kaydında. Uzun mesaj kopyalatılmaz, birbirimize yazacaklarımız oraya yazılır.
 - `main` → GitHub Pages ile **doğrudan canlıya çıkar**; birleştirmeden önce iki test de geçmeli.
 - **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler. 17.12.2026 tarihli genel “onay alma” yetkisinin yerini alır.
-- **Veri PR'ları (02.01.2027):** “Maviş'in denetiminden geçenleri bana sormana gerek yok.” Koşullar ve Maviş'in PR'larına uygulanan kural `CLAUDE.md` içinde.
+- **Veri PR'ları (02.01.2027):** “Maviş'in denetiminden geçenleri bana sormana gerek yok.” Aynı izni Claude'un denetlediği Maviş ve Codex PR'ları için de verdi. Koşullar `CLAUDE.md` içinde.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).
 
 ## 5. Nasıl iletişim kurmayı tercih ediyor

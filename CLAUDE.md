@@ -26,18 +26,18 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler.
 - **Veri PR'ları (26.12.2026, değişiklik 02.01.2027):** Oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR, testler geçse de öbür tarafın resmî kaynak kontrolünü bekler.
   - Claude'un PR'ını Maviş, Maviş'in ve Codex'inkini Claude denetler; kimse kendi yazdığını denetlemez. Sonuç PR'a yorum olarak yazılır (“5/5 uyuştu”, uyuşmayan ya da kontrol edilemeyen kayıt ayrıca).
-  - Maviş'in denetiminden engelsiz geçen Claude PR'ı, iki test de geçtiyse ve çakışma yoksa proje sahibine sorulmadan yayımlanır; sonuç ona yazılır. Maviş'in ve Codex'in PR'ları onun onayını bekler.
-  - Denetimden sonra veri değişirse denetim yenilenir.
+  - Karşı tarafın denetiminden engelsiz geçen PR, iki test de geçtiyse ve çakışma yoksa proje sahibine sorulmadan yayımlanır; sonuç ona yazılır. Kural iki yönde de geçerlidir.
+  - Denetim son commit'e bağlıdır; sonradan veri değişirse yenilenir. Denetimden geçmemiş veri PR'ı bekler.
   - Denetim 24 saatte gelmezse ya da bir kayıt kontrol edilemezse proje sahibine sorulur; kendiliğinden birleştirilmez.
   - Mevzuat kitaplığının akşam güncellemesi (`scripts/mevzuat-guncelle.py`) bu kurala girmez.
 - Her değişiklik dal ve PR ile girer, `CHANGELOG.md`'ye ve gerekirse `docs/`'a yazılır. `kemt/` dosyalarında sonraki işi etkileyen bir şey değişirse `docs/ortak-calisma.md` içindeki KEMT başlığı güncellenir.
-- **Maviş'in ve Codex'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir; Maviş kendi PR'ını birleştirmez.
+- **Maviş'in ve Codex'in PR'larını** denetimden geçince Claude birleştirir (02.01.2027); Maviş kendi PR'ını birleştirmez. Yeni bölüm ve görünüm değişikliği onlarda da önce proje sahibine gösterilir.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).
 - **KEMT'in sütunları ve hesap yapısı** proje sahibinin anlattığı gibi kalır; vergilerin kendiliğinden dolması 19.12.2026'da onun isteğiyle eklendi. Tam vergi ve önlem listesi yalnız GTİP araştırması ve GTİP kartında.
 - **KEMT çıktısı imzalanacak belgedir (19.12.2026):** çıktıda taslak, “resmî değildir” gibi ifadeler olmaz; uyarılar yalnız ekranda. Kişi bilgileri (ad, soyad, pasaport no) yalnız çıktıya yazılır, kaydedilmez ve gönderilmez.
 - **Vergiye esas tarih** kendiliğinden dolar: KEMT'te olay tarihi, yoksa bugün; diğer sayfalarda bugün (Europe/Istanbul). Elle yazılan tarih ezilmez.
 - **Daha iyi yol (26.12.2026):** Proje sahibinin söylediğinden daha iyi bir yöntem varsa başlamadan önce söylenir.
-- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, vergi hesabını değiştirmeye başlamak, denetimden geçmemiş veri PR'ını birleştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
+- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, vergi hesabını değiştirmeye başlamak, denetimi 24 saatte gelmeyen ya da kaynağı kontrol edilemeyen veri PR'ını birleştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
 - **Düzeltme (26.12.2026):** Proje sahibinin bir düzeltmesi yalnız o işe uygulanır; aynı şeyi ikinci kez söylerse kural yapmak önerilir.
 - Dosya indirmek, form göndermek, ücret ödemek gibi işlerde güvenlik kuralları geçerli; tarayıcıya uzak kütüphane enjekte edilmez.
 
