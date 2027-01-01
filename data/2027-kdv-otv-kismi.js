@@ -23,7 +23,7 @@ export const KDV_2027_SATIR = Object.freeze([
   ['4801','10','(II) 13, s.12'],
   ['3303 3304 330520 330530 330590 8508 8509 851010 8516 8517 8518 8521 8528 950450','20','m.1/1-a: indirimli listede olmayan eşyanın standart ithalatı, s.1',['850980']],
 ]);
-// (IV) sayılı ÖTV listesinin tamamı 01.01.2027'de açıldı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
+// (IV) sayılı ÖTV listesi 01.01.2027'de açıldı; sonucu null olan dört kod doğrulanmadı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
 // SHA-256 değeri data/ithalat-otv-kdv.js içindekiyle aynı, RG 17.12.2026–01.01.2027 arasında (IV) listeyi değiştiren karar yok.
 // Satırlar o dosyadaki (IV) kayıtlarından okunur; listede eski kod yazan eşya 2027 cetvelindeki tanımıyla eşleştirildi.
 // Aşağıdakiler yalnız 2027'de geçerli, daha uzun önekli düzeltmelerdir (2024–2026 kayıtları değişmez). Sonuç null ise kayıt açılmaz.
@@ -37,6 +37,20 @@ export const OTV4_2027_DUZELTME = Object.freeze([
   ['852341900000', sec('Bu satırda yalnız lazer diskler listededir.', ['6.7', 'Lazer disk'], ['yok', 'Diğer optik mesnet']), 'IV · 85.23, s.4'],
   ['852349100000 852349200000', DISK, 'IV · 85.23, s.4'],
   ['950430900000', 'yok', 'IV not, s.5: aksam ve parçalar kapsam dışı'],
+  ['4901 4902', sec('Yalnız 1117 sayılı Kanun hükümlerine göre poşetlenerek satılanlar %20’dir; olağan ambalaj ya da poşet vergi nedeni değildir.',
+    ['yok', '1117 sayılı Kanuna göre poşetlenmeyen'], ['20', '1117 sayılı Kanuna göre poşetlenerek satılan']), 'IV · 49.01–49.02, s.1'],
+  ['851989000000', sec('Sinematografik ses kaydetmeye ve kaydedilen sesi tekrar vermeye mahsus cihazlar hariçtir.',
+    ['6.7', 'Sinematografik olmayan cihaz'], ['yok', 'Sinematografik cihaz']), 'IV · 85.19, s.4'],
+  // Listede eski kod yazan kesin oranlı eşya: bağ dayanakta açıkça görünür.
+  ['852721300000', '20', 'IV · 85.27, s.4: eski kod 8527.21.20, .52 ve .59; 2024 cetvelinde aynı tanımın bütün alt kodları, hepsi %20'],
+  ['852791000000', '6.7', 'IV · 85.27, s.4–5: eski 8527.91 alt kodlarının tamamı, hepsi %6,7'],
+  ['841510900011 841510900019', '6.7', 'IV · 84.15, s.2: eski kod 8415.10.90.00.00; tanımla eşleşti, resmî korelasyon yok'],
+  ['841590009002 841590009009', '6.7', 'IV · 84.15, s.2: eski kod 8415.90.00.90.11; tanımla eşleşti, resmî korelasyon yok'],
+  ['851714000012', '20', 'IV · 85.17, s.3: eski kod 8517.12.00.00.12; tanımla eşleşti, resmî korelasyon yok'],
+  ['940511500011 940519500011', '20', 'IV · 94.05, s.5: eski kod 9405.10.50.10.11; tanımla eşleşti, resmî korelasyon yok'],
+  // Taklit kürkte istisnanın kapsamı, akıllı saatte eski cep telefonu satırıyla (8517.12.00.00.11) eşleşme doğrulanmadı.
+  ['430400', null, 'IV · 43, s.1'],
+  ['851713000011', null, 'IV · 85.17, s.3'],
   // “(Katı yakıtlı)” ibaresinin koşul mu, açıklama mı olduğu listeden anlaşılmıyor.
   ['841919000011', null, 'IV · 84.19, s.2'],
 ]);

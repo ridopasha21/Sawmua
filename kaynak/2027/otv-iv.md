@@ -20,11 +20,28 @@ GTİP tanımları 2027 cetvelinden (12174 sayılı Karar) okundu. Liste bazı e�
 | 8523.41.90.00.00 | %6,7 | seçim | “Yalnız lazer diskler” |
 | 8523.49.10.00.00, 8523.49.20.00.00 | %6,7 | seçim | Yalnız ses, bilgisayarda işlenebilen ya da etkileşimli kayıtlar hariç |
 | 9504.30.90.00.00 | %20 | uygulanmaz | Liste notu: aksam ve parçalar kapsam dışı |
-| 8419.19.00.00.11 | %6,7 | kapalı | “(Katı yakıtlı)” ibaresinin koşul olup olmadığı doğrulanmadı |
+| 8519.89.00.00.00 | %6,7 | seçim | Sinematografik ses cihazları hariç |
+| 49.01, 49.02 | seçim | seçim, etiket düzeltildi | Yalnız 1117 sayılı Kanuna göre poşetlenerek satılanlar |
+| 4304.00.00.00.11, .12 | seçim | doğrulanmadı | Taklit kürk istisnasının kapsamı belirsiz |
+| 8517.13.00.00.11 | özel hesap | doğrulanmadı | Akıllı saatin eski cep telefonu satırına girdiğini gösteren kaynak yok |
+| 8419.19.00.00.11 | %6,7 | doğrulanmadı | “(Katı yakıtlı)” ibaresinin koşul olup olmadığı doğrulanmadı |
 
-2026 ve önceki yılların kayıtlarına dokunulmadı; son dört satırdaki koşullar o yıllar için de ayrıca incelenmeli.
+2026 ve önceki yılların kayıtlarına dokunulmadı; tablodaki koşullar o yıllar için ayrı bir işte incelenmeli.
+
+## Durum sayıları (yeni 193 kod)
+
+| Durum | Kod |
+|---|---|
+| Kesin oran | 127 |
+| Kapsam dışı | 10 |
+| Koşula bağlı seçim | 54 |
+| Ön hesap (8517.13.00.00.19, 8517.14.00.00.19) | 2 |
+| Doğrulanmadı, kapalı (sayıya girmez) | 4 |
+
+## 8527.21.30.00.00
+
+Arşivdeki 2024 cetvelinde “Numerik Radyo Data sistem sinyallerini alabilen ve çözebilenler” başlığının bütün alt kodları 8527.21.20, .52 ve .59'dur. 2025 cetveli aynı tanımı tek kodda (8527.21.30) topladı. Üç eski kod da listede %20. Kanun m.1/2 gereği bu değişiklik kapsamı etkilemez.
 
 ## Denetimde bakılacaklar
 
 - Eski kodla eşleşenler: 8415.10.90 (VRF), 8517.14.00.00.12, 8525.81–89, 8527.21.30, 8527.91, 9405.11.50 ve 9405.19.50 kristal avize.
-- Akıllı saat (8517.13.00.00.11) “Doğrulanmadı” kalır.
