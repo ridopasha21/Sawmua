@@ -22,6 +22,8 @@ import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
 
 import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
+import { kkdfRozeti } from './kkdf.js';
+import { KKDF_EK_URL } from '../data/kkdf-vadeli.js';
 
 // Listedeki kod → önek. "8517.13.00.00.00" gibi ulusal hanesi sıfır olan kod, o tarihte bölünmemiş alt pozisyonun tamamıdır (851713).
 export const trtOnek = k => { let d = k.replace(/\D/g, ''); if (d.length === 12) d = d.replace(/(00)+$/, ''); return d.length < 6 ? k.replace(/\D/g, '') : d; };
@@ -103,10 +105,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
       },
       kaynak: gv ? { ad: gv.authority, url: gv.source } : null },
     trtSatiri(d),
-    { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi', oran: KKDF.oran,
-      metin: 'Kabul kredili, vadeli akreditif veya mal mukabili ödemeyle yapılan ithalatta %' + KKDF.oran + ' (' + KKDF.dayanak + '). ' +
-        'GTİP’e değil ödeme şekline bağlıdır; beyannamedeki ödeme şekline bak. Bu üç ödeme şekli dışında bu oran uygulanmaz.',
-      kaynak: { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url } },
+    kkdfSatiri(d, tarih),
   ];
   if (d.startsWith('24')) satirlar.push({ bolum: 'vergi', id: 'tutunfon', ad: 'Tütün Fonu', durum: 'yok',
     metin: 'Tutarı sıfır: purolar, sigaralar ve diğer mamul tütünde (24.02, 24.03) 0 TL; harmanlanmış sigaraya giren yabancı tütünde 0 $/ton (1.1.2019’dan beri). KEMT’teki “Tütün fonu” satırı boş kalabilir.',
@@ -132,6 +131,21 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     ...(btb === undefined ? [] : [{ bolum: 'onlem', id: 'btb', ad: 'Bağlayıcı Tarife Bilgisi', ...btbSatiri(btb, d, tarih, btbKayitlari) }]),
   );
   return satirlar;
+}
+
+function kkdfSatiri(kod, tarih) {
+  const ortak = { bolum: 'vergi', id: 'kkdf', ad: 'KKDF', durum: 'bilgi' };
+  const rozet = kkdfRozeti(kod, tarih, KKDF.oran);
+  // Aynı doğrulanmış kapsamı Sörf ve Araştırma ile paylaş; rozetin yokluğu %0 değildir.
+  return {
+    ...ortak,
+    ...(rozet ? { oran: rozet.oran, metin: rozet.ipucu + ' Genel oran dayanağı: ' + KKDF.dayanak + '.' } : {
+      metin: 'Bu GTİP ve tarih için otomatik KKDF oranı doğrulanmadı. 2011/2304 sayılı Karar m.4’teki genel vadeli ithalat oranı %6 olmakla birlikte 2015/7511 sayılı Kararın ekindeki eşya için oran %0’dır. Ödeme şekli, eşyanın liste kapsamı ve işlem bazlı istisnalar ayrıca kontrol edilir.',
+    }),
+    kaynak: rozet
+      ? { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url }
+      : { ad: 'Resmî Gazete 10.04.2015 · 2015/7511 sayılı Karar ve ek liste', url: KKDF_EK_URL },
+  };
 }
 
 function ihtisasSatiri(d, veri) {
