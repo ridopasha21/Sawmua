@@ -69,10 +69,10 @@ test('26.20: çinko kalıntısında özelge, kalanında koşul açıklanır; 26.
   }
 });
 
-test('26.18 ve 26.19: cürufta Tebliğ, tufal ve döküntüde belirsizlik açıklanır', () => {
+test('26.18 ve 26.19: cürufta Tebliğ, öteki kodlarda imalat döküntüsü hükmü açıklanır', () => {
   for (const g of GUNLER) {
-    assert.match(vatGuidance('261800000000', g).message, /Metal cürufu “hurda metal” sayılır.*granülasyonla mamul hammaddeye dönüşüp dönüşmediğini/, g);
+    assert.match(vatGuidance('261800000000', g).message, /Metal cürufu “hurda metal” sayılır.*granülasyonla mamul hammaddeye dönüşüp dönüşmediğini doğrulayın\. Granülasyon tek başına istisnayı kaldırmaz/, g);
     for (const k of ['261900970011', '261900970012']) assert.match(vatGuidance(k, g).message, /Metal cürufu “hurda metal” sayılır.*metal atığı niteliğini doğrulayın/, k + ' ' + g);
-    for (const k of ['261900200000', '261900950000', '261900970013', '261900970019']) assert.match(vatGuidance(k, g).message, /tufal, toz ve diğer döküntüyü adıyla anmaz/, k + ' ' + g);
+    for (const k of ['261900200000', '261900950000', '261900970013', '261900970019']) assert.match(vatGuidance(k, g).message, /imalat sırasında çıkan metal kırpıntı, döküntü ve talaşı ve metal cürufunu bu kapsamda sayar\. Tufal ve tozu adıyla anmaz/, k + ' ' + g);
   }
 });
