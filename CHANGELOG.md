@@ -13,7 +13,7 @@
 ## 02.01.2027 · Ortak çalışma notu sadeleşti
 
 - `docs/ortak-calisma.md` 71 KB'tan 22 KB'a indi: önce çalışma düzeni, sonra bölüm bölüm geçerli notlar. Eski metin olduğu gibi `docs/arsiv/` içinde.
-- Denetimden geçen veri PR'larının yayını, görevlerin yeri (#433) ve süresi geçmiş sınırlar `CLAUDE.md` ile uyumlu hâle getirildi. Sitede değişiklik yok.
+- Denetimden geçen veri PR'larının yayını, görevlerin yeri (#433) ve süresi geçmiş sınırlar `CLAUDE.md` ile uyumlu hâle getirildi. Codex ve Maviş'i aynı kurallara yönlendiren `AGENTS.md` eklendi. Sitede değişiklik yok.
 
 ## 01.01.2027 · ÖTV (I), (II), (III) sayılı listeler 2027
 

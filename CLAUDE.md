@@ -9,6 +9,8 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 | Veri yenilerken | `docs/veri-betikleri.md`; yeni yıl için `docs/yillik-guncelleme.md` |
 | Geçmiş gerekince | `CHANGELOG.md` ve `docs/arsiv/`; baştan sona okunmaz, içinde aranır |
 
+**Çelişki görürsen:** proje sahibinin en son sözü, sonra bu dosya geçerlidir; görev ve sahibi için #433'e bakılır. Arşiv ve eski PR açıklamaları kural değildir. Çelişkiyi aynı işte düzelt; hangisinin geçerli olduğu anlaşılmıyorsa proje sahibine tek soru sor. Maviş ve Codex de bu dosyaya uyar (`AGENTS.md`).
+
 ## Proje
 
 - **sawmua**: gümrükte işi olan herkes (memur, mükellef, müşavir, firma, yolcu) için bağımsız test, hesaplama ve eğitim aracı; 26.12.2026’ya kadar yalnız muayene memurları içindi. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
