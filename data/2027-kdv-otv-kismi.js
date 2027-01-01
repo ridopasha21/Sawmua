@@ -1,5 +1,5 @@
 // 01.01.2027: güncel GİB karar ve liste metinleri yeniden okundu.
-// Sadece açıkça doğrulanan standart, vergiye tabi ithalat grupları.
+// Sadece açıkça doğrulanan gruplar.
 // Bu bir yıllık yeni vergi kararı değildir. Sonraki kararlar izlendiğinde pencere yeniden değerlendirilir.
 export const KISMI_2027 = Object.freeze({
   start: '2027-01-01', checkedThrough: '2027-12-31', verifiedOn: '2027-01-01', verificationOnly: true,
@@ -23,23 +23,40 @@ export const KDV_2027_SATIR = Object.freeze([
   ['4801','10','(II) 13, s.12'],
   ['3303 3304 330520 330530 330590 8508 8509 851010 8516 8517 8518 8521 8528 950450','20','m.1/1-a: indirimli listede olmayan eşyanın standart ithalatı, s.1',['850980']],
 ]);
-// GİB IV sayılı liste (10521; yürürlük 24.10.2025) güncel resmî kaynak, s.1–5.
-// 2027 yeni/değişen GTİP ve eski kod korelasyonu gerekebilen satırlar, koşullu eşya ve aksam hariç.
-export const OTV_2027_SATIR = Object.freeze([
-  ['330300','20','IV · 33.03, s.1',['330300900011']],
-  ['3304','20','IV · 33.04, s.1'],
-  ['330520000000 330530000000 330590','20','IV · 33.05, s.1'],
-  ['842211000000 845011110000 845011190000 845011900000 845012000000 845019000011 845019000019 845121000011','6.7','IV · 84.22, 84.50, 84.51, s.2–3'],
-  ['8508 8509 851010000000 8516','6.7','IV · 85.08, 85.09, 85.10, 85.16, s.3',['850870','850990','851640','851690']],
-  ['851711000000','20','IV · 85.17, s.3'],
-  ['8518','20','IV · 85.18, s.3',['851890']],
-  ['8521','6.7','IV · 85.21, s.3'],
-  ['8528','6.7','IV · 85.28, s.5',['852842','85285210','852862']],
-  ['950450000000','20','IV · 95.04, s.5'],
+// (IV) sayılı ÖTV listesi 01.01.2027'de açıldı; sonucu null olan dört kod doğrulanmadı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
+// SHA-256 değeri data/ithalat-otv-kdv.js içindekiyle aynı, RG 17.12.2026–01.01.2027 arasında (IV) listeyi değiştiren karar yok.
+// Satırlar o dosyadaki (IV) kayıtlarından okunur; listede eski kod yazan eşya 2027 cetvelindeki tanımıyla eşleştirildi.
+// Aşağıdakiler yalnız 2027'de geçerli, daha uzun önekli düzeltmelerdir (2024–2026 kayıtları değişmez). Sonuç null ise kayıt açılmaz.
+const sec = (not, ...s) => Object.freeze({ secim: s.map(([oran, etiket]) => ({ oran, etiket })), not });
+const DISK = sec('Listede ses veya görüntü dışındaki içeriği, yalnız sesi ve bilgisayarda işlenebilen ya da etkileşimli kayıtları tekrar vermeye mahsus diskler hariçtir.',
+  ['6.7', 'Hariç tutulmayan disk (ör. film)'], ['yok', 'Hariç tutulan disk (ör. yalnız ses, bilgisayar yazılımı)']);
+const AKU = sec('Yalnız elektrik motorlu taşıt araçlarının motorunu çalıştırmaya mahsus akümülatörler %3’tür.',
+  ['3', 'Elektrik motorlu taşıtın motorunu çalıştırmaya mahsus'], ['yok', 'Diğer akümülatör']);
+export const OTV4_2027_DUZELTME = Object.freeze([
+  ['850710 850720 850730 850750 850760 850780', AKU, 'IV · 85.07, s.3'],
+  ['852341900000', sec('Bu satırda yalnız lazer diskler listededir.', ['6.7', 'Lazer disk'], ['yok', 'Diğer optik mesnet']), 'IV · 85.23, s.4'],
+  ['852349100000 852349200000', DISK, 'IV · 85.23, s.4'],
+  ['950430900000', 'yok', 'IV not, s.5: aksam ve parçalar kapsam dışı'],
+  ['4901 4902', sec('Yalnız 1117 sayılı Kanun hükümlerine göre poşetlenerek satılanlar %20’dir; olağan ambalaj ya da poşet vergi nedeni değildir.',
+    ['yok', '1117 sayılı Kanuna göre poşetlenmeyen'], ['20', '1117 sayılı Kanuna göre poşetlenerek satılan']), 'IV · 49.01–49.02, s.1'],
+  ['851989000000', sec('Sinematografik ses kaydetmeye ve kaydedilen sesi tekrar vermeye mahsus cihazlar hariçtir.',
+    ['6.7', 'Sinematografik olmayan cihaz'], ['yok', 'Sinematografik cihaz']), 'IV · 85.19, s.4'],
+  // Listede eski kod yazan kesin oranlı eşya: bağ dayanakta açıkça görünür.
+  ['852721300000', '20', 'IV · 85.27, s.4: eski kod 8527.21.20, .52 ve .59; 2024 cetvelinde aynı tanımın bütün alt kodları, hepsi %20'],
+  ['852791000000', '6.7', 'IV · 85.27, s.4–5: eski 8527.91 alt kodlarının tamamı, hepsi %6,7'],
+  ['841510900011 841510900019', '6.7', 'IV · 84.15, s.2: eski kod 8415.10.90.00.00; tanımla eşleşti, resmî korelasyon yok'],
+  ['841590009002 841590009009', '6.7', 'IV · 84.15, s.2: eski kod 8415.90.00.90.11; tanımla eşleşti, resmî korelasyon yok'],
+  ['851714000012', '20', 'IV · 85.17, s.3: eski kod 8517.12.00.00.12; tanımla eşleşti, resmî korelasyon yok'],
+  ['940511500011 940519500011', '20', 'IV · 94.05, s.5: eski kod 9405.10.50.10.11; tanımla eşleşti, resmî korelasyon yok'],
+  // Taklit kürkte istisnanın kapsamı, akıllı saatte eski cep telefonu satırıyla (8517.12.00.00.11) eşleşme doğrulanmadı.
+  ['430400', null, 'IV · 43, s.1'],
+  ['851713000011', null, 'IV · 85.17, s.3'],
+  // “(Katı yakıtlı)” ibaresinin koşul mu, açıklama mı olduğu listeden anlaşılmıyor.
+  ['841919000011', null, 'IV · 84.19, s.2'],
 ]);
 // (I) 16.12.2026, (II) 31.07.2026, (III) 13.12.2026, (IV) 24.10.2025
-// Güncel dört listenin kapsamı karşılaştırıldı; 04.01.2027 değişiklikleri bu grupları etkilemez.
+// Güncel dört listenin kapsamı karşılaştırıldı. 04.01.2027'de yürürlüğe giren 12185 (tütün) ve 12186 (akaryakıt) sayılı Kararlar (RG 31.12.2026/33477) bu grupları ve (IV) listeyi etkilemez.
 // ÖTV bulunmadığı doğrulanan sınırlı gruplar; diğer bilinmeyenler boş kalır.
-export const OTV_2027_YOK = '0101 0102 0103 0104 0105 02 03 04 0504 07 08 09 10 11 57 61 62 6301 6302 6303 6304 6401 6402 6403 6404 6405 4801 4802 851640 851690 850870 850990 851890'.split(' ');
+export const OTV_2027_YOK = '0101 0102 0103 0104 0105 02 03 04 0504 07 08 09 10 11 57 61 62 6301 6302 6303 6304 6401 6402 6403 6404 6405 4801 4802'.split(' ');
 // 2026–2027 karşılaştırmasında tanımı değişen 36 kod. Yeni kodları da ayrıca cetvel kümeleriyle denetle.
 export const TANIM_DEGISEN_2027 = Object.freeze(['030289310000','030389310000','030489210000','401512000011','401512000019','640610100000','640610901000','640610909000','640620100011','640620100012','640620900011','640620900012','640690300000','640690501011','640690501019','640690503011','640690503019','640690509011','640690509019','640690600000','640690901000','640690903000','640690909000','730890510000','841410811000','841410819000','846729510000','846729530000','846729590000','847730000000','853650800015','961511000000','961519000000','961590001000','961590002000','961590009000']);

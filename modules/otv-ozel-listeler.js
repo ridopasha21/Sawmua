@@ -185,7 +185,7 @@ export function ozelListeBul(gtip, tarih) {
     return satirlar.length ? { ...ortak, satirlar } : { yok: '(I) sayılı listede bu kod için satır yok.' };
   }
   if (d === '851713000011') return { yok: 'Doğrulanmadı: akıllı saatin listedeki eski cep telefonu satırına (8517.12.00.00.11) girip girmediğini söyleyen resmî açıklama bulunamadı.' };
-  if (tur === 'telefon') return ortak;
+  if (tur === 'telefon') return { ...ortak, asgari: TELEFON.asgari[tarih.slice(0, 4)] };
   if (d === '870380100021') return { yok: 'Doğrulanmadı: menzil artırıcı motorlu taşıtın “sadece elektrik motorlu” satırına girip girmediği listede açık değil.' };
   if (AMBULANS.test(d)) return { yok: 'Ambulanslar (II) sayılı listenin dışında; ÖTV uygulanmaz.' };
   const haric = KOD_HARIC.find(([k]) => k.test(d))?.[1];
@@ -226,7 +226,7 @@ export function ozelListeHesapla(h, c = {}) {
     if (c.cihaz === 'haric') return { uygulanmaz: '(IV) sayılı listede 8517.12’den yalnız cep telefonları, mobil araç telefonları ve 100 miliwattan küçük mobil telsiz telefonlar var; bu cihazda ÖTV uygulanmaz.' };
     const matrah = poz(c.matrah, 'ÖTV matrahı'), adet = poz(c.adet, 'Adet', true);
     if (c.cihaz === 'mobil') return { satir: '%' + TELEFON.digerOran, kalemler: [], toplam: mul(divideBy(mul(matrah, decimal(TELEFON.digerOran)), 100), adet) };
-    const [ust, oran] = dilimBul(TELEFON.dilim, matrah), nispi = divideBy(mul(matrah, decimal(oran)), 100), asgari = decimal(TELEFON.asgari);
+    const [ust, oran] = dilimBul(TELEFON.dilim, matrah), nispi = divideBy(mul(matrah, decimal(oran)), 100), asgari = decimal(h.asgari);
     return { satir: '%' + oran + (ust ? ' · matrahı ' + trSayi(ust) + ' TL’yi aşmayan' : ' · matrahı ' + trSayi(TELEFON.dilim.at(-2)[0]) + ' TL’yi aşan'), oran,
       kalemler: [['Bir cihaz, orana göre', nispi], ['Bir cihaz için en az', asgari]], toplam: mul(max(nispi, asgari), adet) };
   }
@@ -244,7 +244,7 @@ export function ozelListeHesapla(h, c = {}) {
 /** Panelin başındaki tarife satırı. */
 export function tarifeMetni(h) {
   if (h.tur === 'akaryakit') return h.satirlar.map(r => (r.ad ? r.ad + ': ' : '') + akaryakitMetni(r)).join(' · ');
-  if (h.tur === 'telefon') return 'Matrahı 4.500 TL’ye kadar %25, 9.000 TL’ye kadar %40, üzeri %50; cihaz başına en az ' + TELEFON.asgari + ' TL';
+  if (h.tur === 'telefon') return 'Matrahı 4.500 TL’ye kadar %25, 9.000 TL’ye kadar %40, üzeri %50; cihaz başına en az ' + h.asgari + ' TL';
   return h.tekil?.sabit ? '%' + trSayi(h.tekil.sabit.oran) + ' · ' + h.tekil.sabit.satir : 'Oran taşıtın özelliklerine göre bulunur.';
 }
 /** Verginin ne zaman ve kimden alındığı (Kanun m.1, 3, 14 ve 16). */

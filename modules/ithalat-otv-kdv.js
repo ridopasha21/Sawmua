@@ -1,7 +1,7 @@
 import { gidaKdv2027 } from '../data/kdv-gida-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
-import { KISMI_2027, KDV_2027_SATIR, OTV_2027_SATIR, OTV_2027_YOK, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
+import { KISMI_2027, KDV_2027_SATIR, OTV4_2027_DUZELTME, OTV_2027_YOK, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
 
 // Tarih verilmezse bu iki verginin kendi son doğrulanmış dönemi kullanılır.
 const sonKayit = DONEMLER.findLast(d => d.otvKdv.KONTROL.checkedThrough >= d.baslangic);
@@ -23,16 +23,25 @@ const tarihGecerli = tarih => {
   const gun = new Date(tarih + 'T00:00:00Z');
   return Number.isFinite(gun.valueOf()) && gun.toISOString().slice(0,10) === tarih;
 };
+// (IV) sayılı liste 2027'de tam açıktır; yeni ve tanımı değişen kodlar da 2027 cetveliyle karşılaştırıldı. undefined: kod bu listede değil.
+function otv4_2027(d, tarih) {
+  if (!donemKodlari(donemBul(tarih)).has(d)) return undefined;
+  otv4Duzeltme ??= tablo(OTV4_2027_DUZELTME);
+  const s = bul(otv4Duzeltme, d) ?? bul(liste(tarih).OTV, d);
+  if (!s || s.liste && s.liste !== 'otv4') return undefined;
+  return s.sonuc === null ? null : { ...durum(s.sonuc), dayanak:s.dayanak, liste:'otv4' };
+}
+let otv4Duzeltme;
 function kismi2027(kind, d, tarih) {
   if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
+  if (kind === 'ÖTV') { const o = otv4_2027(d, tarih); if (o !== undefined) return o; }
   if (!donemKodlari(donemBul(tarih)).has(d) || !donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d)) return null;
   if (kind === 'KDV') {
     const gida = gidaKdv2027(d);
     if (gida) return gida.oran ? { durum:'oran', ...gida } : null;
   }
-  const satirlar = kind === 'KDV' ? KDV_2027_SATIR : kind === 'ÖTV' ? OTV_2027_SATIR : [];
-  for (const [onekler,oran,dayanak,haric = []] of satirlar) {
-    if (onekler.split(' ').some(p => d.startsWith(p)) && !haric.some(p => d.startsWith(p))) return { durum:'oran', oran, dayanak, ...(kind === 'ÖTV' ? { liste:'otv4' } : {}) };
+  if (kind === 'KDV') for (const [onekler,oran,dayanak,haric = []] of KDV_2027_SATIR) {
+    if (onekler.split(' ').some(p => d.startsWith(p)) && !haric.some(p => d.startsWith(p))) return { durum:'oran', oran, dayanak };
   }
   if (kind === 'ÖTV' && OTV_2027_YOK.some(p => d.startsWith(p))) return { durum:'yok', dayanak:'(I)–(IV) sayılı listelerin kapsamı dışında', liste:null };
   return null;
@@ -99,9 +108,10 @@ const listeKaynagi = (k, date) => k.sonraki && date >= k.sonraki.baslangic ? lis
 export function reviewedImportRate(kind, code, date) {
   const d = digitsOf(code), L = liste(date), { KAYNAKLAR } = L;
   const kismi = kismi2027(kind,d,date);
+  if (kismi && !['oran','yok'].includes(kismi.durum)) return null;
   if (kismi) {
     const { kdv, otv, ...pencere2027 } = KISMI_2027;
-    return { kind, gtip: code, method:'nispi', percent:kismi.durum === 'yok' ? '0' : kismi.oran, ...(kismi.durum === 'yok' ? {notApplicable:true} : {}), source:kind === 'KDV' ? kdv : kismi.durum === 'yok' ? OTV_LISTELERI : otv,
+    return { kind, gtip: code, method:'nispi', percent:kismi.durum === 'yok' ? '0' : kismi.oran, ...(kismi.durum === 'yok' ? {notApplicable:true} : {}), source:kind === 'KDV' ? kdv : kismi.durum === 'yok' && !kismi.liste ? OTV_LISTELERI : otv,
       authority:(kind === 'KDV' ? '2007/13033 sayılı Karar · ' : '4760 sayılı Kanun · ') + kismi.dayanak, ...pencere2027 };
   }
   if (kind === 'KDV') {
@@ -126,7 +136,7 @@ export function exciseGuidance(code, date) {
   const d = digitsOf(code), o = otvKarari(d, date), L = liste(date), { KAYNAKLAR } = L;
   if (!o || !['secim', 'ozel'].includes(o.durum)) return null;
   const ilk = KAYNAKLAR[o.liste] ?? KAYNAKLAR.otv4, kaynak = listeKaynagi(ilk, date);
-  if (!ici(date, ilk.baslangic, L)) return null;
+  if (!kismi2027('ÖTV',d,date) && !ici(date, ilk.baslangic, L)) return null;
   const base = { source: kaynak.url, authority: 'GİB · ÖTV ' + o.dayanak };
   if (o.durum === 'ozel') return { ...base, message: o.not, liste: o.liste };
   return { ...base, message: o.not + ' GTİP tek başına yeterli değil; eşyanın niteliğine göre seç.',
