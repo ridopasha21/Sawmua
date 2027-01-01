@@ -6,13 +6,14 @@
 //    ÖTV (IV) Sayılı Liste Uygulama Genel Tebliği (RG 31.12.2025, 33124 5. mükerrer): 1.1.2026'dan itibaren 456 TL.
 //  - Üç liste Kanunun konsolide metniyle (scripts/veri/otv/4760-konsolide.pdf) karşılaştırıldı.
 // (I) sayılı liste Ocak ve Temmuz'da Yİ-ÜFE ile (m.12/5), taşıt ve telefondaki en az tutarlar her yıl yeniden değerleme oranıyla değişir.
-// Bu yüzden hiçbir satır 31.12.2026'dan sonraya taşınmaz.
+// Bu yüzden akaryakıt ve taşıt satırları 31.12.2026'dan sonraya taşınmaz. Telefonda oranlar 01.01.2027'de yeniden okundu (değişmedi);
+// en az vergi 1.1.2027'den itibaren 582 TL: ÖTV (IV) Sayılı Liste Uygulama Genel Tebliğinde Değişiklik, Seri No 6 (RG 31.12.2026, 33477 5. mükerrer).
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/';
 const BITIS = '2026-12-31';
 export const OTV_KAYNAK = Object.freeze({
   akaryakit: { baslangic: '2026-12-16', bitis: BITIS, dayanak: 'GİB (I) sayılı liste (12131 sayılı Karar işlenmiş)', kaynak: GIB + 'getFile?objectKey=PAGE/UNIVERSAL/2026/otv16122026_1sayili.pdf' },
   tasit: { baslangic: '2026-07-31', bitis: BITIS, dayanak: 'GİB (II) sayılı liste (7590 sayılı Kanun işlenmiş)', kaynak: GIB + 'getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oranlari/31072026_II_sayili_liste.pdf' },
-  telefon: { baslangic: '2026-01-01', bitis: BITIS, dayanak: 'GİB (IV) sayılı liste (10521 sayılı Karar); Kanun geçici m.6', kaynak: GIB + 'getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf' },
+  telefon: { baslangic: '2026-01-01', bitis: '2027-12-31', dayanak: 'GİB (IV) sayılı liste (10521 sayılı Karar); Kanun geçici m.6', kaynak: GIB + 'getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf' },
 });
 
 // Kanun, tarifedeki kod değişikliğinden etkilenmez (m.1/2); listede eski kodlar durur. `liste` yazılıysa bugünkü kod listede yoktur,
@@ -87,4 +88,4 @@ export const TASIT_DILIM = Object.freeze({
 });
 export const TASIT_ASGARI = Object.freeze({ L: '30000', diger: '100000' });
 
-export const TELEFON = Object.freeze({ dilim: [['4500', '25'], ['9000', '40'], [null, '50']], asgari: '456', digerOran: '20', liste: '8517.12.00.00.11', digerListe: '8517.12.00.00.19' });
+export const TELEFON = Object.freeze({ dilim: [['4500', '25'], ['9000', '40'], [null, '50']], asgari: { 2026: '456', 2027: '582' }, digerOran: '20', liste: '8517.12.00.00.11', digerListe: '8517.12.00.00.19' });

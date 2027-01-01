@@ -14,7 +14,7 @@ for (const [f, ornek, adet, otomatik] of [
   assert.equal(satirlar.length, adet);
   assert.equal(satirlar.filter(d => kdv(d)).length, otomatik);
   for (const d of satirlar) {
-    assert.equal(otvKarari(d, gun), null, d);
+    assert.equal(otvKarari(d, gun)?.oran, /^16043[12]/.test(d) ? '20' : undefined, d);
     const r = kdv(d);
     if (!r) {
       assert.equal(kdvKarari(d, gun), null);

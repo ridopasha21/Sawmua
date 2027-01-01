@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 01.01.2027 · ÖTV (IV) sayılı liste 2027
+
+- (IV) sayılı listedeki kalan 196 kod 2027 için açıldı: 138 kesin oran ya da kapsam dışı karar, 55 seçim, 3 telefon kodu. ÖTV kararı bulunan kod 2.495’ten 2.691’e çıktı. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
+- Listede koşula bağlanan diskler ve aküler seçimle gelir; oyun makinesi aksamı listenin notu gereği kapsam dışı. Termosifon (8419.19.00.00.11) doğrulanana kadar kapalı. [Kontrol kaydı](kaynak/2027/otv-iv.md)
+
 ## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
 
 - 12174 sayılı Kararla 97 fasılda 15.838 GTİP aramaya ve yıllara göre karşılaştırmaya eklendi. 154 kod açıldı, 79 kod kalktı, 36 kodun tanımında değişiklik görüldü. Karşılıklar resmî korelasyon olarak sunulmaz.

@@ -4,7 +4,7 @@
 
 - 0, 0b ve 1 tamamlandı. 2026 ağacı ve fasıl dosyaları arşivde. [12174 kaynakları ve kontrol tablosu](../kaynak/2027/12174-denetim.md) 2027 kod, başlık, tanım ve ölçü aktarımını belgeliyor. Resmî korelasyon bulunmadığından adaylar uygulama karşılaştırması olarak işaretlendi.
 - 12203 ve 12204 sayılı Kararlar ve [yeni ithalat tebliğleri](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3.htm) yayımlandı. 31 Ocak 2027 dahil geçici maddeler nedeniyle yalnız yeni tablodan oran okunamaz. GTİP, menşe, dipnot, ek mali yükümlülük ve işlem tarihi birlikte doğrulanmalı. Ukrayna için ayrı sütun ve kota kapsamı kontrol edilmeli. 12210, 30 Ocak 2027 için ayrıca gözden geçirilmeli.
-- [GV ve İGV aktarımı](../kaynak/2027/vergiler/README.md) 01.01.2027 itibarıyla yürürlükteki listeleri ve ocak geçişini içerir. ÖTV ve KDV 31.12.2026 sonrası için otomatik gelmez. 2027 işlemlerinde 2026 oranlarıyla doldurma düğmesi kapalıdır.
+- [GV ve İGV aktarımı](../kaynak/2027/vergiler/README.md) 01.01.2027 itibarıyla yürürlükteki listeleri ve ocak geçişini içerir. ÖTV ve KDV'den yalnız yeniden doğrulanan gruplar gelir; ÖTV (IV) sayılı liste 01.01.2027'de tamamlandı ([kontrol kaydı](../kaynak/2027/otv-iv.md)). 2027 işlemlerinde 2026 oranlarıyla doldurma düğmesi kapalıdır.
 - Diğer mevzuat, gözetim, ÜGD, kota ve korunma önlemleri ayrı çalışmada kontrol ediliyor.
 
 ## Bakım notları
