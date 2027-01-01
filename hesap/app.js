@@ -1,3 +1,4 @@
+import { kontrol11799, kaynak11799 } from '../modules/emy-11799.js';
 // Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
 import { kapsam12210, kaynak12210 } from '../modules/emy-12210.js';
 import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js?v=kultur-matrahi';
@@ -394,7 +395,11 @@ function ciz() {
   $('kulce-alan').hidden = girdi.kdvDusumsuz;
   for (const x of document.querySelectorAll('[data-kulce]')) x.setAttribute('aria-pressed', String((x.dataset.kulce === 'dusumsuz') === girdi.kdvDusumsuz));
   const ek = kapsam12210(rakam(girdi.gtip), girdi.tarih, girdi.mense);
-  $('ab-gelis').hidden = !ek || !girdi.atr;
+  const eski = kontrol11799(rakam(girdi.gtip), girdi.tarih, girdi.mense);
+  $('ab-gelis').hidden = !(ek || eski) || !girdi.atr;
+  $('ab-karar').textContent = eski ? '2018/11799' : '12210';
+  $('kaynak-11799').hidden = !eski;
+  $('kaynak-11799').href = kaynak11799.url;
   $('kaynak-12210').hidden = !ek;
   $('kaynak-12210').href = kaynak12210.url;
   $('belge-not').textContent = !girdi.mense ? 'Belge, menşe ülke seçilince seçilir.' : s.belgeNotu || '';
