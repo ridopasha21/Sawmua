@@ -1,6 +1,6 @@
 // GTİP bir inceleme anahtarıdır; belge zorunluluğunu veya muafiyeti tek başına ispatlamaz.
 import { DONEMLER } from '../data/donemler.js';
-import { donemKodlari } from './donem.js';
+import { cetvelBul, donemKodlari } from './donem.js';
 import { donemDisi } from './liste-donemi.js';
 import { URL as YOLCU_KAYNAK } from '../data/yolcu/mevzuat.js';
 import { izinBul, izinGenel, KAYNAK as IZIN } from './ithalat-izin.js';
@@ -38,20 +38,21 @@ export function kontrolGirdisi(gtip, tarih, usul = 'ticari') {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(tarih ?? '') || !Number.isFinite(Date.parse(tarih)) ||
       new Date(tarih).toISOString().slice(0, 10) !== tarih) return { hata: 'Geçerli bir işlem tarihi girin.' };
   if (!Object.hasOwn(USULLER, usul)) return { hata: 'Bir işlem usulü seçin.' };
-  const donem = DONEMLER.find(x => tarih >= x.baslangic && tarih <= x.bitis);
-  if (!donem) return { gtip: d, tarih, usul, kapsandi: false };
+  const donem = cetvelBul(tarih);
+  if (String(donem.yil) !== tarih.slice(0, 4)) return { gtip: d, tarih, usul, kapsandi: false };
   const g = donem.degisiklik, eski = Object.hasOwn(g.kaldirilan, d);
   const erken = Boolean(g.yururluk) && tarih < g.yururluk;
   if ((eski && !erken) || (erken && g.eklenen.includes(d))) return { hata: 'Bu GTİP seçilen tarihte cetvelde geçerli değil. ' + g.karar + ' değişikliğinin yürürlük tarihine ve o günkü koda bakın.', kaynak: kaynak(g.karar, g.url) };
   if (!donemKodlari(donem).has(d) && !(eski && erken)) return { hata: donem.yil + ' cetvelinde bu kod bulunamadı. Kodu ve işlem tarihini resmî cetvelden doğrulayın.', kaynak: TARA };
-  return { gtip: d, tarih, usul, kapsandi: true };
+  return { gtip: d, tarih, usul, kapsandi: DONEMLER.includes(donem), cetvelVar: true };
 }
 
 export function muayeneKontrolListesi(girdi, { izin, ugd, kosullu } = {}) {
   if (!girdi || girdi.hata) return [];
   const { gtip: d, tarih: t, usul, kapsandi } = girdi;
-  const rows = [satir('gtip', 'Eşya ve tarife', kapsandi ? 'kontrol' : 'dogrulanmadi',
+  const rows = [satir('gtip', 'Eşya ve tarife', girdi.cetvelVar ? 'kontrol' : 'dogrulanmadi',
     kapsandi ? 'Beyan edilen GTİP’i eşyanın teknik tanımı, kullanım amacı ve varsa katalog/etiketle karşılaştır.'
+    : girdi.cetvelVar ? 'Seçilen yıl için GTİP cetvelde var. İzinler ve vergiler ayrıca doğrulanmalı.'
     : 'Seçilen yıl için tarife cetveli ve işlem tarihindeki hükümler bu listede doğrulanmadı. Kodu ve kaynağı resmî tarifeden kontrol et.', [TARA])];
   if (usul === 'yolcu') return [
     ...rows,

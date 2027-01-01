@@ -2,7 +2,7 @@
 // Değer, aynı formdaki (yoksa sayfadaki) hedef GTİP alanıdır. Öneriye dokununca hedef doldurulur ve
 // input/change olayları gönderilir; böylece sayfanın otomatik oran akışı çalışır.
 // Elle yazılmış GTİP'in üzerine yazılmaz. Öneri sınıflandırma kararı değildir.
-import { SON_DONEM } from './donem.js';
+import { CETVEL } from '../data/cetvel.js';
 import { adaGoreAra, cetvelIndeksi } from './gtip-ad-arama.js';
 
 const SELECTOR = 'input[data-gtip-oneri]';
@@ -60,7 +60,7 @@ async function show(input) {
     });
     ul.append(node('li')); ul.lastChild.append(btn);
   }
-  b.replaceChildren(node('p', 'Olası GTİP’ler (resmî ' + SON_DONEM.yil + ' cetvelinden öneri; sınıflandırma kararı değildir, seç ve kontrol et):'), ul);
+  b.replaceChildren(node('p', 'Olası GTİP’ler (resmî ' + CETVEL.yil + ' cetvelinden öneri; sınıflandırma kararı değildir, seç ve kontrol et):'), ul);
   b.hidden = false;
 }
 

@@ -96,7 +96,10 @@ test('Canlı kod listesi: telefonda bir rakam, boş ve harf araması; eski oran 
   await expect(ol.locator('button[data-gtip]').first()).toBeVisible();
   await q.fill('851632');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam','3');
   await page.locator('#tarih').fill('2027-01-01');await page.locator('#tarih').dispatchEvent('change');
-  await expect(ol.locator('button[data-gtip="851632000019"] .kod-liste-vergi').first()).toContainText('Kayıt yok');
+  const gv = ol.locator('button[data-gtip="851632000019"] .kod-liste-vergi').first();
+  await expect(gv).toContainText('%2,7'); // 2027 GV artık doğrulandı.
+  await page.locator('#tarih').fill('2028-01-01');await page.locator('#tarih').dispatchEvent('change');
+  await expect(gv).toContainText('Kayıt yok'); // Henüz doğrulanmamış yıl.
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await q.fill('851698');await expect(ol.locator('.kod-liste-durum')).toHaveAttribute('data-toplam','0');
   await q.fill('');await expect(ol).toBeHidden();

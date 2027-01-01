@@ -11,9 +11,16 @@ const oku = y => JSON.parse(readFileSync(new URL('../data/' + y, import.meta.url
 const agac = k => oku('tarife/agac/' + k.slice(0, 2) + '.json').satirlar;
 const hepsi = JSON.stringify([TANITIM, KARSILASTIRMA]);
 
-test('İçerikteki her 12 haneli kod 2026 cetvelinde vardır; kapsam önekleri boş değildir', () => {
+test('İçerikteki her 12 haneli kod 2027 cetvelinde vardır; kapsam önekleri boş değildir', () => {
   for (const k of new Set([...hepsi.matchAll(/"(\d{12})"/g)].map(m => m[1]))) assert.ok(agac(k).some(s => s[0] === k), k);
   for (const x of TANITIM) { for (const k of x.kapsam) assert.ok(agac(k).some(s => s[0].startsWith(k) && s[0].length === 12), x.id + ' ' + k); assert.ok(koddanEsya(x.ornek).includes(x), x.id); }
+});
+test('2027 powerbank örneği, muhafazasız tekil hücrelere genellenmez', () => {
+  const x = TANITIM.find(t => t.id === 'telefon-aksesuari');
+  assert.equal(x.ornek, '850760900005');
+  assert.ok(!koddanEsya('850760100005').includes(x));
+  assert.ok(!koddanEsya('850760000005').includes(x));
+  assert.match(x.seviye.uzman, /21 mm çapında ve 70 mm/);
 });
 test('Metinde geçen noktalı alt pozisyonlar cetvelde vardır', () => {
   for (const k of new Set([...hepsi.matchAll(/(?<![\d.])(\d{4}(?:\.\d{2}){1,4}|\d{2}\.\d{2})(?![\d])/g)].map(m => m[1]))) {

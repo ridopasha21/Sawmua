@@ -56,7 +56,7 @@ function gozetimDegisimleri(gtip, once, sonra, veri, sonuc) {
   if (!validDate(kontrol) || sonra > kontrol) {
     sonuc.notlar.push('Gözetim: ikinci tarih geçerli kayıt taramasının dışında; değişiklik doğrulanamadı.'); return;
   }
-  for (const k of gozetimBul(veri, gtip).kesin) {
+  for (const k of gozetimBul(veri, gtip, sonra).kesin) {
     const bas = k.tb.yururluk;
     if (!validDate(bas) || bas <= once || bas > sonra) continue;
     // A current row can have been inserted or changed by an amendment.

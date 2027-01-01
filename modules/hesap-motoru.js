@@ -14,8 +14,8 @@ import { maktuTabani, tagyirNedeni, ucuncuListeBul, ucuncuListeMetni } from './u
 import { GRUP_ADLARI, belgeliUlke, dtoMetni, gtsDisiMetni, menseIgv, menseOrani, rejimAdi, rejimMetni, ulkeBul } from './mense.js';
 import { bilesimKodu, payMetni, tarimPayi, tarimPayiSarti, tarimPayiTutari } from './tarim-payi.js';
 import { OLCU_ADI, ozgulGereken, ozgulMetni, ozgulSatir, ozgulTutar } from './ozgul-gv.js';
-import { kapsamUyarisi } from './veri-kapsami.js';
-import { donemBul, donemKodlari, kodGecerli } from './donem.js';
+import { kapsamUyarisi, vergiKapsamNotu } from './veri-kapsami.js';
+import { cetvelBul, donemKodlari, kodGecerli } from './donem.js';
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { ikiKat } from './yolcu.js';
 
@@ -65,9 +65,10 @@ export function menseKurali(veri, gtip, tarih, ad, belge = null) {
       (iv.digerUlkeler !== null ? ' (Diğer Ülkeler ' + yuzde(iv.digerUlkeler) + ')' : '') };
     for (const n of iv.dipnotlar) if (n.metin) igvNotlari.push('İGV dipnot (' + n.no + '): ' + n.metin);
   }
-  const igvBelirsiz = Boolean(iv && iv.oran === null && iv.dto?.oran), igvDtoNotu = iv?.dto ? dtoMetni(ulke, 'İGV: ' + iv.dto.metin) : '';
+  const igvBelirsiz = Boolean(iv?.elle || (iv && iv.oran === null && iv.dto?.oran));
+  const igvDtoNotu = iv?.elle ? IGV_ELLE : iv?.dto ? dtoMetni(ulke, 'İGV: ' + iv.dto.metin) : '';
   // GV’si otomatik verilemeyen kod: GV elle, İGV ülkenin oranıyla.
-  const gvElle = metinler => ({ ulke, liste: m?.liste, igv, igvBelirsiz, dtoNotu: '', igvDtoNotu, belirsiz: true, emyDto: /ek mali yükümlülük/i.test(iv?.dto?.metin) ? 'İGV: ' + iv.dto.metin : '',
+  const gvElle = metinler => ({ ulke, liste: m?.liste, igv, igvBelirsiz, asgari: iv?.asgari, emyElle: iv?.emyElle, dtoNotu: '', igvDtoNotu, belirsiz: true, emyDto: /ek mali yükümlülük/i.test(iv?.dto?.metin) ? 'İGV: ' + iv.dto.metin : '',
     notlar: [...metinler, ...igvNotlari, ...(igvDtoNotu ? [igvDtoNotu] : []), ...(iv?.elle ? [IGV_ELLE] : []), ...(iv?.tercihli && !belge ? [BELGE] : [])] });
   const gvDto = Boolean(m?.dto?.oran && m.GV && m.GV.oran === null);
   if (!m?.GV || (m.GV.oran === null && !gvDto && !m.GV.ifade)) return gvElle([ulke.ad + ': tabloda bu GTİP için sayısal oran yok; GV’yi elle doğrula.', ...(m?.ozelNotlar ?? []).map(n => 'GV dipnot (' + n.no + '): ' + n.metin)]);
@@ -98,7 +99,7 @@ export function menseKurali(veri, gtip, tarih, ad, belge = null) {
     else rejimler.push({ id, percent: p.gv, emy: p.emy, emyElle, label: ad, metin: rejimMetni(p), authority: dayanak(yer) });
   });
   if (!belge && (m.tercihli || iv?.tercihli)) notlar.push(BELGE);
-  return { ulke, liste: m.liste, gv, igv, emy: m.EMY?.oran ?? null, emyElle: m.EMY?.elle ? m.ozelNotlar.map(n => n.metin).join(' ') : '', notlar, dtoNotu, belirsiz: gvDto, tarimPayi: m.tarimPayi ?? null, ozgul: m.GV.ifade ? { ifade: m.GV.ifade, dayanak: dayanak(grup), url: m.kaynak } : null, igvBelirsiz, igvDtoNotu, rejimler,
+  return { ulke, liste: m.liste, gv, igv, emy: m.EMY?.oran ?? null, asgari: iv?.asgari, emyElle: m.EMY?.elle ? m.ozelNotlar.map(n => n.metin).join(' ') : iv?.emyElle ?? '', notlar, dtoNotu, belirsiz: gvDto, tarimPayi: m.tarimPayi ?? null, ozgul: m.GV.ifade ? { ifade: m.GV.ifade, dayanak: dayanak(grup), url: m.kaynak } : null, igvBelirsiz, igvDtoNotu, rejimler,
     emyDto: dto.filter(x => /ek mali yükümlülük/i.test(x.metin)).map(x => x.metin).join(' ') };
 }
 
@@ -234,10 +235,11 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
   const hatalar = [], notlar = [], eksik = [];
   const d = rakam(g.gtip), tamKod = d.length === 12, tarih = g.tarih;
   const kapsam = validDate(tarih) ? kapsamUyarisi(tarih) : 'Vergiye esas tarihi gir.';
-  if (kapsam) notlar.push(kapsam);
+  const kapsamNotu = kapsam || vergiKapsamNotu(tarih);
+  if (kapsamNotu) notlar.push(kapsamNotu);
   const kodYok = tamKod && !kodGecerli(d, tarih);
   const oto = tamKod && !kapsam && !kodYok;
-  if (kodYok) notlar.push('Bu kod ' + (donemKodlari(donemBul(tarih)).has(d) ? tarih.split('-').reverse().join('.') + ' tarihinde ' : '') + donemBul(tarih).yil + ' tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
+  if (kodYok) notlar.push('Bu kod ' + (donemKodlari(cetvelBul(tarih)).has(d) ? tarih.split('-').reverse().join('.') + ' tarihinde ' : '') + cetvelBul(tarih).yil + ' tarife cetvelinde yok; güncel 12 haneli GTİP’i seç.');
   if (dolu(g.gtip) && !tamKod) notlar.push('Otomatik oranlar için 12 haneli GTİP seç.');
 
   let kiymet = { tl: null, aciklama: '' };
@@ -279,14 +281,20 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
   const elleMi = key => ['elle', 'secim'].includes(bilgi[key].kaynak);
 
   // 2) İGV ve EMY: menşe ülke sütunu
-  if (mk?.igv && !elleMi('igv')) { vergiler.igv = { rate: mk.igv.percent }; bilgi.igv = { kaynak: 'mense', metin: yuzde(mk.igv.percent), dayanak: mk.igv.authority, url: mk.igv.source }; }
+  if (mk?.igv && !mk.asgari && !elleMi('igv')) { vergiler.igv = { rate: mk.igv.percent }; bilgi.igv = { kaynak: 'mense', metin: yuzde(mk.igv.percent), dayanak: mk.igv.authority, url: mk.igv.source }; }
   const uyarilar = oto ? donemUyarilari(d, tarih, g.mense) : [], kesinUyari = uyarilar.filter(u => !u.menseBos).map(uyariMetni).join(' ');
   notlar.push(...uyarilar.filter(u => u.menseBos).map(uyariMetni));
+  // 12204 Ek-1 oran dipnotları. Yüzdeli İGV ve asgari EMY toplanmaz.
+  const duIgvNotlari = oto && !g.mense && tarih.startsWith('2027-') ? kayit.find(r => r.kind === 'İGV')?.footnotes ?? [] : [];
+  const asgari = mk?.asgari ?? duIgvNotlari.find(n => /veya minimum/.test(n.metin))?.metin;
+  const maktuEmy = duIgvNotlari.find(n => /^[0-9].+ABD Doları.+ek mali yükümlülük/.test(n.metin))?.metin;
+  if (asgari && !elleMi('igv')) bekleyen.igv = asgari + ' İGV ve EMY alanlarına uygulanacak tutarları ayrı ayrı yaz. Alınmayan vergi için 0 gir.';
   if (oto && !elleMi('emy')) {
     const gv = kayit.find(r => r.kind === 'GV'), emy = mk?.gv ? mk.emy : gtipTaxes(d, tarih).find(r => r.kind === 'GV')?.emy ?? null;
     if (mk?.rejimBekliyor) { if (mk.emyVar) bekleyen.emy = mk.rejimSayisi > 1
       ? 'Yazılan GV oranı birden çok rejimde var, EMY’leri farklı: ' + mk.rejimler.filter(r => Number(r.percent) === Number(olcu(g.elle?.gv?.oran || g.secim?.gv))).map(r => r.metin).join('; ') + '. GV’yi otomatik değere döndürüp rejimi seç ya da EMY’yi yaz.'
       : 'EMY seçilen rejime bağlı. GV satırında rejimi seç ya da EMY’yi yaz.'; }
+    else if (asgari || maktuEmy) bekleyen.emy = (asgari ?? maktuEmy) + ' Tutarı hesaplayıp yaz. Uygulanmıyorsa 0 gir.';
     else if (mk?.emyElle) bekleyen.emy = ulkeBul(g.mense).ad + ' için EMY dipnotla geliyor: ' + mk.emyElle + ' Tutarı hesaplayıp yaz; uygulanmıyorsa 0 gir.';
     else if (kesinUyari) bekleyen.emy = 'EMY’yi elle yaz; uygulanmıyorsa 0 gir. ' + kesinUyari;
     else if (emy && Number(emy) > 0) { vergiler.emy = { rate: emy }; bilgi.emy = { kaynak: mk?.gv ? 'mense' : 'oto', metin: yuzde(emy), dayanak: (gv?.authority ?? mk?.gv?.authority ?? 'İthalat Rejimi Kararı').split(',')[0] + ', IV sayılı Liste', url: gv?.source }; }

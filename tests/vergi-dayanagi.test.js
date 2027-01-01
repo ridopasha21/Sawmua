@@ -33,7 +33,7 @@ test('ilk katalogdaki kodlar TGTC 2026 tarife ağacına ve kamuya açık resmî 
     } else assert.ok(x.kosul && x.sonuc && x.url);
     for (const k of x.kodlar) {
       assert.match(k, /^(?:\d{4}|\d{6}|\d{8}|\d{10}|\d{12})$/);
-      const agac = JSON.parse(readFileSync(new URL('../data/tarife/agac/' + k.slice(0, 2) + '.json', import.meta.url)));
+      const agac = JSON.parse(readFileSync(new URL('../data/arsiv/2026/tarife/agac/' + k.slice(0, 2) + '.json', import.meta.url)));
       assert.ok(agac.satirlar.some(r => r[0].length === 12 && r[0].startsWith(k)), k);
     }
   }

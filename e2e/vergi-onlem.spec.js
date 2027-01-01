@@ -42,10 +42,18 @@ test('GTİP kartı: damping menşe seçimine göre, korunma vergiye esas tarihe 
   await expect(d.getByRole('link')).toHaveAttribute('href', /ticaret\.gov\.tr/);
   await page.goto('/kart/?gtip=902129000000&mense=ABD#tum-bilgiler');
   await expect(page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Damping ve telafi edici vergi' }) })).toContainText('ABD menşei için önlem yok');
-  await page.goto('/kart/?gtip=390761000000&tarih=2027-01-15#tum-bilgiler');
+  // 11509 m.2: 30 Aralık dahil 120, 31 Aralık itibarıyla 115 USD/ton.
+  await page.goto('/kart/?gtip=390761000000&tarih=2026-12-30#tum-bilgiler');
   const k = page.locator('#onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Korunma önlemi' }) });
   await expect(k).toContainText('Var');
+  await expect(k).toContainText('120 ABD Doları/Ton');
+  await page.goto('/kart/?gtip=390761000000&tarih=2026-12-31#tum-bilgiler');
+  await expect(k).toContainText('Var');
   await expect(k).toContainText('115 ABD Doları/Ton');
+  // 12174 ile kod iki alt koda bölündü; eski kod üzerinden 2027 önlemi tahmin edilmez.
+  await page.goto('/kart/?gtip=390761000000&tarih=2027-01-15#tum-bilgiler');
+  await expect(page.locator('#bos')).toContainText(/2027 cetvelinde yok|cetvelden kaldırıldı/);
+  await expect(page.locator('#icerik')).toBeHidden();
 });
 
 test('GTİP araştırması: önlemsiz GTİP’te damping ve korunma “Yok”', async ({ page }) => {
@@ -116,6 +124,7 @@ test('ÜGD: Araştırma ve GTİP kartında seçilen tarih tebliğin yürürlüğ
 
 test('GTİP araştırması: 2015/7511 liste kapsamındaki eşyada KKDF başlığı %6 göstermez', async ({ page }) => {
   await page.goto('/gtip/');
+  await page.fill('#tariff-date', '2026-12-20');
   await page.fill('#tariff-search', '2401.10.35.00.00');
   const kkdf = page.locator('#tariff-onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'KKDF' }) });
   await expect(kkdf.locator('.onlem-durum')).toHaveText('Bilgi');

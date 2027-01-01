@@ -13,6 +13,10 @@ test('masaüstünde ülke sütunu DÜ’den ayrıdır; tarih ve kart seçimi kor
   const tarih = page.locator('#tarih');
   await tarih.fill('2027-01-01');
   await tarih.dispatchEvent('change');
+  await expect(gv).toContainText('%0');
+  await expect(gv).toContainText('DÜ: %2,7');
+  await tarih.fill('2028-01-01');
+  await tarih.dispatchEvent('change');
   await expect(gv).toContainText('Doğrulanmadı');
   await tarih.fill('2026-12-22');
   await tarih.dispatchEvent('change');

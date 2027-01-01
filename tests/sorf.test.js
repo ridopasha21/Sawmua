@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { satirOzeti, fasilSatirlari, sayfaGruplari, suz, tablo, vergiKisa, ONLEMLER } from '../modules/sorf.js';
 
 const j = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url)));
-const v = { kosullu: j('gumruk/kosullu.json'), tpsa: j('gumruk/tpsa.json'), ihtisas: j('gumruk/ihtisas.json'), kontenjan: j('gumruk/kontenjan.json'),
+const v = { kosullu: j('arsiv/2026/kosullu.json'), tpsa: j('gumruk/tpsa.json'), ihtisas: j('gumruk/ihtisas.json'), kontenjan: j('gumruk/kontenjan.json'),
   ugd: j('gumruk/urun-guvenligi.json'), kullanilmis: j('gumruk/kullanilmis.json'), gozetim: j('gumruk/gozetim.json'), izin: j('gumruk/ithalat-izin.json') };
 const T = '2026-12-20';
 
@@ -178,7 +178,7 @@ test('EMY: Sörf oranı, maktu tutarı, menşe dipnotunu ve belirsizliği ayrı 
   const row = (gtip, date = T) => ({ gtip, tanim: 'Eşya', yol: [], ozet: satirOzeti(gtip, date, v) });
   const balık = row('030111000000'), çay = row('090210000000'), araç = row('870380100039');
   const dtö = row('390120900018'), sıfır = row('160300800000'), motor = row('850110910000');
-  const yeniTarih = row('030111000000', '2027-01-01');
+  const yeniTarih = row('030111000000', '2028-01-01');
   const emy = r => r.ozet.onlem.emy;
   assert.equal(emy(balık).etiket, '%35 · Diğer Ülkeler');
   assert.match(emy(balık).kaynaklar[0].authority, /3350 sayılı Karar, IV sayılı Liste/);

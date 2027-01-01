@@ -84,7 +84,7 @@ test('KEMT: yıl değişince arşiv oranları ve kültür kesintisi sıfırı ak
   await page.addInitScript(()=>{
     localStorage.setItem('saw-gumruk-tax-recipes-v1',JSON.stringify([
       {id:'old',name:'Yıl sonu deneme kaydı',date:'2026-12-31',gtip:'6205.20.00.00.18',unitValue:'3500,00',valueBasis:'CIF',
-        rates:{gv:{rate:'12'},igv:{rate:'39'},otvTotal:{rate:'0'},kdv:{rate:'10'}}}
+        rates:{gv:{rate:'17'},igv:{rate:'43'},otvTotal:{rate:'0'},kdv:{rate:'10'}}}
     ]));
   });
   await page.goto('/kemt/');
@@ -99,7 +99,9 @@ test('KEMT: yıl değişince arşiv oranları ve kültür kesintisi sıfırı ak
   await expect(f('directValue')).toHaveValue('3500.00');
   await expect(page.locator('[data-archive-value-preview]').last()).toBeHidden();
   await expect(f('cif')).toHaveValue('');
-  for(const key of ['gv-rate','igv-rate','otvTotal-rate','kdv-rate','culture-amount'])await expect(f(key)).toHaveValue('');
+  await expect(f('gv-rate')).toHaveValue('12');
+  await expect(f('igv-rate')).toHaveValue('39');
+  for(const key of ['otvTotal-rate','kdv-rate','culture-amount'])await expect(f(key)).toHaveValue('');
 });
 
 test('KEMT: başka tarihli altın takı doğrulanmış KDV yokken girdileri taslak kaydeder',async({page},testInfo)=>{

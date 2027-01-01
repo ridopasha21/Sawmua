@@ -10,46 +10,27 @@ from zipfile import ZipFile
 
 import xlrd
 
-from tgtc_kod import DIPNOT, kod_oku
+from tarife_satirlari import satirlar, dipnot_ayir
 
 OUT = Path(__file__).resolve().parents[1] / 'data' / 'tgtc'
 FILENAME = re.compile(r'^(?:.*/)?(\d{2}) fasıl \d{4}\.xls$')
-DASHES = re.compile(r'^(?:-\s*)+')
 
-def compact(value):
-    return ' '.join(value.split())
 
 def extract(sheet, chapter):
-    stack = []
-    entries = []
-    for raw_code, raw_label, *_ in (sheet.row_values(i) for i in range(sheet.nrows)):
-        code, digits = str(raw_code).strip(), kod_oku(raw_code)
-        label = compact(str(raw_label))
-        if not label:
-            continue
-        if digits:
-            if digits[:2] != chapter:
-                raise ValueError((chapter, code))
-        elif not code and stack:
-            digits = ''
-        else:
-            continue
-        dashes = DASHES.match(label)
-        if not digits and not dashes:
-            # A wrapped continuation, not an independent tariff row.
-            prev = stack[-1][1]
-            prev[1] = prev[1][:-1] + label if prev[1].endswith('-') else prev[1] + ' ' + label
-            continue
-        depth = 0 if not dashes else dashes[0].count('-')
-        while stack and (stack[-1][0] >= depth or (len(digits) == 4)):
+    rows = satirlar(sheet, chapter)
+    dipnot_ayir(rows)
+    stack, result = [], {}
+    for code, depth, label in rows:
+        while stack and stack[-1][0] >= depth:
             stack.pop()
-        row = [digits, label[dashes.end():] if dashes else label]
-        entries.append((row, [parent for _, parent in stack]))
-        stack.append((depth, row))
-    if entries:
-        entries[-1][0][1] = DIPNOT.sub(r'\1', entries[-1][0][1])
-    return {row[0]: [row[0], row[1].rstrip(' :'), ' › '.join(p[1].rstrip(' :') for p in parents[-2:])]
-            for row, parents in entries if len(row[0]) == 12}
+        if len(code) == 12:
+            if code in result:
+                raise ValueError(f'Yinelenen GTİP: {code}')
+            result[code] = [code, label, ' › '.join(t for _, t in stack[-2:])]
+        else:
+            stack.append((depth, label))
+    return result
+
 
 def main(path):
     indexes = {}

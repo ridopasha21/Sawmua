@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { araToplamNedeni, ortakOnlemNotlari, satirTutarlari, tutarHazirla, ulkeSatirlari, yuzdeAraligi } from '../modules/ulke-tutar.js';
 import { ULKELER } from '../modules/mense.js';
 
-const oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad, import.meta.url)));
-const gv = oku('ulkeler.json'), igv = oku('igv-ulkeler.json'), tpsa = oku('tpsa.json'), tarih = '2026-12-19';
+const oku = ad => JSON.parse(readFileSync(new URL('../data/' + ad, import.meta.url)));
+const gv = oku('arsiv/2026/ulkeler.json'), igv = oku('arsiv/2026/igv-ulkeler.json'), tpsa = oku('gumruk/tpsa.json'), tarih = '2026-12-19';
 function kur(gtip, kiymet = '100000', oranlar = {}, gun = tarih) {
   const v = { gtip, tarih: gun, kiymet, gv: { ...gv, tarih: gun }, igv, tpsa }, hazir = tutarHazirla(v), satirlar = ulkeSatirlari(v), bul = ad => satirlar.find(s => s.ulkeler.includes(ad));
   return { hazir, satirlar, bul, tutarlar: ad => satirTutarlari(bul(ad), { ...v, oranlar, hazir }), tutar: ad => satirTutarlari(bul(ad), { ...v, oranlar, hazir })[0] };
