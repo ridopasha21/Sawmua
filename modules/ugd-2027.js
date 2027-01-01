@@ -30,9 +30,12 @@ export function ugd2027Satiri(gtip,tarih,eskiListe=[]) {
   const kaynaklar=UGD_TASIT_2027.map(t=>({ad:t.no+' — Resmî Gazete, m.3',url:t.url}));
   const eski=' '+atikUyari+(eskiListe.length ? ' 2026’daki olası eşleşmeler yalnız karşılaştırmadır; yürürlükteki 2027 ekleri kontrol edilmeli.' : '');
   if(bulunan.some(t=>t.detay)) {
+    const etkin = bulunan.filter(t=>!t.ileriTarihli);
     return {
-      durum:'var', yil2027:true, etiket:bulunan.map(t=>t.no).join(', '),
-      metin:'GTİP tabloda yer alıyor. Ürün tanımı, teknik kapsam ve istisnalar ayrıca kontrol edilmeli. Diğer ÜGD tebliğleri için kapsam doğrulanmadı.'+eski,
+      durum:etkin.length?'var':'bilgi', yil2027:true,
+      ...(etkin.length ? {etiket:etkin.map(t=>t.no).join(', ')} : {}),
+      metin:etkin.length?'GTİP tabloda yer alıyor. Ürün tanımı, teknik kapsam ve istisnalar ayrıca kontrol edilmeli. Diğer ÜGD tebliğleri için kapsam doğrulanmadı.'+eski
+        :'2027/6 Ek-4 için KKS belge kontrolü 1 Temmuz 2027’de başlar. Diğer ÜGD tebliğlerinin kapsamını ayrıca kontrol edin.'+eski,
       liste:[...bulunan.flatMap(t=>[t.ad+' ('+t.no+') · '+t.kosul,...t.detay]),...eskiListe.map(s=>'2026 karşılaştırması: '+s)],
       kaynak:FIHRIST, kaynaklar:bulunan.map(t=>({ad:t.no+' — Resmî Gazete, metin ve ekler',url:t.url})),
     };

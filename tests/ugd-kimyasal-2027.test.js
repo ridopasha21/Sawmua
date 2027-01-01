@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { digerSatirlar } from '../modules/vergi-onlem.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ekler } from '../data/ugd-kimyasal-2027.js';
-import { ugd2027Bul } from '../modules/ugd-2027.js';
+import { ugd2027Bul, ugd2027Satiri } from '../modules/ugd-2027.js';
 import { donemBul, donemKodlari } from '../modules/donem.js';
 
 const bul = (k,t='2027-01-01') => ugd2027Bul(k,t).find(x=>x.no==='2027/6');
@@ -69,5 +71,36 @@ test('Ek-2 sıra 63 bileşen sırası ve Ek-3/A sıra 22–24 kapsamı',()=>{
   for (const [k,ad] of [['290399800016','DBBT'],['290399800017','Ugilec 121 veya Ugilec 21'],['290399800018','Ugilec 141']]) {
     assert.ok(detay(k).includes(ad));
     assert.match(detay(k),/madde olarak, karışım içinde ve eşya içinde/);
+  }
+});
+
+const ugd = JSON.parse(readFileSync(new URL('../data/gumruk/urun-guvenligi.json', import.meta.url)));
+const denetim = (k,t) => digerSatirlar(k,t,{ugd}).find(x=>x.id==='denetim');
+test('Yalnız Ek-4 olanlarda Temmuz öncesi bilgi, diğer kimyasal eşleşmelerde etkin rozet',()=>{
+  let sayi=0;
+  for(const k of donemKodlari(donemBul('2027-01-01'))) {
+    if (!/^2[89]/.test(k)) continue;
+    const haziran=ugd2027Satiri(k,'2027-06-30');
+    if (k==='284910000000') {
+      assert.equal(haziran.etiket,'2027/1');
+      assert.equal(haziran.durum,'var');
+    } else if (bul(k).kosul.startsWith('Ek-4')) {
+      sayi++;
+      assert.equal(haziran.durum,'bilgi',k);
+      assert.equal(haziran.etiket,undefined);
+      assert.doesNotMatch(haziran.metin,/GTİP tabloda yer alıyor/);
+    } else assert.equal(haziran.durum,'var',k);
+    assert.equal(ugd2027Satiri(k,'2027-07-01').durum,'var',k);
+  }
+  assert.equal(sayi,2225);
+});
+test('2026/6 arşivde korunur, 2027 karşılaştırmasından çıkarılır, 8415.90 hariçtir',()=>{
+  const kodlar=[...donemKodlari(donemBul('2027-01-01'))].filter(k=>k.startsWith('841590'));
+  assert.equal(kodlar.length,5);
+  for(const k of [...kodlar,'290314000000']) {
+    assert.match(denetim(k,'2026-12-31').liste.join(' '),/\(2026\/6\)/);
+    const yeni=denetim(k,'2027-03-01');
+    assert.doesNotMatch(yeni.liste.join(' '),/\(2026\/6\)/);
+    if(k.startsWith('841590')) assert.doesNotMatch(yeni.liste.join(' '),/\(2027\/6\)/);
   }
 });

@@ -56,8 +56,9 @@ function gaz(n) {
   return bilgi;
 }
 
+const kksBaslangici = '2027-07-01';
 function kks(tarih) {
-  if (tarih<'2027-07-01') return ['Ek-4 · 28 ve 29. fasıllarda m.13 ve 14/1-ç henüz yürürlükte değil. KKS Kayıt Belgesi kontrolü 1 Temmuz 2027’de başlar. KKDİK kayıt yükümlülükleri saklıdır.'];
+  if (tarih<kksBaslangici) return ['Ek-4 · 28 ve 29. fasıllarda m.13 ve 14/1-ç henüz yürürlükte değil. KKS Kayıt Belgesi kontrolü 1 Temmuz 2027’de başlar. KKDİK kayıt yükümlülükleri saklıdır.'];
   return ['Ek-4 · 28 ve 29. fasıllarda 1 Temmuz 2027’den itibaren tescilde Kimyasal Kayıt Sisteminden (KKS) Kayıt Belgesi aranır (m.13, 14/1-ç). KKDİK kayıt yükümlülükleri saklıdır.',
     'Belge yalnız uygun koşulda ithalatçı veya temsilcisi ilgili referansı 44. haneye yazarsa aranmaz. Beyandan ithalatçı sorumludur.',
     'KKDİK m.4’e göre yılda 1 tonun altı → 27336589000007766800120. Geçici m.2/1-b veya c → 27081269000007717586300. m.2 veya 16 uyarınca genel kayıt muafiyeti → 27283011605289568710631.'];
@@ -78,7 +79,7 @@ export function kimyasalBul(kod,tarih) {
   }
   if (fasil) detay.push(...kks(tarih));
   detay.push('m.15–16 · Uygulamada Ticaret Bakanlığı Ürün Güvenliği ve Denetimi Genel Müdürlüğü yetkilidir. Aykırılık, yanıltıcı beyan, sahte veya tahrif edilmiş belgede gümrük, çevre ve teknik düzenleme yaptırımları uygulanabilir.');
-  return [{no:'2027/6',ad:'Çevrenin Korunması Yönünden Kontrol Altında Tutulan Kimyasalların İthalat Denetimi Tebliği',
+  return [{no:'2027/6', ileriTarihli: !eslesen.length && tarih<kksBaslangici, ad:'Çevrenin Korunması Yönünden Kontrol Altında Tutulan Kimyasalların İthalat Denetimi Tebliği',
     kosul:eslesen.length?eslesen.map(baslik).join(' / '):'Ek-4 · Fasıl '+kod.slice(0,2),
     detay,url:'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-32.pdf'}];
 }
