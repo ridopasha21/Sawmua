@@ -33,3 +33,17 @@ test('2024–2026 metal hurdada oran kendiliğinden gelmez, istisna açıklanır
     }
   }
 });
+
+test('kord bezi: özelgedeki ürün %10 seçeneğinin dışında, seçim her tarihte oranı belirler', () => {
+  for (const g of ['2024-01-02', ...GUNLER]) for (const k of ['590210100000', '590220100000']) {
+    const r = vatGuidance(k, g), [on, yirmi] = ['10', '20'].map(y => r.choices.find(c => c.percent === y).label);
+    assert.match(on, /özelgedeki ürün dışındaki/, k + ' ' + g);
+    assert.match(yirmi, /Kauçuk emdirilmiş otomobil lastiği kord bezi/, k + ' ' + g);
+    assert.match(r.message, /01\.03\.2017/, k + ' ' + g);
+    assert.equal(oran(k, g), null, k + ' ' + g);
+  }
+});
+
+test('85.49: 2026 özelgesi önceki yıllarda yalnız yorum örneği olarak anlatılır', () => {
+  for (const g of GUNLER) assert.match(vatGuidance('854999000000', g).message, /30\.04\.2026 .*önceki tarihler için yalnız yorum örneğidir/, g);
+});

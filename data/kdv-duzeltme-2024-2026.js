@@ -3,7 +3,9 @@
 const secim = (not, etiket) => Object.freeze({ secim: [{ oran: '10', etiket }, { oran: '20', etiket: 'Genel oran (başka indirim veya istisna yoksa)' }], not });
 const ozel = mesaj => Object.freeze({ ozel: mesaj });
 
-const KORD = secim('GİB, otomobil lastiğinde kullanılan, kauçuk lateksi emdirilmiş polyester ve naylon kord bezini bu GTİP’lerde genel orana tabi tuttu (%20).', 'Kaplanmış veya sentetik mensucat');
+// Özelgedeki ürün %10 seçeneğinin dışında tutulur.
+const KORD = Object.freeze({ secim: [{ oran: '10', etiket: '(II) 4 kapsamı doğrulanmış, özelgedeki ürün dışındaki mensucat' }, { oran: '20', etiket: 'Kauçuk emdirilmiş otomobil lastiği kord bezi veya genel oran' }],
+  not: 'GİB, otomobil lastiğinde kullanılan, kauçuk lateksi emdirilmiş polyester ve naylon kord bezini 01.03.2017 tarihli özelgesinde (II) 4 kapsamında saymadı ve genel orana tabi tuttu (%20). %10 yalnız (II) 4 şartlarını karşıladığı ayrıca doğrulanan başka mensucat içindir.' });
 const HURDA = 'KDV Kanunu m.16/1-a ve m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2';
 const ISTISNA = 'Metal hurda ve atığın ithali KDV’den istisnadır. ', ELLE = ' KDV’yi elle girin.';
 
@@ -17,5 +19,5 @@ export const KDV_DUZELTME = Object.freeze([
     ozel(ISTISNA + 'Eşya hurda veya atık niteliğinde değilse ya da istisnadan vazgeçilmişse genel oran %20 uygulanır.' + ELLE), HURDA],
   ['810430', ozel(ISTISNA + 'Kalibrelenmiş torna döküntüsü ve granülün hurda niteliğini doğrulayın; hurda değilse genel oran %20 uygulanır.' + ELLE), HURDA],
   ['720450', '20', 'm.1/1-a · KDV Genel Uygulama Tebliği II/F-4.7.2: hurda metalden elde edilen külçenin ithali istisna değildir'],
-  ['8549', ozel(ISTISNA + 'GİB, altın, gümüş, paladyum ve bakır içeren ve bu maddeleri ayrıştırılamayan hurda baskı devre kartını istisna dışında saydı. Eşyanın niteliğini doğrulayın; istisna yoksa genel oran %20 uygulanır.' + ELLE), HURDA + ' · GİB özelgesi 30.04.2026, E-84974990-130-262001'],
+  ['8549', ozel(ISTISNA + 'GİB, 30.04.2026 tarihli özelgesinde altın, gümüş, paladyum ve bakır içeren ve bu maddeleri ayrıştırılamayan hurda baskı devre kartını istisna dışında saydı. Bu görüş önceki tarihler için yalnız yorum örneğidir, esas olan işlem tarihindeki kanun hükmüdür. Eşyanın niteliğini doğrulayın; istisna yoksa genel oran %20 uygulanır.' + ELLE), HURDA + ' · GİB özelgesi 30.04.2026, E-84974990-130-262001'],
 ]);

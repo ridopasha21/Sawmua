@@ -10,7 +10,7 @@ Kodlar üç yılın cetvelinde de vardır, sonuç üç yılda aynıdır.
 |---|---:|---:|---|
 |5503.40.00.00.11|%10|%20|[Özelge 30.05.2022, E-39044742-130-584658](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32142)|
 |4202.92.15.00.00|%10|%20|[KDV Sirküleri/60](https://gib.gov.tr/mevzuat/kanun/436/sirkuler/924) 5.8.6: müzik aleti mahfazaları hariç|
-|5902.10.10.00.00, 5902.20.10.00.00|%10|koşullu|[Özelge 01.03.2017, 39044742-130-59466](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32405) genel oranı uygular. Görüş tek ürüne verildiği için GTİP’in tamamına kendiliğinden yayılmaz (2027 kaydıyla aynı)|
+|5902.10.10.00.00, 5902.20.10.00.00|%10|koşullu|[Özelge 01.03.2017, 39044742-130-59466](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32405) ([tam metin](ozelge-32405.md)) genel oranı uygular. Görüş tek ürüne verildiği için GTİP’in tamamına kendiliğinden yayılmaz. %10 seçeneği özelgedeki ürünü dışarıda bırakır|
 |4103.90 (4 kod)|%20|koşullu|(II) 2: keçi ve oğlak ham derisi %10; Yemen, Moğolistan, Tibet hariç. Ayrı keçi satırı olmadığından bu deriler 4103.90’dadır. Özelge bulunamadı|
 |Metal hurda ve atık (73 kod)|%20|oran gelmez|KDV Kanunu m.16/1-a ve m.17/4-g; KDV Genel Uygulama Tebliği II/F-4.7.2|
 
@@ -18,7 +18,7 @@ Kodlar üç yılın cetvelinde de vardır, sonuç üç yılda aynıdır.
 
 - %0 yazılmaz, istisna ve koşulu açıklanır.
 - **7204.50** %20 kalır: hurdadan elde edilen külçenin ithali istisna değildir.
-- **8549:** [özelge 30.04.2026](https://gib.gov.tr/mevzuat/kanun/436/ozelge/38965) yalnız ayrıştırılamayan değerli metalli hurda devre kartını istisna dışında sayar. 2024 ve 2025’te de aynı kanun metni yürürlükteydi.
+- **8549:** [özelge 30.04.2026](https://gib.gov.tr/mevzuat/kanun/436/ozelge/38965) yalnız ayrıştırılamayan değerli metalli hurda devre kartını istisna dışında sayar. Görüş 2024 ve 2025 için sonradan verilmiş bir yorum örneğidir; o tarihlerde esas olan, aynı metinle yürürlükte bulunan m.17/4-g’dir.
 
 ## Üç yılda da geçerli olduğunun kontrolü
 
@@ -41,5 +41,5 @@ Kodlar üç yılın cetvelinde de vardır, sonuç üç yılda aynıdır.
 
 ## Bu pakette değişmeyenler
 
-- Plastik, lastik, kâğıt, cam ve kıymetli metal hurdası (39.15, 40.04, 47.07, 70.01, 71.12) 2024–2026’da hâlâ %20 görünür. Aynı istisna incelenmelidir.
+- Plastik, lastik, kâğıt, cam ve kıymetli metal hurdası (39.15, 40.04, 47.07, 70.01, 71.12) 2024–2026’da hâlâ %20 görünür. Ayrı incelenmelidir; 71.12’de özel matrah ve özelgeler nedeniyle tümü kendiliğinden istisna sayılmaz.
 - 2026’da oranı kendiliğinden gelen 145 kod, 2027 hazırlığında (PR 449 dahil) koşulludur; çoğu 42.02 ve tekstildedir. Oranların yanlış olduğu gösterilmedi, GTİP tek başına yetmeyebilir.

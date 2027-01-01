@@ -12,6 +12,12 @@ test('Vergi Masası · 2024–2026: hurdada KDV boş kalır, istisna açıklanı
       await kod.fill(d);
       await expect(oran).toHaveValue(beklenen);
     }
+    await kod.fill('590220100000');
+    await expect(oran).toHaveValue('');
+    await page.getByRole('button', { name:/özelgedeki ürün dışındaki mensucat/ }).click();
+    await expect(oran).toHaveValue('10');
+    await page.getByRole('button', { name:/otomobil lastiği kord bezi/ }).click();
+    await expect(oran).toHaveValue('20');
     await kod.fill('740400100000');
     await expect(page.locator('#vergiler')).toContainText('ithali KDV’den istisnadır');
   }
