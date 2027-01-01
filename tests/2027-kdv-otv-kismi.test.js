@@ -35,9 +35,9 @@ test('2026 arşivi kendi kaynağıyla kalır, 2028 için varsayım yapılmaz', (
     assert.equal(oran(v,k,'2028-01-01'),null);
   }
 });
-// KDV Sirküleri/60 ve özelgelerle 2026 kaydından farklı sonuç veren kodlar (kaynak/2027/kdv-50-60.md, kdv-41-65.md).
+// KDV Sirküleri/60 ve özelgelerle 2026 kaydından farklı sonuç veren kodlar (kaynak/2027/kdv-50-60.md, kdv-41-65.md, kdv-72-85.md).
 // Koşulludan orana geçen kodda yeni oran, 2026’da sunulan seçeneklerden biridir.
-const secimdenOrana = d => /^(510320000010|5505|42023|43|630[56]|630710|650[15])/.test(d) || d === '650699100000';
+const secimdenOrana = d => /^(510320000010|5505|42023|43|630[56]|630710|650[15]|8424(4|82))/.test(d) || ['650699100000','830810000011'].includes(d);
 const genelOran = ['550340000011','420292150000'];
 // 2027'de açılan ya da liste metnindeki koşula göre düzeltilen (IV) kodları
 const OTV_FARKLI=/^(850760|850980|852341900000|852349|851989|950430900000)/;
@@ -86,7 +86,7 @@ test('açılan bütün kayıtlar iki cetvelde de mevcut ve önceki yılın karar
     assert.equal(k.durum,eski?.durum,kod);
     assert.equal(k.oran,eski?.oran,kod);
   }
-  assert.deepEqual(sayac,{KDV:4263,ÖTV:15834});
+  assert.deepEqual(sayac,{KDV:7847,ÖTV:15834});
 });
 
 test('48.02 indirimli KDV yalnız baskı ve yazı kâğıdı için; otomatik oran yok, koşullu rehber var', () => {

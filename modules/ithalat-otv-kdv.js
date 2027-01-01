@@ -1,6 +1,7 @@
 import { gidaKdv2027 } from '../data/kdv-gida-2027.js';
 import { tekstilKdv2027 } from '../data/kdv-tekstil-2027.js';
 import { deriKdv2027 } from '../data/kdv-deri-2027.js';
+import { sanayiKdv2027 } from '../data/kdv-sanayi-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
 import { KISMI_2027, KDV_2027_SATIR, OTV3_2027_DUZELTME, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
@@ -36,7 +37,7 @@ function otv2027(d, tarih) {
   return { ...durum(s.sonuc), dayanak:s.dayanak, liste:ad };
 }
 let otv4Duzeltme;
-const satirKdv2027 = d => tekstilKdv2027(d) ?? deriKdv2027(d);
+const satirKdv2027 = d => tekstilKdv2027(d) ?? deriKdv2027(d) ?? sanayiKdv2027(d);
 function kismi2027(kind, d, tarih) {
   if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
   if (kind === 'ÖTV') return otv2027(d, tarih);
@@ -156,6 +157,7 @@ export function vatGuidance(code, date) {
     const gida = gidaKdv2027(d);
     if (gida?.message) return { source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · ' + gida.dayanak, message:gida.message };
     const satir = satirKdv2027(d), authority = '2007/13033 sayılı Karar · ' + satir?.dayanak;
+    if (satir?.kaynak) return { source:satir.kaynak, authority:satir.dayanak, message:satir.not };
     if (satir?.not) return { source:KISMI_2027.kdv, authority, message:satir.not + ' GTİP tek başına yeterli değil.', choices:satir.secenekler };
     if (satir && !kismi2027('KDV',d,date)) return { source:KISMI_2027.kdv, authority, message:'Bu kod 2027’de açıldı veya tanımı değişti. Önceki kodla eşleşmesi doğrulanmadı.' };
   }

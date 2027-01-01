@@ -26,7 +26,7 @@ test('elle oran ve matrah kayıttaki orandan önceliklidir', () => {
   assert.equal(t(h({ ...AIR, elle: { kdv: { matrah: '1000' } } }), 'kdv'), '200,00');
 });
 test('bilinmeyen oran sıfır sayılmaz: geçersiz GTİP, 2027 doğrulanmayan ve 2028 tarihli kayıt', () => {
-  for (const x of [{ kiymet: '1000' }, { gtip: '8471.30.00.00.00', kiymet: '1000', tarih: '2027-01-02' }, { gtip: '6205.20.00.00.00', kiymet: '1000' }, { ...AIR, tarih: '2028-01-02' }]) {
+  for (const x of [{ kiymet: '1000' }, { gtip: '9030.40.00.90.00', kiymet: '1000', tarih: '2027-01-02' }, { gtip: '6205.20.00.00.00', kiymet: '1000' }, { ...AIR, tarih: '2028-01-02' }]) {
     const s = h(x);
     assert.equal(s.tamam, false); assert.equal(s.deger, null);
     assert.equal(t(s, 'gv'), x.tarih === '2027-01-02' ? '0,00' : null);
