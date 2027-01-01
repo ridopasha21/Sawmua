@@ -34,5 +34,13 @@ const S = [
   ["722870",["72287090"],"Profiller.","5.000","4,5","7228 (5 grup)",4],
   ["722880",[],"Sondaj işlerinde kullanılan içi boş çubuklar.","5.000","1,8","7228 (5 grup)",4],
 ];
-export const UKRAYNA_KONTENJAN_2027 = Object.freeze(S.map(([kod,haric,tanim,miktar,oran,grup,sayfa])=>Object.freeze({kod,haric,tanim,miktar,oran,grup,sayfa})));
+// 2027 uygulama tebliği RG 31.12.2026/33477 3. Mükerrer, M3-31 PDF s.3–5 (Ek-1).
+const USUL = {
+  '7208':['UKR055','1.500'], '7209':['UKR056','1.000'], '7213':['UKR057','1.000'], '7214':['UKR058','1.500'],
+  '7218':['UKR059','50'], '7219.31–35':['UKR060','200'], '7220.20':['UKR061','200'], '7221.00':['UKR062','100'],
+  '7222':['UKR063','100'], '7224 (10 GTİP)':['UKR064','500'], '7225':['UKR065','500'],
+  '7226':['UKR066','200'], '7228 (5 grup)':['UKR067','200']
+};
+export const UKRAYNA_KONTENJAN_2027 = Object.freeze(S.map(([kod,haric,tanim,miktar,oran,grup,sayfa])=>Object.freeze({kod,haric,tanim,miktar,oran,grup,sayfa,kontenjanKodu:USUL[grup][0],azami:USUL[grup][1]})));
+export const UKRAYNA_UYGULAMA = {ad:'Ukrayna sanayi kontenjanı uygulama tebliği m.4–7 ve Ek-1',url:'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-31.pdf'};
 export const UKRAYNA_KAYNAK = {ad:'12208 sayılı Cumhurbaşkanı Kararı · RG 31.12.2026/33477 (3. Mük.)', url:'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-6.pdf'};

@@ -27,3 +27,12 @@ test('12208 Ukrayna menşesi seçimi ve yürürlük tarihi',async ({page})=>{
   await page.locator('#tarih').fill('2026-12-31');
   await expect(host).not.toContainText('12208 sayılı Karar');
 });
+
+test('12206 2027/2 beyannameye bağlı tahsis ve azami miktar',async({page})=>{
+ await page.goto('/kart/?gtip=380610000000&tarih=2027-01-01#onlem-bolum');
+ const host=page.locator('#onlemler');
+ await expect(host).toContainText('4.000.000 Kg');
+ await expect(host).toContainText('BSGTY');
+ await expect(host).toContainText('ayrı ithal lisansı aranmaz');
+ await expect(host.locator('a[href*="20261231M3-29.pdf"]')).toBeVisible();
+});

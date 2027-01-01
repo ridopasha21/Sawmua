@@ -197,6 +197,10 @@ function satirCiz(s) {
     const a = Object.assign(el('a', s.kaynak.ad), { href: s.kaynak.url, target: '_blank', rel: 'noopener noreferrer' });
     const k = el('p', '', 'kaynak'); k.append(a); li.append(k);
   }
+  for (const kaynak of s.kaynaklar ?? []) {
+    const a = Object.assign(el('a', kaynak.ad), { href: kaynak.url, target: '_blank', rel: 'noopener noreferrer' });
+    const k = el('p', '', 'kaynak'); k.append(a); li.append(k);
+  }
   return li;
 }
 

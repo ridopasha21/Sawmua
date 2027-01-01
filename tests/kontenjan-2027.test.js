@@ -98,3 +98,20 @@ test('12208: 30 kaynak satırı, 13 miktar grubu, menşe, hariç ve oran',()=>{
  assert.equal(kontenjanSatiri(v,'720890201011',null,'2027-01-01').durum,'bilgi');
  assert.equal(kontenjanSatiri(v,'720890201011',cn,'2027-01-01').durum,'bilgi');
 });
+
+
+test('2027/1–3 ve Ukrayna tahsis usulleri birbirine karıştırılmaz',()=>{
+ const r=SANAYI_KONTENJAN.filter(x=>x.kararNo===12206);
+ assert.deepEqual(r.map(x=>x.azami),["25.000","29.000","15.000","19.000","16.000","4.000.000","45.000","3.000","1.000.000","110.000","80.000","180.000"]);
+ const y=kontenjanSatiri(null,'380610000000',null,'2027-01-01');
+ assert.match(y.liste.join(' '),/4\.000\.000 Kg.*BSGTY.*ayrı ithal lisansı aranmaz.*7 gün/);
+ assert.match(y.kaynaklar[0].url,/M3-29\.pdf/);
+ const i=kontenjanSatiri(null,'590310909000',null,'2027-01-01');
+ assert.match(i.liste.join(' '),/3351 sayılı Karar.*normal İGV/);
+ assert.match(i.liste.join(' '),/TPS-0955/);
+ const a=kontenjanSatiri(null,'291521000011',null,'2027-01-01');
+ assert.match(a.liste.join(' '),/TPS-0955.*%10.*15 gün/);
+ const u=kontenjanSatiri(null,'720890201011',{ad:'Ukrayna',gruplar:[]},'2027-01-01');
+ assert.match(u.liste[0],/UKR055.*1\.500 ton/); assert.match(u.metin,/BSGTY.*7 gün.*devredilmez/);
+ assert.match(u.kaynaklar[0].url,/M3-31\.pdf/);
+});

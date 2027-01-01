@@ -1,7 +1,7 @@
 // Tarım ürünlerinde açılan tarife kontenjanları (serbest ticaret anlaşmaları; Ticaret Bakanlığı konsolide Karar metinleri).
 // Veri: data/gumruk/kontenjan.json (scripts/import-kontenjan.py). Oran ve miktar Karar tablosundaki gibi; dipnotlar aynen.
 import { SANAYI_KONTENJAN, SANAYI_KAYNAK } from '../data/sanayi-kontenjan.js';
-import { UKRAYNA_KONTENJAN_2027, UKRAYNA_KAYNAK } from '../data/ukrayna-kontenjan-2027.js';
+import { UKRAYNA_KONTENJAN_2027, UKRAYNA_KAYNAK, UKRAYNA_UYGULAMA } from '../data/ukrayna-kontenjan-2027.js';
 
 let soz = null;
 export const kontenjanYukle = (url = new URL('../data/gumruk/kontenjan.json', import.meta.url)) =>
@@ -29,7 +29,7 @@ export function sanayiBul(gtip, tarih = null) {
 const trT = t => t.split('-').reverse().join('.');
 const DIPNOT = { '*': 'yalnız tanımdaki özellikteki ürün', '*,a': 'yalnız tanımdaki ürün ve amaç; nihai kullanım hükümlerine tabi' };
 const sanayiMetni = r => 'Sanayi: ' + r.tanim + ' · ' + r.miktar + ' ' + r.birim + ' · ' + r.karar.vergi + ' %' + r.oran + ' · ' + trT(r.karar.baslangic) + '–' + trT(r.karar.bitis) +
-  (DIPNOT[r.dipnot] ? ' · ' + DIPNOT[r.dipnot] : '') + (r.karar.kosul ? ' · ' + r.karar.kosul : '') + (r.not ? ' · ' + r.not : '') + ' · ' + r.karar.ad + ' (RG ' + r.karar.rg + ')';
+  (r.azami ? ' · beyanname başına azami ' + r.azami + ' ' + r.birim : '') + (DIPNOT[r.dipnot] ? ' · ' + DIPNOT[r.dipnot] : '') + (r.karar.kosul ? ' · ' + r.karar.kosul : '') + (r.not ? ' · ' + r.not : '') + ' · ' + r.karar.ad + ' (RG ' + r.karar.rg + ')';
 
 export function vergiMetni(r) {
   const dip = r.karar.dipnotlar?.[r.vergi];
@@ -40,7 +40,7 @@ export function vergiMetni(r) {
 function oncekiKontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
   const kaynak = { ad: veri ? veri.meta.kaynak : 'Ticaret Bakanlığı · Askıya alma ve tarife kontenjanı', url: veri ? veri.meta.url : 'https://ticaret.gov.tr/ithalat/askiya-alma-ve-tarife-kontenjani' };
   const sanayi = sanayiBul(gtip, tarih);
-  const sanayiNot = 'Sanayi kontenjanı her menşede, yalnız tanımdaki eşyada, kontenjan miktarı içinde ve Ticaret Bakanlığının ithal lisansıyla uygulanır; kontenjan dışında İthalat Rejimi Kararındaki vergi alınır.';
+  const sanayiNot = 'Sanayi kontenjanı yalnız tanımdaki eşya ve ilgili kontenjanın tahsis/kullanım şartlarını karşılayan işlemde uygulanır. Her kararın kendi GV veya İGV düzenlemesi ve başvuru yöntemi geçerlidir.';
   if (!veri) return sanayi.length ? { durum: 'var', kaynak: SANAYI_KAYNAK, metin: sanayiNot + ' Tarım kontenjanı listesi yüklenemedi.', liste: sanayi.map(sanayiMetni) }
     : { durum: 'bilgi', metin: 'Kontenjan listesi yüklenemedi; resmî listeden kontrol et.', kaynak };
   const hepsi = kontenjanBul(veri, gtip), uyan = ulke ? hepsi.filter(r => ulkeKararda(r.karar, ulke)) : hepsi;
@@ -62,7 +62,7 @@ export function ukraynaKontenjanBul(gtip, ulke, tarih) {
   return UKRAYNA_KONTENJAN_2027.filter(r => d.startsWith(r.kod) && !r.haric.some(h=>d.startsWith(h)));
 }
 const ukraynaMetni = r => 'Yalnız Ukrayna menşeli: ' + r.tanim + ' · yılda ' + r.miktar + ' ton · GV %' + r.oran +
-  ' · ortak miktar grubu: ' + r.grup + ' (her alt koda ayrı kota değildir) · 12208 sayılı Karar, PDF s.' + r.sayfa;
+  ' · ' + r.kontenjanKodu + ', beyanname başına azami ' + r.azami + ' ton · ortak miktar grubu: ' + r.grup + ' (her alt koda ayrı kota değildir) · 12208 sayılı Karar, PDF s.' + r.sayfa;
 
 /** 2027'nin tüm tarım/sanayi kontenjanları aktarılmadan, eski veriyle kesin yok sonucu verme. */
 export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
@@ -72,17 +72,17 @@ export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
   const uyari = '2027 ve sonraki dönemlerin diğer tarife kontenjanı kararları ve uygulama tebliğleri henüz tam aktarılmadı; seçilen tarihteki resmî kaynaktan kontrol edin.';
   const ukrayna = ukraynaKontenjanBul(gtip, ulke, tarih);
   if (ukrayna.length) {
-    const bilgi = '12208 m.1–4,6: 01.01.2027’den itibaren yalnız Ukrayna STA menşeli eşya; dağıtım, başvuru ve kullanım usulü ayrıca tebliğden kontrol edilir. Kontenjan dışında normal GV ve varsa EMY uygulanır. Gösterilen yıllık toplam kalan hakkı göstermez; ortak grup miktarı toplanmaz.';
-    return { ...satir, durum: ulke ? 'var' : 'bilgi', ...(ulke ? {} : {donemDisi:'olasi'}), kaynak:UKRAYNA_KAYNAK,
+    const bilgi = '12208 m.1–4,6 ve uygulama tebliği m.4–7: yalnız Ukrayna STA menşeli eşya; beyanname sırasına göre tahsis (BSGTY), tescilde ilgili muafiyet kodunun seçilmesi başvuru sayılır. Azami miktarı aşan kısım için normal GV, kontenjan dışında varsa EMY de uygulanır. Firma tescili takip eden 7 gün içinde aynı kontenjandan yeniden yararlanamaz. Kullanılmayan miktar sonraki döneme devredilmez. Gösterilen yıllık toplam kalan hakkı göstermez; ortak grup miktarı toplanmaz.';
+    return { ...satir, durum: ulke ? 'var' : 'bilgi', ...(ulke ? {} : {donemDisi:'olasi'}), kaynak:UKRAYNA_KAYNAK,kaynaklar:[UKRAYNA_UYGULAMA],
       metin: bilgi + (ulke ? '' : ' Ukrayna menşeini seç ve menşe ispatını kontrol et.') + ' ' + uyari,
       liste:[...ukrayna.map(ukraynaMetni), ...(satir.liste ?? []).map(s=>'Diğer liste kaydı (tarih ve şartları ayrıca kontrol et): '+s)] };
   }
   if (yeni.length) {
     const kararlar = [...new Map(yeni.map(r => [r.kararNo, r.karar])).values()];
     const eskiSanayi = sanayiBul(gtip, tarih).filter(r => ![12205, 12206, 12207].includes(r.kararNo));
-    const ortusen = eskiSanayi.length ? ' Aynı tarihte eski ve yeni karar eşleşebilir. Miktarlar toplanmaz; her kararın ayrı ithal lisansı, ilgili tahsis ve tescil şartı kontrol edilir.' : '';
+    const ortusen = eskiSanayi.length ? ' Aynı tarihte eski ve yeni karar eşleşebilir. Miktarlar toplanmaz; her kararın ayrı tahsis, lisans veya beyanname sırası ve tescil şartı kontrol edilir.' : '';
     const kaynak = kararlar.length === 1 ? { ad: kararlar[0].ad + ' · RG ' + kararlar[0].rg, url: kararlar[0].url } : satir.kaynak;
-    return { ...satir, kaynak, metin: satir.metin + ortusen + ' ' + uyari };
+    return { ...satir, kaynak, kaynaklar: kararlar.map(k=>k.uygulama).filter(Boolean), metin: satir.metin + ortusen + ' ' + uyari };
   }
   return { ...satir, durum: 'bilgi', donemDisi: satir.liste?.length ? 'olasi' : 'kontrol',
     metin: uyari + (satir.liste?.length ? ' Önceki kayıtlardaki olası eşleşmeler:' : '') };
