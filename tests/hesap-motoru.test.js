@@ -25,11 +25,19 @@ test('elle oran ve matrah kayıttaki orandan önceliklidir', () => {
   assert.equal(t(h({ ...AIR, elle: { gv: { oran: '10' } } }), 'gv'), '1.100,00');
   assert.equal(t(h({ ...AIR, elle: { kdv: { matrah: '1000' } } }), 'kdv'), '200,00');
 });
-test('bilinmeyen oran sıfır sayılmaz: GTİP yoksa ya da 2027 tarihliyse kesin değer yok', () => {
-  for (const x of [{ kiymet: '1000' }, { ...AIR, tarih: '2027-01-02' }, { gtip: '6205.20.00.00.00', kiymet: '1000' }]) {
+test('bilinmeyen oran sıfır sayılmaz: geçersiz GTİP, 2027 doğrulanmayan ve 2028 tarihli kayıt', () => {
+  for (const x of [{ kiymet: '1000' }, { gtip: '8471.30.00.00.00', kiymet: '1000', tarih: '2027-01-02' }, { gtip: '6205.20.00.00.00', kiymet: '1000' }, { ...AIR, tarih: '2028-01-02' }]) {
     const s = h(x);
-    assert.equal(s.tamam, false); assert.equal(s.deger, null); assert.equal(t(s, 'gv'), x.tarih === '2027-01-02' ? '297,00' : null); assert.ok(s.eksik.some(e => e.key === 'kdv'));
+    assert.equal(s.tamam, false); assert.equal(s.deger, null);
+    assert.equal(t(s, 'gv'), x.tarih === '2027-01-02' ? '0,00' : null);
+    assert.ok(s.eksik.some(e => e.key === 'kdv'));
   }
+});
+test('2027 doğrulanan oranlar hesapta kullanılır, doğrulanmayan kültür kesintisi kesinleşmez', () => {
+  const s = h({ ...AIR, tarih:'2027-01-02' });
+  assert.deepEqual(['gv','igv','otvTotal','kdv'].map(k=>t(s,k)),['297,00','3.300,00','978,00','3.115,00']);
+  assert.equal(s.tamam,false); assert.equal(s.deger,null);
+  assert.deepEqual(s.eksik.map(e=>e.key),['culture']);
 });
 test('GV belirsizken KDV uydurulmaz; elle GV yazılınca zincir tamamlanır', () => {
   const s = h({ kiymet: '1000', elle: { gv: { oran: '5' } } });

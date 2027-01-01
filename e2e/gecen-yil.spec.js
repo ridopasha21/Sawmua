@@ -20,15 +20,15 @@ test('KEMT: 2028’de alanlar boş gelir, düğmeyle 2027 oranı dolar; kod değ
   await alan('kdv-rate').fill('10');   // elle yazılan ezilmez
   await dugme.click();
   await expect(alan('gv-rate')).toHaveValue('2.7'); await expect(alan('igv-rate')).toHaveValue('30');
-  await expect(alan('otvTotal-rate')).toHaveValue(''); await expect(alan('kdv-rate')).toHaveValue('10');
+  await expect(alan('otvTotal-rate')).toHaveValue('6.7'); await expect(alan('kdv-rate')).toHaveValue('10');
   await expect(dialog.locator('#calc-gecen-yil-not')).toContainText('2028’de değişmiş olabilir');
   await expect(dugme).toBeHidden();
   await alan('gtip').fill('8516.32.00.00.11');
   await expect(alan('gv-rate')).toHaveValue(''); await expect(alan('kdv-rate')).toHaveValue('10');
   await alan('gtip').fill(KOD); await alan('kdv-rate').fill('');
   await dugme.click();
-  await alan('otvTotal-rate').fill('6.7');
-  await alan('kdv-rate').fill('20');
+  await expect(alan('otvTotal-rate')).toHaveValue('6.7');
+  await expect(alan('kdv-rate')).toHaveValue('20');
   await alan('culture-amount').fill('0');
   await expect(dialog.locator('#calc-preview')).toContainText('7690,00 TL');
   await dialog.getByRole('button', { name: 'Kaydet', exact: true }).click();
