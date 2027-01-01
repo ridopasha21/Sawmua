@@ -4,6 +4,7 @@
 import { gtipTaxes } from './gtip-tax.js';
 import { payMetni, tarimPayi } from './tarim-payi.js';
 import { ozgulSatir } from './ozgul-gv.js';
+import { kapsam12210, kaynak12210 } from './emy-12210.js';
 import { donemUyarilari, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { atifliMetin } from './madde-metni.js';
 import { kosulluUyarilar, ulkeBul } from './mense.js';
@@ -107,6 +108,9 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     trtSatiri(d),
     kkdfSatiri(d, tarih),
   ];
+  const atr = kapsam12210(d, tarih, ulke?.ad);
+  if (atr) satirlar.push({ bolum: 'vergi', id: 'emy12210', ad: 'A.TR · koşullu EMY', durum: 'bilgi', metin: atr.metin, kaynak: kaynak12210,
+    kaynaklar: atr.gv ? [{ ad: atr.gv.authority, url: atr.gv.source }] : [] });
   if (d.startsWith('24')) satirlar.push({ bolum: 'vergi', id: 'tutunfon', ad: 'Tütün Fonu', durum: 'yok',
     metin: 'Tutarı sıfır: purolar, sigaralar ve diğer mamul tütünde (24.02, 24.03) 0 TL; harmanlanmış sigaraya giren yabancı tütünde 0 $/ton (1.1.2019’dan beri). KEMT’teki “Tütün fonu” satırı boş kalabilir.',
     kaynak: { ad: 'Resmî Gazete 31.12.2018 (4. Mük.) · 536 sayılı Karar · ' + TUTUN_FONU.dayanak, url: TUTUN_FONU.url } });

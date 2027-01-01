@@ -9,6 +9,7 @@ import { gtipTaxes, taxGuidance, taxPeriodText, taxRateText } from './gtip-tax.j
 import { kulceDusumluKdv, requiresSpecialExcise } from './ithalat-otv-kdv.js?v=kulce-kdv';
 import { kulturDayanagi, kulturUygulanmaz, kulturKesintisi, KULTUR_KAYNAK } from './kultur-kesintisi.js?v=kemt-kultur';
 import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
+import { emy12210, kaynak12210 } from './emy-12210.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
 import { maktuTabani, tagyirNedeni, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, belgeliUlke, dtoMetni, gtsDisiMetni, menseIgv, menseOrani, rejimAdi, rejimMetni, ulkeBul } from './mense.js';
@@ -305,6 +306,22 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
       if (dip.length) bekleyen.emy = 'EMY dipnotla geliyor: ' + dip.map(n => n.metin).join(' ') + ' Tutarı hesaplayıp yaz; uygulanmıyorsa 0 gir.';
     }
   }
+  // Tek EMY alanı var. Elle girilen tutara ikinci kez ekleme, başka EMY ile çakışırsa toplamı kesinleştirme.
+  const atrEmy = oto && emy12210(g, menseVeri?.gv);
+  let ekEksik = false;
+  if (atrEmy) {
+    notlar.push(atrEmy.metin);
+    if (elleMi('emy')) notlar.push('Elle girilen EMY esas alındı. 12210 ayrıca eklenmedi.');
+    else if (g.atr !== false && g.abGelis !== 'hayir') {
+      if (atrEmy.oran === null || mk?.gv?.column !== 'AB (A.TR)' || bekleyen.emy || vergiler.emy) {
+        ekEksik = true;
+        eksik.push({ key: 'emy12210', ad: '12210 EMY', neden: atrEmy.metin + ' EMY toplamını doğrulayın.' });
+      } else {
+        vergiler.emy = { rate: atrEmy.oran };
+        bilgi.emy = { kaynak: 'mense', metin: yuzde(atrEmy.oran), dayanak: kaynak12210.ad, url: kaynak12210.url };
+      }
+    }
+  }
   // Tarım payı (III sayılı liste): ek mali yükümlülük olarak alınır, matrahlara girer; bilgi eksikken KDV hesaplanmaz.
   const tp = !oto ? null : mk ? mk.tarimPayi : tarimPayi(d, tarih), tarim = tp && { ...tp, kod: '', eksik: [] };
   if (tarim && !mk) notlar.push(...tp.notlar.map(n => 'Tarım payı dipnotu (' + n.no + '): ' + n.metin));
@@ -413,7 +430,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     // İkinci deneme yalnız ÖTV’den önce gelen vergileri (TRT dahil) bulmak içindir; ÖTV ve KDV sonucu gizlenir, toplam verilmez.
     const oncekiler = { ...istek, ozelOtv: false, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', gizle: ['otvTotal', 'kdv'].filter(k => !dolu(vergiler[k]?.amount) && !(k === 'otvTotal' && otvSifir)),
       taxes: { ...vergiler, otvTotal: dolu(vergiler.otvTotal?.amount) ? vergiler.otvTotal : { amount: '0' }, kdv: dolu(vergiler.kdv?.amount) ? vergiler.kdv : { amount: '0' } } };
-    const denemeler = [...(bekleyen.gv || bekleyen.igv || tarimEksik || ozelEksik.length ? [] : [istek]), ...(bekleyen.gv || bekleyen.igv ? [] : [oncekiler]), { ...istek, useTariff: false, standardImport: false, ozelOtv: false, gvMense: null, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', taxes: tutarli }];
+    const denemeler = [...(bekleyen.gv || bekleyen.igv || tarimEksik || ekEksik || ozelEksik.length ? [] : [istek]), ...(bekleyen.gv || bekleyen.igv ? [] : [oncekiler]), { ...istek, useTariff: false, standardImport: false, ozelOtv: false, gvMense: null, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', taxes: tutarli }];
     for (const i of denemeler) { try { r = dene(i); gizli = i.gizle ?? []; break; } catch (e) { motorHatasi ||= e.message; } }
   }
   const denetim = key => gizli.includes(key) ? null : r?.audit.find(t => t.key === key) ?? null;
