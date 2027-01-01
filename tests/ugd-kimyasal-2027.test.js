@@ -59,3 +59,8 @@ test('Ek-5 ve Ek-6 iade süresi, halon tarihleri ve Ek-7 alanları',()=>{
   assert.match(detay('290341000000'),/CO₂.*30 gün/);
   assert.match(detay('252410000000'),/Ek-7.*ton\/yıl/);
 });
+test('Ek-3 kimlikleri ve Ek-8 uygunsuz kullanım uyarıları',()=>{
+  assert.match(detay('290383000000'),/Mirex · CAS 2385-85-5/);
+  assert.match(detay('290389200000'),/134237-52-8/);
+  assert.match(detay('290314000000'),/kromatografik ön konsantrasyon/);
+});

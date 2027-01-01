@@ -30,7 +30,10 @@ function otim(ek,n) {
   const bilgi = [otimAdlari[n-1]+'. '+'m.4 · Ek-1/A tanımına giren ozon tabakasını incelten maddenin (OTİM) ithalatı yasaktır.'];
   if (![1,2,3,8,9,10,11,12,43].includes(n)) return bilgi;
   bilgi.push('m.5–8, 14 · İstisna için '+izin+' ve tescilde Ek-5 OTİM Kontrol Belgesi gerekir. Yalnız laboratuvar veya zorunlu kullanım (Ek-8) ya da kritik halon kullanımı (Ek-9) değerlendirilir.',
-    'Ek-8 (s.21–22) hidrokloroflorokarbonları dışarıda tutar. Referans, kalibrasyon, araştırma ve alternatif yokluğu koşullarını kontrol edin. Temizlik veya makul alternatif bulunan analizler uygun değildir. Zorunlu kullanımda 3 litreden küçük yüksek basınçlı silindir veya 10 mm kalınlıkta cam ampul ve piyasaya arz öncesi “laboratuvar ve analitik amaç dışında kullanılamaz” ibaresi gerekir.',
+    'Ek-8 (s.21–22) hidrokloroflorokarbonları dışarıda tutar. Uygun kullanımlar arasında referans veya standartla kalibrasyon, emisyon ve kalıntı ölçümü, toksikoloji, kimyasal dönüşüm, metil bromür etkinlik karşılaştırması, karbon tetraklorürle N-bromosüksinimidli bromlama veya serbest radikal polimerizasyonunda zincir aktarımı ve teknik ve ekonomik açıdan makul alternatifi olmayan laboratuvar veya analiz işleri bulunur.',
+    'Ek-8 · Soğutma ve iklimlendirme, elektronik temizliği ve onarımı, yayın ve arşiv koruma, sterilizasyon, ilk ve orta öğretim, açık deney ve yükseköğretim kimya setleri, temizleme ve kurutma uygun değildir.',
+    'Ek-8 · Hidrokarbon tespiti, yol kaplamasında katran, parmak izi, kömürde organik madde, B12 ve bromür analizinde çözücü, seçici çözünürlük, kromatografik ön konsantrasyon, yağ ve yakıtta iyot tayini ve uygun alternatifi bulunan laboratuvar ve analiz uygulamaları da uygun değildir.',
+    'Ek-8 · Zorunlu kullanımda 3 litreden küçük yüksek basınçlı silindir veya 10 mm kalınlıkta cam ampul ve piyasaya arz öncesi “laboratuvar ve analitik amaç dışında kullanılamaz” ibaresi gerekir.',
     'İhracatçı ülkedeki çıkış işlemleri bitmeden Bakanlığa bir form, proforma fatura ve analiz belgesi asılları ile noter tasdikli çevirileri, orijinal yapışkan etiket (üretici, CAS, açık ad, Türkçe uyarılar) ve ödeme dekontu sunulur. Proformada tarih, numara, menşe, GTİP, kg ve toplam değer, analizde proforma tarih ve numarası gerekir. Kaşe, yetkili adı, ıslak imza, bileşim ve saflık bilgilerini m.7 ile karşılaştırın. Tescilden önce denetim istenebilir. Belge elektronik olabilir ve düzenlendiği yıl sonunda sona erer, süre değişmez.');
   bilgi.push('Ek-5 · İthalatçı kayıt belge numarası ile ihracatçı bilgilerini ekleyin. '+form);
   if ([8,9,10].includes(n)) bilgi.push(...halon);
@@ -101,10 +104,24 @@ const kapsamB = [
   'Dekabromodifenil eter','Tetrabromodifenil eter','Hexabromodifenil eter','Heptabromodifenil eter','Perflorooktanoik asitler ve tuzları',
   'Tetra, penta, hexa, hepta veya octabromodiphenyl eter içerenler','Kısa zincirli klorlu parafin (C10–C13) içerenler',
 ];
+// Ek-3'te boş bırakılan CAS alanlarına kimlik atamayın.
+const casA = {
+  1:'12001-28-4',2:'12172-73-5',3:'77536-67-5',4:'77536-66-4',5:'77536-68-6',6:'12001-29-5 / 132207-32-0',
+  8:'62-38-4',9:'103-27-5',10:'13302-00-6',11:'13864-38-5',12:'26545-49-3',13:'87-68-3',
+  14:'58-89-9 / 319-84-6 / 319-85-7 / 608-73-1',16:'309-00-2 / 57-74-9 / 76-44-8',17:'2385-85-5',18:'50-29-3',
+  19:'118-74-1',20:'608-93-5',21:'36355-01-8',22:'99688-47-8',24:'76253-60-6',25:'61788-33-8',
+  27:'92-93-3',28:'87-86-5',31:'60-57-1',32:'72-20-8',33:'143-50-0',34:'115-29-7 / 959-98-8 / 33213-65-9',
+  35:'91-59-8',37:'92-67-1',38:'92-87-5',41:'Dikofol 115-32-2',43:'Toksafen 8001-35-2',
+};
+const casB = {
+  1:'25637-99-4 / 3194-55-6 / 134237-50-6 / 134237-51-7 / 134237-52-8',
+  2:'1763-23-1',3:'29081-56-9',4:'29457-72-5',5:'2795-39-3',8:'32534-81-9',9:'1163-19-5',
+};
 function diger(ek,n) {
   const a = ek==='3/A';
+  const cas = (a?casA:casB)[n];
   const esik = n>=35 && n<=38 ? ' · Madde olarak veya karışım içinde ağırlıkça %0,1’den yüksek konsantrasyonda' : '';
-  return [(a?kapsamA:kapsamB)[n-1]+esik+'. m.12 · Kapsamdaki madde, karışım ve eşyanın ithalatı yasaktır.',
+  return [(a?kapsamA:kapsamB)[n-1]+esik+(cas?' · CAS '+cas:'')+'. m.12 · Kapsamdaki madde, karışım ve eşyanın ithalatı yasaktır.',
     a?'Tek istisna laboratuvarda referans standart olarak kullanımdır.':'İstisna için Kalıcı Organik Kirleticiler Hakkında Yönetmelik Ek-2 muafiyetleri, bilimsel araştırma ve geliştirme veya laboratuvarda referans standart kullanımı koşullarından biri gerekir.',
     'm.12/2, 14 · İstisnada Çevre, Şehircilik ve İklim Değişikliği Bakanlığına başvurun. Tescilde Ek-7 Muafiyet Beyanı Kabul Yazısı aranır. İthalatçı ve irtibat kişisi, madde adı, CAS, GTİP, ton/yıl, amaç, içerik, eşya türü, konsantrasyon, muafiyet konusu, dayanağı, gerekçesi ve ilgili gümrüğü belirtin.'];
 }
