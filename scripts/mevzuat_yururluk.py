@@ -85,6 +85,9 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
     yil = [int(x) for x in re.findall(r'\b(20\d\d)\s*(?:yılı|yılında|mali yılı|takvim yılı)', ad)]
     if yil and max(yil) < int(bugun[:4]):
         return 'donem', None
+    son = re.search(r'1/\d+/20\d\d tarihinden 31/12/(20\d\d) tarihine kadar geçerli olmak üzere', metin)   # yıllık ceza tutarları
+    if son and b['t'] == 'teblig' and son[1] < bugun[:4]:
+        return 'donem', None
     if konu == ONLEM and b['t'] in ('teblig', 'karar') and re.search(r'ithalatta|geçici önlem|korunma önlemi|dampin', ad) and not re.search(r'usul|esas', ad):
         if ('haksız rekabet' in ad, b.get('n')) in onlem:
             return 'onlem', None

@@ -56,6 +56,7 @@ test('kaldıran hükmü okunan 2026 tebliği “kaldırılmış”, bulunamayan 
   assert.equal(d.belgeler.filter(b => b.kl).length, Object.keys(K).length);
   // Yıllık İthalat ve ÜGD tebliğlerinin 2026 hâllerinden hiçbiri yürürlükte görünmez.
   for (const b of d.belgeler) if (/\((İthalat|Ürün Güvenliği ve Denetimi): ?2026\//.test(b.a)) assert.ok(!['mbs', 'mbs2'].includes(kod(b)), b.a);
+  for (const b of d.belgeler) if (/Para Cezalarının Yeni Değerlerinin.*20(1[2-9]|2[0-6])\/13\)/i.test(b.a)) assert.equal(kod(b), 'donem', b.a);
   assert.match(K['9.5.42867'].g, /28\/2\/2027 tarihine kadar[^]*TAREKS/); assert.equal(K['9.5.42867'].m, '15');
   assert.match(K['9.5.42869'].g, /kırk beş gün/); assert.equal(K['9.5.42869'].m, '15');
 });

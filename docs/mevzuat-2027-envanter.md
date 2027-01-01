@@ -34,8 +34,8 @@ Adres kalıbı: `https://www.resmigazete.gov.tr/eskiler/2026/12/<dosya>`. “Oku
 Yıl değişince 61 belgenin durumu değişti; metinlerine dokunulmadı.
 
 - 7 belge “yürürlük tarihi gelmedi”den çıktı (ör. Seri No: 219).
-- 2026 numaralı 48 tebliğ “Yürürlükten kaldırılmış”: 25 ÜGD, 19 İthalat, 4 kota. Her birinin kaldıran maddesi resmî metinden okundu; kaldıran tebliğ, madde, gün ve varsa geçiş hükmü `data/mevzuat-kaldiran.json` içinde, belge sayfasında görünür.
-- ÜGD 2026/13 (para cezaları) “Yenisi yayımlanmış”; 2027/13’te kaldırma hükmü yok.
+- 2026 numaralı 48 tebliğ “Yürürlükten kaldırılmış”: 25 ÜGD, 19 İthalat, 4 kota. Her birinin kaldıran maddesi resmî metinden okundu; kaldıran tebliğ, madde, gün ve varsa geçiş hükmü `data/mevzuat-kaldiran.json` içinde (İthalat ve kota için kaynak kaydı `kaynak/2027/mevzuat-kaldirma.md`), belge sayfasında görünür.
+- ÜGD 2026/13 (para cezaları) “Dönemi geçmiş”: 1. maddesine göre 31.12.2026’ya kadar geçerliydi. Aynı kural 2012–2025 arasındaki 13 eski ceza tebliğine de uygulandı.
 - ÜGD 2026/19 (tütün, alkol) ve 2026/35 (helal belgeli ürünler) “Doğrulanmadı”: 2027 karşılığı ya da kaldırma belgesi bulunmadı.
 - Yıllık olmayan 4 tebliğ (9.5.44991, 9.5.45108, 9.5.46291, 9.5.46316) “Yürürlükte görünüyor”: mevzuat.gov.tr listesinde duruyorlar.
 - Adında “2026 yılı” geçen 4 belgenin dönemi doldu.
