@@ -1,4 +1,5 @@
 // Vergi Masası: tek ekranda girdi, canlı vergi dökümü ve kalem listesi. Hesap kuralları modules/hesap-motoru.js ve kemt/calculate.js içindedir.
+import { kapsam12210, kaynak12210 } from '../modules/emy-12210.js';
 import { ANA_VERGILER, AVRO_ON_HESAP, VERGI_ADI, avroKurMetni, bosGirdi, genelToplam, kalemHesapla, kemtSatiri, ozelDurum, rejimUygula } from '../modules/hesap-motoru.js?v=kultur-matrahi';
 import { asTl, cents, LIMIT } from '../kemt/model.js?v=kdv-matrah-onayi';
 import { AYAR_MILYEM } from '../kemt/birim.js';
@@ -63,7 +64,7 @@ function onlemCiz(o) {
 }
 
 // Belge ülkeye ve eşyaya bağlıdır: ülke ya da GTİP değişince eski seçim kalmaz.
-const BELGESIZ = { atr: false, belge: '', belgeOnay: false };
+const BELGESIZ = { abGelis: '', atr: false, belge: '', belgeOnay: false };
 function belgeDegisti() { delete girdi.secim.gv; delete girdi.secim.rejim; delete girdi.secim.emy; }
 function hesapla(g) {
   const mense = g.mense ? menseVeri.get(g.tarih) : null;
@@ -169,6 +170,7 @@ function belgeYaz() {
     f.belge.replaceChildren(new Option('Yok', ''), ...belgeSecenekleri(girdi.mense, girdi.tarih).map(x => new Option(x.ad, x.deger)), new Option('Menşe Şahadetnamesi (indirim sağlamaz)', 'sahadet'));
     if (girdi.belge && ![...f.belge.options].some(o => o.value === girdi.belge)) Object.assign(girdi, { belge: '', belgeOnay: false });
   }
+  f.abGelis.value = girdi.abGelis || '';
   f.belge.value = girdi.belge; f.atr.value = girdi.atr ? 'var' : ''; f.belgeOnay.checked = girdi.belgeOnay;
   f.atr.disabled = f.belge.disabled = !girdi.mense;
   $('belge-onay').hidden = !belgeIddiasi(girdi);
@@ -190,6 +192,8 @@ form.addEventListener('input', e => {
   if (n === 'tarih' && e.target.value !== girdi.tarih) { girdi.secim = {}; girdi.gecenYil = false; girdi.belgeOnay = false; girdi.tarihElle = Boolean(e.target.value); } // Belge o tarih için teyit edilir; tarih değişince teyit yenilenir.
   if (n === 'mense' && e.target.value !== girdi.mense) { Object.assign(girdi, BELGESIZ); belgeDegisti(); } // Rejim seçimi ülkeye bağlıdır.
   if (n === 'atr' || n === 'belge') { girdi[n] = n === 'atr' ? e.target.value === 'var' : e.target.value; girdi.belgeOnay = false; belgeDegisti(); } // Başka belge yeniden teyit ister.
+  if (['atr', 'tarih'].includes(n)) girdi.abGelis = '';
+  if (n === 'abGelis') { girdi.abGelis = e.target.value; belgeDegisti(); }
   if (n === 'belgeOnay') { girdi.belgeOnay = e.target.checked; belgeDegisti(); }
   if (n === 'gvKur' || n === 'tpKur') girdi[n + 'Oneri'] = false;
   if (e.target === cifHedef) { ciz(); return; }
@@ -389,6 +393,10 @@ function ciz() {
   $('altin-alan').hidden = oz.tur !== 'altin';
   $('kulce-alan').hidden = girdi.kdvDusumsuz;
   for (const x of document.querySelectorAll('[data-kulce]')) x.setAttribute('aria-pressed', String((x.dataset.kulce === 'dusumsuz') === girdi.kdvDusumsuz));
+  const ek = kapsam12210(rakam(girdi.gtip), girdi.tarih, girdi.mense);
+  $('ab-gelis').hidden = !ek || !girdi.atr;
+  $('kaynak-12210').hidden = !ek;
+  $('kaynak-12210').href = kaynak12210.url;
   $('belge-not').textContent = !girdi.mense ? 'Belge, menşe ülke seçilince seçilir.' : s.belgeNotu || '';
   $('ek-ozet').textContent = [girdi.mense || 'Diğer Ülkeler', belgeMetni(girdi), girdi.tarih ? girdi.tarih.split('-').reverse().join('.') : 'tarih yok'].filter(Boolean).join(' · ');
 

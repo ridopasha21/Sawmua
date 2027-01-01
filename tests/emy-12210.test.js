@@ -34,3 +34,18 @@ test('dönem, tarım, AKÇT ve eksik beyan', () => {
   for (const x of [{ atr: false },{ atr: undefined },{ abGelis: '' },{ abGelis: 'hayir' },{ belgeOnay: false },{ mense: '' }]) assert.equal(emy12210({ ...g, ...x }, veri).oran, null);
   for (const v of [null, { ...veri, oncekiYil: null }, { ...veri, tarih: '2027-01-31' }]) assert.equal(emy12210(g, v).oran, null);
 });
+
+import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
+import { belgeKurali } from '../modules/mense-belgesi.js';
+test('Vergi Masası · tek tahakkuk, teyitsiz işlem ve elle giriş', () => {
+  const mense = { gv: veri };
+  function hesap(x) {
+    const gir = { ...bosGirdi(tarih), ...g, kiymet: '10000', ...x };
+    return kalemHesapla(gir, { mense, menseKural: belgeKurali(mense, g.gtip, tarih, gir).mk });
+  }
+  const emy = x => hesap(x).satirlar.filter(s => s.key === 'emy').map(s => s.tutar);
+  assert.deepEqual(emy({}), [24000n]);
+  assert.deepEqual(emy({ elle: { emy: { tutar: '250' } } }), [25000n]);
+  assert.ok(hesap({ abGelis: '' }).eksik.some(x => x.key === 'emy12210'));
+  assert.deepEqual(emy({ abGelis: 'hayir' }), []);
+});
