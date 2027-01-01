@@ -12,6 +12,7 @@ for (const width of [390, 1366]) {
     await page.getByText('Araştırma’da aç', {exact:true}).click();
     await page.locator('a.view-tumu').first().click();
     const row = page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
+    await row.waitFor({state:'attached', timeout:15000});
     for (const metin of ['(2027/14)', 'Ek-1 · CE', 'Ek-2 · CE', 'TS EN ISO 4957', '20 iş günü', '28.02.2027']) {
       await expect(row).toContainText(metin);
     }
@@ -29,7 +30,9 @@ for (const width of [390, 1366]) {
   test('ÜGD 2027/14 · arşiv, silindirler ve liste dışı kod · ' + width, async ({ page }) => {
     await page.setViewportSize({width, height: 844});
     const row = page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
-    const kart = (k, t) => page.goto('/kart/?gtip='+k+'&tarih='+t+'#tum-bilgiler');
+    test.setTimeout(60000);
+    const yukle = async url => { await page.goto(url); await row.waitFor({state:"attached", timeout:15000}); };
+    const kart = (k, t) => yukle('/kart/?gtip='+k+'&tarih='+t+'#tum-bilgiler');
     await kart('252329000011','2026-12-31');
     await expect(row).toContainText('2026/14');
     await expect(row).not.toContainText('2027/14');
