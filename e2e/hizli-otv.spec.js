@@ -132,7 +132,12 @@ test('4 Ocak 2027: sigarada %40 ve 28,05 TL; karma kodda satır yalnız sigaraya
   await expect(otv.locator('.hizli-otv-tutarlar dd').last()).toHaveText('88,05 TL');
   await page.goto('/kart/?gtip=240290000000&tarih=2027-01-04');
   await otv.getByText('Hızlı ÖTV hesapla', { exact: true }).click();
-  await expect(otv.locator('.hizli-otv-govde')).toContainText('diğer eşyanın tutarı bu tarih için doğrulanmadı');
+  await expect(otv.locator('.hizli-otv-form')).toHaveCount(0);
+  await otv.getByLabel('Eşya türü').selectOption({ label: 'Tütün yerine geçen maddelerden yapılmış purolar, uçları açık purolar ve sigarillolar' });
+  await expect(otv.locator('.hizli-otv-govde')).toContainText('tutarı bu tarih için doğrulanmadı');
+  await expect(otv.locator('.hizli-otv-form')).toHaveCount(0);
+  await otv.getByLabel('Eşya türü').selectOption({ label: 'Tütün yerine geçen maddelerden yapılmış sigaralar' });
+  await expect(otv.locator('.hizli-otv-form')).toHaveCount(1);
   await page.goto('/kart/?gtip=220830300000&tarih=2027-01-04');
   await expect(page.locator('#vergiler')).toContainText('ÖTV');
   await expect(page.locator('#vergiler')).not.toContainText('2.227,9277');

@@ -24,7 +24,8 @@ Kontrol günü: 01.01.2027.
 
 - Asgari maktu 2,2953 TL 12185'in tablosunda yok; Karar m.1/2 bu mallarda Ocak–Haziran 2027 güncellemesini kaldırdığı için GİB listesindeki tutar sürer.
 - Kanun m.12/3'e göre diğer (III) tutarları Yİ-ÜFE ilan edildiği gün artar. İlanın 4 Ocak'ta olacağı resmî takvimden doğrulanamadı (site kapalı); 3 Ocak pazar olduğu için sınır ilk iş gününden önceye kondu. Yeni tutarlar GİB listesi yayımlanınca yazılacak.
-- 2402.90'da 4 Ocak'tan sonra yalnız sigara satırı var; ekranda puronun tutarının doğrulanmadığı yazar.
+- 2402.90'da 4 Ocak'tan sonra yalnız sigaranın tutarı var. GTİP kartı, Vergi Masası ve KEMT türü yine seçtirir; puro seçilince hesap yapılmaz, tutarın doğrulanmadığı yazar.
+- 20.09 ve 22.02'de listenin “yalnız ambalajlanmış olanlar ve/veya toptan teslime konu edilenler” koşulu seçeneklerde yazar.
 
 ## Durum sayıları (15.838 kod)
 
@@ -38,6 +39,25 @@ Kontrol günü: 01.01.2027.
 | Doğrulanmadı, kapalı ((IV) listeden) | 4 |
 
 “Özel hesap” tutarın bulunduğu anlamına gelmez; satırı ya da tarihi olmayan kodda ekran nedenini yazar. Cetvel değişikliği kapsamı değiştirmez (Kanun m.1/2); yeni kodlar tanımlarına göre eşlendi, resmî korelasyon bulunamadı.
+
+## Yeni ve tanımı değişen kodlarda kapsam denetimi
+
+Ölçüt: (1) kodun dörtlü pozisyonu dört listeden birinde geçiyor mu, (2) yerine geçtiği kodun 2026 kararı aynı mı. Eski kod bağı 2027 cetvelinin karşılaştırmasından (`data/tarife/korelasyon/2026-2027.json`) gelir, resmî korelasyon değildir.
+
+| Küme | Sonuç |
+|---|---|
+| 154 yeni kod | 127 uygulanmaz, 13 seçim, 2 kesin oran, 12 özel hesap |
+| 127 “uygulanmaz” kodun 119'u | Dörtlü pozisyon hiçbir listede geçmiyor |
+| Kalan 8 kod | Pozisyon listede var, alt kod yok; aşağıda tek tek |
+| 36 tanımı değişen kod | Hepsi uygulanmaz; dörtlü pozisyonları hiçbir listede geçmiyor |
+| Eski kodunun kararından ayrılan yeni kod | Yok |
+| Değişmeyen “uygulanmaz” kodlar | Hepsi 2026 kararıyla aynı; birim testi tek tek karşılaştırır |
+
+| Kod | (IV) listedeki satırlar | Neden dışarıda |
+|---|---|---|
+| 7013.42.00.00.11, .19 | 7013.10.00.10, 7013.22, 7013.33, 7013.41, 7013.91 | 7013.42 (ısıya dayanıklı cam) listede yok |
+| 8422.30.00.00.11, .19 | 8422.11 (evde kullanılan bulaşık makinesi) | 8422.30 dolum ve kapama makineleri |
+| 9405.11.90.00.11, .19 ve 9405.19.90.00.11, .19 | Eski 9405.10.50.10.11, kristal avize | Camdan olmayan eşya; kristal avize 9405.11.50 ve 9405.19.50'de |
 
 ## Denetimde bakılacaklar
 

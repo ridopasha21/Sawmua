@@ -31,6 +31,14 @@ const DISK = sec('Listede ses veya görüntü dışındaki içeriği, yalnız se
   ['6.7', 'Hariç tutulmayan disk (ör. film)'], ['yok', 'Hariç tutulan disk (ör. yalnız ses, bilgisayar yazılımı)']);
 const AKU = sec('Yalnız elektrik motorlu taşıt araçlarının motorunu çalıştırmaya mahsus akümülatörler %3’tür.',
   ['3', 'Elektrik motorlu taşıtın motorunu çalıştırmaya mahsus'], ['yok', 'Diğer akümülatör']);
+// (III) A, s.1: 20.09 ve 22.02 “Yalnız ambalajlanmış olanlar ve/veya toptan teslime konu edilenler” koşuluna bağlı.
+const AMBALAJ_TOPTAN = 'ambalajlanmış ya da toptan teslime konu edilmiş';
+export const OTV3_2027_DUZELTME = Object.freeze([
+  ['2009', sec('Ambalajlanmış ve/veya toptan teslime konu edilen meyve suları %10’dur; ambalajsız olup toptan teslime konu edilen de girer. Sebze suları ve Türk Gıda Kodeksine göre %100 meyve suyu sayılanlar hariçtir.',
+    ['10', 'Meyve suyu (%100 değil), ' + AMBALAJ_TOPTAN], ['yok', '%100 meyve suyu ya da sebze suyu; ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 20.09, s.1', 'otv3'],
+  ['220210000019 220299', sec('22.02 içeceklerinden ambalajlanmış ve/veya toptan teslime konu edilenler %10’dur. Doğal mineralli doğal maden suyu ile üretilmiş meyveli gazlı içecekler, şalgam suyu, çeşnili ve aromalı içme sütleri, bebek ve devam sütleri hariçtir.',
+    ['10', 'ÖTV’ye tabi içecek, ' + AMBALAJ_TOPTAN], ['yok', 'Hariç tutulan içecek ya da ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 22.02, s.1', 'otv3'],
+]);
 export const OTV4_2027_DUZELTME = Object.freeze([
   ['850710 850720 850730 850750 850760 850780', AKU, 'IV · 85.07, s.3'],
   ['852341900000', sec('Bu satırda yalnız lazer diskler listededir.', ['6.7', 'Lazer disk'], ['yok', 'Diğer optik mesnet']), 'IV · 85.23, s.4'],

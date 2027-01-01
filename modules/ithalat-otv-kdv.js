@@ -2,7 +2,7 @@ import { gidaKdv2027 } from '../data/kdv-gida-2027.js';
 import { tekstilKdv2027 } from '../data/kdv-tekstil-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
-import { KISMI_2027, KDV_2027_SATIR, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
+import { KISMI_2027, KDV_2027_SATIR, OTV3_2027_DUZELTME, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
 
 // Tarih verilmezse bu iki verginin kendi son doğrulanmış dönemi kullanılır.
 const sonKayit = DONEMLER.findLast(d => d.otvKdv.KONTROL.checkedThrough >= d.baslangic);
@@ -27,7 +27,7 @@ const tarihGecerli = tarih => {
 // 2027 ÖTV kararı. null: doğrulanmadı (tek tek kapatılan kodlar). 'ozel' yalnız verginin türünü söyler; tutarın süresi kendi dosyasındadır.
 function otv2027(d, tarih) {
   if (!donemKodlari(donemBul(tarih)).has(d)) return null;
-  otv4Duzeltme ??= tablo(OTV4_2027_DUZELTME);
+  otv4Duzeltme ??= tablo([...OTV3_2027_DUZELTME, ...OTV4_2027_DUZELTME]);
   const s = bul(otv4Duzeltme, d) ?? bul(liste(tarih).OTV, d);
   if (!s) return { durum:'yok', dayanak:'(I)–(IV) sayılı listelerin hiçbirinde yer almıyor', liste:null };
   const ad = s.liste ?? 'otv4';

@@ -2,7 +2,7 @@
 // tarih doğrulanmış satırlardan gelir; gümrük kıymeti veya perakende fiyatı tahmin edilmez.
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { exciseAmounts } from './excise.js';
-import { maktuTabani, tekSecim, ucuncuListeMetni, YALNIZ_BU_ESYA } from './ucuncu-liste.js';
+import { maktuTabani, TUTAR_YOK, ucuncuListeMetni } from './ucuncu-liste.js';
 import { eskiKod, neZaman, ozelListeHesapla, sonucAdi, sorular, tarifeMetni, trSayi } from './otv-ozel-listeler.js';
 
 const pozitif = (v, ad, integer = false) => decimal(v, ad, { positive: true, integer });
@@ -50,12 +50,12 @@ export function hizliOtvPanel(satirlar, ithalNotu = '') {
     satirlar.forEach((r, i) => sec.append(Object.assign(el('option', r.ad), { value: String(i) })));
     secim = el('label', 'Eşya türü'); secim.append(sec); body.append(secim);
   }
-  if (tekSecim(satirlar)) body.append(el('p', satirlar[0].ad + '. ' + YALNIZ_BU_ESYA, 'hizli-otv-ithal'));
   const alan = el('div'); body.append(alan); panel.append(body);
   const ciz = () => {
     alan.replaceChildren();
     const r = satirlar[secim ? (sec.value === '' ? -1 : Number(sec.value)) : 0];
     if (!r) return;
+    if (r.tutarYok) { alan.append(el('p', TUTAR_YOK, 'hizli-otv-yok')); return; }
     const form = el('form', '', 'hizli-otv-form');
     const tarif = el('p', ucuncuListeMetni(r), 'hizli-otv-oran');
     const alanlar = el('div', '', 'hizli-otv-alanlar');
