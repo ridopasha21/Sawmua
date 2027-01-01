@@ -1,4 +1,4 @@
-// ÜGD 2027/3 Ek-2/A s.9–13, 01–04 bölümleri. Yıldız açıklaması s.42.
+// ÜGD 2027/3 Ek-2/A s.9–14, 01–05 bölümleri. Yıldız açıklaması s.42.
 // M4-29 PDF SHA-256 b3786df5d31ab5eff04a67852c8e4e19e838b145ff625385a4d5bbad07a6e3da
 // İlk alan Avrupa Atık Kataloğu kodudur. GTİP veya GTİP ön eki değildir.
 export const ATIK_EK2A_2027 = [
@@ -128,4 +128,34 @@ export const ATIK_EK2A_2027 = [
   ['04 02 20', '04 02 19 dışındaki saha içi atıksu arıtımından kaynaklanan çamurlar', 13],
   ['04 02 21', 'İşlenmemiş tekstil elyafı atıkları', 13],
   ['04 02 99', 'Başka bir şekilde tanımlanmamış atıklar', 13],
+  // s.13
+  ['05', 'Petrol rafinasyonu, doğal gaz saflaştırma ve kömürün pirolitik işlenmesinden kaynaklanan atıklar', 13],
+  ['05 01', 'Petrol rafinasyon atıkları', 13],
+  ['05 01 02*', 'Tuz arındırma (tuz giderici) çamurları', 13],
+  ['05 01 03*', 'Tank dibi çamurları', 13],
+  ['05 01 04*', 'Asit alkil çamurları', 13],
+  ['05 01 05*', 'Petrol döküntüleri', 13],
+  ['05 01 06*', 'İşletme ya da ekipman bakım çalışmalarından kaynaklanan yağlı çamurlar', 13],
+  ['05 01 07*', 'Asit ziftleri', 13],
+  ['05 01 08*', 'Diğer ziftler', 13],
+  ['05 01 09*', 'Saha içi atıksu arıtımından kaynaklanan tehlikeli madde içeren çamurlar', 13],
+  ['05 01 10', '05 01 09 dışındaki saha içi atıksu arıtımından kaynaklanan çamurlar', 13],
+  ['05 01 11*', 'Yakıtların bazlar ile temizlenmesi sonucu oluşan atıklar', 13],
+  ['05 01 12*', 'Yağ içeren asitler', 13],
+  ['05 01 13', 'Kazan besleme suyu çamurları', 13],
+  ['05 01 14', 'Soğutma kolonlarından kaynaklanan atıklar', 13],
+  // s.14
+  ['05 01 15*', 'Kullanılmış filtre killeri', 14],
+  ['05 01 16', 'Petrol desülfürizasyonu sonucu oluşan kükürt içeren atıklar', 14],
+  ['05 01 17', 'Bitüm', 14],
+  ['05 01 99', 'Başka bir şekilde tanımlanmamış atıklar', 14],
+  ['05 06', 'Kömürün pirolitik işlenmesinden kaynaklanan atıklar', 14],
+  ['05 06 01*', 'Asit ziftleri', 14],
+  ['05 06 03*', 'Diğer ziftler', 14],
+  ['05 06 04', 'Soğutma kolonlarından kaynaklanan atıklar', 14],
+  ['05 06 99', 'Başka bir şekilde tanımlanmayan atıklar', 14],
+  ['05 07', 'Doğal gaz saflaştırma ve nakliyesinde oluşan atıklar', 14],
+  ['05 07 01*', 'Cıva içeren atıklar', 14],
+  ['05 07 02', 'Kükürt içeren atıklar', 14],
+  ['05 07 99', 'Başka bir şekilde tanımlanmamış atıklar', 14],
 ];
