@@ -18,7 +18,7 @@ test('Vergi Masası · tekstilde oran dolar, koşullu kodda boş kalır', async 
   const kod = page.locator('#kalem [name=gtip]');
   const oran = page.getByLabel('KDV oranı (%)', { exact:true });
   await page.locator('#kalem [name=kiymet]').fill('10000');
-  for (const [d, beklenen] of [['520100900011','10'],['590210100000','20'],['560500009000','']]) {
+  for (const [d, beklenen] of [['520100900011','10'],['550340000011','20'],['590210100000',''],['560500009000','']]) {
     await kod.fill(d);
     await expect(oran).toHaveValue(beklenen);
   }

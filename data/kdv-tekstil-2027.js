@@ -38,9 +38,8 @@ export const KDV_TEKSTIL_SATIR = Object.freeze([
   sor('531100', MENSUCAT, 'Bu satır bitkisel lif ve kâğıt ipliği mensucatını birlikte kapsar. Bitkisel lif mensucatı %10 KDV kapsamındadır, kâğıt ipliğinden olanı ayrıca doğrulayın.', 'Bitkisel liften mensucat'),
   // 54 · filamentler
   on('5401 5402 5403 5404 5405 5406', IPLIK), on('5407 5408', MENSUCAT),
-  on('540490900000', L3 + ozelge('30.09.2014', '39044742-KDV.28-2310')),
   sor('540412000011', IPLIK, 'GİB, 5503.40 altındaki inşaatta kullanılan lifi 30.05.2022 tarihli özelgede genel orana tabi tuttu. İnşaatta kullanılan monofilament için ayrı bir görüş bulunamadı.', 'İplik imaline elverişli monofilament'),
-  sor('540490100000 540500000019', L3, 'Şerit ve benzerleri Sirkülerde ayrıca sayılmaz. İplik niteliğini doğrulayın.', 'İplik niteliğinde şerit'),
+  sor('540490 540500000019', L3 + ozelge('30.09.2014', '39044742-KDV.28-2310'), 'GİB, 5404.90.90 altındaki metalize edilmemiş şerit ipliği %10 KDV kapsamında saydı. Şerit ve benzerleri Sirkülerde ayrıca sayılmaz. İplik niteliğini doğrulayın.', 'İplik niteliğinde şerit'),
   // 55 · devamsız lifler
   on('5501 5502 5503 5504 5505 5506 5507 5508 5509 5510 5511', IPLIK), on('5512 5513 5514 5515 5516', MENSUCAT),
   on('550190000000', L3 + ozelge('31.01.2013', '39044742-KDV.28-120')),
@@ -52,11 +51,10 @@ export const KDV_TEKSTIL_SATIR = Object.freeze([
   on('560130000011', IPLIK), on('5602 5603', MENSUCAT),
   sor('5604', L3, 'Emdirilmiş veya kaplanmış iplik %10 KDV kapsamındadır. Kauçuk ip, halat, şerit ve diğer eşyanın iplik niteliğini doğrulayın.', 'İplik'),
   on('560490101100 560490101200 560490102100 560490102200 560490901000 560490902000 560490903000 560490909011 560490909012 560490909014', IPLIK),
-  sor('5605', IPLIK + ozelge('19.02.2015', '39044742-KDV.28-299'), 'Gerçek metalize iplikte genel oran %20 uygulanır. Boya veya sentetik maddeyle yalnız metalize görünümü verilmiş iplikte oran %10’dur.', 'Metalize görünümlü taklit iplik'),
+  sor('5605', IPLIK + ozelge('19.02.2015', '39044742-KDV.28-299'), 'Gerçek metalize iplikte ve metalize maddenin püskürtülmesiyle elde edilen iplikte genel oran %20 uygulanır. Boya veya sentetik maddeyle yalnız metalize görünümü verilmiş iplikte oran %10’dur.', 'Metalize görünümlü taklit iplik'),
   on('5606', IPLIK),
-  // 12.08.2020 özelgesi eski 5607.49.90.90.00 kodu içindir; bugünkü 5607.49.90.00.00 daha geniştir.
-  sor('5607', L3 + ' · (II) 4, s.12' + ozelge('12.08.2020', 'E.59358'), 'GİB, 5607.49 altındaki gemi halatı, balya ipi ve ambalaj ipini %10 KDV kapsamında saydı. Diğer sicim, ip ve halatların niteliğini doğrulayın.', 'İplik niteliğinde ip veya kordon'),
-  on('560749190000', L3 + ozelge('22.07.2011', 'KDV 28-1090')),
+  // Özelgeler tek ürün içindir (gemi halatı; eski 5607.49.90.90.00 altında balya ipi), pozisyona yayılmaz.
+  sor('5607', L3 + ' · (II) 4, s.12' + ozelge('22.07.2011', 'KDV 28-1090') + ozelge('12.08.2020', 'E.59358'), 'GİB, 5607.49 altındaki gemi halatı, balya ipi ve ambalaj ipini %10 KDV kapsamında saydı. Diğer sicim, ip ve halatların niteliğini doğrulayın.', 'İplik niteliğinde ip veya kordon'),
   sor('5608', L4 + ozelge('05.07.2013', '63611781-130-23'), 'Mensucat niteliğindeki ağ ve fileler %10 KDV kapsamındadır. Aksesuarlı veya belli ölçüde kullanıma hazır ağlar bu görüşün dışındadır.', 'Mensucat niteliğinde ağ veya file'),
   sor('5609', L3 + ozelge('27.02.2017', '57132'), 'GİB etiket ipini ve polyester sapanı %10 KDV kapsamında saydı. Diğer eşyanın niteliğini doğrulayın.', 'Etiket ipi, sapan veya kapsamı doğrulanan eşya'),
   // 58 · özel mensucat
@@ -64,8 +62,7 @@ export const KDV_TEKSTIL_SATIR = Object.freeze([
   sor('5809', L4, 'Metal iplikten ve gerçek metalize iplikten mensucat Sirkülerde ayrıca sayılmaz. Dokumaya elverişli mensucat sayıldığını doğrulayın.', 'Dokumaya elverişli mensucat'),
   // 59 · kaplanmış mensucat, teknik eşya
   on('5901 5903 5906 5907', MENSUCAT),
-  sor('5902', L4, 'GİB kauçuk emdirilmiş naylon ve polyester kord bezini 01.03.2017 tarihli özelgede genel orana tabi tuttu. Diğer kord bezleri için görüş bulunamadı.', 'Kaplanmış veya sentetik mensucat'),
-  yirmi('590210100000 590220100000', 'm.1/1-a, s.1' + ozelge('01.03.2017', '39044742-130-59466')),
+  sor('5902', L4 + ozelge('01.03.2017', '39044742-130-59466'), 'GİB, 5902.10.10 ve 5902.20.10 altındaki kauçuk emdirilmiş kord bezini genel orana tabi tuttu (%20). Diğer kord bezleri için görüş bulunamadı.', 'Kaplanmış veya sentetik mensucat'),
   sor('590410', KAPLAMA + ozelge('22.07.2014', '39044742-130-1920'), 'Mensucat, vatka veya keçe içeren linoleum %10 KDV kapsamındadır. Dokumaya elverişli mesnedi olmayanda genel oran %20 uygulanır.', 'Dokumaya elverişli mesnetli'),
   on('590490', KAPLAMA),
   sor('5905', L4, 'Listede yer kaplamaları sayılır, duvar kaplamaları ayrıca sayılmaz. Eşyanın mensucat niteliğini doğrulayın.', 'Kaplanmış mensucat'),

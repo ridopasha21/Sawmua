@@ -10,8 +10,8 @@ const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 
 // [fasıl, GTİP, %10, %20, koşullu, yeni kod]
 for (const [f, adet, on, yirmi, kosul, yeni] of [
-  [50,33,29,0,4,0], [51,83,68,0,15,0], [52,202,202,0,0,0], [53,49,24,0,25,0], [54,231,228,0,3,0],
-  [55,159,156,1,0,2], [56,104,67,0,37,0], [58,87,86,0,1,0], [59,79,22,2,55,0], [60,118,118,0,0,0],
+  [50,33,29,0,4,0], [51,83,68,0,15,0], [52,202,202,0,0,0], [53,49,24,0,25,0], [54,231,227,0,4,0],
+  [55,159,156,1,0,2], [56,104,66,0,38,0], [58,87,86,0,1,0], [59,79,22,0,57,0], [60,118,118,0,0,0],
 ]) test('2027 tekstil KDV · fasıl ' + f, () => {
   const say = { on:0, yirmi:0, kosul:0, yeni:0 };
   const satirlar = kodlar.filter(d => d.startsWith(f));
@@ -32,14 +32,14 @@ for (const [f, adet, on, yirmi, kosul, yeni] of [
   assert.deepEqual(say, { on, yirmi, kosul, yeni });
 });
 
-test('özelgeyle genel orana bağlanan kodlar ve komşuları', () => {
-  for (const d of ['550340000011','590210100000','590220100000']) assert.equal(kdv(d).percent, '20', d);
+test('özelgeyle genel orana bağlanan kod ve komşuları', () => {
+  assert.equal(kdv('550340000011').percent, '20');
   assert.equal(kdv('550340000019').percent, '10');
-  assert.equal(kdv('590210909000'), null);
+  for (const d of ['590210100000','590220100000']) { assert.equal(kdv(d), null, d); assert.match(vatGuidance(d, gun).message, /%20/, d); }
 });
 test('ürün niteliğine bağlı satırlarda oran kendiliğinden gelmez', () => {
-  for (const d of ['500200000000','530110000000','560122100011','560500009000','560749900000','590410000000','591190990019']) assert.equal(kdv(d), null, d);
-  assert.match(vatGuidance('560500009000', gun).message, /Gerçek metalize/);
+  for (const d of ['500200000000','530110000000','560122100011','560500009000','540490900000','560749190000','560749900000','590410000000','591190990019']) assert.equal(kdv(d), null, d);
+  assert.match(vatGuidance('560500009000', gun).message, /Gerçek metalize.*püskürtülmesiyle/);
   assert.match(vatGuidance('550410000000', gun).message, /2027’de açıldı/);
 });
 test('her önek cetvelde karşılık bulur, dönem dışına taşmaz', () => {
