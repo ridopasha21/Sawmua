@@ -2,10 +2,12 @@
 // GİB’in tarihli listeleri okundu: I (31.12.2024 ve 03.07.2025), II (26.07.2024, 24.07.2025 ve 06.09.2025), III (03.01.2025 ve 24.10.2025),
 // IV (19.04.2022 ve 24.10.2025). Dört listede de GTİP’ler 2026 listeleriyle aynı; bu dosyadaki nispi oranlar da aynı. 2025’te değişenler
 // maktu tutarlar ile taşıt ve cep telefonu dilimleridir; bunlar zaten otomatik verilmez. KDV listesi 15.11.2024’ten beri değişmedi.
-import { KAYNAKLAR as SIMDI, OTV_SATIRLARI as OTV, OTV_YOK_GEC_FASILLAR, KDV_SATIRLARI } from './ithalat-otv-kdv.js?v=kulce-kdv';
+import { KAYNAKLAR as SIMDI, OTV_SATIRLARI as OTV, OTV_YOK_GEC_FASILLAR, KDV_SATIRLARI as KDV } from './ithalat-otv-kdv.js?v=kulce-kdv';
+import { KDV_DUZELTME } from './kdv-duzeltme-2024-2026.js';
 
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oranlari/';
-export { KDV_SATIRLARI, OTV_YOK_GEC_FASILLAR };
+export { OTV_YOK_GEC_FASILLAR };
+export const KDV_SATIRLARI = [...KDV_DUZELTME, ...KDV]; // 2024 dosyası da bu listeyi kullanır
 export const KAYNAKLAR = Object.freeze({
   kdv: SIMDI.kdv,
   otv1: { ad: '4760 sayılı Kanun (I) sayılı liste (GİB, yürürlük 31.12.2024)', url: GIB + 'otv31122024_1sayili.pdf',

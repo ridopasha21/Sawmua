@@ -24,7 +24,7 @@ EK = {'GK': ('1.5.4458', [61, 178, 179, 180]), '5607': ('1.5.5607', [15, 19]), '
 # Hızlı Kargo sayfasında (kargo/) anılanlar. KARGO, IHRYON ve BITKI bu dosyada yalnız kitaplıktan gelir; adları EK_KAYNAK'tadır.
 KARGO_EK = [
     ('GK', '1.5.4458', [5, 24, 27, 30, 46, 50, 57, 65, 66, 73, 168, 169, 174, 175, 225, 234, 237]),
-    ('KARAR', '20.5.200915481', [45, 69, 70, 71, 86, 91, 92, 100, 113, 126, 127, 128]),
+    ('KARAR', '20.5.200915481', [45, 62, 69, 70, 71, 86, 91, 92, 100, 113, 126, 127, 128]),
     ('GY', '7.5.13472', [87, 129, 130, 153, 183, 459, 460, 462, 463, 465, 474, 475, 561]),
     ('KARGO', '9.5.39511', list(range(1, 21))),
     ('IHRYON', '7.5.10365', [9]),
@@ -55,6 +55,7 @@ def ek_maddeler():
         for n in nolar:
             m = bolum_basligi_at(maddeler[str(n)])
             m = re.sub(r'(?<=[a-zçğıöşü]),27(?=\s)', ',', re.sub(r'\s*\(\d{1,3}\)(?=\s*$|\s*\n)', '', re.sub(r'^\s*\[\d+\]\s*–\s*', '', m)))      # dipnot işaretleri
+            m = re.sub(r'(?<=[a-zçğıöşü]\.)\d{1,4}\s*$', '', m)   # cümle sonuna yapışan dipnot numarası
             out[f'{k}:{n}'] = f'MADDE {n} – ' + duz(re.sub(r'\[\d+\]', '', m))
     return out
 

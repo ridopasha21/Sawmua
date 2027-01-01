@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2024–2026 KDV düzeltmeleri
+
+- İnşaatta kullanılan polipropilen lif (5503.40.00.00.11) ve müzik aleti mahfazasında (4202.92.15) KDV %10 değil %20. Kauçuk emdirilmiş kord bezi (5902.10.10, 5902.20.10) ile 41.03’teki diğer ham derilerde (4103.90) oran eşyanın niteliğine göre seçilir.
+- Metal hurda ve atıkta (73 kod) %20 artık kendiliğinden gelmez; ithalat istisnası ve koşulu açıklanır. [Kaynaklar ve karşılaştırma](kaynak/2026/kdv-duzeltme-2024-2026.md)
+
 ## 02.01.2027 · Yapı malzemelerinin ithalat denetimi
 
 - [ÜGD 2027/14](kaynak/2027/ugd-14.md) kapsamında 70 GTİP için CE ayrımı, standartlar, TAREKS belgeleri ve geçiş koşulları GTİP kartına eklendi.
@@ -37,6 +42,14 @@
 
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
 - Listede koşula bağlanan diskler ve aküler seçimle gelir; oyun makinesi aksamı listenin notu gereği kapsam dışı. Termosifon, taklit kürk (2 kod) ve akıllı saat “Doğrulanmadı” olarak kapalı. [Kontrol kaydı](kaynak/2027/otv-iv.md)
+
+## 02.01.2027 · Mevzuat: Muafiyet Kararı 2027 değişikliği ve yürürlük durumları
+
+- 12193 sayılı Karar (RG 31.12.2026/33477), 2009/15481 sayılı Kararın 62, 107 ve 126 ncı maddelerine işlendi; 01.01.2027'de yürürlüğe girdi. Yolcu ve Hızlı Kargo sayfalarında açılan madde metinleri de yenilendi.
+- Üç maddenin 31.12.2026'ya kadarki metni belgenin altındaki “eski hâli” bölümünde, işlem tarihiyle açılır.
+- 2027 tebliğlerinin kaldırdığı 48 tebliğ (25 ürün güvenliği, 19 ithalat, 4 kota) “Yürürlükten kaldırılmış” görünür. Belge sayfasında kaldıran tebliğ, maddesi, günü ve varsa geçiş hükmünün resmî metni açılır. Kaldırma hükmü bulunmayan 2026/19 ve 2026/35 “Doğrulanmadı” yazar.
+- 7 belge yürürlüğe girdi, 4 belgenin dönemi doldu. Ürün güvenliği ceza tutarı tebliğleri (2012–2026) kendi yılından sonra “Dönemi geçmiş” yazar.
+- 2027 envanteri: `docs/mevzuat-2027-envanter.md`. Hızlı Kargo sayfası m.126/1-a'nın yeni alt bentlerindeki eşya için otomatik sonuç vermez, elle inceleme ister.
 
 ## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
 
