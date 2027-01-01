@@ -1025,7 +1025,7 @@ async function ara(sayfa=0) {
   if (!kodListesi && q.length < 2) { ol.hidden = true; return; }
   const kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
   const petrol = kodla || kul ? '' : petrolSorgu(q), konu = kul?.genel || petrol === 'konu';
-  const kulVeri = kul && await kullanilmisYukle().catch(() => null);
+  const kulVeri = kul && await kullanilmisYukle($('tarih').value || bugun).catch(() => null);
   await Promise.all([cetvel(), kodla ? null : metinYukle()]); if (no !== aramaNo) return;
   // “ikinci el 6309”: konunun yanına kod da yazılabilir
   const eslesen=kodListesi?satirlar.filter(r=>r[0].length===12&&r[0].startsWith(onek)).sort((a,b)=>a[0].localeCompare(b[0])):[];

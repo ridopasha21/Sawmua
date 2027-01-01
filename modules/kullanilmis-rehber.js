@@ -1,7 +1,7 @@
 // Kullanılmış makine ve eşya ithalatı: hangi izin, en az hangi kıymet, nereye başvurulur? Arayüzden bağımsızdır; testlenebilir.
 // Yaş sınırı, birim kıymet, dipnot ve dönem data/gumruk/kullanilmis.json’dan okunur; koda yıl ya da kıymet yazılmaz.
 // Kurallar tebliğin 4, 5, 7, 8, 9 ve 11. maddeleri ile Ek-1 dipnotlarıdır; yeni yılın tebliği çıkınca metin de yeniden okunur.
-import { kullanilmisBul } from './kullanilmis.js';
+import { kullanilmisBul, donem2027, dogrulanmadi, GECIS_2027 } from './kullanilmis.js';
 import { donemDisi, donemUyarisi, listeDonemi } from './liste-donemi.js';
 
 const tr = iso => iso.split('-').reverse().join('.');
@@ -29,8 +29,10 @@ const DILIM_C = [[TON50, null], [TON100, 5n], [null, 2n]];
 export const cDipnotuUyusuyor = metin => /50 tondan fazla/.test(metin) && /50-100 ton[^,]*5 \$\/kg/.test(metin) && /100 tonu aşan[^,]*2 \$\/kg/.test(metin);
 
 /** Bir listelenmiş satır için asgari kıymet. agirlik binde kg (bir adet eşya), adet tam sayı. */
-export function asgariKiymet({ kiymet, birim, dipnot }, { agirlik, adet }) {
-  const birimKiymet = BigInt(kiymet.replace(/\./g, ''));
+export function asgariKiymet({ kod, kiymet, birim, dipnot }, { agirlik, adet }) {
+  // 2027/9 Ek-1 (ç) eşiği bir dişli kutusunun tamamına uygulanır.
+  const disli = dipnot.includes('ç') && kod === '848340519029' && agirlik >= 15_000_000n;
+  const birimKiymet = disli ? 15n : BigInt(kiymet.replace(/\./g, ''));
   if (birim === 'Adet') return { satirlar: [{ miktar: adet * 1000n, birim: 'adet', birimKiymet, tutar: adet * birimKiymet * 1000n }], birTane: birimKiymet * 1000n, toplam: adet * birimKiymet * 1000n };
   const satirlar = []; let alt = 0n;
   for (const [ust, sabit] of dipnot.includes('c') ? DILIM_C : [[null, null]]) {
@@ -91,6 +93,13 @@ const gecisDonemi = (donem, tarih) => donem.baslangic === '2026-01-01' && tarih 
 /** Panelin altındaki sabit bilgiler. */
 export const istisnalar = veri => ['Bu izin serbest dolaşıma giriş rejiminde aranır (m.4/1).',
   'Mali yükümlülükleri teminata bağlanarak geçici ithal edilen eşya yurda yeni ve kullanılmamış girdiyse, Türkiye’de kullanıldıktan sonra kesin ithalinde ayrıca izin belgesi aranmaz (m.6/1-b). Yurda kullanılmış girdiyse izin yine gerekir (m.6/1-c).',
+  ...(donem2027(veri) ? [
+    GECIS_2027,
+    'Teminatlı geçici ithalatta kesin ithal talebi tarihinde yeni ve kullanılmamış olan eşyanın işlemini, kısıtlayıcı hükümler saklı kalmak üzere gümrük sonuçlandırır (m.6/1-a).',
+    'Genel Müdürlük ithalatçının niteliğini, miktarı, iç tedariki, ekonomik ömrü ve verimliliği liste dışında değerlendirir, liste kapsamında da dikkate alabilir (m.4, 7).',
+    'Başvuru sahibi veya yetkili temsilcisi beyan ve belgelerin doğruluğundan sorumludur. Bakanlık ithalattan önce veya sonra inceleme yapabilir (m.10).',
+    'Tescilde gümrükçe kabul edilen kıymet veya miktarın başvurudaki değeri toplam %5’e kadar (%5 dahil) aşması ithalatı engellemez (m.11/3). Bu kural asgari kıymeti düşürmez.',
+  ] : []),
   ...(listeDonemi(veri)?.baslangic === '2026-01-01' ? [GECIS_2026] : []),
   'İzin belgesi, gümrük kıymetinin ve GTİP’in ayrıca incelenmesini engellemez; listedeki tutar yalnız izin içindir (m.11/2).',
   'Ürün güvenliği ve diğer mevzuatın istediği belgeler ayrıca aranır (m.11/4).'];
@@ -106,6 +115,10 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
   if (!donem || donemDisi(veri, tarih)) return { durum: 'donem', baslik: 'Bu tarih için liste henüz işlenmedi',
     aciklama: (donemUyarisi(veri, tarih) || 'Listenin hangi döneme ait olduğu okunamadı.') + ' Eski listenin kıymeti ve yaş sınırı bu tarih için gösterilmez.', kontroller: [], notlar: [] };
   const x = kullanilmisBul(veri, gtip), notlar = [];
+  const hata = dogrulanmadi(veri, gtip, x);
+  if (hata) return { durum:'donem', baslik:'Doğrulanmadı', aciklama:hata, kontroller:[], notlar };
+  if (donem2027(veri) && tarih <= '2027-02-15') notlar.push(GECIS_2027 + ' Bu hesap yalnız 2027 tablosunu kullanır.');
+  if (donem2027(veri) && x?.dipnot.includes('ç')) notlar.push(veri.dipnotlar.ç);
   if (gecisDonemi(donem, tarih)) notlar.push(GECIS_2026 + ' Bu sonuç onlar için geçerli değildir.');
   if (x?.eski) notlar.push('Liste bu kodun bölünmeden önceki hâliyle (' + noktali(x.eski) + ') yazılmış.');
   if (!x) return { durum: 'liste-disi', izin: '0962', belge: BELGE_0962, satir: null, baslik: 'İzin gerekir: 0962 (liste dışı)',
@@ -166,7 +179,7 @@ export function degerlendir(veri, gtip, tarih, g = {}) {
       else kontroller.push({ ad: 'Asgari kıymet', sonuc: beyan >= asgari.toplam ? 'tamam' : 'olmaz', metin: yazi + ' ' + (beyan >= asgari.toplam ? 'Yazdığın kıymet yeterli.' : 'Yazdığın kıymet ' + dolarYaz(asgari.toplam - beyan) + ' düşük.') });
     }
   }
-  if (tesvikli) notlar.push('Teşvik belgesinin kendi kuralı da var. 9903 sayılı Karar m.23’e göre kullanılmış makine orta-yüksek ve yüksek teknolojili yatırımların belgesinde temin edilebilir; Karar’ın ek-4’ündeki makineler kullanılmış olarak belgeye giremez. Belge başka bir karara göre düzenlendiyse o karara bak.',
+  if (tesvikli && !donem2027(veri)) notlar.push('Teşvik belgesinin kendi kuralı da var. 9903 sayılı Karar m.23’e göre kullanılmış makine orta-yüksek ve yüksek teknolojili yatırımların belgesinde temin edilebilir; Karar’ın ek-4’ündeki makineler kullanılmış olarak belgeye giremez. Belge başka bir karara göre düzenlendiyse o karara bak.',
     'Kullanılmış makine vergi indirimi, makine desteği ve faiz veya kâr payı desteğinden yararlanamaz (9903 m.23/5).');
   const temel = { izin: '0970', belge: BELGE_0970, satir: x, asgari, kontroller, belgeler: basvuruBelgeleri('0970', { tesvik: tesvikli, konteyner: x.kod.startsWith('8609') }) };
   const kalan = kontroller.filter(k => k.sonuc === 'olmaz');
@@ -199,6 +212,8 @@ export const tanimYaz = (tanim, ust) => { const son = String(ust ?? '').split('�
 /** Öneri satırının yanında listenin kısa hâli. */
 export function listeOzeti(veri, gtip, kisa = false) {
   const x = kullanilmisBul(veri, gtip);
+  if (dogrulanmadi(veri, gtip, x)) return 'Doğrulanmadı';
+  if (donem2027(veri) && x?.dipnot.includes('ç')) return '25 $/kg · 15 ton ve üzerinde 15 $/kg';
   if (!x) return kisa ? '' : 'Liste dışı';
   const p = [];
   if (x.grup1) { if (x.kiymet) p.push(x.kiymet + ' $/' + (x.birim === 'Adet' ? 'adet' : 'kg')); if (x.yas) p.push('en çok ' + x.yas + ' yaş'); if (!p.length) p.push('Listede, kıymet ve yaş şartı yok'); }
