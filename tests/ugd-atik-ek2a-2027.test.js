@@ -39,13 +39,13 @@ test('Ek-2/A · ayrı tam kod, grup ve GTİP reddi, yıl ve kapsam',()=>{
 test('Ek-2/A · yıldızsız kodda da yasak, ilgili istisna ve belgeler',()=>{
   for(const tehlikeli of [true,false]){
     const metin=ek2aKosullari(tehlikeli).join(' ');
-    for(const s of ['girişi yasaktır','19 12 04','15 01 02','01–05 bölümlerine uygulanmaz','m.11/7','Basel','Atık Komisyonu','45 gün']) assert.ok(metin.includes(s),s);
+    for(const s of ['girişi yasaktır','19 12 04','15 01 02','01–10 bölümlerine uygulanmaz','m.11/7','Basel','Atık Komisyonu','45 gün']) assert.ok(metin.includes(s),s);
     assert.equal(metin.includes('Ek-6 Kapsam Dışı'),!tehlikeli);
   }
 });
 
 test('Ek-2/A s.10–14 · 02–05 kodları, sayfa sınırları, yıldız ve üst grup',()=>{
-  const kodlar=ATIK_EK2A_2027.filter(([k])=>k.length>=8 && !k.startsWith('01 '));
+  const kodlar=ATIK_EK2A_2027.filter(([k])=>k.length>=8 && k>='02' && k<'06');
   assert.equal(kodlar.length,101);
   assert.equal(new Set(kodlar.map(([k])=>k.slice(0,8))).size,101);
   const yildizli=[
@@ -70,5 +70,28 @@ test('Ek-2/A s.10–14 · 02–05 kodları, sayfa sınırları, yıldız ve üst
     assert.deepEqual(sonuc,ara(k));
   }
   assert.equal(new Set(kodlar.map(([k])=>ara(k).grup)).size,15);
-  for(const k of ['020105','030103','040222','050602','060101']) assert.match(ara(k).uyari,/Doğrulanmadı/);
+  for(const k of ['020105','030103','040222','050602','110105']) assert.match(ara(k).uyari,/Doğrulanmadı/);
+});
+
+test('Ek-2/A s.14–27 · 06–10 bölüm ve grup bağlantıları, sayfa başına kod ve yıldız',()=>{
+  const satirlar=ATIK_EK2A_2027.filter(([k])=>k>='06' && k<'11');
+  const kodlar=satirlar.filter(([k])=>k.length>=8);
+  assert.equal(new Set(kodlar.map(([k])=>k.slice(0,8))).size,341);
+  assert.equal(satirlar.length,341+39+5);
+  const sayim=[[13,11],[22,12],[21,14],[25,18],[25,18],[23,18],[24,9],
+    [24,14],[26,9],[28,14],[30,17],[29,12],[27,12],[24,5]];
+  sayim.forEach((beklenen,i)=>{
+    const liste=kodlar.filter(([,,s])=>s===14+i);
+    assert.deepEqual([liste.length,liste.filter(([k])=>k.endsWith('*')).length],beklenen);
+  });
+  for(const [k,ad,sayfa] of kodlar){
+    const sonuc=ara(k.replace(/[ *]/g,''));
+    assert.deepEqual([sonuc.etiket,sonuc.ad,sonuc.sayfa,sonuc.tehlikeli],[k,ad,sayfa,k.endsWith('*')]);
+    assert.ok(sonuc.bolum.startsWith(k.slice(0,2)+' · '));
+    assert.ok(sonuc.grup.startsWith(k.slice(0,5)+' · '));
+  }
+  assert.equal(ara('070213').ad.match(/3915[.]/g).length,11);
+  assert.match(ara('080315').ad,/^08 05 14 /);
+  assert.match(atikKoduAra('101401','2026-12-31').uyari,/Doğrulanmadı/);
+  for(const k of ['060202','090109','101402','110105']) assert.match(ara(k).uyari,/Doğrulanmadı/);
 });
