@@ -1,3 +1,4 @@
+import { gidaKdv2027 } from '../data/kdv-gida-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
 import { KISMI_2027, KDV_2027_SATIR, OTV_2027_SATIR, OTV_2027_YOK, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
@@ -25,6 +26,10 @@ const tarihGecerli = tarih => {
 function kismi2027(kind, d, tarih) {
   if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
   if (!donemKodlari(donemBul(tarih)).has(d) || !donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d)) return null;
+  if (kind === 'KDV') {
+    const gida = gidaKdv2027(d);
+    if (gida) return gida.oran ? { durum:'oran', ...gida } : null;
+  }
   const satirlar = kind === 'KDV' ? KDV_2027_SATIR : kind === 'ÖTV' ? OTV_2027_SATIR : [];
   for (const [onekler,oran,dayanak,haric = []] of satirlar) {
     if (onekler.split(' ').some(p => d.startsWith(p)) && !haric.some(p => d.startsWith(p))) return { durum:'oran', oran, dayanak, ...(kind === 'ÖTV' ? { liste:'otv4' } : {}) };
@@ -131,6 +136,10 @@ export function exciseGuidance(code, date) {
 export function vatGuidance(code, date) {
   const d = digitsOf(code), k = kdvKarari(d, date), L = liste(date), { KAYNAKLAR } = L;
   // 48.02'nin tamamı değil; (II) 13 yalnız baskı ve yazı kâğıtlarını kapsar.
+  if (tarihGecerli(date) && date >= KISMI_2027.start && date <= KISMI_2027.checkedThrough && donemKodlari(donemBul(date)).has(d)) {
+    const gida = gidaKdv2027(d);
+    if (gida?.message) return { source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · ' + gida.dayanak, message:gida.message };
+  }
   if (d.startsWith('4802') && kismi2027('ÖTV',d,date)) return {
     source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · (II) 13, s.12',
     message:'48.02 pozisyonunda yalnız baskı ve yazı kâğıtları %10 KDV kapsamındadır. Diğer indirim veya istisnalar ayrıca kontrol edilmelidir. GTİP tek başına yeterli değil.',
