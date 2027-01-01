@@ -1,0 +1,35 @@
+// ÜGD 2027/3 Ek-2/A s.9–10, 01 bölümü. Yıldız açıklaması s.42.
+// M4-29 PDF SHA-256 b3786df5d31ab5eff04a67852c8e4e19e838b145ff625385a4d5bbad07a6e3da
+// İlk alan Avrupa Atık Kataloğu kodudur. GTİP veya GTİP ön eki değildir.
+export const ATIK_EK2A_2027 = [
+  ['01', 'Madenlerin aranması, çıkarılması, işletilmesi, fiziki ve kimyasal işleme tabi tutulması sırasında ortaya çıkan atıklar'],
+  ['01 01', 'Maden kazılarından kaynaklanan atıklar'],
+  ['01 01 01', 'Metalik maden kazılarından kaynaklanan atıklar'],
+  ['01 01 02', 'Metalik olmayan maden kazılarından kaynaklanan atıklar'],
+  ['01 03', 'Metalik minerallerin fiziki ve kimyasal olarak işlenmesinden kaynaklanan atıklar'],
+  ['01 03 04*', 'Sülfürlü cevherlerin işlenmesinden kaynaklanan asit üretici maden atıkları'],
+  ['01 03 05*', 'Tehlikeli madde içeren diğer maden atıkları'],
+  ['01 03 06', '01 03 04 ve 01 03 05 dışındaki diğer maden atıkları'],
+  ['01 03 07*', 'Metalik minerallerin fiziki ve kimyasal işlenmesinden kaynaklanan tehlikeli maddeler içeren diğer atıklar'],
+  ['01 03 08', '01 03 07 dışındaki diğer tozumsu ve pudramsı atıklar'],
+  ['01 03 09', '01 03 10 dışındaki alüminyum oksit üretiminden çıkan kırmızı çamur'],
+  ['01 03 10*', '01 03 07 dışındaki alüminyum oksit üretiminden çıkan tehlikeli maddeler içeren kırmızı çamur'],
+  ['01 03 99', 'Başka bir şekilde tanımlanmamış atıklar'],
+  ['01 04', 'Metalik olmayan minerallerin fiziki ve kimyasal işlemlerinden kaynaklanan atıklar'],
+  ['01 04 07*', 'Metalik olmayan minerallerin fiziki ve kimyasal işlenmesinden kaynaklanan tehlikeli maddeler içeren atıklar'],
+  ['01 04 08', '01 04 07 dışındaki atık kaya ve çakıl taşı atıkları'],
+  ['01 04 09', 'Atık kum ve killer'],
+  ['01 04 10', '01 04 07 dışındaki tozumsu ve pudramsı atıklar'],
+  ['01 04 11', '01 04 07 dışındaki potas ve kaya tuzu işlemesinden kaynaklanan atıklar'],
+  ['01 04 12', '01 04 07 ve 01 04 11 dışındaki minerallerin yıkanması ve temizlenmesinden kaynaklanan ince taneli atıklar ve diğer atıklar'],
+  ['01 04 13', '01 04 07 dışındaki taş yontma ve kesme işlemlerinden kaynaklanan atıklar'],
+  ['01 04 99', 'Başka bir şekilde tanımlanmamış atıklar'],
+  ['01 05', 'Sondaj çamurları ve diğer sondaj atıkları'],
+  ['01 05 04', 'Tatlı su sondaj çamurları ve atıkları'],
+  // s.10
+  ['01 05 05*', 'Yağ içeren sondaj çamurları ve atıkları'],
+  ['01 05 06*', 'Tehlikeli maddeler içeren sondaj çamurları ve diğer sondaj atıkları'],
+  ['01 05 07', '01 05 05 ve 01 05 06 dışındaki barit içeren sondaj çamurları ve atıkları'],
+  ['01 05 08', '01 05 05 ve 01 05 06 dışındaki klorür içeren sondaj çamurları ve atıkları'],
+  ['01 05 99', 'Başka bir şekilde tanımlanmamış atıklar'],
+];
