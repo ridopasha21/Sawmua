@@ -31,7 +31,8 @@ test('dönem dışında hiçbir yıllık liste kesin “var” ya da “yok” d
         assert.match(x.metin, /2027\/8, 2027\/9, 2027\/31 ve 2027\/33/);
         assert.match(x.metin, /henüz doğrulanmadı/);
         assert.match(x.metin, /Eşleşme bulunmaması denetim olmadığı anlamına gelmez/);
-      } else assert.match(x.metin, /^Sitedeki liste .* henüz işlenmedi/);
+      } else if (x.id === 'izin') assert.match(x.metin, /Diğer 2027 ithalat izin tebliğleri doğrulanmadı/);
+      else assert.match(x.metin, /^Sitedeki liste .* henüz işlenmedi/);
     }
     for (const x of digerSatirlar(g, bitis, v).filter(x => IDLER.includes(x.id))) assert.equal(x.donemDisi, undefined);
   }
