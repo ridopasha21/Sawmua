@@ -75,3 +75,38 @@ export const TUKETICI_2027 = [
   ['961590002000',73,'Demir veya çelikten olanlar','aksesuar'],
   ['961590009000',74,'Diğerleri','aksesuar'],
 ];
+
+// Birleşik hücreler · kullanım amacı, ilgili mevzuat, kontrol
+const K = 'Kimyasalların Kaydı, Değerlendirilmesi, İzni ve Kısıtlanması Hakkında Yönetmelik (KKDİK)';
+const B = 'Biyosidal Ürünler Yönetmeliği';
+const T = 'Bazı Tüketici Ürünlerinde Uygunluk Denetimi Tebliği';
+const azo = 'Azorenklendiriciler ve azoboyar maddeler, ';
+const okul = azo + 'kurşun, kadmiyum, krom VI, dimethilfumarat (DMF), PAH, nikel, tribütilkalay (TBK)';
+const kap = azo + 'kadmiyum, PAH, kurşun, krom VI, nikel, fitalat';
+const metal = azo + 'kadmiyum, nikel, kurşun, PAH, krom VI';
+const kilif = 'Kılıflar (cep telefonu, tablet, bilgisayar kılıfı vb.)';
+const kirtasiye = 'Kırtasiye ürünleri (oyuncaklar hariç)';
+export const KONTROL_12 = {
+  kirtasiye: [kirtasiye, K, okul],
+  dovme: ['Yalnız dövme mürekkebi', K, 'PAH, organokalay bileşikleri'],
+  yuzey: ['Yalnız el ve yüzey dezenfektanları', B, 'Ruhsat kontrolü'],
+  yuz: ['Yalnız el ve yüz dezenfektanları', B, 'Ruhsat kontrolü'],
+  eldiven: ['Yalnız evde kullanılan plastikten eldivenler', K, 'Dioktilkalay (DOK), kadmiyum'],
+  fare: ['Fare altlığı (Mouse pad)', K, 'Kadmiyum, kurşun'],
+  film: [kilif + ' ve ekran koruma filmi', K, kap],
+  torba: ['Tüketici ürünleri (oyuncaklar hariç)', K + ' ve Genel Ürün Güvenliği Yönetmeliği',
+    'TS 3808 Sıcak Su Torbaları (Kauçuk) ve ' + azo + 'dioktilkalay (DOK), PAH, fitalat'],
+  ikili: [kilif + ' ve ' + kirtasiye, K, 'Kılıflar için ' + kap + '. Kırtasiye ürünleri için ' + okul],
+  kilif: [kilif, K, kap],
+  dugme: ['Yalnız metal kol düğmeleri', K, metal],
+  taki: ['İmitasyon takı eşyaları', K, metal],
+  mobilya: ['Mobilya menteşeleri, mobilya rayları, dirsekler, askılıklar ve benzeri donanım', T,
+    'TS EN 15338 Mobilya donanımı – Uzatma elemanları ve bileşenlerinin mukavemet ve dayanıklılığı. TS EN 15570 Mobilya donanımı – Menteşeler ve menteşe elemanlarının mukavemet ve dayanıklılığı – dikey bir eksen etrafında dönen menteşeler'],
+  lazer: ['Lazer ürünler', T, 'TS EN 60825-1/A11 Lazer ürünlerinin güvenliği – Bölüm 1, donanım sınıflandırması ve kurallar'],
+  saat: ['Kol saati', K, metal],
+  kordon: ['Saat kordonu', K, metal],
+  firca: ['Yalnız elle kullanılan diş fırçaları (elle kullanılan ara yüz fırçaları hariç)', T + ' ve ' + K,
+    'TS EN ISO 20126 Diş hekimliği – Elle kullanılan diş fırçaları – Genel özellikler ve deney yöntemleri (4 üncü bölümde belirtilen özellikler) ve PAH'],
+  cakmak: ['', T, 'TS EN ISO 9994 Çakmaklar – Emniyet kuralları ve TS ISO 22702 Çakmaklar – Genel kullanım için güvenlik kuralları'],
+  aksesuar: ['', K, azo + 'dioktilkalay (DOK), fitalat, PAH, kurşun, kadmiyum, krom VI, nikel'],
+};

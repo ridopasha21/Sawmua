@@ -102,8 +102,8 @@ test('Oyuncak koşulları ve aynı koddaki CE kaynağı korunur',()=>{
   assert.match(satir('950300490011').liste[0],/Yüzme oturakları hariç/);
   assert.match(satir('961700000012').liste[0],/sıra 65.*oyuncak benzeri/);
   const r=satir('732393000011');
-  assert.equal(r.etiket,'2027/9, 2027/10');
-  assert.equal(r.kaynaklar.length,2);
+  assert.equal(r.etiket,'2027/9, 2027/10, 2027/12');
+  assert.equal(r.kaynaklar.length,3);
   assert.match(r.liste.join(' '),/2027\/10.*20 iş günü.*Ek-17.*28.02.2027/);
 });
 
