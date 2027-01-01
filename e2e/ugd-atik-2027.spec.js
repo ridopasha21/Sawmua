@@ -24,3 +24,33 @@ test('Atıklar · Ek-1 arşivi, koşullu pozisyon ve Ek-2/B ve atık kodu ayrım
   for(const s of ['Ek-1, sıra 39','Ek-2/B, sıra 62','Yalnızca baskı devre kartları','Baskı devre kartları hariç']) await expect(row).toContainText(s);
   await expect(row.getByRole('link',{name:/2027\/3 —/})).toHaveCount(1);
 });
+
+test('Ek-2/A · mobil kartta GTİP’ten bağımsız tam kod, yıldız ve doğrulanmamış bölüm', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const kart=t=>page.goto('/kart/?gtip=251720000011&tarih='+t+'#tum-bilgiler');
+  const panel=page.locator('#atik-kodu');
+  const satir=page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
+  await kart('2026-12-31');
+  await expect(satir).toContainText('(2026/3)');
+  await expect(panel).toBeHidden();
+  await kart('2027-01-01');
+  await expect(satir).toContainText('Ek-2/B, sıra 1');
+  await panel.locator('summary').click();
+  const alan=panel.getByLabel(/Avrupa Atık Kataloğu kodu/);
+  const sonuc=panel.getByRole('status');
+  await expect(alan).toHaveValue('');
+  await alan.fill('010304');
+  await alan.press('Enter');
+  for(const s of ['01 03 04*','Sülfürlü cevherlerin','Tehlikeli atık','girişi yasaktır','Transit izni','45 gün']) await expect(sonuc).toContainText(s);
+  await alan.fill('01 05 07');
+  await expect(sonuc).toBeEmpty();
+  await panel.getByRole('button',{name:'Atık kodu ara'}).click();
+  await expect(sonuc).toContainText('Yıldızsız kayıt');
+  await expect(sonuc).toContainText('Ek-2/A s.10');
+  await alan.fill('19 12 04');
+  await alan.press('Enter');
+  await expect(sonuc).toContainText('Doğrulanmadı');
+  await expect(sonuc).toContainText('izin veya muafiyet sağlamaz');
+  await expect(satir).toContainText('Ek-2/B, sıra 1');
+  await expect(panel.locator('a')).toHaveAttribute('href',/20261231M4-29.pdf$/);
+});
