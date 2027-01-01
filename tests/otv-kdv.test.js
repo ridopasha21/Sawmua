@@ -37,7 +37,7 @@ test('KDV: genel oran, (I) ve (II) sayılı liste, m.1/3 ve ÖTV’li tıbbi cih
   assert.match(r.authority, /2007\/13033/);
   assert.equal(r.start, '2024-11-15');
   assert.equal(reviewedImportRate('KDV', '847130000000', '2023-12-31'), null);
-  assert.equal(reviewedImportRate('KDV', '847130000000', '2027-01-01'), null);
+  assert.equal(reviewedImportRate('KDV', '391710900000', '2027-01-01'), null);
 });
 
 test('KDV seçim ve özel durumlar otomatik dolmaz, gerekçesiyle gösterilir', () => {
