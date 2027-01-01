@@ -1,3 +1,4 @@
+import { ATIK_EK2B_2027 } from '../data/ugd-atik-ek2b-2027.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -26,7 +27,7 @@ test('Atık Ek-1 · 31 tam GTİP ve 10 pozisyon, 137 benzersiz cetvel karşılı
     }
   });
   assert.equal(gorulen.size,137);
-  for(const k of ['3901','390199999999','854999000000','251720000011']) assert.equal(bul(k),undefined);
+  for(const k of ['3901','390199999999','854999000000','251720000010']) assert.equal(bul(k),undefined);
 });
 
 test('Atık · malzeme ve GTİP özel koşulları başka satırlara taşınmaz',()=>{
@@ -45,14 +46,55 @@ test('Atık · malzeme ve GTİP özel koşulları başka satırlara taşınmaz',
   assert.match(bul('854999900000').kosul,/Yalnızca baskı devre kartları/);
 });
 
-test('Atık · arşiv ayrımı ve eski yasak karşılaştırması',()=>{
+test('Atık · arşiv ayrımı ve Ek-2/B dönem sınırı',()=>{
   const ugd=JSON.parse(readFileSync(new URL('../data/gumruk/urun-guvenligi.json',import.meta.url)));
   const satir=k=>digerSatirlar(k,'2027-01-01',{ugd}).find(x=>x.id==='denetim');
   for(const t of ['2026-12-31','2028-01-01']) assert.equal(bul('262011000000',t),undefined);
   assert.doesNotMatch(satir('262011000000').liste.join(' '),/\(2026\/3\) · Ek-1/);
-  const eski=satir('251720000011');
-  assert.equal(eski.durum,'bilgi');
-  assert.match(eski.liste.join(' '),/2026 karşılaştırması.*2026\/3.*Ek-2/);
-  assert.match(eski.metin,/Ek-2\/A ve Ek-2\/B yasak listeleri doğrulanmadı/);
+  const yeni=satir('251720000011');
+  assert.equal(yeni.durum,'var');
+  assert.doesNotMatch(yeni.liste.join(' '),/2026 karşılaştırması.*2026\/3.*Ek-2/);
+  assert.match(yeni.metin,/Ek-2\/A atık kodu listesi doğrulanmadı/);
+  const eski=digerSatirlar('251720000011','2026-12-31',{ugd}).find(x=>x.id==='denetim');
+  assert.match(eski.liste.join(' '),/2026\/3.*Ek-2\/B/);
+  assert.doesNotMatch(eski.liste.join(' '),/2027\/3/);
   assert.match(detay('470710000000'),/45 gün.*lehteki/);
+});
+
+test('Ek-2/B · 62 tam kod, 11 ISO ve bir CAS satırı, yalnız dört Ek-1 kesişimi',()=>{
+  const kodlar=donemKodlari(donemBul('2027-01-01'));
+  assert.equal(ATIK_EK2B_2027.length,62);
+  assert.equal(new Set(ATIK_EK2B_2027.map(([k])=>k)).size,62);
+  const ortak=[];
+  ATIK_EK2B_2027.forEach(([k,ad],i)=>{
+    assert.match(k,/^\d{12}$/);
+    assert.ok(kodlar.has(k),k);
+    const t=bul(k);
+    const metin=[t.kosul,...t.detay].join(' ');
+    assert.ok(metin.includes('Ek-2/B, sıra '+(i+1)+' · '+ad),k);
+    assert.match(metin,/GTİP tek başına yasak veya muafiyet kararı verdirmez/);
+    assert.match(metin,/Basel.*İzin Yazısı/);
+    assert.equal(metin.includes('m.9/4'),[3,10,11,12,13,14,15,16,17,18,21].includes(i+1));
+    assert.equal(metin.includes('m.9/5'),i===20);
+    if (metin.includes('Ek-1, sıra')) ortak.push(k);
+    else assert.doesNotMatch(metin,/Ek-4|Ek-1 numuneleri/);
+  });
+  assert.deepEqual(ortak,['262011000000','854929000000','854939000000','854999900000']);
+});
+
+test('Ek-2/B · tanım, istisna ve benzer kod ayrımları',()=>{
+  for(const k of ['854929000000','854939000000','854999900000']){
+    assert.match(bul(k).kosul,/Yalnızca baskı devre kartları/);
+    assert.match(detay(k),/Baskı devre kartları hariç/);
+  }
+  assert.match(bul('854931000000').kosul,/montajlar ve baskılı devre kartları/);
+  assert.match(detay('262011000000'),/<%90 Zn.*ISO-11126-5.*tam eşit değerde kapsam doğrulanmadı/);
+  assert.match(bul('261800000000').kosul,/ISO-11126-6/);
+  assert.match(bul('262190009000').kosul,/ISO-11126-4.*93924-19-7.*71630-92-7/);
+  assert.match(detay('262190009000'),/TÜRKAK.*CAS numarası.*kapsam dışı yazısı/);
+  assert.match(bul('262190001100').kosul,/10 kg.*pancar melasının/);
+  assert.match(bul('711299001000').kosul,/Gümüş döküntüleri hariç/);
+  assert.match(bul('271091100000').kosul,/50 mg\/kg veya daha fazla/);
+  assert.match(bul('854999200000').kosul,/%5.*rotor parçaları/);
+  assert.equal(bul('262190900000'),undefined);
 });
