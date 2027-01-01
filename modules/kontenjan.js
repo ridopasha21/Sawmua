@@ -57,9 +57,15 @@ function oncekiKontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
 export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
   const satir = oncekiKontenjanSatiri(veri, gtip, ulke, tarih);
   if (!tarih || tarih < '2027-01-01') return satir;
-  const yeni = sanayiBul(gtip, tarih).filter(r => [12206, 12207].includes(r.kararNo));
+  const yeni = sanayiBul(gtip, tarih).filter(r => [12205, 12206, 12207].includes(r.kararNo));
   const uyari = '2027 ve sonraki dönemlerin diğer tarife kontenjanı kararları ve uygulama tebliğleri henüz tam aktarılmadı; seçilen tarihteki resmî kaynaktan kontrol edin.';
-  if (yeni.length) return { ...satir, metin: satir.metin + ' ' + uyari };
+  if (yeni.length) {
+    const kararlar = [...new Map(yeni.map(r => [r.kararNo, r.karar])).values()];
+    const eskiSanayi = sanayiBul(gtip, tarih).filter(r => ![12205, 12206, 12207].includes(r.kararNo));
+    const ortusen = eskiSanayi.length ? ' Aynı tarihte eski ve yeni karar eşleşebilir. Miktarlar toplanmaz; her kararın ayrı ithal lisansı, ilgili tahsis ve tescil şartı kontrol edilir.' : '';
+    const kaynak = kararlar.length === 1 ? { ad: kararlar[0].ad + ' · RG ' + kararlar[0].rg, url: kararlar[0].url } : satir.kaynak;
+    return { ...satir, kaynak, metin: satir.metin + ortusen + ' ' + uyari };
+  }
   return { ...satir, durum: 'bilgi', donemDisi: satir.liste?.length ? 'olasi' : 'kontrol',
     metin: uyari + (satir.liste?.length ? ' Önceki kayıtlardaki olası eşleşmeler:' : '') };
 }

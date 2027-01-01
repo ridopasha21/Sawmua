@@ -52,3 +52,27 @@ test('Takip: gelecekteki sanayi kontenjanı geçmişe taşınmaz; kısmi yeni d�
   assert.equal(yeni.kota, null);
   assert.equal(onlemFarki(eski, yeni).some(x => x.id === 'kota'), false);
 });
+
+
+test('12205: 24 ayrı kaynak satırı, ortak miktarlar, tarih ve karar örtüşmesi', () => {
+  const r = SANAYI_KONTENJAN.filter(x=>x.kararNo===12205);
+  assert.equal(r.length,24);
+  assert.ok(r.every(x=>x.karar.vergi==='GV' && x.oran==='0' && x.karar.baslangic==='2027-01-01' && x.karar.bitis==='2028-02-15'));
+  assert.equal(by('291521000000','2026-12-31',12205).length,0);
+  assert.equal(by('291521000000','2027-01-01',10792)[0].miktar,'70.000');
+  assert.equal(by('291521000000','2027-01-01',12205)[0].miktar,'250.000');
+  const s=kontenjanSatiri(null,'291521000000',null,'2027-01-01');
+  assert.match(s.metin,/Miktarlar toplanmaz/);
+  assert.match(s.kaynak.url,/M3-3\.pdf$/);
+  assert.equal(s.liste.length,2);
+  assert.equal(by('291521000000','2027-02-16',10792).length,0);
+  assert.equal(by('291521000000','2028-02-15',12205)[0].miktar,'250.000');
+  assert.equal(by('291521000000','2028-02-16',12205).length,0);
+  assert.deepEqual(by('390729200000','2027-01-01',12205).map(x=>x.miktar),['2.200','14.500']);
+  assert.equal(by('381519900000','2027-01-01',12205)[0],by('381511000000','2027-01-01',12205)[0]);
+  assert.equal(by('381519900000','2027-01-01',12205)[0].miktar,'800');
+  assert.equal(by('290949800000','2027-01-01',12205)[0].miktar,'1.000');
+  assert.equal(by('960720900000','2027-01-01',12205)[0].miktar,'10.000');
+  assert.equal(by('950300690011','2027-01-01',12205)[0].miktar,'5.000.000');
+  assert.equal(by('850760100011','2027-01-01',12205).length,3);
+});
