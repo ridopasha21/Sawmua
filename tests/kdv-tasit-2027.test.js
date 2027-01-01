@@ -56,6 +56,10 @@ test('taşıma aracında istisna koşulu açıklanır, yalnız genel oran seçil
     assert.equal(kdv(d), null, d); assert.deepEqual(g.choices.map(c => c.percent), ['20'], d); assert.match(g.authority, /m\.13\/a/, d); assert.match(g.message, /KDV mükellefinin ticari amaçla.*istisna belgesiyle KDV’den istisnadır.*gümrük idaresine ibraz.*Özel kullanımda/, d);
   }
 });
+test('uzay aracında gerekçe balon ve planörden ayrıdır', () => {
+  const r = kdv('880260110000'); assert.equal(r.percent, '20'); assert.match(r.authority, /uydu, uzay aracı ve fırlatıcı/); assert.doesNotMatch(r.authority, /sayılmaz|balon/);
+  assert.doesNotMatch(kdv('880100100000').authority, /uzay/);
+});
 test('istisna dışında sayılan hava ve deniz aracında genel oran gelir', () => {
   for (const d of ['880100100000','880220001000','890319000000','890322100000','890510100000']) { assert.equal(kdv(d)?.percent, '20', d); assert.match(kdv(d).authority, /m\.13\/a istisnası dışındadır/, d); }
 });
