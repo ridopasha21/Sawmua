@@ -44,4 +44,4 @@ Kontrol günü: 01.01.2027.
 1. 12185'in tablosu ve hariç kodları: 2403.11, 2403.19.10.00.19, 2403.19.90.00.19, 2403.91, 2403.99.90 yeni tutarı almamalı.
 2. Seri No 18'in iki tutarı ve 12186'nın kapsadığı dönem.
 3. Bölünen 8703.23.19 kodlarının motor hacmi aralığı; hafif hibrit tanımlı yeni 87.03 kodlarında motor gücünün sorulması.
-4. Liste dışı örnekler: 3307.20, 8507.60.10.00.01 ((IV) içinde), 8471.30, 6203.42, 2902.50.
+4. Liste dışı örnekler: 8471.30, 6203.42, 0201.30, 2902.50, 3305.10.
