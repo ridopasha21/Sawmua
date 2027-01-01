@@ -5,7 +5,7 @@ const ozel = mesaj => Object.freeze({ ozel: mesaj });
 
 // Özelgedeki ürün %10 seçeneğinin dışında tutulur.
 const KORD = Object.freeze({ secim: [{ oran: '10', etiket: '(II) 4 kapsamı doğrulanmış, özelgedeki ürün dışındaki mensucat' }, { oran: '20', etiket: 'Kauçuk emdirilmiş otomobil lastiği kord bezi veya genel oran' }],
-  not: 'GİB, otomobil lastiğinde kullanılan, kauçuk lateksi emdirilmiş polyester ve naylon kord bezini 01.03.2017 tarihli özelgesinde (II) 4 kapsamında saymadı ve genel orana tabi tuttu (%20). %10 yalnız (II) 4 şartlarını karşıladığı ayrıca doğrulanan başka mensucat içindir.' });
+  not: 'GİB, otomobil lastiğinde kullanılan, kauçuk lateksi emdirilmiş kord bezini 01.03.2017 tarihli özelgesinde (II) 4 kapsamında saymadı ve genel orana tabi tuttu (%20). %10 yalnız (II) 4 şartlarını karşıladığı ayrıca doğrulanan başka mensucat içindir.' });
 const HURDA = 'KDV Kanunu m.16/1-a ve m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2';
 const KANUN = 'KDV Kanunu m.16/1-a ve m.17/4-g';
 const ISTISNA = 'Metal hurda ve atığın ithali KDV’den istisnadır. ', ELLE = ' KDV’yi elle girin.';

@@ -20,7 +20,7 @@ export const KDV_2027_SATIR = Object.freeze([
   ['6401 6402 6403 6404 6405','10','(II) 7, s.12'],
   // (II) 13, 48.02'de sadece baskı ve yazı kâğıtlarını kapsar; 48.02 için otomatik KDV yok.
   ['4801','10','(II) 13, s.12'],
-  ['3303 3304 330520 330530 330590 8508 8509 851010 8516 8517 8518 8521 8528 950450','20','m.1/1-a: indirimli listede olmayan eşyanın standart ithalatı, s.1',['850980']],
+  ['3303 3304 330520 330530 330590 950450','20','m.1/1-a: indirimli listede olmayan eşyanın standart ithalatı, s.1'],
 ]);
 // (IV) sayılı ÖTV listesi 01.01.2027'de açıldı; sonucu null olan dört kod doğrulanmadı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
 // SHA-256 değeri data/ithalat-otv-kdv.js içindekiyle aynı, RG 17.12.2026–01.01.2027 arasında (IV) listeyi değiştiren karar yok.

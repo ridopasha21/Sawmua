@@ -42,4 +42,4 @@ Kodlar üç yılın cetvelinde de vardır, sonuç üç yılda aynıdır.
 ## Bu pakette değişmeyenler
 
 - Plastik, kauçuk, kâğıt, cam ve kıymetli metal hurdası ayrı pakettedir: [kayıt](kdv-hurda-2024-2026.md).
-- 2026’da oranı kendiliğinden gelen 145 kod, 2027 hazırlığında (PR 449 dahil) koşulludur; çoğu 42.02 ve tekstildedir. Oranların yanlış olduğu gösterilmedi, GTİP tek başına yetmeyebilir.
+- 2026’da oranı kendiliğinden gelen 155 kod, 2027 kaydında koşulludur; çoğu 42.02 ve tekstildedir. Oranların yanlış olduğu gösterilmedi, GTİP tek başına yetmeyebilir.
