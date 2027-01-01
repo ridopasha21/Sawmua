@@ -73,7 +73,7 @@ export const gazAdlari = [
   'HFE-347mmy1','HFE-227ea','Desflurane','HFE-236fa','HFE-245fa1','HFE-329mcc2',
   'HFE-338mcf2','HFE-338mmz1','HFE-356mec3','HFE-356mm1','HFE-356pcf3','HFE-365mcf3',
   'HFE-374pc2','Diğerleri','Azot triflorür','Perflorosiklopropan','Triflorometil kükürt pentaflorür','Yalnız perfloropolimetilizopropil-eter (PFPMIE)',
-  'R508A · PFC-116/HFC-23 (%61/39)','R508B · PFC-116/HFC-23 (%46/54)','Diğerleri','Diğerleri',
+  'R508A · PFC-116/HFC-23 (%61/39)','R508B · PFC-116/HFC-23 (%54/46)','Diğerleri','Diğerleri',
   'R507A · HFC-125/143a (%50/50)','R404A · HFC-143a/125/134a (%52/44/4)','Diğerleri',
   'Yalnız HFC-143a/125','Yalnız HFC-143a/125/134a','Yalnız HFC-32/125','Yalnız HFC-32/125/134a',
   'R422D · HFC-125/134a ve izobütan (%65,1/31,5/3,4)','R419A · HFC-125/134a ve dimetil eter (%77/19/4)','Diğerleri',

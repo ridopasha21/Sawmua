@@ -64,3 +64,10 @@ test('Ek-3 kimlikleri ve Ek-8 uygunsuz kullanım uyarıları',()=>{
   assert.match(detay('290389200000'),/134237-52-8/);
   assert.match(detay('290314000000'),/kromatografik ön konsantrasyon/);
 });
+test('Ek-2 sıra 63 bileşen sırası ve Ek-3/A sıra 22–24 kapsamı',()=>{
+  assert.ok(detay('382751000020').includes('R508B · PFC-116/HFC-23 (%54/46)'));
+  for (const [k,ad] of [['290399800016','DBBT'],['290399800017','Ugilec 121 veya Ugilec 21'],['290399800018','Ugilec 141']]) {
+    assert.ok(detay(k).includes(ad));
+    assert.match(detay(k),/madde olarak, karışım içinde ve eşya içinde/);
+  }
+});
