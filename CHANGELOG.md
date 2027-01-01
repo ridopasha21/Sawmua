@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 mineral, kimya, ilaç ve kozmetikte KDV
+
+- 25–38. fasıllarda 2.961 GTİP’in 2027 KDV oranı işlendi (2.942’si %20, 17’si %10, 2’si %1). 530 kodda oran eşyanın niteliğine ya da belgesine göre seçilir, 2 yeni kod doğrulanmadı. Böylece bütün fasıllar işlendi.
+- İlaç, etkin madde, tıbbi cihaz ve bitki koruma ürününde belge durumu sorulur; GTİP’ten varsayılmaz. Gübrede ve metal cürufunda (71 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-25-38.md)
+
 ## 02.01.2027 · 2027 taşıt, cihaz, mobilya ve çeşitli eşyada KDV
 
 - 86–97. fasıllarda 1.034 GTİP’in 2027 KDV oranı işlendi (949’u %20, 85’i %10). 244 kodda oran eşyanın niteliğine göre seçilir, 23 yeni veya tanımı değişen kod doğrulanmadı.
