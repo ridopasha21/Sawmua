@@ -24,11 +24,11 @@ test('Ek-2/A s.9–10 · bölüm, grup, kod, yıldız ve sayfa sınırları',()=
 });
 
 test('Ek-2/A · ayrı tam kod, grup ve GTİP reddi, yıl ve kapsam',()=>{
-  for(const k of ['01','01 05','01.03.04','010304000000','x010304','010304**','01 02 00','19 12 04','15 01 02','20 03 99']){
+  for(const k of ['01','01 05','01.03.04','010304000000','x010304','010304**','01 02 00','15 01 02','20 03 98']){
     assert.ok(ara(k).uyari,k);
     assert.equal(ara(k).ad,undefined);
   }
-  assert.match(ara('191204').uyari,/Doğrulanmadı.*izin veya muafiyet sağlamaz/);
+  assert.match(ara('150102').uyari,/Doğrulanmadı.*izin veya muafiyet sağlamaz/);
   for(const t of ['2026-12-31','2028-01-01',null]) assert.ok(atikKoduAra('010304',t).uyari);
   assert.equal(atikKoduAra('010304','2027-12-31').tehlikeli,true);
   assert.deepEqual(ugd2027Bul('010304','2027-01-01'),[]);
@@ -39,7 +39,7 @@ test('Ek-2/A · ayrı tam kod, grup ve GTİP reddi, yıl ve kapsam',()=>{
 test('Ek-2/A · yıldızsız kodda da yasak, ilgili istisna ve belgeler',()=>{
   for(const tehlikeli of [true,false]){
     const metin=ek2aKosullari(tehlikeli).join(' ');
-    for(const s of ['girişi yasaktır','19 12 04','15 01 02','01–10 bölümlerine uygulanmaz','m.11/7','Basel','Atık Komisyonu','45 gün']) assert.ok(metin.includes(s),s);
+    for(const s of ['girişi yasaktır','m.11/7','Basel','Atık Komisyonu','45 gün']) assert.ok(metin.includes(s),s);
     assert.equal(metin.includes('Ek-6 Kapsam Dışı'),!tehlikeli);
   }
 });
@@ -70,7 +70,7 @@ test('Ek-2/A s.10–14 · 02–05 kodları, sayfa sınırları, yıldız ve üst
     assert.deepEqual(sonuc,ara(k));
   }
   assert.equal(new Set(kodlar.map(([k])=>ara(k).grup)).size,15);
-  for(const k of ['020105','030103','040222','050602','110105']) assert.match(ara(k).uyari,/Doğrulanmadı/);
+  for(const k of ['020105','030103','040222','050602','110104']) assert.match(ara(k).uyari,/Doğrulanmadı/);
 });
 
 test('Ek-2/A s.14–27 · 06–10 bölüm ve grup bağlantıları, sayfa başına kod ve yıldız',()=>{
@@ -93,5 +93,43 @@ test('Ek-2/A s.14–27 · 06–10 bölüm ve grup bağlantıları, sayfa başın
   assert.equal(ara('070213').ad.match(/3915[.]/g).length,11);
   assert.match(ara('080315').ad,/^08 05 14 /);
   assert.match(atikKoduAra('101401','2026-12-31').uyari,/Doğrulanmadı/);
-  for(const k of ['060202','090109','101402','110105']) assert.match(ara(k).uyari,/Doğrulanmadı/);
+  for(const k of ['060202','090109','101402','110104']) assert.match(ara(k).uyari,/Doğrulanmadı/);
+});
+
+test('Ek-2/A s.27–42 · 11–20 başlıkları, sayfalar ve tam katalog',()=>{
+  const tum=ATIK_EK2A_2027.filter(([k])=>k.length>=8);
+  assert.equal(tum.length,798);
+  assert.equal(new Set(tum.map(([k])=>k.slice(0,8))).size,798);
+  const yeni=tum.filter(([k])=>k>='11');
+  assert.equal(yeni.length,332);
+  const sayim=[[25,17],[23,18],[27,27],[18,12],[28,17],[23,17],[21,9],
+    [22,14],[18,8],[28,16],[24,8],[23,9],[22,8],[29,12],[1,0]];
+  sayim.forEach((beklenen,i)=>{
+    const liste=yeni.filter(([,,s])=>s===28+i);
+    assert.deepEqual([liste.length,liste.filter(([k])=>k.endsWith('*')).length],beklenen);
+  });
+  assert.equal(new Set(yeni.map(([k])=>ara(k).grup)).size,53);
+  assert.equal(new Set(yeni.map(([k])=>ara(k).bolum)).size,10);
+  for(const [k,ad,sayfa] of yeni){
+    const r=ara(k.replace(/[ *]/g,''));
+    assert.deepEqual([r.etiket,r.ad,r.sayfa,r.tehlikeli],[k,ad,sayfa,k.endsWith('*')]);
+    assert.ok(r.grup.startsWith(k.slice(0,5)+' · '));
+    assert.ok(r.bolum.startsWith(k.slice(0,2)+' · '));
+  }
+  assert.match(ara('150105').ad,/4707\.90\.90\.00\.00 GTİP’li atıklar hariç/);
+  assert.match(ara('200111').ad,/6309\.00\.00\.00\.00, 9404\.40\.90\.00\.00, 9404\.90\.90\.00\.00/);
+  assert.match(atikKoduAra('191204','2026-12-31').uyari,/yalnız 2027/);
+});
+
+test('Ek-2/A s.40 · altı hariç GTİP ve m.5/6’daki dört GTİP ayrıdır',()=>{
+  const r=ara('191204');
+  const plastik=['3915.10.10.00.00','3915.10.20.00.00','3915.90.20.00.00','3915.90.70.00.16'];
+  const gtipler=s=>s.match(/\d{4}(?:\.\d{2}){4}/g);
+  assert.deepEqual(gtipler(r.ad),[...plastik,'4004.00.00.00.13','4004.00.00.00.19']);
+  const kosul=ek2aKosullari(r.tehlikeli,r.etiket).find(s=>s.startsWith('m.5/6'));
+  assert.deepEqual(gtipler(kosul),plastik);
+  assert.match(kosul,/15 01 02.*kaynağında ayrı.*mekanik ayırma.*vasfına göre.*belgelenirse.*m.5\/1/);
+  assert.ok(ara('150102').uyari.includes(kosul));
+  assert.ok(!ek2aKosullari(false,'19 12 05').includes(kosul));
+  assert.equal(ara('391510100000').ad,undefined);
 });
