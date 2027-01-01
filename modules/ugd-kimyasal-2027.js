@@ -50,18 +50,20 @@ function kks(tarih) {
 export function kimyasalBul(kod,tarih) {
   const fasil = ekler[4].includes(kod.slice(0,2));
   const haric = /^(841590|841891000000|841899)/.test(kod);
-  const satir = !haric && (satirlar.get(kod) || satirlar.get(kod.slice(0,6)) || satirlar.get(kod.slice(0,4)));
-  if (!satir && !fasil) return [];
+  const eslesen = haric ? [] : [4,6,12].map(u=>satirlar.get(kod.slice(0,u))).filter(Boolean);
+  if (!eslesen.length && !fasil) return [];
   const detay = ['m.1 · Serbest dolaşıma giriş, dahilde işleme, gümrük kontrolü altında işleme ve geçici ithalat rejimlerinde ürün tanımını, bileşimi ve varsa CAS numarasını resmî satırla karşılaştırın. GTİP tek başına karar verdirmez.'];
-  if (tarih<'2027-02-15' && satir) detay.unshift('Geçici m.1 · 1 Ocak 2027’den önce çıkış ülkesinde Türkiye’ye sevk için taşıma belgesi düzenlenmiş veya gümrüğe sunulmuş eşyaya ilk 45 gün 2026/6 uygulanır. Önce bu koşulu kontrol edin.');
-  if (satir) {
+  if (tarih<'2027-02-15' && eslesen.length) detay.unshift('Geçici m.1 · 1 Ocak 2027’den önce çıkış ülkesinde Türkiye’ye sevk için taşıma belgesi düzenlenmiş veya gümrüğe sunulmuş eşyaya ilk 45 gün 2026/6 uygulanır. Önce bu koşulu kontrol edin.');
+  const baslik = ({ek,n}) => 'Ek-'+ek+', sıra '+n;
+  for (const satir of eslesen) {
     const {ek,n} = satir;
+    if (eslesen.length>1) detay.push(baslik(satir));
     detay.push(...(ek==='2'?gaz(n):ek.startsWith('3')?diger(ek,n):otim(ek,n)));
   }
   if (fasil) detay.push(...kks(tarih));
   detay.push('m.15–16 · Uygulamada Ticaret Bakanlığı Ürün Güvenliği ve Denetimi Genel Müdürlüğü yetkilidir. Aykırılık, yanıltıcı beyan, sahte veya tahrif edilmiş belgede gümrük, çevre ve teknik düzenleme yaptırımları uygulanabilir.');
   return [{no:'2027/6',ad:'Çevrenin Korunması Yönünden Kontrol Altında Tutulan Kimyasalların İthalat Denetimi Tebliği',
-    kosul:satir?'Ek-'+satir.ek+', sıra '+satir.n:'Ek-4 · Fasıl '+kod.slice(0,2),
+    kosul:eslesen.length?eslesen.map(baslik).join(' / '):'Ek-4 · Fasıl '+kod.slice(0,2),
     detay,url:'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-32.pdf'}];
 }
 
