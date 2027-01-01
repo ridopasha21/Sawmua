@@ -5,6 +5,12 @@
 - İnşaatta kullanılan polipropilen lif (5503.40.00.00.11) ve müzik aleti mahfazasında (4202.92.15) KDV %10 değil %20. Kauçuk emdirilmiş kord bezi (5902.10.10, 5902.20.10) ile 41.03’teki diğer ham derilerde (4103.90) oran eşyanın niteliğine göre seçilir.
 - Metal hurda ve atıkta (73 kod) %20 artık kendiliğinden gelmez; ithalat istisnası ve koşulu açıklanır. [Kaynaklar ve karşılaştırma](kaynak/2026/kdv-duzeltme-2024-2026.md)
 
+## 02.01.2027 · 2027 metal, makine ve elektrikli cihazda KDV
+
+- 72–76 ve 78–85. fasıllarda 3.699 GTİP’in 2027 KDV oranı işlendi (3.582’si %20, 117’si %10). 29 kodda oran eşyanın niteliğine göre seçilir, 80 yeni veya tanımı değişen kod doğrulanmadı.
+- Genel oranın yanında “standart ithalat; özel koşullar hariç” yazar, oran elle değiştirilebilir. Hasta tartısı gibi tıbbi cihazın da girdiği 12 kodda oran belgeye göre seçilir.
+- Metal hurda ve atıkta (81 kod) oran kendiliğinden gelmez, KDV Kanunu m.17/4-g istisnası açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-72-85.md)
+
 ## 02.01.2027 · 2027 deri, çanta ve hazır eşyada KDV
 
 - 41–43 ve 65. fasıllar, 63.05–63.10 ve 64.06’da 199 GTİP’in 2027 KDV oranı işlendi (123’ü %10, 76’sı %20). 106 kodda oran eşyanın niteliğine göre seçilir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-41-65.md)
