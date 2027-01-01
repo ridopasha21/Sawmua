@@ -120,3 +120,25 @@ test('ÜGD: Araştırma ve GTİP kartında seçilen tarih tebliğin yürürlüğ
   await page.fill('#tarih', '2026-09-24');
   await expect(denetim('#belgeler')).toContainText('25.09.2026 günü başladı');
 });
+
+
+test('GTİP araştırması: 2015/7511 liste kapsamındaki eşyada KKDF başlığı %6 göstermez', async ({ page }) => {
+  await page.goto('/gtip/');
+  await page.fill('#tariff-date', '2026-12-20');
+  await page.fill('#tariff-search', '2401.10.35.00.00');
+  const kkdf = page.locator('#tariff-onlemler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'KKDF' }) });
+  await expect(kkdf.locator('.onlem-durum')).toHaveText('Bilgi');
+  await expect(kkdf).toContainText('2015/7511');
+  await expect(kkdf.getByRole('link')).toHaveAttribute('href', /20150410-21-1\.pdf/);
+});
+
+test('ÜGD: 2026 taşıt ve pamuk koşulları ve tarih', async ({ page }) => {
+  const denetim = page.locator('#belgeler .onlem-satir').filter({ has: page.locator('.onlem-bas strong', { hasText: 'Ürün güvenliği ve denetimi' }) });
+  await page.goto('/kart/?gtip=870380100021&tarih=2026-12-31#tum-bilgiler');
+  await expect(denetim).toContainText('2026/33');
+  await expect(denetim).toContainText('serbest dolaşıma giriş rejimine');
+  await expect(denetim).toContainText('Go-kart');
+  await page.goto('/kart/?gtip=520100900011&tarih=2026-12-31#tum-bilgiler');
+  await expect(denetim).toContainText('2023/24');
+  await expect(denetim).toContainText('ikincil işlem görmüş ürünlerin ithalatı ve ihracatı kapsam dışıdır');
+});
