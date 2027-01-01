@@ -35,16 +35,22 @@ export const CUSTOMS_RATES=Object.freeze([...reviewedPairs.flatMap(([gtip,gv,igv
   kind,gtip,percent,source,authority,column:OTHER_COUNTRIES,...window,
   verificationOnly:true
 }))),...TEA_ROWS.map(({gtip,row,note})=>Object.freeze({kind:'GV',gtip,percent:'7',source:gvZip,authority:'3350 sayılı Karar, I sayılı Liste · 9. Fasıl · satır '+row+' · dipnot '+note,column:OTHER_COUNTRIES,...TEA_WINDOW,verificationOnly:true}))]);
-// Recheck the III-list January update before using these records in 2027.
+// 2027: endeks artışı ilan gününden (beklenen 4.1.2027) geçerli; sigarada 12185 sayılı Karar 4.1.2027'den 30.6.2027'ye kadar. Bira tutarı GİB listesiyle yenilenir.
 export const EXCISE_RATES = Object.freeze([
   Object.freeze({
-    profile: 'sigara', gtip: '2402.20', start: '2026-07-03', checkedThrough: '2026-12-31',
+    profile: 'sigara', gtip: '2402.20', start: '2026-07-03', checkedThrough: '2027-01-03',
     percent: '42', minimum: '2.2953', unit: 'TL/adet', specific: '23.7404',
     packageSize: '20', specificUnit: 'TL/20 adet',
     authority: '11489 sayılı Cumhurbaşkanı Kararı', source: 'https://www.resmigazete.gov.tr/eskiler/2026/07/20260703M1-2.pdf'
   }),
   Object.freeze({
-    profile: 'bira', gtip: '2203.00', start: '2026-12-13', checkedThrough: '2026-12-31',
+    profile: 'sigara', gtip: '2402.20', start: '2027-01-04', checkedThrough: '2027-06-30',
+    percent: '40', minimum: '2.2953', unit: 'TL/adet', specific: '28.0500',
+    packageSize: '20', specificUnit: 'TL/20 adet',
+    authority: '12185 sayılı Cumhurbaşkanı Kararı', source: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf'
+  }),
+  Object.freeze({
+    profile: 'bira', gtip: '2203.00', start: '2026-12-13', checkedThrough: '2027-01-03',
     percent: '63', minimum: '17.8270', unit: 'TL/litre/alkol derecesi',
     authority: '12129 sayılı Cumhurbaşkanı Kararı', source: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261213-2.pdf#page=2'
   }),

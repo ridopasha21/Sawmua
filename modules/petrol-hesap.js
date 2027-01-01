@@ -3,7 +3,7 @@
 // “Doğrulanmadı” olan vergi toplama katılmaz, tutarıyla ayrıca bildirilir. Eksik oran sıfır sayılmaz: o sütunun toplamı verilmez.
 // KDV matrahına yalnız ithalatta ödenen vergiler girer (3065 m.21/b); alınmayan GV ve İGV matrahı artırmaz.
 import { bosGirdi, kalemHesapla } from './hesap-motoru.js';
-import { donemBul } from './donem.js';
+import { OTV_KAYNAK } from '../data/otv-ozel-listeler.js';
 
 const KALEMLER = [['gv', 'gv', 'GV'], ['igv', 'igv', 'İGV'], ['emy', 'emy', 'EMY'], ['otvTotal', 'otv', 'ÖTV'], ['kdv', 'kdv', 'KDV']];
 // Eşyanın cihazına ya da türüne bağlı kesintiler: petrol kaydı yok, üç sütunda da dışarıda tutulup ayrıca yazılır.
@@ -22,7 +22,7 @@ export function petrolTutarlari({ gtip, tarih, kiymet, satirlar, oranlar = {}, t
   if (kiymetHatasi) return { hata: kiymetHatasi.metin };
   if (!kayit.kiymet.tl) return { hata: 'CIF kıymeti yaz.' };
   const kayitta = key => kayit.satirlar.find(s => s.key === key);
-  const kayitliTescil = satirlar.find(s => s.id === 'otv')?.tescil, tescil = kayitliTescil && tarih >= kayitliTescil.baslangic && tarih <= donemBul(tarih).otvKdv.KONTROL.checkedThrough ? kayitliTescil : null;
+  const kayitliTescil = satirlar.find(s => s.id === 'otv')?.tescil, tescil = kayitliTescil && tarih >= kayitliTescil.baslangic && tarih <= OTV_KAYNAK.tasit.bitis ? kayitliTescil : null;
   const sorulacak = KALEMLER.filter(([key]) => { const s = kayitta(key); return s && s.tutar === null && !s.oranMetni; }).map(([key, , ad]) => ({ key, ad, neden: key === 'kdv' && !/^Oran kaydı/.test(kayitta(key).neden) ? 'Oran koşula bağlı; doğruladığın oranı yaz.' : 'Bu tarih için oran kaydı yok; doğruladığın oranı yaz.',
     // Taşıtta ÖTV kayıt ve tescil şartına bağlı: şart sorulur, oran listeden gelir.
     ...(key === 'otvTotal' && tescil ? { tescil: tescil.oran } : {}) }));
