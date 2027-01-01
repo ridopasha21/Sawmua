@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { donemBul, donemKodlari } from '../modules/donem.js';
-import { kdvKarari, reviewedImportRate, vatGuidance } from '../modules/ithalat-otv-kdv.js';
+import { kdvKarari, otvKarari, reviewedImportRate, vatGuidance } from '../modules/ithalat-otv-kdv.js';
 import { KDV_KIMYA_SATIR } from '../data/kdv-kimya-2027.js';
 import { TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
 
@@ -11,8 +11,8 @@ const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 
 // [fasıl, GTİP, %1, %10, %20, koşullu, istisnası açıklanan, yeni veya tanımı değişen kod]
 for (const [f, adet, bir, on, yirmi, kosul, istisna, yeni] of [
-  [25,140,1,0,137,2,0,0], [26,51,0,0,30,0,21,0], [27,199,1,0,197,1,0,0], [28,578,0,0,562,16,0,0], [29,1797,0,0,1424,373,0,0], [30,91,0,16,1,74,0,0], [31,50,0,0,0,0,50,0],
-  [32,103,0,0,101,2,0,0], [33,72,0,1,67,4,0,0], [34,56,0,0,52,4,0,0], [35,54,0,0,54,0,0,0], [36,22,0,0,22,0,0,0], [37,44,0,0,42,2,0,0], [38,307,0,0,253,52,0,2],
+  [25,140,1,0,136,3,0,0], [26,51,0,0,30,0,21,0], [27,199,1,0,195,3,0,0], [28,578,0,0,562,16,0,0], [29,1797,0,0,1424,373,0,0], [30,91,0,13,1,77,0,0], [31,50,0,0,0,0,50,0],
+  [32,103,0,0,101,2,0,0], [33,72,0,1,68,3,0,0], [34,56,0,0,52,4,0,0], [35,54,0,0,51,3,0,0], [36,22,0,0,22,0,0,0], [37,44,0,0,42,2,0,0], [38,307,0,0,253,52,0,2],
 ]) test('2027 mineral ve kimya KDV · fasıl ' + f, () => {
   const say = { bir:0, on:0, yirmi:0, kosul:0, istisna:0, yeni:0 };
   const satirlar = kodlar.filter(d => d.startsWith(f));
@@ -48,6 +48,28 @@ test('ilaç, etkin madde ve tıbbi cihaz statüsü GTİP’ten varsayılmaz', ()
     assert.equal(kdv(d), null, d); assert.deepEqual(vatGuidance(d, gun).choices.map(c => c.percent), ['10','20'], d);
   }
   assert.match(kdv('291521000011').authority, /etkin maddesi.*\(II\) 18–20.*m\.13\/ı/);
+});
+test('ÖTV’ye tabi malda tıbbi cihaz indirimi sunulmaz', () => {
+  assert.equal(otvKarari('330790009011', gun).oran, '20');
+  const r = kdv('330790009011'); assert.equal(r.percent, '20'); assert.match(r.authority, /ÖTV’ye tabi malları kapsamaz \(9126/);
+  const g = vatGuidance('330790009019', gun); assert.match(g.authority, /\(II\) 18 ve 20/); assert.doesNotMatch(g.message, /cihaz/);
+  for (const d of ['370110000000','901890840019','382219000012']) { const t = vatGuidance(d, gun);
+    assert.equal(otvKarari(d, gun).durum, 'yok', d); assert.match(t.message, /ÖTV’ye tabi mallar ve 85\.17/, d); assert.deepEqual(t.choices.map(c => c.percent), ['10','20'], d); }
+  // Bütün 2027 cetveli: ÖTV oranı olan malda %10 seçeneği (II) 22'ye dayanmaz.
+  for (const d of kodlar) if (Number(otvKarari(d, gun)?.oran) > 0) {
+    const t = vatGuidance(d, gun); if (t?.choices?.some(c => c.percent === '10')) assert.doesNotMatch(t.authority, /\(II\)[^·]*\b22\b/, d);
+  }
+});
+test('sabun ve deterjan açıklaması 34. fasıl genel kuralının altında kalmaz', () => {
+  for (const d of ['340111001000','340120909011','340231000000','330510000000']) assert.match(kdv(d)?.authority ?? '', /\(II\) 37’de sayılmaz/, d);
+});
+test('kan ürünü, protein, doğalgaz ve 2530.90 koşulu sorulur', () => {
+  for (const d of ['300212000021','300212000022','300212000023','350400900011']) assert.deepEqual(vatGuidance(d, gun).choices.map(c => c.percent), ['10','20'], d);
+  assert.match(vatGuidance('300212000021', gun).message, /İnsan ve hayvan sağlığı için/);
+  for (const d of ['271111000000','271121000000','253090700000']) { const t = vatGuidance(d, gun);
+    assert.deepEqual(t.choices.map(c => c.percent), ['20'], d); assert.match(t.message, /lisanslı.*faal.*Ek 23A.*Ek 23B.*iki aylık/, d); }
+  assert.match(vatGuidance('271111000000', gun).message, /ısınma ve enerji/);
+  assert.doesNotMatch(kdv('253090400000').authority, /leonardit/);
 });
 test('gübre ve metal cürufunda oran sunulmaz, gübre hammaddesinde yalnız genel oran seçilir', () => {
   for (const [d, madde] of [['310210190000',/m\.13\/ı/],['310520100000',/m\.13\/ı/],['261800000000',/m\.17\/4-g/],['261900970013',/m\.17\/4-g/],['262019000000',/336/],['262099950000',/m\.17\/4-g/]]) {
