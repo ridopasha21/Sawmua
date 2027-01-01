@@ -1,4 +1,6 @@
 // RG 31.12.2026/33477, 3. mükerrer, s.2–3. Bkz. kaynak/2027/12210.md
+import { validDate } from '../hesaplama.js';
+import { tarimPayi } from './tarim-payi.js';
 import { akctDurumu } from '../data/mense/akct.js';
 import { tabloOrani } from './gumruk-tablosu.js';
 import { satirCoz, ulkeBul } from './mense.js';
@@ -26,11 +28,11 @@ export function bent12210(kod, ad) {
 }
 
 export function kapsam12210(kod, tarih, ad) {
-  if (!/^2027-\d\d-\d\d$/.test(tarih) || tarih < '2027-01-30' || tarih > '2027-12-31' || !/^\d{12}$/.test(kod)) return null;
+  if (!validDate(tarih) || tarih < '2027-01-30' || tarih > '2027-12-31' || !/^\d{12}$/.test(kod)) return null;
   const f = Number(kod.slice(0,2));
   if ([4,5,9,93].includes(f) || (f >= 13 && f <= 15) || (f >= 17 && f <= 22) || f === 24) return null;
   const akct = akctDurumu(kod);
-  if (akct === 'kesin') return null;
+  if (akct === 'kesin' || tarimPayi(kod, tarih)) return null;
   const gv = tabloOrani('GV', kod, tarih);
   if (gv && !gv.authority.includes(', II sayılı Liste') && !gv.gecis) return null;
   const bent = bent12210(kod, ad);
@@ -49,7 +51,7 @@ function oranlar(veri, kod, grup) {
 }
 
 export function emy12210(g, veri) {
-  const kod = String(g.gtip).replace(/\./g, ''), k = kapsam12210(kod, g.tarih, g.mense);
+  const kod = String(g.gtip).trim().replace(/\./g, ''), k = kapsam12210(kod, g.tarih, g.mense);
   if (!k) return null;
   const bekle = neden => ({ oran: null, metin: k.metin + ' ' + neden });
   if (!k.bent || k.eksik) return bekle('Kapsam doğrulanmadı.');
@@ -59,9 +61,9 @@ export function emy12210(g, veri) {
   const v = veri?.tarih === g.tarih && veri.meta?.sha256 === gv.sha256 && !gv.footnotes?.length && oranlar(veri, kod, grup);
   // Artış geçişinde eski sütunları doğrulamadan Ocak ayında yeni oranı kullanma.
   if (!v || (grup[0] === 'DÜ' && v[0] !== Number(gv.percent)) || v[0] < (v[1] ?? 0) ||
-      (g.tarih <= '2027-01-31' && oranlar(veri.oncekiYil, kod, grup)?.join() !== v.join())) {
+      (g.tarih <= '2027-01-31' && (veri.oncekiYil?.tarih !== '2026-12-31' || oranlar(veri.oncekiYil, kod, grup)?.join() !== v.join()))) {
     return bekle('Tarihli GV sütunları veya dipnotlar doğrulanmadı.');
   }
   const oran = String(Number((v[0] - (v[1] ?? 0)).toFixed(8)));
-  return { oran, metin: k.metin + ' ' + v.map(x => '%' + x).join(' − ') + ' = %' + oran + ' · ' + gv.authority, url: gv.source };
+  return { oran, metin: k.metin + ' ' + v.map(x => '%' + String(x).replace('.', ',')).join(' − ') + ' = %' + oran.replace('.', ',') + ' · ' + gv.authority, url: gv.source };
 }

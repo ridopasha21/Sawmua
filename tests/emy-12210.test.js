@@ -29,8 +29,10 @@ test('II liste H/I/J · 10.000 TL için bağımsız hesaplar', () => {
 });
 
 test('dönem, tarım, AKÇT ve eksik beyan', () => {
-  for (const gun of ['2026-12-31','2027-01-29','2028-01-01']) assert.equal(emy12210({ ...g, tarih: gun }, veri), null);
+  for (const gun of ['2026-12-31','2027-01-29','2028-01-01','2027-02-29']) assert.equal(emy12210({ ...g, tarih: gun }, veri), null);
   for (const kod of ['040000000000','150000000000','240000000000','260111000000']) assert.equal(kapsam12210(kod, tarih, 'Filipinler'), null);
+  assert.equal(emy12210({ ...g, mense: 'Filipinler', gtip: '720890201011' }, veri).oran, null);
+  assert.equal(emy12210({ ...g, mense: 'Almanya' }, veri), null);
   for (const x of [{ atr: false },{ atr: undefined },{ abGelis: '' },{ abGelis: 'hayir' },{ belgeOnay: false },{ mense: '' }]) assert.equal(emy12210({ ...g, ...x }, veri).oran, null);
   for (const v of [null, { ...veri, oncekiYil: null }, { ...veri, tarih: '2027-01-31' }]) assert.equal(emy12210(g, v).oran, null);
 });
