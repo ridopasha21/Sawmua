@@ -50,3 +50,20 @@ export function izinSatiri(veri, gtip) {
   return { durum: 'var', kaynak: { ad: 'İthalat ' + [...gruplar.keys()].join(', ') + ' · Mevzuat Bilgi Sistemi', url: x[0].teblig.url }, liste,
     metin: 'Eşya tanımı uyuyorsa ithalatı izne veya belgeye bağlı: ' + adlar.join('; ') + '. Tebliğ satırındaki “yalnız” ve “hariç” koşullarına bak.' };
 }
+
+// İthalat 2027/7 m.4 IMEI niteliğini esas alır. GTİP listesi veya ön ek filtresi yoktur.
+export function izin2027Satiri(veri, gtip) {
+  const eski = izinBul(veri, gtip);
+  const onceki = [...new Set(eski.map(x => x.teblig.no))];
+  return {
+    durum: 'bilgi', donemDisi: eski.length ? 'olasi' : 'kontrol',
+    kaynak: { ad: 'İthalat 2027/7 · Resmî Gazete 31.12.2026/33477 (3. mükerrer)', url: 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-15.pdf' },
+    metin: 'İthalat 2027/7 yalnız IMEI numarası taşıyan eşyaya uygulanır. GTİP tek başına bu niteliği göstermez. Diğer 2027 ithalat izin tebliğleri doğrulanmadı.',
+    liste: [
+      'IMEI varsa serbest dolaşıma giriş veya geçici ithalat öncesinde beyan sahibi Tek Pencere Sistemi üzerinden BTK’ya başvurur. BTK, GSMA verileriyle marka ve model uyumunu, kayıp, çalıntı ve değiştirilmiş IMEI durumlarını kontrol eder.',
+      'Olumlu sonuçta IMEI Numarası Kontrol Yazısı verilir. IMEI gümrük beyan sistemine girilir. Tescilde yazı elektronik olarak kontrol edilir. Uygun işlemden ithalatçı sorumludur. Yazı, ÜGD ve diğer mevzuatın gerektirdiği izin ve belgelerin yerine geçmez.',
+      '01.01.2027’de yürürlüğe girdi. İthalat 2026/7 kaldırıldı ve ona yapılan atıflar 2027/7’ye yöneltildi.',
+      ...(onceki.length ? ['Yalnız 2026 karşılaştırması · İthalat ' + onceki.join(', ')] : []),
+    ],
+  };
+}
