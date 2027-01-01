@@ -17,7 +17,7 @@ test('Vergi Masası · malzemede oran dolar, kitap ve hurdada boş kalır ve ist
 
 test('Kart · altın ziynette külçe düşümü, kitapta kanun dayanağı görünür', async ({ page }) => {
   await page.goto('/kart/?gtip=711319000011&tarih=2027-01-01#tum-bilgiler');
-  await expect(page.locator('#vergiler')).toContainText('matrahından düşülür');
+  await expect(page.locator('#vergiler')).toContainText('külçe altın bedeli KDV matrahına girmez');
   await page.goto('/kart/?gtip=490199000019&tarih=2027-01-01#tum-bilgiler');
   await expect(page.locator('#vergiler')).toContainText('m.13/n');
 });

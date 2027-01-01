@@ -19,8 +19,11 @@ const etkin = kodlar => sor(kodlar, L18 + ozelge('08.09.2014', '39044742-KDV.28-
 const kaplama = (kodlar, ek = '') => sor(kodlar, L6 + TABAKA + ek, 'Mensucat, vatka veya keçe üzerine kaplanmış olanlar ile deri ve kösele taklidi levhalar %10 KDV kapsamındadır. Mensucat içermeyen plastik veya kauçuk tabakada ve cam ya da metal lifinden mensucatta genel oran %20 uygulanır.', 'Mensucat, vatka veya keçe mesnetli ya da deri, kösele taklidi');
 
 const TAS = 'Türkiye’de kurulu borsalarda işlem görmek üzere ithal edilen elmas, pırlanta, yakut, zümrüt, topaz, safir, zebercet ve inci KDV’den istisnadır. Başka amaçla ithalatta ve sayılmayan taşlarda genel oran %20 uygulanır. KDV’yi elle girin.';
-const KITAP = 'KDV Kanunu m.16/1-a, m.13/n';
+const KITAP = 'KDV Kanunu m.16/1-a, m.13/n', KITAP_TEBLIG = KITAP + ' · KDV Genel Uygulama Tebliği II/B-17.1';
 const DUSUM = 'KDV Kanunu m.23/e ve g · KDV Genel Uygulama Tebliği III/A-4.2';
+const ozelMatrah = (kodlar, not, ek = '') => [kodlar, { dayanak: 'm.1/1-a, s.1 · ' + DUSUM + ek,
+  not: 'Genel oran %20’dir. ' + not + ' Oranı seçmek matrahı değiştirmez; düşülecek tutar varsa matrahı elle girin.',
+  secenekler: [{ percent: '20', label: 'Genel oran (matrahı ayrıca kontrol edin)' }] }];
 
 export const KDV_MALZEME_SATIR = derle([
   // 39 · plastikler
@@ -40,10 +43,10 @@ export const KDV_MALZEME_SATIR = derle([
   // 40 · kauçuk
   yirmi('40', DISI),
   hurda('400400000019', HURDA('Lastik ve kauçuk')),
-  hurda('400400000013', 'Kauçuk hurda ve atığın ithali KDV’den istisnadır. İşlenerek hammadde hâline gelmiş toz ve granül hurda sayılmaz, genel oran %20 uygulanır. KDV’yi elle girin.', ' ve I/C-2.1.3.3.4'),
+  hurda('400400000013', 'Lastik ve kauçuk hurda ve atığının ithali KDV’den istisnadır. İşlem sonucunda hurda niteliğini kaybedip mamul niteliğinde hammaddeye dönüşmüş toz ve granülde ya da istisnadan vazgeçilmişse genel oran %20 uygulanır. Hurdanın yalnız boyutunun küçültülmesi istisnayı kaldırmaz. KDV’yi elle girin.', ' ve I/C-2.1.3.3.4'),
   hurda('401700001012', HURDA('Lastik ve kauçuk')),
   hurda('401220', 'Hurda niteliğindeki lastiğin ithali KDV’den istisnadır. Kullanılmaya elverişli lastikte genel oran %20 uygulanır. KDV’yi elle girin.'),
-  on('400700000000', '(II) 3, s.12' + S + '5.8.1: vulkanize kauçuktan iplik' + ozelge('16.07.2012', 'KDV 28-2122')),
+  sor('400700000000', '(II) 3, s.12' + S + '5.8.1' + ozelge('16.07.2012', 'KDV 28-2122'), 'Vulkanize kauçuktan iplik %10 KDV kapsamındadır. Aynı kodda ip de yer alır; GİB görüşü yalnız çıplak kauçuk iplik içindir. İp niteliğindeki eşyada genel oran %20 uygulanır.', 'Vulkanize kauçuktan iplik'),
   sor('400690004000', '(II) 3, s.12' + S + '5.8.1', 'Sirküler vulkanize edilmiş kauçuktan ipliği %10 KDV kapsamında sayar. Bu kod vulkanize edilmemiş kauçuktandır. İplik niteliğini doğrulayın.', 'Kapsamı doğrulanan kauçuk iplik'),
   kaplama('400811 400819 400829009000', ozelge('29.09.2011', 'KDV. 28-1665')),
   sor('400821900000', '(II) 4, 6-a ve 7, s.12' + ozelge('02.06.2010', 'KDV 28-155') + ozelge('10.11.2010', 'KDV-28-45'), 'Ayakkabı aksamı imalinde kullanılan suni kösele ve mensucat mesnetli levha %10 KDV kapsamındadır. Diğer kauçuk levhada genel oran %20 uygulanır.', 'Ayakkabı için suni kösele veya mensucat mesnetli levha'),
@@ -68,7 +71,8 @@ export const KDV_MALZEME_SATIR = derle([
   sor('482020000000', L14, 'Okul defteri %10 KDV kapsamındadır. Müsvedde defterinin okul defteri niteliğini doğrulayın.', 'Okul defteri'),
   // 49 · basılı yayınlar
   yirmi('49', DISI),
-  istisna('4901 490300 490520000000', KITAP + ozelge('16.04.2021', '39044742-130-346116'), 'Basılı kitabın ithali KDV’den istisnadır. 1117 sayılı Kanuna göre poşetle satılanlar ile kitap sayılmayan broşür ve benzerlerinde genel oran %20 uygulanır. KDV’yi elle girin.'),
+  istisna('4901 490520000000', KITAP_TEBLIG + ozelge('16.04.2021', '39044742-130-346116'), 'Basılı kitabın ithali KDV’den istisnadır; boyama ve etkinlik kitabında ISBN aranır. 1117 sayılı Kanuna göre poşetle satılanlar ile kitap sayılmayan broşür, katalog ve benzerlerinde genel oran %20 uygulanır. KDV’yi elle girin.'),
+  istisna('490300', KITAP_TEBLIG, 'Yalnız basılı kitap niteliği doğrulanan eşyanın ithali KDV’den istisnadır. Boyama ve etkinlik kitabında Uluslararası Standart Kitap Numarası (ISBN) bulunmalıdır. Kitap niteliği taşımayan albümde ve 1117 sayılı Kanuna göre poşetle satılanlarda genel oran %20 uygulanır. KDV’yi elle girin.'),
   istisna('4902', KITAP, 'Basılı süreli yayının ithali KDV’den istisnadır. 1117 sayılı Kanuna göre poşetle satılanlarda genel oran %20 uygulanır. KDV’yi elle girin.'),
   istisna('490400000000', KITAP + ' · 2007/13033 (II) 14, s.12' + ozelge('02.04.2012', '130[2011-3-28-19]-441'), 'Basılı kitap niteliğindeki nota KDV’den istisnadır. GİB, istisnadan önce kitap veya dergi biçimindeki notayı “kitap ve benzeri yayın” sayıp indirimli oran uyguladı. Diğer notada genel oran %20 uygulanır. KDV’yi elle girin.'),
   istisna('4907', 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.1', 'Damga pulu, tedavüldeki para, 210 sayılı Kanundaki değerli kâğıt, hisse senedi ve tahvil KDV’den istisnadır. Diğerlerinde genel oran %20 uygulanır. KDV’yi elle girin.'),
@@ -89,13 +93,17 @@ export const KDV_MALZEME_SATIR = derle([
   // 71 · kıymetli taş ve metaller
   yirmi('71', DISI),
   istisna('7101 7102 710310 710391 710399000019', 'KDV Kanunu m.16/1-a, m.17/4-g', TAS),
-  istisna('7106 7108', 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.1', 'Külçe altın ve külçe gümüşün ithali KDV’den istisnadır. Külçe sayılmayan pudra, tel, levha ve benzerlerinde genel oran %20 uygulanır. KDV’yi elle girin.'),
-  hurda('7112', 'Metal hurda ve atığın ithali KDV’den istisnadır. GİB, içindeki değerli metal ayrıştırılamayan devre kartı ve maden atığını istisna dışında saydı. Eşyanın niteliğini doğrulayın; istisna yoksa genel oran %20 uygulanır. KDV’yi elle girin.', ozelge('30.04.2026', 'E-84974990-130-262001')),
-  ...[['711311 711319 711411 711419 711590000021 711590000022', 'Altın veya gümüş içeren eşya', ''], ['711810', 'Altın veya gümüş sikke ve antika para', ozelge('05.03.2012', 'KDV.17.4-834')]].map(([kodlar, ad, ek]) => [kodlar, {
-    dayanak: 'm.1/1-a, s.1 · ' + DUSUM + ek, not: ad + ' için genel oran uygulanır; içindeki külçe altın veya gümüşün bedeli KDV matrahından düşülür. Matrahı düşümden sonra kontrol edin.',
-    secenekler: [{ percent: '20', label: 'Genel oran, külçe bedeli düşülmüş matraha' }] }]),
-  istisna('711890000000', 'KDV Kanunu m.16/1-a, m.17/4-g, m.23/e ve g · KDV Genel Uygulama Tebliği II/F-4.7.1, III/A-4.2', 'Tedavüldeki para KDV’den istisnadır. Altın ve gümüş sikkede genel oran %20, külçe bedeli düşüldükten sonra kalan matraha uygulanır. KDV’yi elle girin.'),
-  yirmi('7116', gerekce('; kıymetli taş içeren eşyada özel matrahı ayrıca kontrol edin (KDV Genel Uygulama Tebliği II/F-4.7.3)')),
+  istisna('7106 7108', 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.1; özel matrah için III/A-4.2', 'Külçe altın ve külçe gümüşün ithali KDV’den istisnadır. Külçe sayılmayan pudra, tel, levha ve benzerlerinde genel oran %20 uygulanır. Oran ile matrah ayrıdır: külçe bedeli kendiliğinden düşülmez, gümüş içeren eşyada özel matrahı ayrıca kontrol edin. KDV’yi elle girin.'),
+  hurda('7112', 'Metal hurda ve atığın ithali KDV’den istisnadır. GİB, içindeki değerli metal ayrıştırılamayan devre kartı ve maden atığını istisna dışında saydı; kül ve karışık atıkta eşyanın niteliğini doğrulayın. İstisna yoksa ya da istisnadan vazgeçilmişse genel oran %20 uygulanır. Oran ile matrah ayrıdır: külçe bedeli kendiliğinden düşülmez; ziynet, sikke veya gümüş eşya için özel matrah koşullarını kontrol edin. KDV’yi elle girin.', '; özel matrah için m.23/e ve III/A-4.2' + ozelge('30.04.2026', 'E-84974990-130-262001')),
+  // Oran tektir, matrah ayrıca incelenir. Oranı seçmek matrahı düşürmez.
+  ozelMatrah('711319000011 711319000012', 'Altın ziynette külçe altın bedeli KDV matrahına girmez (m.23/e).'),
+  ozelMatrah('711419000011 711590000021', 'Altın eşya ziynet niteliğindeyse külçe altın bedeli KDV matrahına girmez (m.23/e). Ziynet olmayan altın eşyada matrah genel kurala göre bulunur.'),
+  ozelMatrah('711311 711411 711590000022', 'Gümüşten mamul veya gümüş içeren eşyada külçe gümüş bedeli KDV matrahına girmez (m.23/g, Tebliğ III/A-4.2.2).'),
+  ozelMatrah('711810', 'Bu alt pozisyon altın parayı kapsamaz. Gümüş sikkede külçe gümüş bedeli KDV matrahına girmez (m.23/g, Tebliğ III/A-4.2.2); diğer metallerde matrah genel kurala göre bulunur.', ozelge('05.03.2012', 'KDV.17.4-834')),
+  ozelMatrah('711319000019 711419000019 711590000029', 'Platin ve diğer kıymetli metallerde matrah genel kurala göre bulunur. Eşya altın içeren ziynetse veya gümüş içeriyorsa özel matrah koşulunu ayrıca doğrulayın (m.23/e ve g).'),
+  yirmi('711320000000 711420000000', gerekce('; altın içeren ziynette veya gümüş içeren eşyada özel matrahı ayrıca kontrol edin (KDV Genel Uygulama Tebliği III/A-4.2), külçe bedeli kendiliğinden düşülmez')),
+  istisna('711890000000', 'KDV Kanunu m.16/1-a, m.17/4-g, m.23/e ve g · KDV Genel Uygulama Tebliği II/F-4.7.1, III/A-4.2', 'Tedavüldeki para KDV’den istisnadır. Sikke altın ve gümüşte genel oran %20 uygulanır; külçe bedeli matraha girmez, ama kendiliğinden düşülmez, matrahı da siz düzeltin. KDV’yi elle girin.'),
+  yirmi('7116', gerekce('; kıymetli taş bedeli ithalatta matrahtan düşülmez, III/A-4.8’deki özel matrah yalnız borsa üyeleri arasındaki teslim içindir')),
   yirmi('7117', gerekce(ozelge('10.04.2017', '39044742-130-98096') + ozelge('19.04.2017', '39044742-130-108915') + ozelge('27.02.2017', '39044742-130-56737'))),
 ]);
 

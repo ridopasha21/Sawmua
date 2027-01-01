@@ -2,7 +2,7 @@
 
 ## 02.01.2027 · 2027 plastik, kâğıt, cam ve mücevherde KDV
 
-- 39, 40, 44–49 ve 66–71. fasıllarda 1.394 GTİP’in 2027 KDV oranı işlendi (1.379’u %20, 15’i %10). 163 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
+- 39, 40, 44–49 ve 66–71. fasıllarda 1.392 GTİP’in 2027 KDV oranı işlendi (1.378’i %20, 14’ü %10). 165 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
 - Hurda, basılı kitap, külçe altın ve gümüş ile kıymetli taşta (72 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-39-71.md)
 
 ## 02.01.2027 · 2024–2026 KDV düzeltmeleri
