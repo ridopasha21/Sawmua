@@ -1,0 +1,4012 @@
+{
+  "2027/1": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-1.pdf",
+    "kurallar": [
+      [
+        "680510000000",
+        "2027/1",
+        "8",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680520000000",
+        "2027/1",
+        "8",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "yeni": true
+  },
+  "2027/2": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-2.pdf",
+    "kurallar": [
+      [
+        "481092100011",
+        "2027/2",
+        "0.9",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "481092300011",
+        "2027/2",
+        "0.9",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "481092900011",
+        "2027/2",
+        "0.9",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "yeni": true
+  },
+  "2027/3": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-3.pdf",
+    "kurallar": [
+      [
+        "848790900011",
+        "2027/3",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "yeni": true
+  },
+  "2027/4": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-4.pdf",
+    "kurallar": [
+      [
+        "680223000000",
+        "2027/4",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680293100000",
+        "2027/4",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680293900000",
+        "2027/4",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680299100000",
+        "2027/4",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680299900000",
+        "2027/4",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "yeni": true,
+    "kaldirdigi": "2004/15",
+    "kaldirilanOnceki": [
+      [
+        "680223",
+        "2004/15",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680293",
+        "2004/15",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "680299",
+        "2004/15",
+        "500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "kaldirilanTb": {
+      "no": 8942,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=8942&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2004-10-22",
+      "sayi": "25621",
+      "yururluk": null,
+      "sonDegisiklik": "2023-05-11",
+      "tur": "kiymet",
+      "kiymet": "CIF",
+      "muafiyet": "(Değişik fıkra: RG-29/07/2005-25890) Bir gümrük beyannamesi kapsamında ilgili gümrük tarife pozisyonundan brüt 250 kilogram veya daha az miktarda yapılacak olan ithalat, CIF kıymetine bakılmaksızın gözetim uygulamasından muaftır.",
+      "kaynakNotu": "Kıymet tabloda değil, 2 nci maddenin metninde (Değişik: RG-11/5/2023-32187)."
+    }
+  },
+  "2008/16": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-6.pdf",
+    "kurallar": [
+      [
+        "870891350000",
+        "2008/16",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870891990011",
+        "2008/16",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "kiymet": "gümrük",
+    "onceki": [
+      [
+        "870891350000",
+        "2008/16",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 12229,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=12229&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2008-06-28",
+      "sayi": "26920",
+      "yururluk": "2008-07-28",
+      "sonDegisiklik": "2011-07-28",
+      "tur": "kiymet",
+      "kiymet": "CIF",
+      "muafiyet": "(2) Bir gümrük beyannamesi kapsamında ilgili gümrük tarife istatistik pozisyonundan brüt 50 (elli) kilogram veya daha az miktarda yapılacak olan ithalat, CIF kıymetine bakılmaksızın gözetim uygulamasından muaftır."
+    },
+    "ocakBelirsiz": [
+      "870891990011"
+    ]
+  },
+  "2010/4": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-7.pdf",
+    "kurallar": [
+      [
+        "681381001000",
+        "2010/4",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "681381009000",
+        "2010/4",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "681389000000",
+        "2010/4",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830910011",
+        "2010/4",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830910019",
+        "2010/4",
+        "9",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830990011",
+        "2010/4",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830990019",
+        "2010/4",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "kiymet": "gümrük",
+    "onceki": [
+      [
+        "681381001000",
+        "2010/4",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "681381009000",
+        "2010/4",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "681389000000",
+        "2010/4",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830910011",
+        "2010/4",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830910019",
+        "2010/4",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830990011",
+        "2010/4",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "870830990019",
+        "2010/4",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 13971,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=13971&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2010-05-09",
+      "sayi": "27576",
+      "yururluk": "2010-06-08",
+      "sonDegisiklik": "2022-01-22",
+      "tur": "kiymet",
+      "kiymet": "CIF",
+      "muafiyet": "(2) Bir gümrük beyannamesi kapsamında ilgili gümrük tarife istatistik pozisyonundan brüt 10 (on) kilogram veya daha az miktarda yapılacak olan ithalat, CIF kıymetine bakılmaksızın gözetim uygulamasından muaftır."
+    },
+    "ocakBelirsiz": []
+  },
+  "2018/1": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-8.pdf",
+    "kurallar": [
+      [
+        "871200",
+        "2018/1",
+        "300",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871491100011",
+        "2018/1",
+        "50",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871491100019",
+        "2018/1",
+        "50",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "871200",
+        "2018/1",
+        "300",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871491100011",
+        "2018/1",
+        "35",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871491100019",
+        "2018/1",
+        "35",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 24428,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24428&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2018-03-02",
+      "sayi": "30348",
+      "yururluk": "2018-03-02",
+      "sonDegisiklik": "2025-12-31",
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2012/6"
+      ]
+    },
+    "ocakBelirsiz": []
+  },
+  "2018/12": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-9.pdf",
+    "kurallar": [
+      [
+        "730719",
+        "2018/12",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "730719",
+        "2018/12",
+        "2.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 24686,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24686&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2018-06-19",
+      "sayi": "30453",
+      "yururluk": "2018-06-19",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "not": "Tebliğe göre dolaşım belgesi eşliğinde ithal edilen ve AB üyesi ülke menşeli eşyada gözetim belgesi aranmaz.",
+      "kaldirdigi": [
+        "2010/10"
+      ]
+    },
+    "ocakBelirsiz": []
+  },
+  "2020/6": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-10.pdf",
+    "kurallar": [
+      [
+        "851713000019",
+        "2020/6",
+        "300",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "851713000019",
+        "2020/6",
+        "250",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 34500,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=34500&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2020-05-08",
+      "sayi": "31121",
+      "yururluk": "2020-05-08",
+      "sonDegisiklik": "2026-07-11",
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": []
+  },
+  "2022/3": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-11.pdf",
+    "kurallar": [
+      [
+        "902129000000",
+        "2022/3",
+        "1000",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "902129000000",
+        "2022/3",
+        "1000",
+        "kg",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 40022,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40022&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2022-12-14",
+      "sayi": "32043",
+      "yururluk": "2023-01-13",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": []
+  },
+  "2023/3": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-12.pdf",
+    "kurallar": [
+      [
+        "701911000000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701912000000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701913000000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701914000000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701915000000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701919000000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701990001000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701990003000",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "701990009011",
+        "2023/3",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "701911000000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701912000000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701913000000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701914000000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701915000000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701919000000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701990001000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "701990003000",
+        "2023/3",
+        "2",
+        "kg",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 40052,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40052&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2023-01-28",
+      "sayi": "32087",
+      "yururluk": "2023-02-27",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": [
+      "701990009011"
+    ]
+  },
+  "2023/5": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-13.pdf",
+    "kurallar": [
+      [
+        "880623000000",
+        "2023/5",
+        "30000",
+        "adet",
+        "Yalnız 09.06.2021/31506 mükerrer sayılı RG’deki Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik kapsamında ruhsatlandırmaya tabi zirai insansız hava taşıtları",
+        0,
+        0
+      ],
+      [
+        "880624000000",
+        "2023/5",
+        "30000",
+        "adet",
+        "Yalnız 09.06.2021/31506 mükerrer sayılı RG’deki Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik kapsamında ruhsatlandırmaya tabi zirai insansız hava taşıtları",
+        0,
+        0
+      ],
+      [
+        "880693000000",
+        "2023/5",
+        "30000",
+        "adet",
+        "Yalnız 09.06.2021/31506 mükerrer sayılı RG’deki Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik kapsamında ruhsatlandırmaya tabi zirai insansız hava taşıtları",
+        0,
+        0
+      ],
+      [
+        "880694000000",
+        "2023/5",
+        "30000",
+        "adet",
+        "Yalnız 09.06.2021/31506 mükerrer sayılı RG’deki Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik kapsamında ruhsatlandırmaya tabi zirai insansız hava taşıtları",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "880623000000",
+        "2023/5",
+        "30000",
+        "adet",
+        "Maksimum kalkış ağırlığı 7 kg’ı geçen fakat 25 kg’ı geçmeyenler (Yalnız ‘9/6/2021 tarihli ve 31506 mükerrer sayılı Resmî Gazete’de yayımlanan Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik’ kapsamındaki ruhsatland…",
+        0,
+        0
+      ],
+      [
+        "880624000000",
+        "2023/5",
+        "30000",
+        "adet",
+        "Maksimum kalkış ağırlığı 25 kg’ı geçen fakat 150 kg’ı geçmeyenler (Yalnız ‘9/6/2021 tarihli ve 31506 mükerrer sayılı Resmî Gazete’de yayımlanan Zirai Mücadele Alet ve Makineleri Hakkında Yönetmelik’ kapsamındaki ruhsatla…",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 40094,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40094&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2023-02-25",
+      "sayi": "32115",
+      "yururluk": "2023-03-27",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": [
+      "880693000000",
+      "880694000000"
+    ]
+  },
+  "2023/7": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-14.pdf",
+    "kurallar": [
+      [
+        "732111900011",
+        "2023/7",
+        "75",
+        "adet",
+        "Dağcı ocakları hariç",
+        0,
+        0
+      ],
+      [
+        "850811000011",
+        "2023/7",
+        "300",
+        "adet",
+        "Yalnız robot/akıllı süpürgeler",
+        0,
+        0
+      ],
+      [
+        "850811000019",
+        "2023/7",
+        "300",
+        "adet",
+        "Yalnız robot/akıllı süpürgeler",
+        0,
+        0
+      ],
+      [
+        "850811000011",
+        "2023/7",
+        "120",
+        "adet",
+        "Robot/akıllı süpürgeler hariç",
+        0,
+        0
+      ],
+      [
+        "850940000012",
+        "2023/7",
+        "120",
+        "adet",
+        "Yalnız tezgâh üstü hazneli (3–10 L) stand mikserler",
+        0,
+        0
+      ],
+      [
+        "850811000019",
+        "2023/7",
+        "150",
+        "adet",
+        "Yalnız şarj edilebilen dik kullanımlı elektrik süpürgeleri",
+        0,
+        0
+      ],
+      [
+        "850819000000",
+        "2023/7",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660900019",
+        "2023/7",
+        "100",
+        "adet",
+        "Sıcak hava sirkülasyonu ile çalışan tezgâh üstü hazneli (2–10 L) yağsız veya az yağlı kızartıcılar (airfryer) hariç",
+        0,
+        0
+      ],
+      [
+        "850940000012",
+        "2023/7",
+        "40",
+        "adet",
+        "Tezgâh üstü hazneli (3–10 L) stand mikserler hariç",
+        0,
+        0
+      ],
+      [
+        "850940000014",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851631000011",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851631000019",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000013",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629990012",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629990013",
+        "2023/7",
+        "60",
+        "adet",
+        "Dizel motorlu araçlarda kullanılan ön ısıtma kaloriferi (PTC heater) hariç",
+        0,
+        0
+      ],
+      [
+        "851640000011",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660900011",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000015",
+        "2023/7",
+        "65",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000019",
+        "2023/7",
+        "65",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610110000",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800011",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800013",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800019",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800012",
+        "2023/7",
+        "15",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660500000",
+        "2023/7",
+        "15",
+        "adet",
+        "Yalnız elektrikli set üstü ocaklar",
+        0,
+        0
+      ],
+      [
+        "851629910011",
+        "2023/7",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629910019",
+        "2023/7",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660100000",
+        "2023/7",
+        "250",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660700000",
+        "2023/7",
+        "45",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660900019",
+        "2023/7",
+        "125",
+        "adet",
+        "Yalnız sıcak hava sirkülasyonu ile çalışan tezgâh üstü hazneli (2–10 L) yağsız veya az yağlı kızartıcılar (airfryer)",
+        0,
+        0
+      ],
+      [
+        "851679200000",
+        "2023/7",
+        "125",
+        "adet",
+        "Yalnız sıcak hava sirkülasyonu ile çalışan tezgâh üstü hazneli (2–10 L) yağsız veya az yağlı kızartıcılar (airfryer)",
+        0,
+        0
+      ],
+      [
+        "851679700000",
+        "2023/7",
+        "125",
+        "adet",
+        "Yalnız sıcak hava sirkülasyonu ile çalışan tezgâh üstü hazneli (2–10 L) yağsız veya az yağlı kızartıcılar (airfryer)",
+        0,
+        0
+      ],
+      [
+        "851671000011",
+        "2023/7",
+        "85",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851671000012",
+        "2023/7",
+        "75",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851671000019",
+        "2023/7",
+        "80",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851672000000",
+        "2023/7",
+        "30",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "732111900011",
+        "2023/7",
+        "75",
+        "adet",
+        "Gaz yakıtlı olanlar (Dağcı ocakları hariç)",
+        0,
+        0
+      ],
+      [
+        "850811000011",
+        "2023/7",
+        "300",
+        "adet",
+        "Gerilimi 110 Volt veya daha fazla olanlar (yalnız robot/akıllı süpürgeler)",
+        0,
+        0
+      ],
+      [
+        "850811000011",
+        "2023/7",
+        "120",
+        "adet",
+        "Gerilimi 110 Volt veya daha fazla olanlar (robot/akıllı süpürgeler hariç)",
+        0,
+        0
+      ],
+      [
+        "850811000019",
+        "2023/7",
+        "300",
+        "adet",
+        "Diğerleri (yalnız robot/akıllı süpürgeler)",
+        0,
+        0
+      ],
+      [
+        "850811000019",
+        "2023/7",
+        "150",
+        "adet",
+        "Diğerleri (yalnız şarj edilebilen dik kullanımlı elektrik süpürgeleri)",
+        0,
+        0
+      ],
+      [
+        "850819000000",
+        "2023/7",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000012",
+        "2023/7",
+        "120",
+        "adet",
+        "Mikserler (yalnız tezgah üstü hazneli (3 Lt-10 Lt) stand mikserler)",
+        0,
+        0
+      ],
+      [
+        "850940000012",
+        "2023/7",
+        "40",
+        "adet",
+        "Mikserler (tezgah üstü hazneli (3 Lt-10 Lt) stand mikserler hariç)",
+        0,
+        0
+      ],
+      [
+        "850940000013",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000014",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000015",
+        "2023/7",
+        "65",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "850940000019",
+        "2023/7",
+        "65",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610110000",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800011",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800012",
+        "2023/7",
+        "15",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800013",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851610800019",
+        "2023/7",
+        "10",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629910011",
+        "2023/7",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629910019",
+        "2023/7",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629990012",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851629990013",
+        "2023/7",
+        "60",
+        "adet",
+        "Diğer ısıtıcı ve sobalar (Dizel motorlu araçlarda kullanılan ön ısıtma kaloriferi- PTC heater- hariç)",
+        0,
+        0
+      ],
+      [
+        "851631000011",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851631000019",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851640000011",
+        "2023/7",
+        "60",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660100000",
+        "2023/7",
+        "250",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660500000",
+        "2023/7",
+        "15",
+        "adet",
+        "Pişirme sacları, kaynatma halkaları ve ısıtma levhaları (Yalnız elektrikli set üstü ocaklar)",
+        0,
+        0
+      ],
+      [
+        "851660700000",
+        "2023/7",
+        "30",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660900011",
+        "2023/7",
+        "40",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851660900019",
+        "2023/7",
+        "125",
+        "adet",
+        "Diğerleri (yalnız airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar))",
+        0,
+        0
+      ],
+      [
+        "851660900019",
+        "2023/7",
+        "100",
+        "adet",
+        "Diğerleri (airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar) hariç))",
+        0,
+        0
+      ],
+      [
+        "851671000011",
+        "2023/7",
+        "85",
+        "adet",
+        "Sadece kahve yapmaya mahsus olanlar",
+        0,
+        0
+      ],
+      [
+        "851671000012",
+        "2023/7",
+        "50",
+        "adet",
+        "Sadece çay yapmaya mahsus olanlar",
+        0,
+        0
+      ],
+      [
+        "851671000019",
+        "2023/7",
+        "80",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851672000000",
+        "2023/7",
+        "30",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "851679200000",
+        "2023/7",
+        "125",
+        "adet",
+        "Fritözler (yalnız airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar))",
+        0,
+        0
+      ],
+      [
+        "851679700000",
+        "2023/7",
+        "125",
+        "adet",
+        "Diğerleri (yalnız airfryer (sıcak hava sirkülasyonu ile çalışan tezgah üstü hazneli (2 Lt-10 Lt) yağsız ya da az yağlı kızartıcılar))",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 40161,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40161&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2023-03-23",
+      "sayi": "32141",
+      "yururluk": "2023-04-22",
+      "sonDegisiklik": "2025-12-31",
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2013/6"
+      ]
+    },
+    "ocakBelirsiz": []
+  },
+  "2024/6": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-16.pdf",
+    "kurallar": [
+      [
+        "392190600011",
+        "2024/6",
+        "2.5",
+        "kg-brut",
+        "Yalnız mesnedi şerit ve benzerlerinden dokunmuş mensucattan olanlar",
+        0,
+        0
+      ],
+      [
+        "820830000000",
+        "2024/6",
+        "25",
+        "kg-brut",
+        "Yalnız 8509.40 gümrük tarife pozisyonlu gıda maddelerini öğütücü ve/veya karıştırıcı elektrikli ev cihazlarının kesici, öğütücü ve doğrayıcı uçları",
+        0,
+        0
+      ],
+      [
+        "830110000012",
+        "2024/6",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "830160000011",
+        "2024/6",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "830160000019",
+        "2024/6",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "830140110000",
+        "2024/6",
+        "20",
+        "kg-brut",
+        "Topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç",
+        0,
+        0
+      ],
+      [
+        "830140190011",
+        "2024/6",
+        "20",
+        "kg-brut",
+        "Topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç",
+        0,
+        0
+      ],
+      [
+        "830140190019",
+        "2024/6",
+        "20",
+        "kg-brut",
+        "Topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç",
+        0,
+        0
+      ],
+      [
+        "960910100000",
+        "2024/6",
+        "30",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "960910900000",
+        "2024/6",
+        "30",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "910521000000",
+        "2024/6",
+        "3.5",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "961310000000",
+        "2024/6",
+        "0.08",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "961320000011",
+        "2024/6",
+        "0.16",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "961320000019",
+        "2024/6",
+        "0.08",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "392190600011",
+        "2024/6",
+        "2.5",
+        "kg",
+        "Polietilenden olanlar (Yalnız mesnedi şerit ve benzerlerinden dokunmuş mensucattan olanlar)",
+        0,
+        0
+      ],
+      [
+        "820830000000",
+        "2024/6",
+        "25",
+        "kg",
+        "Gıda sanayiinde kullanılan makinalara veya mutfak cihazlarına mahsus olanlar (Yalnız 8509.40 gümrük tarife pozisyonlu gıda maddelerini öğütücü ve/veya karıştırıcı elektrikli ev cihazlarının kesici, öğütücü ve doğrayıcı uçları)",
+        0,
+        0
+      ],
+      [
+        "830140110000",
+        "2024/6",
+        "20",
+        "kg",
+        "Silindirli kapı kilitleri (topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç)",
+        0,
+        0
+      ],
+      [
+        "830140190011",
+        "2024/6",
+        "20",
+        "kg",
+        "Soğuk hava depolarına mahsus olanlar (topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç)",
+        0,
+        0
+      ],
+      [
+        "830140190019",
+        "2024/6",
+        "20",
+        "kg",
+        "Diğerleri (topuzlu, elektromekanik, elektromanyetik, tam elektronik olanlar hariç)",
+        0,
+        0
+      ],
+      [
+        "830160000011",
+        "2024/6",
+        "15",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "830160000019",
+        "2024/6",
+        "15",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "910521000000",
+        "2024/6",
+        "3.5",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "960910100000",
+        "2024/6",
+        "30",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "960910900000",
+        "2024/6",
+        "30",
+        "kg",
+        "",
+        0,
+        0
+      ],
+      [
+        "961310000000",
+        "2024/6",
+        "0.08",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "961320000011",
+        "2024/6",
+        "0.16",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "961320000019",
+        "2024/6",
+        "0.08",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 40842,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40842&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2024-05-17",
+      "sayi": "32549",
+      "yururluk": "2024-06-16",
+      "sonDegisiklik": "2024-05-31",
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2013/10"
+      ]
+    },
+    "ocakBelirsiz": [
+      "830110000012"
+    ]
+  },
+  "2024/9": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-17.pdf",
+    "kurallar": [
+      [
+        "700910001000",
+        "2024/9",
+        "2",
+        "kg-brut",
+        "Yalnız motosikletler ve bisikletler için",
+        0,
+        0
+      ],
+      [
+        "700910009000",
+        "2024/9",
+        "2",
+        "kg-brut",
+        "Yalnız motosikletler ve bisikletler için",
+        0,
+        0
+      ],
+      [
+        "731511100000",
+        "2024/9",
+        "1.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "840991000012",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000013",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000014",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000015",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000016",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000017",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000031",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840991000039",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000012",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000013",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000014",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000015",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000016",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000017",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000031",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "840999000039",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "850300979011",
+        "2024/9",
+        "6",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "848310219000",
+        "2024/9",
+        "3",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "848310299000",
+        "2024/9",
+        "3",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "851220000012",
+        "2024/9",
+        "4",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "851220000019",
+        "2024/9",
+        "4",
+        "kg-brut",
+        "Yalnız motosikletler için",
+        0,
+        0
+      ],
+      [
+        "871410100000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410200000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410300000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410500000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410900019",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410400000",
+        "2024/9",
+        "2.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "731511100000",
+        "2024/9",
+        "1.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410100000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410200000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410300000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410400000",
+        "2024/9",
+        "2.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410500000",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "871410900019",
+        "2024/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 41009,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=41009&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2024-08-28",
+      "sayi": "32646",
+      "yururluk": "2024-09-27",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": [
+      "700910001000",
+      "700910009000",
+      "840991000012",
+      "840991000013",
+      "840991000014",
+      "840991000015",
+      "840991000016",
+      "840991000017",
+      "840991000031",
+      "840991000039",
+      "840999000012",
+      "840999000013",
+      "840999000014",
+      "840999000015",
+      "840999000016",
+      "840999000017",
+      "840999000031",
+      "840999000039",
+      "850300979011",
+      "848310219000",
+      "848310299000",
+      "851220000012",
+      "851220000019"
+    ]
+  },
+  "2024/14": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-18.pdf",
+    "kurallar": [
+      [
+        "871110000011",
+        "2024/14",
+        "1188",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871110000019",
+        "2024/14",
+        "1386",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120920011",
+        "2024/14",
+        "1386",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120100000",
+        "2024/14",
+        "4000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120980000",
+        "2024/14",
+        "4000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120920019",
+        "2024/14",
+        "1980",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871130100000",
+        "2024/14",
+        "5000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871130900000",
+        "2024/14",
+        "5000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871140000000",
+        "2024/14",
+        "6500",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871150000000",
+        "2024/14",
+        "10000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871160100000",
+        "2024/14",
+        "600",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871160900011",
+        "2024/14",
+        "700",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871160900012",
+        "2024/14",
+        "650",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "871110000011",
+        "2024/14",
+        "1188",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871110000019",
+        "2024/14",
+        "1386",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120100000",
+        "2024/14",
+        "4000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120920011",
+        "2024/14",
+        "1386",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120920019",
+        "2024/14",
+        "1980",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871120980000",
+        "2024/14",
+        "4000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871130100000",
+        "2024/14",
+        "5000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871130900000",
+        "2024/14",
+        "5000",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871140000000",
+        "2024/14",
+        "6500",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "871150000000",
+        "2024/14",
+        "10000",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 41197,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=41197&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2024-12-31",
+      "sayi": "32769 (3. Mükerrer)",
+      "yururluk": "2025-01-30",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2015/5"
+      ]
+    },
+    "ocakBelirsiz": [
+      "871160100000",
+      "871160900011",
+      "871160900012"
+    ]
+  },
+  "2025/9": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-19.pdf",
+    "kurallar": [
+      [
+        "401110001000",
+        "2025/9",
+        "6.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009018",
+        "2025/9",
+        "6.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009009",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120100012",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120900019",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401170000000",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120100011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120100019",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401290200011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "Yalnız forkliftler için olanlar",
+        0,
+        0
+      ],
+      [
+        "401390000011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009012",
+        "2025/9",
+        "8",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120900011",
+        "2025/9",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401140000000",
+        "2025/9",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401150000000",
+        "2025/9",
+        "3",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401320000000",
+        "2025/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "401110001000",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009009",
+        "2025/9",
+        "4.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009011",
+        "2025/9",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009012",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401110009018",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120100011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120100012",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120100019",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120900011",
+        "2025/9",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401120900019",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401140000000",
+        "2025/9",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401150000000",
+        "2025/9",
+        "3",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401170000000",
+        "2025/9",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401290200011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "Dolgu lastikleri (yalnız forkliftler için olanlar)",
+        0,
+        0
+      ],
+      [
+        "401320000000",
+        "2025/9",
+        "3.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "401390000011",
+        "2025/9",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 42662,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42662&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2025-09-19",
+      "sayi": "33022",
+      "yururluk": "2025-10-19",
+      "sonDegisiklik": "2026-07-11",
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2017/2"
+      ]
+    },
+    "ocakBelirsiz": []
+  },
+  "2026/18": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-20.pdf",
+    "kurallar": [
+      [
+        "841510900019",
+        "2026/18",
+        "250",
+        "adet",
+        "Yalnız 15.000 BTU altında soğutma kapasitesine sahip olanlar",
+        0,
+        0
+      ],
+      [
+        "841590009009",
+        "2026/18",
+        "250",
+        "adet",
+        "Yalnız 15.000 BTU ve üzeri soğutma kapasitesine sahip olanlar",
+        0,
+        0
+      ],
+      [
+        "841510900019",
+        "2026/18",
+        "400",
+        "adet",
+        "Yalnız 15.000 BTU ve üzeri soğutma kapasitesine sahip olanlar",
+        0,
+        0
+      ],
+      [
+        "841590009009",
+        "2026/18",
+        "150",
+        "adet",
+        "Yalnız 15.000 BTU altında soğutma kapasitesine sahip olanlar",
+        0,
+        0
+      ],
+      [
+        "841590009012",
+        "2026/18",
+        "100",
+        "adet",
+        "Yalnız 15.000 BTU altında soğutma kapasitesine sahip olanlar",
+        0,
+        0
+      ],
+      [
+        "841590009012",
+        "2026/18",
+        "120",
+        "adet",
+        "Yalnız 15.000 BTU ve üzeri soğutma kapasitesine sahip olanlar",
+        0,
+        0
+      ],
+      [
+        "847960000000",
+        "2026/18",
+        "6",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "841510900019",
+        "2026/18",
+        "250",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "841590009009",
+        "2026/18",
+        "150",
+        "adet",
+        "",
+        0,
+        0
+      ],
+      [
+        "841590009012",
+        "2026/18",
+        "100",
+        "adet",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 44971,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=44971&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2025-12-31",
+      "sayi": "33124 (4. Mükerrer)",
+      "yururluk": "2026-01-30",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": [
+      "847960000000"
+    ]
+  },
+  "2026/31": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-21.pdf",
+    "kurallar": [
+      [
+        "283340001000",
+        "2026/31",
+        "1.9",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "283340002000",
+        "2026/31",
+        "1.7",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "283340003000",
+        "2026/31",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "292419000001",
+        "2026/31",
+        "2.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "292419000021",
+        "2026/31",
+        "1.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "460199100000",
+        "2026/31",
+        "1.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "846620910011",
+        "2026/31",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848330329000",
+        "2026/31",
+        "4",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "283340001000",
+        "2026/31",
+        "1.9",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "283340002000",
+        "2026/31",
+        "1.7",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "283340003000",
+        "2026/31",
+        "2",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "460199100000",
+        "2026/31",
+        "1.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "846620910011",
+        "2026/31",
+        "5.5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848330329000",
+        "2026/31",
+        "4",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 44982,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=44982&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2025-12-31",
+      "sayi": "33124 (4. Mükerrer)",
+      "yururluk": "2026-01-30",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2011/3"
+      ]
+    },
+    "ocakBelirsiz": [
+      "292419000001",
+      "292419000021"
+    ]
+  },
+  "2026/32": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-22.pdf",
+    "kurallar": [
+      [
+        "730431209000",
+        "2026/32",
+        "1800",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730630129000",
+        "2026/32",
+        "1800",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "7306",
+        "2026/32",
+        "900",
+        "ton-brut",
+        "",
+        [
+          "730630129000",
+          "730630189000",
+          "730640209000",
+          "730640809000",
+          "730661100000"
+        ],
+        0
+      ],
+      [
+        "730630189000",
+        "2026/32",
+        "1300",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730640209000",
+        "2026/32",
+        "3700",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730640809000",
+        "2026/32",
+        "3000",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730661100000",
+        "2026/32",
+        "3500",
+        "ton-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "730431209000",
+        "2026/32",
+        "1800",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "7306",
+        "2026/32",
+        "900",
+        "ton-brut",
+        "",
+        [
+          "730630129000",
+          "730630189000",
+          "730640209000",
+          "730640809000",
+          "730661100000"
+        ],
+        0
+      ],
+      [
+        "730630129000",
+        "2026/32",
+        "1800",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730630189000",
+        "2026/32",
+        "1300",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730640209000",
+        "2026/32",
+        "3700",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730640809000",
+        "2026/32",
+        "3000",
+        "ton-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "730661100000",
+        "2026/32",
+        "2000",
+        "ton-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 44983,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=44983&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2025-12-31",
+      "sayi": "33124 (4. Mükerrer)",
+      "yururluk": "2026-01-30",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2007/28"
+      ]
+    },
+    "ocakBelirsiz": []
+  },
+  "2026/37": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-23.pdf",
+    "kurallar": [
+      [
+        "842490800012",
+        "2026/37",
+        "12",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180190012",
+        "2026/37",
+        "12",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180850019",
+        "2026/37",
+        "12",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848110050000",
+        "2026/37",
+        "30",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848110190000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848120100000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848130910000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848130990011",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848130990019",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "Çakmak imalatında kullanılmaya mahsus olanlar hariç",
+        0,
+        0
+      ],
+      [
+        "848180190001",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180190009",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180390000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180400000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180790000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990012",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990013",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990021",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990029",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848110990000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848120900000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848140900011",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848140900019",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180110000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180510000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180590011",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180590019",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180730000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180810012",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180810029",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848140100019",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180310000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180630000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180690000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180710000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180850011",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180870000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000021",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000022",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000029",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180610000",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990011",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000001",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000002",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000009",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180810011",
+        "2026/37",
+        "25",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "muafiyet": "84.81 pozisyonunda sınıflandırılan aerosol sprey üretiminde kullanılan püskürtme mekanizması niteliğindeki valfler ve 8481.80.99.00.29 GTİP’inde çamaşır makinesi üretiminde kullanılan selenoid valfler kapsam dışıdır (değişik m.2/2).",
+    "onceki": [
+      [
+        "842490800012",
+        "2026/37",
+        "12",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848110050000",
+        "2026/37",
+        "30",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848110190000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848110990000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848120100000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848120900000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848130910000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848130990000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "Diğerleri (Çakmak imalatında kullanılmaya mahsus olanlar hariç)",
+        0,
+        0
+      ],
+      [
+        "848140100000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848140900011",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848140900019",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180110000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180190001",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180190009",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180190012",
+        "2026/37",
+        "12",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180310000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180390000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180400000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180510000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180590011",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180590019",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180610000",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180630000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180690000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180710000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180730000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180790000",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180810000",
+        "2026/37",
+        "20",
+        "kg-brut",
+        "",
+        0,
+        1
+      ],
+      [
+        "848180850011",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180850019",
+        "2026/37",
+        "12",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180870000",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990011",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990012",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990013",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990021",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848180990029",
+        "2026/37",
+        "15",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "848190000011",
+        "2026/37",
+        "5",
+        "kg-brut",
+        "",
+        0,
+        1
+      ],
+      [
+        "848190000019",
+        "2026/37",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        1
+      ]
+    ],
+    "oncekiTb": {
+      "no": 45094,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=45094&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2026-04-09",
+      "sayi": "33219",
+      "yururluk": "2026-04-09",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük",
+      "kaldirdigi": [
+        "2018/6"
+      ]
+    },
+    "ocakBelirsiz": [
+      "848130990011",
+      "848130990019",
+      "848180810012",
+      "848180810029",
+      "848140100019",
+      "848190000021",
+      "848190000022",
+      "848190000029",
+      "848190000001",
+      "848190000002",
+      "848190000009",
+      "848180810011"
+    ]
+  },
+  "2026/38": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-24.pdf",
+    "kurallar": [
+      [
+        "701010000000",
+        "2026/38",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "901890500013",
+        "2026/38",
+        "0.15",
+        "adet",
+        "Pompalı setler hariç",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "701010000000",
+        "2026/38",
+        "10",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 46238,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=46238&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2026-07-11",
+      "sayi": "33307",
+      "yururluk": "2026-08-10",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": [
+      "901890500013"
+    ]
+  },
+  "2026/39": {
+    "tarih": "2027-01-30",
+    "rg": "2026-12-31",
+    "sayi": "33477 (4. Mükerrer)",
+    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-25.pdf",
+    "kurallar": [
+      [
+        "722920000012",
+        "2026/39",
+        "1.8",
+        "kg-brut",
+        "",
+        0,
+        0
+      ],
+      [
+        "722990900012",
+        "2026/39",
+        "1.8",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "onceki": [
+      [
+        "722990900012",
+        "2026/39",
+        "1.8",
+        "kg-brut",
+        "",
+        0,
+        0
+      ]
+    ],
+    "oncekiTb": {
+      "no": 46239,
+      "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=46239&MevzuatTur=9&MevzuatTertip=5",
+      "rg": "2026-07-11",
+      "sayi": "33307",
+      "yururluk": "2026-08-10",
+      "sonDegisiklik": null,
+      "tur": "kiymet",
+      "kiymet": "gümrük"
+    },
+    "ocakBelirsiz": [
+      "722920000012"
+    ]
+  }
+}

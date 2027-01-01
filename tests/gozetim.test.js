@@ -177,3 +177,38 @@ test('üç yeni tabloda bütün kaynak kod/öneklerin 2027 cetvelinde karşılı
   for(const ex of h||[])assert.ok(kodlar.includes(ex),ex);
  }
 });
+
+test('30 Ocak 2027 gözetim: 23 tebliğ, 219 kaynak satırı, 2027 cetvel kodları ve bir gün sınırı',async()=>{
+  const kaynak=JSON.parse(readFileSync(new URL('../data/gumruk/gozetim-2027-ocak.json',import.meta.url)));
+  const {TGTC_KODLARI:t}=await import('../data/tgtc-kodlari.js');
+  const kodlar=t.split('|').flatMap(g=>{const [b,s]=g.split(':');return s.split(',').map(k=>b+k);});
+  assert.equal(Object.keys(kaynak).length,23);
+  assert.equal(Object.values(kaynak).reduce((n,x)=>n+x.kurallar.length,0),219);
+  for(const [no,t] of Object.entries(kaynak)){
+    assert.equal(t.tarih,'2027-01-30');
+    assert.deepEqual(veri.tebligler[no].tabloDegisim.kurallar,t.kurallar);
+    for(const [k,,v,b,c,h] of t.kurallar){
+      const kod=kodlar.find(x=>x.startsWith(k)&&!(h||[]).some(y=>x.startsWith(y)));
+      assert.ok(kod,k);
+      const r=gozetimBul(veri,kod,'2027-01-30').kesin;
+      assert.ok(r.some(x=>x.teblig===no&&x.deger===v&&x.birim===b&&x.kosul===c),[no,k,v,b,c].join(' '));
+      if(t.yeni) assert.ok(!gozetimBul(veri,kod,'2027-01-29').kesin.some(x=>x.teblig===no));
+      else assert.ok(gozetimBul(veri,kod,'2027-01-29').kesin.every(x=>x.teblig!==no||x.degisiklik?.tarih!=='2027-01-30'));
+    }
+  }
+});
+test('30 Ocak tarihli gözetim: eski muafiyet, yeni istisna, birim ve koşullar',()=>{
+  const b=(k,t,n)=>gozetimBul(veri,k,t).kesin.filter(x=>x.teblig===n);
+  assert.equal(b('680223000000','2027-01-29','2004/15')[0].deger,'500');
+  assert.match(b('680223000000','2027-01-29','2004/15')[0].tb.muafiyet,/250 kilogram/);
+  assert.equal(b('680223000000','2027-01-30','2004/15').length,0);
+  const m=b('680223000000','2027-01-30','2027/4')[0];
+  assert.equal(m.deger,'500');assert.equal(m.birim,'ton-brut');assert.ok(!m.tb.muafiyet);assert.match(m.tb.not,/TPS-0964/);
+  assert.deepEqual(b('851660900019','2027-01-30','2023/7').map(x=>x.deger).sort(),['100','125']);
+  assert.deepEqual(b('841510900019','2027-01-30','2026/18').map(x=>x.deger).sort(),['250','400']);
+  assert.equal(b('730630129000','2027-01-30','2026/32')[0].deger,'1800');
+  assert.equal(b('870891350000','2027-01-30','2008/16')[0].kiymet,'gümrük');
+  assert.match(b('848180990029','2027-01-30','2026/37')[0].tb.muafiyet,/selenoid/);
+  assert.equal(b('901890500013','2027-01-30','2026/38')[0].birim,'adet');
+  assert.ok(gozetimBul(veri,'870891990011','2027-01-29').ocakGecis.some(x=>x.teblig==='2008/16'));
+});

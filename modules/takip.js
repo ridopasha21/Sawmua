@@ -48,7 +48,7 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
   const oku = (v, fn) => !v || donemDisi(v, tarih) ? null : tekSirali(fn(v));
   const kosullu = liste => oku(veri.kosullu, v => kosulluUyarilar(v, d).filter(u => liste.includes(u.liste)).map(kosulluMetni));
   return {
-    gozetim: veri.gozetim && gozetimBul(veri.gozetim, d, tarih).gecis ? null : oku(veri.gozetim, v => gozetimBul(v, d, tarih).kesin.map(k => satir(gozetimSatiri(k), [k.kod, k.kosul, k.haric, k.merkez]))),
+    gozetim: veri.gozetim && (gozetimBul(veri.gozetim, d, tarih).gecis || gozetimBul(veri.gozetim, d, tarih).ocakGecis) ? null : oku(veri.gozetim, v => gozetimBul(v, d, tarih).kesin.map(k => satir(gozetimSatiri(k), [k.kod, k.kosul, k.haric, k.merkez]))),
     damping: oku(veri.tpsa, v => dampingBul(v, d).kesin.map(r => satir(kisa(r.madde) + ', ' + menseAdi(r) + ': ' + (r.oran || 'oran tabloda yok') + ' (Tebliğ ' + r.teblig + ')', [r.tur, r.firma, r.gecici, r.abHaric]))),
     korunma: oku(veri.tpsa, v => korunmaBul(v, d).kesin.map(r => korunmaMetni(r, tarih))),
     // Tebliğ numarası her yıl değişir; aynı denetim yeni numarayla sürüyorsa haber sayılmaz.

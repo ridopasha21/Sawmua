@@ -367,6 +367,38 @@ def rg33477(veri):
     return veri
 
 
+
+def rg33477_ocak(veri):
+    # 31.12.2026/33477 4. Mükerrer; 30.01.2027 yürürlük.
+    # Görsel tablolardan alınan 4 yeni tebliğ ve 19 tam tablo değişimi.
+    # Önceki sürüm, sonraki MBS çekimiyle ezilmesin.
+    kaynak = json.loads((KOK / 'data/gumruk/gozetim-2027-ocak.json').read_text(encoding='utf-8'))
+    for no, t in kaynak.items():
+        veri['kurallar'] = [k for k in veri['kurallar'] if k[1] != no]
+        if t.get('yeni'):
+            veri['tebligler'][no] = dict(url=t['url'], rg=t['rg'], sayi=t['sayi'],
+                yururluk=t['tarih'], tur='kiymet', kiymet='gümrük', yeniTeblig=True,
+                **{'not':'TPS-0964 (m.3/3), 23 haneli numara beyannamenin 44 no.lu kutusuna (m.5/1); belge 6 ay geçerli, eşik gümrük kıymetine esas olmaz (m.7).'})
+            veri['tebligler'][no]['tabloDegisim'] = {k:t[k] for k in ('tarih','rg','sayi','url','kurallar')}
+        else:
+            veri['tebligler'][no] = dict(t['oncekiTb'])
+            tablo = {k:v for k,v in t.items() if k not in ('onceki','oncekiTb')}
+            veri['tebligler'][no]['tabloDegisim'] = tablo
+            veri['kurallar'].extend(t['onceki'])
+        if t.get('kaldirdigi'):
+            eski = t['kaldirdigi']
+            veri['kurallar'] = [k for k in veri['kurallar'] if k[1] != eski] + t['kaldirilanOnceki']
+            veri['tebligler'][eski] = dict(t['kaldirilanTb'])
+            veri['tebligler'][eski]['kaldirma'] = dict(tarih=t['tarih'], rg=t['rg'], sayi=t['sayi'], url=t['url'])
+    veri['kurallar'].sort(key=lambda k: (k[0],k[1]))
+    veri['meta']['tebligSayisi'] = len(veri['tebligler'])
+    veri['meta']['kuralSayisi'] = len(veri['kurallar'])
+    veri['meta']['degisenTabloKuralSayisi'] = sum(len(t['tabloDegisim']['kurallar']) for t in veri['tebligler'].values() if t.get('tabloDegisim'))
+    veri['meta']['ocak2027KuralSayisi'] = sum(len(t['kurallar']) for t in kaynak.values())
+    veri['meta']['not_'] = 'MBS 20.12.2026 listesi ve RG 31.12.2026/33477 değişiklikleri; önceki tablolar korunur. Listede olmamak önlem olmadığı anlamına gelmez; TARA’dan kontrol edilmelidir.'
+    return veri
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kontrol', required=True, help='Kaynağın kontrol edildiği gün (YYYY-AA-GG)')
@@ -481,7 +513,7 @@ def main():
         tebligler=cikti_teblig,
         kurallar=kurallar,
     )
-    veri = rg33477(veri)
+    veri = rg33477_ocak(rg33477(veri))
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'{len(veri["tebligler"])} tebliğ, {len(veri["kurallar"])} kural, TGTC dışı {len(set(tgtc_disi))} kod → {CIKTI.relative_to(KOK)} ({CIKTI.stat().st_size} bayt)')
     for u in uyarilar: print('UYARI', u)

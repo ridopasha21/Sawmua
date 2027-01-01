@@ -73,3 +73,25 @@ test('31 Aralık eski aydınlatma kodunun eşiği kesin sayılmaz', async ({page
   await expect(g).not.toContainText('8 ABD $/kg');
   await expect(g.locator('a[href*="20261231M4-5.pdf"]')).toBeVisible();
 });
+
+test('30 Ocak 2027: taş gözetimi eski 250 kg muafiyetinden yeni tebliğe geçiyor',async({page})=>{
+ const g=page.locator('#gozetim');
+ await page.goto('/kart/?gtip=680223000000&tarih=2027-01-29#tum-bilgiler');
+ await expect(g).toContainText('250 kilogram');
+ await expect(g).not.toContainText('TPS-0964');
+ await page.goto('/kart/?gtip=680223000000&tarih=2027-01-30#tum-bilgiler');
+ await expect(g).toContainText('500 ABD $/ton');
+ await expect(g).toContainText('TPS-0964');
+ await expect(g).not.toContainText('250 kilogram');
+ await expect(g.locator('a[href*="20261231M4-4.pdf"]').first()).toBeVisible();
+});
+test('30 Ocak telefon ve 15.000 BTU koşulu tarihli gözetim',async({page})=>{
+ const g=page.locator('#gozetim');
+ await page.goto('/kart/?gtip=851713000019&tarih=2027-01-30#tum-bilgiler');
+ await expect(g).toContainText('300 ABD $/adet');
+ await expect(g.locator('a[href*="20261231M4-10.pdf"]')).toBeVisible();
+ await page.goto('/kart/?gtip=841510900019&tarih=2027-01-30#tum-bilgiler');
+ await expect(g).toContainText('250 ABD $/adet');
+ await expect(g).toContainText('400 ABD $/adet');
+ await expect(g).toContainText('15.000 BTU');
+});
