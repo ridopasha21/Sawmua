@@ -14,13 +14,13 @@ test('2027/31 ve /33 16 GTP, 3 hariç, iki dayanak',()=>{
 });
 test('Tarih sınırı, hariç, geçersiz kod; yok sonucu üretilmez',()=>{
   for(const d of ['2026-12-31','2028-01-01']) assert.deepEqual(ugd2027Bul('870323191111',d),[]);
-  for(const k of ['871680001000','871690000000','851632000011','870399999999']){
+  for(const k of ['871680001000','871690000000','010121000000','870399999999']){
     assert.equal(ugd2027Satiri(k,'2027-01-01').durum,'bilgi');
     assert.equal(ugd2027Satiri(k,'2027-01-01').donemDisi,'kontrol');
   }
 });
 test('2026 eski eşleşme 2027 için yalnız olası; yeni tablo hariç genel kapsam bilinmiyor',()=>{
-  const r=ugd2027Satiri('851632000011','2027-01-01',['2026/9 CE']);
+  const r=ugd2027Satiri('010121000000','2027-01-01',['2026/1']);
   assert.equal(r.durum,'bilgi'); assert.equal(r.donemDisi,'olasi');assert.match(r.liste[0],/^2026 karşılaştırması:/);
 });
 
@@ -41,5 +41,38 @@ test('Araştırma ve Sörf 2027 belge eşleşmesini aynı kaynakla gösterir, ge
   assert.equal(satirOzeti(g,t,{}).onlem.denetim.durum,'var');
   assert.match(satirOzeti(g,'2026-12-31',{ugd}).onlem.denetim.etiket,/2026\/31/);
   assert.notEqual(satirOzeti('851632000011',t,{ugd}).onlem.denetim.durum,'yok');
-  assert.match(digerSatirlar('851632000011',t,{ugd}).find(x=>x.id==='denetim').liste[0],/^2026 karşılaştırması:/);
+  assert.match(digerSatirlar('851632000011',t,{ugd}).find(x=>x.id==='denetim').liste[0],/2027\/9/);
+});
+
+import { CE_2027 } from '../data/ugd-ce-2027.js';
+import { TELSIZ_2027 } from '../data/ugd-telsiz-2027.js';
+
+test('2027 eklerinde tüm satırlar tam kodla ve yalnız kendi döneminde eşleşir',()=>{
+  for(const [rows,total,no] of [[CE_2027,338,'2027/9'],[TELSIZ_2027,26,'2027/8']]){
+    assert.equal(rows.length,total);
+    assert.equal(new Set(rows.map(r=>r[0])).size,total);
+    rows.forEach(([kod,...alanlar],i)=>{
+      assert.match(kod,/^\d{12}$/);
+      if(no==='2027/9') assert.equal(alanlar[0],i+1);
+      const [t]=ugd2027Bul(kod,'2027-12-31');
+      assert.equal(t?.no,no,kod);
+      for(const x of alanlar) assert.ok(x && t.kosul.includes(x));
+      for(const tarih of ['2026-12-31','2028-01-01']) assert.deepEqual(ugd2027Bul(kod,tarih),[]);
+    });
+  }
+});
+test('CE ve telsiz koşulları başka satırlara taşınmaz',()=>{
+  const satir=k=>ugd2027Satiri(k,'2027-01-01').liste.join(' ');
+  assert.match(satir('8516.32.00.00.19'),/sıra 189 · Diğerleri · LVD, EMC/);
+  assert.doesNotMatch(satir('851632000019'),/RoHS|IMEI|kurum onayı|m\.9\/3/);
+  assert.match(satir('851632000011'),/RoHS/);
+  assert.match(satir('851830009011'),/m\.5\/4.*kriptolu.*BTK.*kurum onayı.*TAREKS.*m\.9\/3.*farklı bir teknik düzenleme/);
+  assert.match(satir('851769909015'),/yüzer araç üzerinde gelenler hariç.*IMEI/);
+  assert.match(satir('843131000019'),/hız regülatörü.*Yürüyen merdivenlere/);
+  assert.match(satir('940569800000'),/75-1500 volt/);
+  for(const k of ['851632','851632000099','851769909099']) {
+    const r=ugd2027Satiri(k,'2027-01-01');
+    assert.equal(r.durum,'bilgi');
+    assert.match(r.metin,/doğrulanmadı/);
+  }
 });
