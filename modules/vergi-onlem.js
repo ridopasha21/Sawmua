@@ -1,3 +1,4 @@
+import { kontrol11799, kaynak11799 } from './emy-11799.js';
 // GTİP araştırması ve GTİP kartı için tam liste: dört vergi dışındaki mali yükümlülükler ve ticaret politikası önlemleri.
 // Her satırın durumu açıkça yazılır: kayıt var, kayıt yok ya da bu sitede henüz işlenmedi (resmî listeye bağlantıyla).
 // KEMT bu modülü kullanmaz; KEMT'in vergi düzeni ayrıdır.
@@ -108,6 +109,8 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     trtSatiri(d),
     kkdfSatiri(d, tarih),
   ];
+  const eskiAtr = kontrol11799(d, tarih, ulke?.ad);
+  if (eskiAtr) satirlar.push({ bolum:'vergi', id:'emy11799', ad:'A.TR · koşullu EMY', durum:'bilgi', metin:eskiAtr.metin, kaynak:kaynak11799 });
   const atr = kapsam12210(d, tarih, ulke?.ad);
   if (atr) satirlar.push({ bolum: 'vergi', id: 'emy12210', ad: 'A.TR · koşullu EMY', durum: 'bilgi', metin: atr.metin, kaynak: kaynak12210,
     kaynaklar: atr.gv ? [{ ad: atr.gv.authority, url: atr.gv.source }] : [] });

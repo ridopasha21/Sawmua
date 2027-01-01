@@ -1,3 +1,4 @@
+import { kontrol11799 } from './emy-11799.js';
 // Vergi Masası’nın DOM’suz hesap katmanı. Vergi hesabını kendisi yapmaz: girdiyi KEMT’in motoruna
 // (kemt/calculate.js) hazırlar, hangi verginin hangi kaynaktan geldiğini ve neyin eksik olduğunu bildirir.
 // Kural: bilinmeyen oran sıfır sayılmaz; elle girilen değer her zaman önceliklidir.
@@ -309,6 +310,19 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
   // Tek EMY alanı var. Elle girilen tutara ikinci kez ekleme, başka EMY ile çakışırsa toplamı kesinleştirme.
   const atrEmy = oto && emy12210(g, menseVeri?.gv);
   let ekEksik = false;
+  const eskiEmy = oto && kontrol11799(d, tarih, g.mense);
+  if (eskiEmy) {
+    notlar.push(eskiEmy.metin);
+    if (elleMi('emy')) notlar.push('Elle girilen tek EMY toplamı esas alındı. 2018/11799 ayrıca eklenmedi.');
+    else if (g.atr !== false && g.abGelis !== 'hayir') {
+      ekEksik = true;
+      const neden = g.belgeOnay === true && g.atr === true && g.abGelis === 'evet'
+        ? '2018/11799 kapsamını doğrulayın ve tüm EMY kalemlerinin toplamını bir kez girin.'
+        : '2018/11799 için A.TR ve AB üzerinden geliş teyidi eksik.';
+      if (vergiler.emy) eksik.push({ key:'emy11799', ad:'2018/11799 EMY', neden });
+      else bekleyen.emy = [bekleyen.emy, neden].filter(Boolean).join(' ');
+    }
+  }
   if (atrEmy) {
     notlar.push(atrEmy.metin);
     if (elleMi('emy')) notlar.push('Elle girilen EMY esas alındı. 12210 ayrıca eklenmedi.');
