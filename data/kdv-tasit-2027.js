@@ -18,19 +18,22 @@ const engelli = (kodlar, ad, ek = '') => [kodlar, { dayanak: ENGELLI + ek, kayna
   not: ad + ' yalnız engellilerin kullanımı için özel olarak üretilmişse ithali KDV’den istisnadır. Değilse tıbbi cihaz yönetmeliği kapsamında olduğu belgelenende %10, diğerlerinde genel oran %20 uygulanır. KDV’yi elle girin.' }];
 // Taşıma aracı: istisna alıcının faaliyetine bağlıdır. Koşul yoksa yalnız genel oran seçilir.
 const arac = (kodlar, kapsam, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m.13/a · KDV Genel Uygulama Tebliği II/B-1.1 · 2007/13033 m.1/1-a, s.1' + ek,
-  not: 'Faaliyeti deniz, hava veya demiryolu taşıma araçlarının ya da yüzer tesislerin kiralanması veya işletilmesi olan alıcının bu amaçla yaptığı ithalat, vergi dairesinden alınan istisna belgesiyle KDV’den istisnadır. ' + kapsam + ' Belge yoksa genel oran %20 uygulanır.',
+  not: 'Faaliyeti kısmen veya tamamen deniz, hava veya demiryolu taşıma araçlarının ya da yüzer tesislerin kiralanması veya işletilmesi olan KDV mükellefinin ticari amaçla yaptığı ithalat, vergi dairesinden alınan istisna belgesiyle KDV’den istisnadır; belge (EK:6A) gümrük idaresine ibraz edilir. ' + kapsam + ' Özel kullanımda ve belge yoksa genel oran %20 uygulanır.',
   secenekler: [{ percent: '20', label: 'Genel oran, m.13/a istisnası yoksa' }] }];
 
 const ORTEZ = ' Yalnız engellilerin kullanımı için özel olarak üretilmiş ortez, protez ve benzeri araç gereç ayrıca KDV’den istisnadır (KDV Kanunu m.17/4-s).';
 const tibbiEngelli = (kodlar, ek = '') => sor(kodlar, L22 + ' · KDV Kanunu m.16/1-a, m.17/4-s' + ek, 'Tıbbi cihaz yönetmeliği kapsamında olduğu belgelenen cihaz %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.' + ORTEZ, 'Yönetmelik kapsamında olduğu belgelenen tıbbi cihaz');
 
+const TEKSTIL = ad => 'Mensucat, vatka veya keçeden mamul ' + ad + ' %10 KDV kapsamındadır. Deri, plastik ve kauçuk gibi başka maddeden mamul olanda genel oran %20 uygulanır. Eşyanın yapıldığı maddeyi doğrulayın.';
+
 export const KDV_TASIT_SATIR = derle([
   // 86 · demiryolu
-  yirmi('86', DISI), arac('8601 8602 8603 8604 8605 8606', 'Kapsamda tren, lokomotif, vagon ve bunların ana motoru sayılır; bakım ve servis taşıtının niteliğini doğrulayın.'),
+  yirmi('86', DISI), arac('8601 8602 8603 8605 8606', 'Kapsamda yük veya yolcu taşımaya elverişli tren, lokomotif, vagon ve bunların ana motoru sayılır.'),
+  yirmi('8604', gerekce('; bakım ve servis taşıtı yük veya yolcu taşıma aracı değildir, KDV Kanunu m.13/a istisnası yük veya yolcu taşımaya elverişli aracı kapsar (KDV Genel Uygulama Tebliği II/B-1.1)')),
   // 87 · kara taşıtları
   yirmi('87', gerekce(KIRALAMA)),
   on('870110000000', L28 + ': motokültör'),
-  ['870191100000 870192100000 870193100000 870194100000 870195100000', { dayanak: '(II) 28, s.15 · (I) B/9, s.5 ve m.1/5, s.1 · dipnot 52, s.20–21 ve 24–25' + ozelge('22.04.2010', 'B.07.4.DEF.0.40.10.00-010-2'),
+  ['870191100000 870192100000 870193100000 870194100000 870195100000', { dayanak: '(II) 28, s.15 · (I) B/9, s.5 ve m.1/5, s.1 · dipnot 50 ve 52, s.20–25' + ozelge('22.04.2010', 'B.07.4.DEF.0.40.10.00-010-2'),
     not: 'Yeni zirai ve orman traktörü %10, kullanılmış olanı %1 KDV kapsamındadır. Traktörün yeni mi kullanılmış mı olduğunu seçin.',
     secenekler: [{ percent: '10', label: 'Yeni traktör' }, { percent: '1', label: 'Kullanılmış traktör' }] }],
   yirmi('8703', gerekce('; (I) B/9’daki %1 yalnız ÖTV’ye tabi olmayan kullanılmış taşıt içindir (m.1/5), Türkiye’de tescilsiz taşıtın ithali ise ÖTV Kanunu m.2’ye göre ilk iktisaptır' + KIRALAMA)),
@@ -71,8 +74,8 @@ export const KDV_TASIT_SATIR = derle([
   yirmi('940191 940199 940391 940399', gerekce(ozelge('18.04.2017', '50426076-130[28-2017/20-1342]-14138') + ': mobilya aksam ve parçası')),
   on('940131 940139 940141 940149 940152 940153 940159 940161 940169 940171 940179 940180 940210000019 940310 940320 940330 940340 940350 940360 940370 940382 940383 940389 940410 940421 940429', L33),
   tibbi('940210000011 940210000021 940290'),
-  on('940430000000', L5 + S + '5.8.3: uyku tulumu' + ozelge('24.06.2010', 'B.07.1.GİB.4.42.16.02-KDV-2/144-15')),
-  on('940440 940490', L5 + S + '5.8.3: yorgan, yastık, minder, puf' + ozelge('12.07.2012', 'B.07.1.GİB.4.38.15.01-KDV-20-966-103')),
+  sor('940430000000', L5 + S + '5.8.3' + ozelge('24.06.2010', 'B.07.1.GİB.4.42.16.02-KDV-2/144-15'), TEKSTIL('uyku tulumu'), 'Mensucat, vatka veya keçeden mamul uyku tulumu'),
+  sor('940440 940490', L5 + S + '5.8.3' + ozelge('12.07.2012', 'B.07.1.GİB.4.38.15.01-KDV-20-966-103') + ozelge('19.09.2018', '39044742-130[Özelge]-E.837436'), TEKSTIL('yorgan, yatak örtüsü, yastık, minder ve puf'), 'Mensucat, vatka veya keçeden mamul ev tekstili'),
   tibbi('940541390000 940542390000 940549900000'),
   // 95 · oyuncak, spor
   yirmi('95', DISI), tibbi('950691'),
