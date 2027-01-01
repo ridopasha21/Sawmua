@@ -19,7 +19,14 @@ test('dönem dışında hiçbir yıllık liste kesin “var” ya da “yok” d
   for (const g of ['8516.32.00.00.11', '9503.00.10.00.11', '3102.10.10.00.00', '3815.11.00.00.00', '8433.52.00.00.12']) {
     const s = digerSatirlar(g, sonra, v).filter(x => IDLER.includes(x.id));
     assert.equal(s.length, 5);
-    for (const x of s) { assert.equal(x.durum, 'bilgi', g + ' ' + x.id); assert.match(x.metin, /^Sitedeki liste .* henüz işlenmedi/); }
+    for (const x of s) {
+      assert.equal(x.durum, 'bilgi', g + ' ' + x.id);
+      if (x.id === 'denetim') {
+        assert.match(x.metin, /yalnız 2027\/31 ve 2027\/33/);
+        assert.match(x.metin, /henüz doğrulanmadı/);
+        assert.match(x.metin, /eşleşme yoksa denetim yok anlamına gelmez/);
+      } else assert.match(x.metin, /^Sitedeki liste .* henüz işlenmedi/);
+    }
     for (const x of digerSatirlar(g, bitis, v).filter(x => IDLER.includes(x.id))) assert.equal(x.donemDisi, undefined);
   }
   assert.equal(digerSatirlar('9503.00.10.00.11', sonra, v).find(x => x.id === 'denetim').donemDisi, 'olasi');
