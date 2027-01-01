@@ -11,7 +11,7 @@ const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 
 // [fasıl, GTİP, %10, %20, koşullu, istisnası açıklanan, yeni veya tanımı değişen kod]
 for (const [f, adet, on, yirmi, kosul, istisna, yeni] of [
-  [86,43,0,16,27,0,0], [87,352,2,329,7,2,12], [88,45,0,30,15,0,0], [89,48,0,0,46,2,0], [90,353,0,201,148,2,2], [91,68,0,66,2,0,0],
+  [86,43,0,16,27,0,0], [87,352,2,329,7,2,12], [88,45,0,37,8,0,0], [89,48,0,15,31,2,0], [90,353,0,201,148,2,2], [91,68,0,66,2,0,0],
   [92,30,0,30,0,0,0], [93,27,0,27,0,0,0], [94,116,54,48,10,0,4], [95,93,0,91,2,0,0], [96,106,29,65,7,0,5], [97,27,0,24,2,1,0],
 ]) test('2027 taşıt ve eşya KDV · fasıl ' + f, () => {
   const say = { on:0, yirmi:0, kosul:0, istisna:0, yeni:0 };
@@ -53,8 +53,11 @@ test('tıbbi cihaz statüsü GTİP’ten varsayılmaz', () => {
 test('taşıma aracında istisna koşulu açıklanır, yalnız genel oran seçilir', () => {
   for (const d of ['860110000000','880240001000','890120100000','890323100000','890520000000']) {
     const g = vatGuidance(d, gun);
-    assert.equal(kdv(d), null, d); assert.deepEqual(g.choices.map(c => c.percent), ['20'], d); assert.match(g.authority, /m\.13\/a/, d); assert.match(g.message, /Sportif ve eğlence/, d);
+    assert.equal(kdv(d), null, d); assert.deepEqual(g.choices.map(c => c.percent), ['20'], d); assert.match(g.authority, /m\.13\/a/, d); assert.match(g.message, /istisna belgesiyle KDV’den istisnadır/, d);
   }
+});
+test('istisna dışında sayılan hava ve deniz aracında genel oran gelir', () => {
+  for (const d of ['880100100000','880220001000','890319000000','890322100000','890510100000']) { assert.equal(kdv(d)?.percent, '20', d); assert.match(kdv(d).authority, /m\.13\/a istisnası dışındadır/, d); }
 });
 test('engelli araç gerecinde ve sökülecek gemide oran sunulmaz', () => {
   for (const [d, madde] of [['871310000000',/m\.17\/4-s/],['902140000000',/m\.17\/4-s/],['890800001000',/m\.17\/4-g/],['970400000000',/m\.17\/4-g/]]) {

@@ -9,7 +9,7 @@ const gerekce = ek => YOK + ek + SONU, DISI = gerekce('');
 const KIRALAMA = '; finansal kiralama teslimi ayrıdır, (I) B/17';
 const S = ' · KDV Sirküleri/60 ';
 const L5 = '(II) 5, s.12', L14 = '(II) 14, s.12', L22 = '(II) 22, s.13', L28 = '(II) 28, s.15', L33 = '(II) 33, s.17–18';
-const MATRAH = '; altın veya gümüş içeren eşyada özel matrahı ayrıca kontrol edin (KDV Genel Uygulama Tebliği III/A-4.2)';
+const MATRAH = '; altın içeren ziynette veya gümüş içeren eşyada özel matrahı ayrıca kontrol edin (KDV Genel Uygulama Tebliği III/A-4.2), külçe bedeli kendiliğinden düşülmez';
 const SIKKE = 'KDV Kanunu m.23/e ve g · KDV Genel Uygulama Tebliği III/A-4.2';
 const ENGELLI = 'KDV Kanunu m.16/1-a, m.17/4-s · KDV Genel Uygulama Tebliği II/E-1';
 
@@ -17,8 +17,8 @@ const ENGELLI = 'KDV Kanunu m.16/1-a, m.17/4-s · KDV Genel Uygulama Tebliği II
 const engelli = (kodlar, ad, ek = '') => [kodlar, { dayanak: ENGELLI + ek, kaynak: KANUN,
   not: ad + ' yalnız engellilerin kullanımı için özel olarak üretilmişse ithali KDV’den istisnadır. Değilse tıbbi cihaz yönetmeliği kapsamında olduğu belgelenende %10, diğerlerinde genel oran %20 uygulanır. KDV’yi elle girin.' }];
 // Taşıma aracı: istisna alıcının faaliyetine bağlıdır. Koşul yoksa yalnız genel oran seçilir.
-const arac = (kodlar, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m.13/a · KDV Genel Uygulama Tebliği II/B-1 · 2007/13033 m.1/1-a, s.1' + ek,
-  not: 'Faaliyeti deniz, hava veya demiryolu taşıma araçlarının ya da yüzer tesislerin kiralanması veya işletilmesi olan alıcının bu amaçla yaptığı ithalat KDV’den istisnadır. Sportif ve eğlence amaçlı araçlarda istisna uygulanmaz. Koşul yoksa genel oran geçerlidir.',
+const arac = (kodlar, kapsam, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m.13/a · KDV Genel Uygulama Tebliği II/B-1.1 · 2007/13033 m.1/1-a, s.1' + ek,
+  not: 'Faaliyeti deniz, hava veya demiryolu taşıma araçlarının ya da yüzer tesislerin kiralanması veya işletilmesi olan alıcının bu amaçla yaptığı ithalat, vergi dairesinden alınan istisna belgesiyle KDV’den istisnadır. ' + kapsam + ' Belge yoksa genel oran %20 uygulanır.',
   secenekler: [{ percent: '20', label: 'Genel oran, m.13/a istisnası yoksa' }] }];
 
 const ORTEZ = ' Yalnız engellilerin kullanımı için özel olarak üretilmiş ortez, protez ve benzeri araç gereç ayrıca KDV’den istisnadır (KDV Kanunu m.17/4-s).';
@@ -26,7 +26,7 @@ const tibbiEngelli = (kodlar, ek = '') => sor(kodlar, L22 + ' · KDV Kanunu m.16
 
 export const KDV_TASIT_SATIR = derle([
   // 86 · demiryolu
-  yirmi('86', DISI), arac('8601 8602 8603 8604 8605 8606'),
+  yirmi('86', DISI), arac('8601 8602 8603 8604 8605 8606', 'Kapsamda tren, lokomotif, vagon ve bunların ana motoru sayılır; bakım ve servis taşıtının niteliğini doğrulayın.'),
   // 87 · kara taşıtları
   yirmi('87', gerekce(KIRALAMA)),
   on('870110000000', L28 + ': motokültör'),
@@ -41,8 +41,13 @@ export const KDV_TASIT_SATIR = derle([
   yirmi('871680009012', gerekce(ozelge('13.08.2018', '84974990-130[KDV-1/28/İ/2018/23]-E.332220'))),
   tibbi('871680009018'),
   // 88, 89 · hava ve deniz taşıtları
-  yirmi('88 89', DISI), arac('8801 8802 8901 8902 8904 8905 8906 8907'),
-  arac('8903', ozelge('18.05.2017', '39044742-130[Özelge]-135821')),
+  yirmi('88 89', DISI),
+  yirmi('8801 880220001000 880230001000 880260', gerekce('; balon, planör ve ilaçlama uçağı KDV Kanunu m.13/a istisnası dışındadır, uzay aracı sayılmaz (KDV Genel Uygulama Tebliği II/B-1.1)')),
+  arac('8802', 'Yolcu veya yük taşıyan uçak ve helikopter kapsamdadır. Eğitim, ilaçlama ve yangın söndürme aracı ile kokpit dışında yolcu kapasitesi olmayan araç kapsam dışıdır.'),
+  arac('8901 8902 8904 890520 890590 8906 8907', 'Yük ve yolcu gemisi, balıkçı gemisi, yüzer tesis ve araç kapsamdadır. Tarak, yangın söndürme ve petrol toplama gemisi, kılavuz ve palamar botu gibi hizmet araçları ile gövde boyu 24 metreye kadar özel tekne ve yat kapsam dışıdır.'),
+  yirmi('890510', gerekce('; tarak gemisi KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)')),
+  yirmi('8903', gerekce('; gövde boyu 24 metreye kadar özel tekne ve yat, sürat motoru ve şişme bot KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)' + ozelge('18.05.2017', '39044742-130[Özelge]-135821'))),
+  arac('890323 890333 890399100019 890399990019', 'Gövde boyu 24 metreyi aşan yatta istisna, yalnız kiralama veya işletme faaliyeti içindir. Özel kullanımda ve 24 metreye kadar olanda uygulanmaz; sürat motoru ve yelkenli tekne de kapsam dışı sayılır.'),
   ['890800', { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2', kaynak: KANUN, not: 'Metal hurda ve atığın ithali KDV’den istisnadır. Sökülmek üzere ithal edilen geminin bütün olarak hurda sayıldığına dair GİB görüşü bulunamadı; istisna yoksa genel oran %20 uygulanır. KDV’yi elle girin.' }],
   // 90 · aletler
   yirmi('90', DISI),
@@ -92,8 +97,8 @@ export const KDV_TASIT_SATIR = derle([
   yirmi('97', DISI),
   ['970400000000', { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g', kaynak: KANUN, not: 'Damga pulunun ithali KDV’den istisnadır. Kanun posta pulunu ayrıca saymaz; posta pulu ve diğer koleksiyon eşyasında genel oran %20 uygulanır. KDV’yi elle girin.' }],
   ['970531000000 970539000000', { dayanak: 'm.1/1-a, s.1 · ' + SIKKE + ozelge('05.03.2012', 'B.07.1.GİB.4.34.17.01-KDV.17.4-834'),
-    not: 'Tedavülden kalkmış antika parada genel oran uygulanır. Altın veya gümüş sikkede içindeki külçe bedeli KDV matrahından düşülür. Matrahı kontrol edin.',
-    secenekler: [{ percent: '20', label: 'Genel oran, altın ve gümüşte külçe bedeli düşülmüş matraha' }] }],
+    not: 'Genel oran %20’dir. Tedavülden kalkmış antika para istisna kapsamında değildir. Altın veya gümüş sikkede külçe bedeli KDV matrahına girmez; diğer metallerde matrah genel kurala göre bulunur. Oranı seçmek matrahı değiştirmez; düşülecek tutar varsa matrahı elle girin.',
+    secenekler: [{ percent: '20', label: 'Genel oran (matrahı ayrıca kontrol edin)' }] }],
 ]);
 
 export const tasitKdv2027 = d => KDV_TASIT_SATIR.find(([onek]) => d.startsWith(onek))?.[1] ?? null;
