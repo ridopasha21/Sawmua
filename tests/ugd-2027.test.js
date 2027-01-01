@@ -106,3 +106,12 @@ test('Oyuncak koşulları ve aynı koddaki CE kaynağı korunur',()=>{
   assert.equal(r.kaynaklar.length,2);
   assert.match(r.liste.join(' '),/2027\/10.*20 iş günü.*Ek-17.*28.02.2027/);
 });
+
+test('ÜGD 2027/10 aykırılık bildirimi ve ithalat sonrası olumsuz değerlendirme koşulu',()=>{
+  const kart=ugd2027Satiri('950300100011','2027-01-01');
+  const bildirim=kart.liste.find(x=>x.startsWith('m.10/3'));
+  const kontrol=kart.liste.find(x=>x.startsWith('m.12/4'));
+  assert.match(bildirim,/aykırılık.*gümrük idaresine.*yazıyla ve sistem üzerinden/);
+  assert.match(kontrol,/Ek-1.*Tüketicinin Korunması ve Piyasa Gözetimi Genel Müdürlüğüne.*güvenli olmadığını.*gümrük idaresine bildirirse.*olumsuz/);
+  assert.equal(kart.kaynaklar[0].url,'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-36.pdf');
+});
