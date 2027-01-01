@@ -7,7 +7,7 @@ import { KANUN, tibbi } from './kdv-sanayi-2027.js';
 const ORAN = 'm.1/1-a, s.1: ', YOK = ORAN + '(I) ve (II) sayılı listelerde yok';
 const ELLE = ' · oran elle değiştirilebilir', SONU = ' · standart ithalat; özel koşullar hariç (belgeli tıbbi cihaz: (II) 22)' + ELLE;
 // Kimyasalda oran maddenin kullanımına göre düşebilir; bu hâller dayanak satırında sayılır.
-const KIMYA_SONU = ' · standart ithalat; özel koşullar hariç (ilgili bakanlıkça ruhsatlı ilaç, veteriner ürünü veya bitki koruma ürününün belgeli etkin maddesi ve hammaddesi: (II) 18–20; gübre üreticisinin istisna belgeli hammaddesi: KDV Kanunu m.13/ı)' + ELLE;
+const KIMYA_SONU = ' · standart ithalat; özel koşullar hariç (ruhsatlı veya ithaline izin verilen ilaç ile ruhsatlı veteriner ve bitki koruma ürününün belgeli etkin maddesi ve hammaddesi: (II) 18–20; gübre üreticisinin istisna belgeli hammaddesi: KDV Kanunu m.13/ı)' + ELLE;
 const DISI = YOK + SONU, KIMYA = YOK + KIMYA_SONU;
 const gerekce = ek => YOK + ek + SONU, kimya = ek => YOK + ek + KIMYA_SONU;
 const L14 = '(II) 14, s.12', L17 = '(II) 17, s.12', L18 = '(II) 18, s.13', L22 = '(II) 22, s.13', L37 = '(II) 37, s.18';
@@ -15,7 +15,7 @@ const GENEL = ' Belge yoksa genel oran %20 uygulanır.';
 const TEMIZLIK = '; sabun, şampuan, deterjan, dezenfektan ve ıslak mendil 10.07.2023’ten beri (II) 37’de sayılmaz (7346 sayılı Karar)';
 const GAZ = ozelge('26.04.2012', 'B.07.1.GİB.4.34.17.01-KDV 28-1464');
 
-const etkin = (kodlar, ek = ozelge('08.09.2014', '39044742-KDV.28-2169')) => sor(kodlar, '(II) 18–20, s.13' + ek, 'Sağlık Bakanlığınca ruhsatlı beşeri tıbbi ürünün ya da Tarım ve Orman Bakanlığınca ruhsatlı veteriner tıbbi ürününün etkin maddesi veya bunun hammaddesi olduğu belgelenen madde %10 KDV kapsamındadır. Ruhsatlı bitki koruma ürününün aktif maddesi ve hammaddesi de bu orandadır. Veteriner kozmetiği kapsam dışıdır. Gıda, yem, kozmetik ve sanayi kullanımında genel oran %20 uygulanır.', 'Ruhsatlı ürünün belgeli etkin maddesi veya hammaddesi');
+const etkin = (kodlar, ek = ozelge('08.09.2014', '39044742-KDV.28-2169')) => sor(kodlar, '(II) 18–20, s.13' + ek, 'Sağlık Bakanlığınca ruhsatlandırılan veya ithaline izin verilen beşeri tıbbi ürünün ya da Tarım ve Orman Bakanlığınca ruhsatlandırılan veteriner tıbbi ürününün etkin maddesi veya bunun hammaddesi olduğu belgelenen madde %10 KDV kapsamındadır. Ruhsatlı bitki koruma ürününün aktif maddesi ve hammaddesi de bu orandadır. Veteriner kozmetiği kapsam dışıdır. Gıda, yem, kozmetik ve sanayi kullanımında genel oran %20 uygulanır.', 'Ruhsatlı veya ithaline izin verilen ürünün belgeli etkin maddesi ya da hammaddesi');
 const ilac = (kodlar, ek) => sor(kodlar, '(II) 18 ve 20, s.13' + ek, 'Sağlık Bakanlığınca ruhsatlandırılan veya ithaline izin verilen beşeri tıbbi ürün ile Tarım ve Orman Bakanlığınca ruhsatlandırılan veteriner tıbbi ürün %10 KDV kapsamındadır. Veteriner kozmetiği kapsam dışıdır. Özel tıbbi amaçlı gıda da (II) 18’dedir ve gıda listesindeki orandan önce gelir. GTİP bu belgenin yerine geçmez.' + GENEL, 'Ruhsatlı veya ithaline izin verilen ilaç');
 const saglik = (kodlar, ek = '') => sor(kodlar, '(II) 18 ve 22, s.13' + ek, 'Sağlık Bakanlığınca ruhsatlandırılan veya ithaline izin verilen beşeri tıbbi ürün ile tıbbi cihaz yönetmeliği kapsamında olduğu belgelenen eşya %10 KDV kapsamındadır. Tıbbi cihaz indirimi ÖTV’ye tabi malları ve 85.17 pozisyonunu kapsamaz (9126 sayılı Karar).' + GENEL, 'Belgeli ilaç veya tıbbi cihaz');
 
@@ -23,7 +23,7 @@ const GUBRE = 'KDV Kanunu m.13/ı ve m.16/1-a · KDV Genel Uygulama Tebliği II/
 const gubre = (kodlar, ek = '') => [kodlar, { dayanak: GUBRE + ek, kaynak: KANUN,
   not: 'Tarım ve Orman Bakanlığınca tescil edilen gübrenin ithali KDV’den istisnadır; tescil belgesi gümrük idaresine ibraz edilir. Tescil tek başına yetmez: tarım dışı amaçla (sanayi gibi) yapılan ithalatta ve tescilsiz üründe genel oran %20 uygulanır. KDV’yi elle girin.' }];
 const hammadde = (kodlar, ek = '', on = '') => [kodlar, { dayanak: GUBRE + '.2 · 2007/13033 m.1/1-a, s.1' + ek,
-  not: on + 'Tescilli gübrenin içeriğindeki hammaddeyi ithal eden gübre üreticisi KDV’den istisnadır. Üretici KDV mükellefi ve lisanslı olmalı, tesisi faal bulunmalıdır. Tarım ve Orman Bakanlığınca onaylı listeyle (Ek 23A) vergi dairesinden istisna belgesi (Ek 23B) alır, belgeyi ve eki listeyi gümrüğe ibraz eder. Belge altı aylık üretim dönemi ve önceki iki aylık tedarik süresi için geçerlidir. Belge yoksa genel oran %20 uygulanır.',
+  not: on + 'Tescilli gübrenin içeriğindeki hammaddeyi ithal eden gübre üreticisi KDV’den istisnadır. Üretici KDV mükellefi ve lisanslı olmalı, tesisi faal bulunmalıdır. Tarım ve Orman Bakanlığınca onaylı listeyle (Ek 23A) vergi dairesinden istisna belgesi (Ek 23B) alır, belgeyi ve eki listeyi gümrüğe ibraz eder. Belge altı aylık üretim dönemi ve önceki iki aylık tedarik süresi için geçerlidir; üretim kapasitesini aşamaz ve yalnız eki listede yazılı hammadde ile miktarı kapsar. Belge yoksa genel oran %20 uygulanır.',
   secenekler: [{ percent: '20', label: 'Genel oran, m.13/ı istisna belgesi yoksa' }] }];
 
 // Metal cürufu, külü ve tufali: metinler 2024–2026 kayıtlarıyla ortaktır, tek yerden okunur.
@@ -86,7 +86,7 @@ export const KDV_KIMYA_SATIR = derle([
   ilac('330790009019', ozelge('08.07.2011', 'B.07.1.GİB.4.10.15.01-KDV-2010/107-1261-A/-66') + ozelge('18.02.2013', '39044742-KDV 28-199')),
   // 34–37 · sabun, mum, protein, barut, film
   yirmi('34 36 37', DISI), yirmi('35', KIMYA),
-  sor('3504', '(II) 17, s.12 ve (II) 18–20, s.13' + ozelge('16.09.2010', 'B.07.1.GİB.04.99.16.-35'), 'İnsan gıdası olarak kullanılan mama, insan ve hayvan sağlığı için kullanılan kan ürünü ve ruhsatlı ilacın belgeli etkin maddesi %10 KDV kapsamındadır. Diğer pepton, protein ve deri tozunda genel oran %20 uygulanır.', 'Mama, sağlık için kan ürünü veya belgeli ilaç etkin maddesi'),
+  sor('3504', '(II) 17, s.12 ve (II) 18–20, s.13' + ozelge('16.09.2010', 'B.07.1.GİB.04.99.16.-35'), 'İnsan gıdası olarak kullanılan mama, insan ve hayvan sağlığı için kullanılan kan ürünü ve ruhsatlı veya ithaline izin verilen ilacın belgeli etkin maddesi %10 KDV kapsamındadır. Diğer pepton, protein ve deri tozunda genel oran %20 uygulanır.', 'Mama, sağlık için kan ürünü veya belgeli ilaç etkin maddesi'),
   tibbi('340700001000 340700009011 340700009013 340700009014'),
   yirmi('340700009012', gerekce(ozelge('26.05.2012', 'B.07.1.GİB.4.34.17.01-KDV. 28-1728') + ': oyun hamuru')),
   yirmi('3502', kimya(ozelge('05.08.2014', '39044742-KDV.28-2028') + ozelge('24.09.2018', '21152195-130[28-2018/1196]-E.368418'))),

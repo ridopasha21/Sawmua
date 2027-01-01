@@ -55,10 +55,17 @@ test('ÖTV’ye tabi malda tıbbi cihaz indirimi sunulmaz', () => {
   const g = vatGuidance('330790009019', gun); assert.match(g.authority, /\(II\) 18 ve 20/); assert.doesNotMatch(g.message, /cihaz/);
   for (const d of ['370110000000','901890840019','382219000012']) { const t = vatGuidance(d, gun);
     assert.equal(otvKarari(d, gun).durum, 'yok', d); assert.match(t.message, /ÖTV’ye tabi mallar ve 85\.17/, d); assert.deepEqual(t.choices.map(c => c.percent), ['10','20'], d); }
-  // Bütün 2027 cetveli: ÖTV oranı olan malda %10 seçeneği (II) 22'ye dayanmaz.
-  for (const d of kodlar) if (Number(otvKarari(d, gun)?.oran) > 0) {
-    const t = vatGuidance(d, gun); if (t?.choices?.some(c => c.percent === '10')) assert.doesNotMatch(t.authority, /\(II\)[^·]*\b22\b/, d);
+  // Bütün 2027 cetveli: ÖTV oranı olan malda ve 85.17'de %10, (II) 22'ye dayanmaz. ÖTV'si koşullu ya da maktu olabilecek malda hariç tutma metinde yazar.
+  const ozel = [];
+  for (const d of kodlar) {
+    const t = vatGuidance(d, gun), dayanak = t?.authority ?? kdv(d)?.authority ?? '', on = t?.choices ? t.choices.some(c => c.percent === '10') : kdv(d)?.percent === '10';
+    if (!on || !/\(II\)[^·]*\b22\b/.test(dayanak)) continue;
+    const o = otvKarari(d, gun);
+    assert.ok(!d.startsWith('8517') && !(Number(o?.oran) > 0), d);
+    if (o && o.durum !== 'yok') { ozel.push(d); assert.match(t.message, /ÖTV’ye tabi mal/, d); }
   }
+  assert.deepEqual(ozel, ['382499640000']);
+  for (const d of kodlar.filter(d => d.startsWith('8517'))) assert.ok(kdv(d)?.percent !== '10' && !vatGuidance(d, gun)?.choices?.some(c => c.percent === '10'), d);
 });
 test('sabun ve deterjan açıklaması 34. fasıl genel kuralının altında kalmaz', () => {
   for (const d of ['340111001000','340120909011','340231000000','330510000000']) assert.match(kdv(d)?.authority ?? '', /\(II\) 37’de sayılmaz/, d);
@@ -67,7 +74,7 @@ test('kan ürünü, protein, doğalgaz ve 2530.90 koşulu sorulur', () => {
   for (const d of ['300212000021','300212000022','300212000023','350400900011']) assert.deepEqual(vatGuidance(d, gun).choices.map(c => c.percent), ['10','20'], d);
   assert.match(vatGuidance('300212000021', gun).message, /İnsan ve hayvan sağlığı için/);
   for (const d of ['271111000000','271121000000','253090700000']) { const t = vatGuidance(d, gun);
-    assert.deepEqual(t.choices.map(c => c.percent), ['20'], d); assert.match(t.message, /lisanslı.*faal.*Ek 23A.*Ek 23B.*iki aylık/, d); }
+    assert.deepEqual(t.choices.map(c => c.percent), ['20'], d); assert.match(t.message, /lisanslı.*faal.*Ek 23A.*Ek 23B.*iki aylık.*kapasitesini aşamaz.*eki listede/, d); }
   assert.match(vatGuidance('271111000000', gun).message, /ısınma ve enerji/);
   assert.doesNotMatch(kdv('253090400000').authority, /leonardit/);
 });
