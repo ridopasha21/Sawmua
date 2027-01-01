@@ -8,7 +8,7 @@ Adres kalıbı: `https://www.resmigazete.gov.tr/eskiler/2026/12/<dosya>`. “Oku
 | Grup | Belge (dosya) | Yürürlük | Birleştirilmiş metin ve arşiv | İş |
 |---|---|---|---|---|
 | Muafiyet Kararı | 12193 (`20261231-11.pdf`), 2009/15481 m.62, 107, 126 | 01.01.2027 | mevzuat.gov.tr metni değişikliği gösteriyor, alındı; 31.12.2026'ya kadarki metin “eski hâli”nde | **Bu paket** |
-| Müşavirlik ücreti | Asgari Ücret Tarifesi Tebliği değişikliği (`20261230-10.htm`): m.5, Ek-1, Ek-2 | 01.01.2027 | Asıl tebliğin metni güncellenecek | ORK-13 sıradaki aday |
+| Müşavirlik ücreti | Asgari Ücret Tarifesi Tebliği değişikliği (`20261230-10.htm`): m.5, Ek-1, Ek-2 | 01.01.2027 | m.5 güncel metinle alındı, 2026 hâli “eski hâli”nde; Ek-1 ve Ek-2 (ücret tabloları) Resmî Gazete PDF'ine bağlı | ORK-13, ikinci paket |
 | Tarife cetveli | 12174 (`20261230M1-1.pdf`) | Okunmadı | 2026 cetveli arşivde kalır | #404, #405 |
 | İthalat Rejimi, İGV | 12203, 12204 (`20261231M3-1`, `-2`) | Okunmadı | Değişiklik kararı; asıl kararların metni güncellenecek | ORK-05 |
 | Sanayi ve tarım kontenjanı, EMY | 12205–12210 (`M3-3`…`-8`), kota tebliğleri 2027/1–3 ve Ukrayna (`M3-28`…`-32`) | Kararlar okunmadı; kota 2027/1–3: 01.01.2027 | Yıllık; 2026 belgeleri arşiv | ORK-10, ORK-09 |

@@ -5,7 +5,7 @@
  * Geçmişi hazırlanan belgeler; yeni belge dosyasıyla birlikte buraya yazılır.
  * `kismi: true`: ilk metinden değil, maddenin son değişikliğinden başlar; daha eski dönem için yürürlük günü söylenmez.
  */
-export const GECMISI_OLAN = ['1.5.4458', '7.5.13472', '20.5.200915481'];
+export const GECMISI_OLAN = ['1.5.4458', '7.5.13472', '20.5.200915481', '9.5.21333'];
 
 export const gunGecerli = g => /^\d{4}-\d\d-\d\d$/.test(g ?? '') && !Number.isNaN(Date.parse(g + 'T00:00:00Z')) && new Date(g + 'T00:00:00Z').toISOString().startsWith(g);
 
