@@ -8,7 +8,7 @@ import { kimyaKdv2027 } from '../data/kdv-kimya-2027.js';
 import { tarimKdv2027 } from '../data/kdv-tarim-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
-import { KISMI_2027, KDV_2027_SATIR, OTV3_2027_DUZELTME, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
+import { KISMI_2027, KDV_2027_SATIR, OTV1_2027_DUZELTME, OTV3_2027_DUZELTME, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
 
 // Tarih verilmezse bu iki verginin kendi son doğrulanmış dönemi kullanılır.
 const sonKayit = DONEMLER.findLast(d => d.otvKdv.KONTROL.checkedThrough >= d.baslangic);
@@ -33,14 +33,14 @@ const tarihGecerli = tarih => {
 // 2027 ÖTV kararı. null: doğrulanmadı (tek tek kapatılan kodlar). 'ozel' yalnız verginin türünü söyler; tutarın süresi kendi dosyasındadır.
 function otv2027(d, tarih) {
   if (!donemKodlari(donemBul(tarih)).has(d)) return null;
-  otv4Duzeltme ??= tablo([...OTV3_2027_DUZELTME, ...OTV4_2027_DUZELTME]);
-  const s = bul(otv4Duzeltme, d) ?? bul(liste(tarih).OTV, d);
+  const s = duzeltme2027(d) ?? bul(liste(tarih).OTV, d);
   if (!s) return { durum:'yok', dayanak:'(I)–(IV) sayılı listelerin hiçbirinde yer almıyor', liste:null };
   const ad = s.liste ?? 'otv4';
   if (s.sonuc === null) return null;
   return { ...durum(s.sonuc), dayanak:s.dayanak, liste:ad };
 }
-let otv4Duzeltme;
+let otvDuzeltme;
+const duzeltme2027 = d => bul(otvDuzeltme ??= tablo([...OTV1_2027_DUZELTME, ...OTV3_2027_DUZELTME, ...OTV4_2027_DUZELTME]), d);
 const satirKdv2027 = d => tekstilKdv2027(d) ?? deriKdv2027(d) ?? sanayiKdv2027(d) ?? malzemeKdv2027(d) ?? tasitKdv2027(d) ?? kimyaKdv2027(d) ?? tarimKdv2027(d);
 function kismi2027(kind, d, tarih) {
   if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
@@ -183,7 +183,10 @@ export function kulceDusumluKdv(code,date){
 
 // Tek oranlı standart matrah zinciriyle hesaplanmaması gereken ÖTV aileleri (maktu, dilimli, asgari maktu).
 // Listede açıkça “özel” işaretli satırlar: alkol, tütün, akaryakıt, taşıtlar, cep telefonu.
-export const requiresSpecialExcise = (code, tarih) => Boolean(bul(liste(tarih).OTV, digitsOf(code))?.sonuc?.ozel);
+export const requiresSpecialExcise = (code, tarih) => {
+  const d = digitsOf(code), yeni = tarih >= KISMI_2027.start && tarih <= KISMI_2027.checkedThrough ? duzeltme2027(d) : null;
+  return Boolean((yeni?.sonuc ? yeni : bul(liste(tarih).OTV, d))?.sonuc?.ozel);
+};
 
 // Kapsam raporu (test ve belgeler için): her durumda kaç GTİP var.
 export function kapsam(tarih) {
