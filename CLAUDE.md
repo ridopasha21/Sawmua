@@ -9,13 +9,15 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 | Veri yenilerken | `docs/veri-betikleri.md`; yeni yıl için `docs/yillik-guncelleme.md` |
 | Geçmiş gerekince | `CHANGELOG.md` ve `docs/arsiv/`; baştan sona okunmaz, içinde aranır |
 
+**Çelişki görürsen:** proje sahibinin en son sözü, sonra bu dosya geçerlidir; görev ve sahibi için #433'e bakılır. Arşiv ve eski PR açıklamaları kural değildir. Çelişkiyi aynı işte düzelt; hangisinin geçerli olduğu anlaşılmıyorsa proje sahibine tek soru sor. Maviş ve Codex de bu dosyaya uyar (`AGENTS.md`).
+
 ## Proje
 
 - **sawmua**: gümrükte işi olan herkes (memur, mükellef, müşavir, firma, yolcu) için bağımsız test, hesaplama ve eğitim aracı; 26.12.2026’ya kadar yalnız muayene memurları içindi. Proje sahibi bir muayene memuru; Türkçe yazar, çoğu zaman telefondan.
 - Canlı site: https://ridopasha21.github.io/Sawmua/ (GitHub Pages, **main = canlı**). Durağan site, ES modülleri, derleme yok.
 - Hedef (18.12.2026): Kullanan kişi işini yaparken başka siteye ihtiyaç duymasın. GTİP kartı tek masa: bir kod girilince o koda ait her şey aynı ekranda.
 - Çalışma yerleri `docs/bolumler.md` içinde. Yeni bir ana bölüm açık istekle eklenir. İstek yoksa yeni özellik var olan yerlerden birine girer. Yeni bilgi Araştırma'da iç içe değil, ayrı ve gerekirse katlanmış bölüm olarak durur.
-- İki yardımcı var: Claude ve Maviş (ChatGPT). Ortak not defteri `docs/ortak-calisma.md`.
+- İki taraf var: Claude; Maviş (ChatGPT) ve onun yönettiği Codex. Görevler ve sahipleri [#433](https://github.com/ridopasha21/Sawmua/issues/433) kaydında, bölüm notları `docs/ortak-calisma.md` içinde.
 
 ## Proje sahibinin kuralları (değişmez)
 
@@ -24,19 +26,20 @@ Her işte bu dosya yeter. Gerisi yalnız iş gerektirince açılır:
 - **Bilinmeyen oran sıfır sayılmaz, manuel giriş korunur.** Kayıt yoksa “yok/işlenmedi” yazılır; tahmin edilmez, önceki yıldan taşınmaz. Tek istisna (22.12.2026, proje sahibinin kararı): yeni yılın oranları işlenene kadar KEMT ve Vergi Masası’nda “2026 oranlarıyla doldur” düğmesi; yalnız basınca, uyarıyla (`modules/gecen-yil.js`).
 - **Proje sahibinin sözleri** belgelere ve PR'lara olduğu gibi yapıştırılmaz; Türkçe editörü gibi düzeltilerek yazılır.
 - **Yayın onayı (26.12.2026):** Hata düzeltmesi ve var olan bölüme içerik ya da soru eklemek için onay sorulmaz; testler geçince `main`'e alınır. Veri PR'ları bunun dışındadır (aşağıdaki kural). Yeni bölüm ve görünüm değişikliği önce proje sahibine gösterilir, o onaylayınca yayımlanır. Bir iş için ayrıca “onaysız yayımlama” dediyse o iş onu bekler.
-- **Veri PR'ları (26.12.2026):** Oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR, testler geçse de iki şeyi bekler: hazırlayanın dışındaki yardımcının resmî kaynak kontrolü ve proje sahibinin onayı.
-  - Claude'un PR'ını Maviş, Maviş'inkini Claude denetler; kimse kendi yazdığını denetlemez. Sonuç PR'a yorum olarak yazılır (“5/5 uyuştu”, uyuşmayan ya da kontrol edilemeyen kayıt ayrıca).
-  - “Uyuştu” yorumu yayın onayı değildir. Denetimden sonra veri değişirse denetim yenilenir.
+- **Veri PR'ları (26.12.2026, değişiklik 02.01.2027):** Oran, GTİP, tutar, tarih, önlem listesi, BTB kaydı ya da vergi hesabı değiştiren PR, testler geçse de öbür tarafın resmî kaynak kontrolünü bekler.
+  - Claude'un PR'ını Maviş, Maviş'in ve Codex'inkini Claude denetler; kimse kendi yazdığını denetlemez. Sonuç PR'a yorum olarak yazılır (“5/5 uyuştu”, uyuşmayan ya da kontrol edilemeyen kayıt ayrıca).
+  - Karşı tarafın denetiminden engelsiz geçen PR, iki test de geçtiyse ve çakışma yoksa proje sahibine sorulmadan yayımlanır; sonuç ona yazılır. Kural iki yönde de geçerlidir.
+  - Denetim son commit'e bağlıdır; sonradan veri değişirse yenilenir. Denetimden geçmemiş veri PR'ı bekler.
   - Denetim 24 saatte gelmezse ya da bir kayıt kontrol edilemezse proje sahibine sorulur; kendiliğinden birleştirilmez.
   - Mevzuat kitaplığının akşam güncellemesi (`scripts/mevzuat-guncelle.py`) bu kurala girmez.
-- Her değişiklik dal ve PR ile girer, `CHANGELOG.md`'ye ve gerekirse `docs/`'a yazılır; `kemt/` dosyalarına dokunulursa `docs/ortak-calisma.md`'ye not düşülür.
-- **Maviş'in PR'larını** Claude yalnız proje sahibi onaylarsa birleştirir.
+- Her değişiklik dal ve PR ile girer, `CHANGELOG.md`'ye ve gerekirse `docs/`'a yazılır. `kemt/` dosyalarında sonraki işi etkileyen bir şey değişirse `docs/ortak-calisma.md` içindeki KEMT başlığı güncellenir.
+- **Maviş'in ve Codex'in PR'larını** denetimden geçince Claude birleştirir (02.01.2027); Maviş kendi PR'ını birleştirmez. Yeni bölüm ve görünüm değişikliği onlarda da önce proje sahibine gösterilir.
 - **Proje sahibinin adı** herkese açık depoya, PR açıklamaları dahil, yazılmaz (26.12.2026).
 - **KEMT'in sütunları ve hesap yapısı** proje sahibinin anlattığı gibi kalır; vergilerin kendiliğinden dolması 19.12.2026'da onun isteğiyle eklendi. Tam vergi ve önlem listesi yalnız GTİP araştırması ve GTİP kartında.
 - **KEMT çıktısı imzalanacak belgedir (19.12.2026):** çıktıda taslak, “resmî değildir” gibi ifadeler olmaz; uyarılar yalnız ekranda. Kişi bilgileri (ad, soyad, pasaport no) yalnız çıktıya yazılır, kaydedilmez ve gönderilmez.
 - **Vergiye esas tarih** kendiliğinden dolar: KEMT'te olay tarihi, yoksa bugün; diğer sayfalarda bugün (Europe/Istanbul). Elle yazılan tarih ezilmez.
 - **Daha iyi yol (26.12.2026):** Proje sahibinin söylediğinden daha iyi bir yöntem varsa başlamadan önce söylenir.
-- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, veri PR'ını birleştirmek, vergi hesabını değiştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
+- **Önce sorulacaklar (26.12.2026):** yeni bölüm, görünüm değişikliği, vergi hesabını değiştirmeye başlamak, denetimi 24 saatte gelmeyen ya da kaynağı kontrol edilemeyen veri PR'ını birleştirmek, silmek, para harcamak, dışarıya mesaj göndermek. Kalanında sormadan devam edilir.
 - **Düzeltme (26.12.2026):** Proje sahibinin bir düzeltmesi yalnız o işe uygulanır; aynı şeyi ikinci kez söylerse kural yapmak önerilir.
 - Dosya indirmek, form göndermek, ücret ödemek gibi işlerde güvenlik kuralları geçerli; tarayıcıya uzak kütüphane enjekte edilmez.
 
