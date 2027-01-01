@@ -33,7 +33,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 `scripts/veri/mevzuat/ggm-yazilar.json`: Bakanlığın ve Gümrükler Genel Müdürlüğünün duyurularında yayımlanan tasarruflu yazıların listesi (Bakanlığın toplu listesinde yoklar). Yeni yazı buraya sayı, tarih, konu ve PDF adresiyle elle eklenir; metni ve bağları betik üretir.
 
-`mevzuat-kur.py` sonunda `mevzuat_rejim.py` rejimleri, `mevzuat_yururluk.py` yürürlük durumunu yazar, `mevzuat_madde.py` madde arama dizinini kurar. Damping, gözetim veya kontenjan verisi yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır. `mevzuat-guncelle.py` Mevzuat’ın günlük güncellemesidir; akşamki zamanlanmış görev çalıştırır, testler geçince birleştirir.
+`mevzuat-kur.py` sonunda `mevzuat_rejim.py` rejimleri, `mevzuat_yururluk.py` yürürlük durumunu yazar (kaldıran hükmü resmî metinden okunan belgeler elle `data/mevzuat-kaldiran.json`'a işlenir; bu kayıt öteki kuralların önüne geçer), `mevzuat_madde.py` madde arama dizinini kurar. Damping, gözetim veya kontenjan verisi yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır. `mevzuat-guncelle.py` Mevzuat’ın günlük güncellemesidir; akşamki zamanlanmış görev çalıştırır, testler geçince birleştirir.
 
 ## Elle yenilenenler
 
@@ -63,7 +63,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 - `rg-takip.py`: Resmî Gazete günlük fihristi (asıl ve mükerrer); ilgili başlıkları ve etkilenen dosyaları listeler. Çıkış kodu 2 ise siteye ulaşılamamıştır; “kayıt yok” sayılmaz.
 - `kaynak-takip.py`: damping/korunma liste tarihi, ihtisas ve kontenjan sayfalarının belge parmak izi (`data/gumruk/kaynak-izleri.json`); veri yenilenince `--izleri-yaz`.
-- Her gün 07:47'de “sawmua Resmî Gazete günlük takip” zamanlanmış görevi ikisini de çalıştırır, bulguda kayıt (issue) açar, makinece okunabilen kaynakta PR hazırlar ama birleştirmez.
+- “sawmua Resmî Gazete günlük takip” zamanlanmış görevi (07:47; 26.12.2026’dan beri kapalı, güncel durum `ortak-calisma.md`, “Kaynak takibi”) ikisini de çalıştırır, bulguda kayıt (issue) açar, makinece okunabilen kaynakta PR hazırlar ama birleştirmez.
 - `yedek.py`: aylık Google Drive yedeği (her ayın 1’i) için, site dosyaları dahil, en çok 6 MB’lık zip parçaları; parçaları geri okuyup `origin/main` ile karşılaştırır, son satırı “hepsi origin/main ile aynı” değilse yükleme yapılmaz. Drive klasörü “sawmua yedekleri”, kimlik 15XMLgzJRFntVCJROPBmqeyEgdO-gU05o.
 - Güncellik ekranı: `modules/veri-tazelik.js` (Sörf).
 

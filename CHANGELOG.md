@@ -20,6 +20,11 @@
 
 - 41–43 ve 65. fasıllar, 63.05–63.10 ve 64.06’da 199 GTİP’in 2027 KDV oranı işlendi (123’ü %10, 76’sı %20). 106 kodda oran eşyanın niteliğine göre seçilir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-41-65.md)
 
+## 02.01.2027 · Ortak çalışma notu sadeleşti
+
+- `docs/ortak-calisma.md` 71 KB'tan 22 KB'a indi: önce çalışma düzeni, sonra bölüm bölüm geçerli notlar. Eski metin olduğu gibi `docs/arsiv/` içinde.
+- Denetimden geçen veri PR'larının yayını, görevlerin yeri (#433) ve süresi geçmiş sınırlar `CLAUDE.md` ile uyumlu hâle getirildi. Codex ve Maviş'i aynı kurallara yönlendiren `AGENTS.md` eklendi. Sitede değişiklik yok.
+
 ## 01.01.2027 · ÖTV (I), (II), (III) sayılı listeler 2027
 
 - 4 Ocak 2027'den itibaren sigara ve 12185 sayılı Karar'daki tütün ürünlerinde ÖTV %40, maktu vergi 28,05 TL. Akaryakıtta Aralık tutarları 30 Haziran'a kadar sürer (12186). Taşıtta en az vergi 127.800 TL, L sınıfında 38.300 TL (Seri No 18).
@@ -34,6 +39,14 @@
 
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).
 - Listede koşula bağlanan diskler ve aküler seçimle gelir; oyun makinesi aksamı listenin notu gereği kapsam dışı. Termosifon, taklit kürk (2 kod) ve akıllı saat “Doğrulanmadı” olarak kapalı. [Kontrol kaydı](kaynak/2027/otv-iv.md)
+
+## 02.01.2027 · Mevzuat: Muafiyet Kararı 2027 değişikliği ve yürürlük durumları
+
+- 12193 sayılı Karar (RG 31.12.2026/33477), 2009/15481 sayılı Kararın 62, 107 ve 126 ncı maddelerine işlendi; 01.01.2027'de yürürlüğe girdi. Yolcu ve Hızlı Kargo sayfalarında açılan madde metinleri de yenilendi.
+- Üç maddenin 31.12.2026'ya kadarki metni belgenin altındaki “eski hâli” bölümünde, işlem tarihiyle açılır.
+- 2027 tebliğlerinin kaldırdığı 48 tebliğ (25 ürün güvenliği, 19 ithalat, 4 kota) “Yürürlükten kaldırılmış” görünür. Belge sayfasında kaldıran tebliğ, maddesi, günü ve varsa geçiş hükmünün resmî metni açılır. Kaldırma hükmü bulunmayan 2026/19 ve 2026/35 “Doğrulanmadı” yazar.
+- 7 belge yürürlüğe girdi, 4 belgenin dönemi doldu. Ürün güvenliği ceza tutarı tebliğleri (2012–2026) kendi yılından sonra “Dönemi geçmiş” yazar.
+- 2027 envanteri: `docs/mevzuat-2027-envanter.md`. Hızlı Kargo sayfası m.126/1-a'nın yeni alt bentlerindeki eşya için otomatik sonuç vermez, elle inceleme ister.
 
 ## 31.12.2026 · 2027 tarife cetveli ve 2026 arşivi
 
