@@ -12,6 +12,19 @@ test('ÜGD 2027: taşıt kaynakları, kapsam ve 2026 arşiv ayrımı', async ({p
   await expect(row).toContainText('2026/31');
   await expect(row).not.toContainText('2027/31');
   await page.goto('/kart/?gtip=851632000011&tarih=2027-01-01#tum-bilgiler');
-  await expect(row).toContainText('Kontrol et');
-  await expect(row).toContainText('2026 karşılaştırması');
+  await expect(row).toContainText('LVD, EMC, RoHS');
+});
+
+for(const [gtip,no,pdf,kosul,belge] of [
+  ['851632000019','9','35','Ek-2, sıra 189 · Diğerleri · LVD, EMC','Ek-3 (3) AB Uygunluk Beyanı'],
+  ['851830009011','8','34','Ek-1 · Kablosuz Kulaklıklar','Türkçe tanıtım ve kullanım kılavuzu'],
+]) test('GTİP kartında 2027/'+no+' ve dönem geçişi',async({page})=>{
+  const row=page.locator('#belgeler .onlem-satir').filter({hasText:'Ürün güvenliği ve denetimi'});
+  await page.goto('/kart/?gtip='+gtip+'&tarih=2027-01-01#tum-bilgiler');
+  for(const t of [kosul,belge,'20 iş günü','28.02.2027','44. hanesine']) await expect(row).toContainText(t);
+  await expect(row.getByRole('link',{name:'2027/'+no+' — Resmî Gazete, metin ve ekler'})).toHaveAttribute('href','https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M4-'+pdf+'.pdf');
+  await expect(row).not.toContainText('(2026/'+no+')');
+  await page.goto('/kart/?gtip='+gtip+'&tarih=2026-12-31#tum-bilgiler');
+  await expect(row).toContainText('(2026/'+no+')');
+  await expect(row).not.toContainText('2027/'+no);
 });
