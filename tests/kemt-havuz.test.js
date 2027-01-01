@@ -49,7 +49,7 @@ test('havuz kaydı, yeniden üretilemeyecek veya eksik hesapları reddeder; bili
   assert.throws(()=>save({...row,gtip:'851632'},auto),/12 haneli/);
   assert.throws(()=>save(row,auto,''),/ürün adı/);
   // 2027’de ÖTV/KDV henüz doğrulanmamış GTİP havuza kesin tarifeli kayıt olarak girmez.
-  assert.throws(()=>save({...row,gtip:'3917.10.90.00.00'},{...auto,taxDate:'2027-01-01',complete:false,taxes:{...auto.taxes,gv:{rate:'2.7'},igv:{rate:'30'}}}),/ÖTV|KDV|vergi/);
+  assert.throws(()=>save({...row,gtip:'3907.61.10.00.00'},{...auto,taxDate:'2027-01-01',complete:false,taxes:{...auto.taxes,gv:{rate:'2.7'},igv:{rate:'30'}}}),/ÖTV|KDV|vergi/);
 });
 
 test('havuz kaydı mevcut depolama ve aynı ürün/tarih kuralıyla saklanır',()=>{

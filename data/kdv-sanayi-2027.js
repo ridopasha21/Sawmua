@@ -9,12 +9,12 @@ const KIRALAMA = '; finansal kiralama teslimi ayrıdır, (I) B/17', MAKINE = DIS
 const L5 = '(II) 5, s.12', L14 = '(II) 14, s.12', L22 = '(II) 22, s.13', L28 = '(II) 28, s.13–16' + KIRALAMA, L29 = '(II) 29, s.16' + KIRALAMA;
 
 // Hurdada indirimli oran değil, istisna vardır; oran seçeneği sunulmaz.
-const KANUN = 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.3065.pdf';
-const hurda = (kodlar, not, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2' + ek, not, kaynak: KANUN }];
+export const KANUN = 'https://www.mevzuat.gov.tr/mevzuatmetin/1.5.3065.pdf';
+export const hurda = (kodlar, not, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2' + ek, not, kaynak: KANUN }];
 const HURDA = 'Metal hurda ve atığın ithali KDV’den istisnadır. Eşya hurda veya atık niteliğinde değilse ya da istisnadan vazgeçilmişse genel oran %20 uygulanır. KDV’yi elle girin.';
 
 // Tıbbi cihazın da sınıflandırıldığı kodlar: cetvel tanımı ya da GİB özelgesi gösteriyor. Statü GTİP'ten varsayılmaz.
-const tibbi = kodlar => sor(kodlar, L22, 'Tıbbi cihaz veya vücut dışı (IVD) tanı cihazı yönetmeliği kapsamında olduğu belgelenen cihaz %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.', 'Yönetmelik kapsamında olduğu belgelenen tıbbi cihaz');
+export const tibbi = kodlar => sor(kodlar, L22, 'Tıbbi cihaz veya vücut dışı (IVD) tanı cihazı yönetmeliği kapsamında olduğu belgelenen cihaz %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.', 'Yönetmelik kapsamında olduğu belgelenen tıbbi cihaz');
 
 export const KDV_SANAYI_SATIR = derle([
   // 72–76, 78–81 · metaller
