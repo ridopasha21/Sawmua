@@ -2,7 +2,7 @@
 // tarih doğrulanmış satırlardan gelir; gümrük kıymeti veya perakende fiyatı tahmin edilmez.
 import { decimal, divideBy, fixed, mul } from './decimal.js';
 import { exciseAmounts } from './excise.js';
-import { maktuTabani, ucuncuListeMetni } from './ucuncu-liste.js';
+import { maktuTabani, TUTAR_YOK, ucuncuListeMetni } from './ucuncu-liste.js';
 import { eskiKod, neZaman, ozelListeHesapla, sonucAdi, sorular, tarifeMetni, trSayi } from './otv-ozel-listeler.js';
 
 const pozitif = (v, ad, integer = false) => decimal(v, ad, { positive: true, integer });
@@ -55,6 +55,7 @@ export function hizliOtvPanel(satirlar, ithalNotu = '') {
     alan.replaceChildren();
     const r = satirlar[secim ? (sec.value === '' ? -1 : Number(sec.value)) : 0];
     if (!r) return;
+    if (r.tutarYok) { alan.append(el('p', TUTAR_YOK, 'hizli-otv-yok')); return; }
     const form = el('form', '', 'hizli-otv-form');
     const tarif = el('p', ucuncuListeMetni(r), 'hizli-otv-oran');
     const alanlar = el('div', '', 'hizli-otv-alanlar');

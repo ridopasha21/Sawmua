@@ -1,5 +1,15 @@
 # Değişiklik geçmişi
 
+## 01.01.2027 · ÖTV (I), (II), (III) sayılı listeler 2027
+
+- 4 Ocak 2027'den itibaren sigara ve 12185 sayılı Karar'daki tütün ürünlerinde ÖTV %40, maktu vergi 28,05 TL. Akaryakıtta Aralık tutarları 30 Haziran'a kadar sürer (12186). Taşıtta en az vergi 127.800 TL, L sınıfında 38.300 TL (Seri No 18).
+- Listelerin dışındaki 14.665 kodda ÖTV'nin uygulanmadığı yazar. Meyve suyu ve gazozların oranları 2027'de de gelir.
+- Alkollü içki, puro, nargile tütünü ve makaronda 2026 tutarları 3 Ocak'ta biter; yenisi resmî liste yayımlanınca girilir. 2402.90'da tek kalan satırın yalnız sigaraya ait olduğu yazılır. [Kontrol kaydı](kaynak/2027/otv-i-iii.md)
+
+## 01.01.2027 · 2027 tekstilde KDV
+
+- 50–56 ve 58–60. fasıllarda 998 GTİP’in 2027 KDV oranı işlendi (997’si %10, 1’i %20). 145 kodda oran eşyanın niteliğine göre seçilir, 2 yeni kod doğrulanmadı. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-50-60.md)
+
 ## 01.01.2027 · ÖTV (IV) sayılı liste 2027
 
 - (IV) sayılı listeden 193 kod daha 2027 için açıldı: 137 kesin oran ya da kapsam dışı karar, 54 koşullu seçim, 2 telefon kodunda ön hesap. Cep telefonunda cihaz başına en az vergi 582 TL (RG 31.12.2026/33477 5. mükerrer).

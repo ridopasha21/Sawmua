@@ -58,7 +58,7 @@ test('bira ve sigara III liste özel hesap olarak görünür; tek oran sayılmaz
     assert.equal(o.ozelSatirlar[0].maktu,'23.7404');
     assert.match(o.metin, /%42/);
   }
-  assert.equal(vergiOzeti('220300100000','2027-01-01').ÖTV.ozelSatirlar,undefined);
+  assert.equal(vergiOzeti('220300100000','2027-01-04').ÖTV.ozelSatirlar,undefined);
   assert.notEqual(oranImzasi(vergiOzeti('220300100000','2026-12-12')).ÖTV,oranImzasi(vergiOzeti('220300100000',date)).ÖTV);
 });
 
@@ -74,7 +74,8 @@ test('özel ÖTV’nin nedeni her durumda yazar; hesap yapılamıyorsa sebebi s�
   for (const k of ['271012450011', '870121100000', '851713000019']) {
     assert.ok(otv(k).ozelListe && otv(k).neden, k); assert.equal(otv(k).hesapYok, undefined); assert.doesNotMatch(otv(k).aciklama, /III sayılı|tutarı gir|hesabı kullan/);
   }
-  assert.equal(vergiOzeti('271012450011', '2027-01-01').ÖTV.ozelListe, undefined);
+  assert.equal(vergiOzeti('271012450011', '2027-06-30').ÖTV.ozelListe.bitis, '2027-06-30');
+  assert.equal(vergiOzeti('271012450011', '2027-07-01').ÖTV.ozelListe, undefined);
   assert.match(otv('240391000000').neden, /^Doğrulanmadı/);
   for (const k of ['220720001001', '220720001009', '220720001014', '220720009013', '220720009014']) {
     assert.equal(otv(k).ozelSatirlar, undefined, k); assert.match(otv(k).neden, /denatüre/);

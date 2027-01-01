@@ -38,10 +38,14 @@ const CC_ARALIK = { 870321: [0, 1000], 870322: [1000, 1500], 870323: [1500, 3000
   8703321911: [1500, 1600], 8703321912: [1600, 2000], 8703321913: [2000, 2500], 8703329011: [1500, 1600], 8703329012: [1600, 2000], 8703329013: [2000, 2500] };
 function ccAraligi(d) {
   // …9011 / …9019 ile biten “Diğerleri” satırları (ambulans dışı) silindir dilimi değildir; alt pozisyonun aralığı geçerlidir.
-  const uzun = d.endsWith('00') ? CC_ARALIK[d.slice(0, 10)] : null;
+  // 2027'de bölünen binek satırlarında dilim ilk 10 hanede kalır (…1111 hafif hibrit, …1119 diğerleri).
+  const uzun = d.endsWith('00') || /^87032319/.test(d) ? CC_ARALIK[d.slice(0, 10)] : null;
   return uzun ?? CC_ARALIK[d.slice(0, 6)] ?? null;
 }
+// 2027 cetvelindeki hafif hibrit (MHEV) binek kodları: elektrik motoru var, gücü listede satırı değiştirebilir.
+const MHEV = /^8703(21101011|22101011|23191111|23191211|23191311|24101011)$/;
 function motorTuru(d) {
+  if (MHEV.test(d)) return 'hibrit';
   if (/^8703(2[1-4]|3[1-3])/.test(d)) return 'icten';
   if (/^8703[45]0/.test(d)) return 'hibrit';
   if (/^8703[67]0/.test(d)) return 'sarjli';
@@ -178,14 +182,15 @@ export function ozelListeBul(gtip, tarih) {
   if (!tur) return null;
   const k = OTV_KAYNAK[tur];
   if (tarih < k.baslangic || tarih > k.bitis) return { yok: 'Bu tarih için doğrulanmış tutar sitede yok.' };
-  const ortak = { tur, kod: d, ...k };
+  const yil = tarih.slice(0, 4), ortak = { tur, kod: d, ...k };
+  if (tur === 'tasit') ortak.asgari = TASIT_ASGARI[yil];
   if (tur === 'akaryakit') {
     if (AKARYAKIT_DOGRULANMADI.includes(d)) return { yok: 'Doğrulanmadı: bu yeni kod (I) sayılı listede yazmıyor; hangi satıra girdiğini söyleyen resmî kaynak bulunamadı.' };
     const satirlar = akaryakitSatirlari(d);
     return satirlar.length ? { ...ortak, satirlar } : { yok: '(I) sayılı listede bu kod için satır yok.' };
   }
   if (d === '851713000011') return { yok: 'Doğrulanmadı: akıllı saatin listedeki eski cep telefonu satırına (8517.12.00.00.11) girip girmediğini söyleyen resmî açıklama bulunamadı.' };
-  if (tur === 'telefon') return { ...ortak, asgari: TELEFON.asgari[tarih.slice(0, 4)] };
+  if (tur === 'telefon') return { ...ortak, asgari: TELEFON.asgari[yil] };
   if (d === '870380100021') return { yok: 'Doğrulanmadı: menzil artırıcı motorlu taşıtın “sadece elektrik motorlu” satırına girip girmediği listede açık değil.' };
   if (AMBULANS.test(d)) return { yok: 'Ambulanslar (II) sayılı listenin dışında; ÖTV uygulanmaz.' };
   const haric = KOD_HARIC.find(([k]) => k.test(d))?.[1];
@@ -236,7 +241,7 @@ export function ozelListeHesapla(h, c = {}) {
   const matrah = poz(c.matrah, 'ÖTV matrahı'), d = h.kod;
   const o = d.startsWith('8703') ? oran8703(d, c, matrah) : d.startsWith('8704') ? oran8704(d, c) : h.tekil.sabit ?? h.tekil.sonuc[tur8702(d) ?? c.tur];
   const nispi = divideBy(mul(matrah, decimal(o.oran)), 100);
-  const asgari = d.startsWith('8703') && TASIT_ASGARI[c.sinif] ? decimal(TASIT_ASGARI[c.sinif]) : null;
+  const asgari = d.startsWith('8703') && h.asgari[c.sinif] ? decimal(h.asgari[c.sinif]) : null;
   return { satir: '%' + trSayi(o.oran) + ' · ' + o.satir + (o.ust ? ', matrahı ' + trSayi(o.ust) + ' TL’yi aşmayan' : ''), oran: o.oran,
     kalemler: asgari ? [['Orana göre', nispi], ['En az (asgari maktu)', asgari]] : [], toplam: asgari ? max(nispi, asgari) : nispi };
 }

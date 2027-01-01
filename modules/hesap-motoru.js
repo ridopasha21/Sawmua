@@ -12,7 +12,7 @@ import { kulturDayanagi, kulturUygulanmaz, kulturKesintisi, KULTUR_KAYNAK } from
 import { trtBandrolSatirlari, trtOlasi, RESMI } from './vergi-onlem.js';
 import { emy12210, kaynak12210 } from './emy-12210.js';
 import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from './gumruk-tablosu.js';
-import { maktuTabani, tagyirNedeni, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
+import { maktuTabani, tagyirNedeni, TUTAR_YOK, ucuncuListeBul, ucuncuListeMetni } from './ucuncu-liste.js';
 import { GRUP_ADLARI, belgeliUlke, dtoMetni, gtsDisiMetni, menseIgv, menseOrani, rejimAdi, rejimMetni, ulkeBul } from './mense.js';
 import { bilesimKodu, payMetni, tarimPayi, tarimPayiSarti, tarimPayiTutari } from './tarim-payi.js';
 import { OLCU_ADI, ozgulGereken, ozgulMetni, ozgulSatir, ozgulTutar } from './ozgul-gv.js';
@@ -384,6 +384,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
       } else if (ozel.satirlar) {
         const s = ozel.satir;
         if (!s) ozelEksik.push(['ozelSecim', 'III sayılı listedeki satır']);
+        else if (s.tutarYok) bekleyen.otvTotal = TUTAR_YOK + ' Resmî listeden doğrulayıp yaz.';
         else {
           Object.assign(ek, { ozelOtv: true, ozelOran: s.oran, ozelAsgari: s.asgari, ozelBirim: s.birim, ozelKaynak: (s.dayanak + ' · ' + s.gtip).slice(0, 170), ozelYururluk: s.baslangic });
           if (['litre', 'saf-litre', 'litre-derece'].includes(s.birim)) {
