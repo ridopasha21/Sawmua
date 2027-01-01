@@ -29,4 +29,54 @@ grup(22,'TS 11846 · Tekstil mamulleri, el örgü iplikleri',
   ['540600000000','Sentetik ve suni filament iplikleri (dikiş ipliği hariç) (perakende olarak satılacak hale getirilmiş)'],
   ['551110000000','Sentetik devamsız liflerden (ağırlık itibariyle %85 veya daha fazla sentetik devamsız lif içerenler)'],
   ['551120000000','Sentetik devamsız liflerden (ağırlık itibariyle %85’ten az sentetik devamsız lif içerenler)'],['551130000000','Suni devamsız liflerden']);
+// s.9–13
+const yay='TS 4696 · Yay yapımında kullanılan soğuk haddelenmiş çelik şeritler';
+const soguk='TS EN 10130 · Soğuk şekillendirme için soğuk haddelenmiş düşük karbonlu çelik yassı mamuller, teknik teslim şartları';
+const elektrik='TS EN 10341 · Yarı işlenmiş durumda teslim edilen alaşımsız ve alaşımlı elektrik çeliğinden soğuk haddelenmiş sac ve şerit';
+grup(28,yay+'. '+soguk,['720915009000',d]);
+grup(29,elektrik,['720917100019',d],['720918100019',d]);
+grup(31,yay,['720925009000',d]);
+const yuzey='Sadece yüzey işçiliğine tabi tutulmuş veya dikdörtgenden (kare dahil) başka şekillerde basitçe kesilmiş';
+grup(32,'TS EN 10202 · Soğuk haddelenmiş teneke mamuller, elektrolitik kalay kaplı ve elektrolitik krom/krom oksit kaplı çelik',
+  ['721012200011',yuzey],['721012200080',yuzey],['721050001011',yuzey],['721050009011',yuzey]);
+const karbon='Ağırlık itibariyle %0,6 veya daha fazla karbon içerenler';
+grup(36,elektrik+'. '+yay,['721123201000','Şeritler'],['721123202000','Yassı çubuklar'],
+  ['721129001011','Ağırlık itibariyle %0,25 veya daha fazla fakat %0,6’dan az karbon içerenler'],['721129001012',karbon]);
+const kesit='Enine kesitinin en geniş yeri 0,8 mm veya 1,5 mm (1,5 dahil) ye kadar olanlar';
+grup(40,'TS EN 50189 · Hava hattı iletkenleri için çinko kaplanmış çelik teller. TS EN IEC 63248 · Havai hatlar için eşmerkezli örgülü iletkenlerde kullanılan kaplanmış veya kılıflı metal teller',
+  ['721720300011',kesit],['721720300013','Enine kesitinin en geniş yeri 6 mm’den fazla olanlar'],
+  ['721720500012',kesit],['721720500013','Enine kesitinin en geniş yeri 1,5–6 mm (6 dahil) ye kadar olanlar'],['721720900000',karbon]);
+const dokum='Haddelenmiş veya sürekli döküm suretiyle elde edilmiş';
+const dovme='Dövülmüş';
+grup(45,'TS EN 10213+A1 · Basınç amaçlı çelik dökümler. TS EN ISO 683-5 · Isıl işlem görebilen çelikler, alaşımlı çelikler ve otomat çelikleri, nitrürleme çelikleri',
+  ['721810000000','Külçe veya diğer ilk şekillerde'],['721891100011',dokum],['721891100012',dovme],
+  ['721891800011',dokum],['721891800012',dovme],['721899110000',dokum],['721899190000',dovme],['721899200000',dokum],['721899800000',dovme]);
+const takim='Takım çeliğinden olanlar';
+const haddeli='Sadece haddelenmiş, sadece yüzey işçiliğine tabi tutulmuş (plakaj dahil) veya dikdörtgenden (kare dahil) başka şekillerde basitçe kesilmiş';
+const dar='Genişliği 500 mm’yi geçmeyenler';
+const genis='Genişliği 500 mm’yi geçenler';
+const ince='Kalınlığı 4,75 mm’den az olanlar';
+const cap='Çapı 80 mm veya daha fazla olanlar';
+const plakaj='Sıcak haddelenmiş ve çekilmiş (sadece plakaj yapılmış)';
+const krom='Ağırlık itibariyle en az %0,9 en fazla %1,15 karbon, en az %0,5 en fazla %2 krom ve eğer varsa en fazla %0,5 molibden içerenler';
+grup(54,'TS EN ISO 4957 · Takım çelikleri. '+soguk,
+  ['722410100000',takim],['722410900000',d],
+  ['722490020011','Enine kesiti dikdörtgen (kare dahil) şeklinde olanlar veya sıcak haddelenmiş veya sürekli döküm suretiyle elde edilmiş ve dövülmemiş olanlar'],
+  ['722490020019',d],['722490030000','Yüksek hız çeliğinden olanlar'],
+  ['722490050000','Ağırlık itibariyle %0,7 veya daha az karbon ve %0,5 veya daha fazla fakat %1,2 veya daha az manganez ve %0,6 veya daha fazla fakat %2,3 veya daha az silisyum içerenler, ağırlık itibariyle %0,0008 veya daha fazla bor ile bu faslın 1 (f) notunda belirtilen minimum miktarlardan az oranda herhangi bir elementi içerenler'],
+  ['722490070000',d],['722490140000',d],['722490180000',dovme],['722490310000',krom],['722490380000',d],['722490900000',dovme],
+  ['722530100000',takim],['722530300011',haddeli],['722530300019',d],['722530900011','Asitlenmiş olanlar'],['722530900019',d],
+  ['722540120000',takim],['722540150011',haddeli],['722540150019',d],['722540400000','Kalınlığı 10 mm’yi geçenler'],
+  ['722540600000','Kalınlığı 4,75 mm veya daha fazla fakat 10 mm’yi geçmeyenler'],['722540900000',ince],
+  ['722550200021',haddeli],['722550200029',d],['722550200031',haddeli],['722550200039',d],
+  ['722550800011','Kalınlığı 3 mm veya daha fazla olanlar'],['722550800012','Kalınlığı 3 mm’den az olanlar'],
+  ['722619100011','Vat kaybı itibariyle 0,75 vat ve daha az vat kaybı olanlar'],['722619100019',d],
+  ['722619800011',genis],['722619800012',dar],['722620000011','Sadece sıcak haddelenmiş'],
+  ['722620000012','Sıcak haddelenmiş, sadece plakaj ameliyesine tabi tutulmuş olup, genişliği 500 mm’yi geçmeyenler'],
+  ['722620000013','Sadece soğuk haddelenmiş veya sadece yüzey işçiliğine tabi tutulmuş (plakaj dahil) olup genişliği 500 mm’yi geçenler'],
+  ['722620000021',d],['722691200000',takim],['722691910000','Kalınlığı 4,75 mm veya daha fazla olanlar'],['722691990000',ince],
+  ['722692000011',genis],['722692000012',dar],['722790950000',d],['722830410000','Çapı 80 mm veya daha fazla, enine kesiti daire şeklinde olanlar'],
+  ['722830490000',d],['722830610000',cap],['722830700000','Enine kesiti dikdörtgen şeklinde olanlar (kare hariç), dört yüzeyi de sıcak haddelenmiş olanlar'],
+  ['722830890000',d],['722840900000',d],['722850400000',krom],['722850610000',cap],['722850690011','Çapı 15 mm veya daha az olanlar'],
+  ['722850690019',d],['722850800000',d],['722860200011',plakaj],['722860200019',d],['722860800011',plakaj],['722860800019',d]);
 export const STANDART_2027=gruplar;
