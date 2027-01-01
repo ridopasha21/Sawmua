@@ -4,7 +4,6 @@ test('Mevzuat: 12193 Muafiyet Kararına işlendi; 2026 işlemi eski metni görü
   await page.clock.setFixedTime(new Date('2027-01-02T10:00:00+03:00'));
   const hatalar = []; page.on('pageerror', e => hatalar.push(String(e)));
   await page.goto('/mevzuat/#belge=20.5.200915481&m=62');
-  await expect(page.locator('.mvz-rg-ek')).toContainText('12193 sayılı Karar (RG 31.12.2026/33477) bu metne işlendi; 01.01.2027 gününden beri yürürlükte.');
   await expect(page.locator('[id="m-62"]')).toContainText('Bilimsel ve teknolojik araştırma');
   await page.locator('[id="m-62"]').getByRole('button', { name: 'Madde 62 değişik, eski hâline git' }).click();
   const kutu = page.locator('#eski-m-62');

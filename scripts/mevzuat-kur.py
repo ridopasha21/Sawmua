@@ -34,7 +34,6 @@ import mevzuat_madde as madde  # noqa: E402
 import mevzuat_kaldirma as kaldirma  # noqa: E402
 import mevzuat_metni as metni  # noqa: E402
 import mevzuat_rejim as rejim  # noqa: E402
-import mevzuat_rg_degisiklik as rg_degisiklik  # noqa: E402
 import mevzuat_secim as secim  # noqa: E402
 import mevzuat_sozlesme as sozlesme  # noqa: E402
 import mevzuat_yururluk as yururluk  # noqa: E402
@@ -393,8 +392,6 @@ def main(k, kontrol, tam=None):
             b.update(o=1, k=b['k'] or eski['konular'][e['k']], r=e.get('r'))
         if b['i'] not in metin and e.get('x') and (not b.get('_pdf') or b['_pdf'] == e.get('u')):
             metin[b['i']] = ([{'n': '', 'b': '', 't': '', **x} for x in json.load(open(f"{CIKTI}/metin/{b['i']}.json"))], e['x'])
-
-    rg_degisiklik.metinlere(metin, kimlik, kontrol)   # Resmî Gazete'de çıkan, birleştirilmiş metne henüz girmeyen değişiklik
 
     for b in belge:
         if b['t'] in ('genelge', 'yazi') and (b['i'] in HIZMETE_OZEL_TARAMA or HIZMETE_OZEL.search('\n'.join(x['t'] for x in metin.get(b['i'], ([],))[0]).replace('Ö', 'ö'))):

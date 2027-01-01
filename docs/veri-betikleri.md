@@ -33,8 +33,6 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 
 `scripts/veri/mevzuat/ggm-yazilar.json`: Bakanlığın ve Gümrükler Genel Müdürlüğünün duyurularında yayımlanan tasarruflu yazıların listesi (Bakanlığın toplu listesinde yoklar). Yeni yazı buraya sayı, tarih, konu ve PDF adresiyle elle eklenir; metni ve bağları betik üretir.
 
-`mevzuat_rg_degisiklik.py`: Resmî Gazete'de çıkıp mevzuat.gov.tr'nin birleştirilmiş metnine girmemiş değişiklik `scripts/veri/mevzuat/rg-degisiklik.json`'a elle yazılır; betik metne işler, günlük güncelleme de uygular.
-
 `mevzuat-kur.py` sonunda `mevzuat_rejim.py` rejimleri, `mevzuat_yururluk.py` yürürlük durumunu yazar, `mevzuat_madde.py` madde arama dizinini kurar. Damping, gözetim veya kontenjan verisi yenilenince `mevzuat_yururluk.py` yeniden çalıştırılır. `mevzuat-guncelle.py` Mevzuat’ın günlük güncellemesidir; akşamki zamanlanmış görev çalıştırır, testler geçince birleştirir.
 
 ## Elle yenilenenler

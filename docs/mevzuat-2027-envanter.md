@@ -7,7 +7,7 @@ Adres kalıbı: `https://www.resmigazete.gov.tr/eskiler/2026/12/<dosya>`. “Oku
 
 | Grup | Belge (dosya) | Yürürlük | Birleştirilmiş metin ve arşiv | İş |
 |---|---|---|---|---|
-| Muafiyet Kararı | 12193 (`20261231-11.pdf`), 2009/15481 m.62, 107, 126 | 01.01.2027 | Metne işlendi; 31.12.2026'ya kadarki metin “eski hâli”nde | **Bu paket** |
+| Muafiyet Kararı | 12193 (`20261231-11.pdf`), 2009/15481 m.62, 107, 126 | 01.01.2027 | mevzuat.gov.tr metni değişikliği gösteriyor, alındı; 31.12.2026'ya kadarki metin “eski hâli”nde | **Bu paket** |
 | Müşavirlik ücreti | Asgari Ücret Tarifesi Tebliği değişikliği (`20261230-10.htm`): m.5, Ek-1, Ek-2 | 01.01.2027 | Asıl tebliğin metni güncellenecek | ORK-13 sıradaki aday |
 | Tarife cetveli | 12174 (`20261230M1-1.pdf`) | Okunmadı | 2026 cetveli arşivde kalır | #404, #405 |
 | İthalat Rejimi, İGV | 12203, 12204 (`20261231M3-1`, `-2`) | Okunmadı | Değişiklik kararı; asıl kararların metni güncellenecek | ORK-05 |
@@ -36,7 +36,3 @@ Yıl değişince 61 belgenin durumu değişti; metinlerine dokunulmadı.
 - 7 belge “yürürlük tarihi gelmedi”den çıktı (ör. Seri No: 219).
 - 2026 numaralı 50 tebliğ artık kesin “Yürürlükte” değil, “Yürürlükte görünüyor”; çoğunun yerini yukarıdaki 2027 tebliğleri aldı.
 - Adında “2026 yılı” geçen 4 belgenin dönemi doldu.
-
-## Yöntem
-
-Resmî Gazete'de çıkıp mevzuat.gov.tr'nin birleştirilmiş metnine girmemiş değişiklik `scripts/veri/mevzuat/rg-degisiklik.json`'a yazılır, `python3 scripts/mevzuat_rg_degisiklik.py` işler. Akşam güncellemesi aynı kaydı yeniden uygular; resmî metin değişikliği gösterince kayıt kendiliğinden devre dışı kalır. Yürürlük günü gelmemiş kayıt uygulanmaz.

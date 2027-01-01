@@ -397,9 +397,6 @@ function eskiHali(b, x, G, gun, maddeye) {
 function metinCiz(host, b, m, madde, G, gun) {
   host.replaceChildren(el('h2', 'Metin'));
   if (b.x === 2) host.append(el('p', 'Bu metin taranmış belgeden okundu; harf hataları olabilir. Resmî belgeyle karşılaştır.', 'warning'));
-  for (const e of b.ek ?? []) {   // Resmî Gazete'de çıkan, mevzuat.gov.tr'nin birleştirilmiş metnine girmeden işlenen değişiklik
-    const p = el('p', '', 'muted mvz-rg-ek'); p.append(link(e.ad, e.url), ` (RG ${tr(e.rg)}/${e.sayi}) bu metne işlendi; ${tr(e.yururluk)} gününden beri yürürlükte. mevzuat.gov.tr’deki birleştirilmiş metin değişikliği henüz göstermeyebilir.`); host.append(p);
-  }
   const sayi = K.maddeSayilari(b.i), numarali = m.filter(x => x.n);
   if (m.length > 6 || JSON.stringify(m).length > 9000) {
     const ara = el('div', '', 'mvz-ic-ara'), l = el('label', numarali.length > 6 ? 'Belge içinde ara ya da madde numarası yaz' : 'Belge içinde ara'), i = el('input'); i.type = 'search'; i.id = 'ic-ara'; l.htmlFor = 'ic-ara';
