@@ -48,7 +48,7 @@ test('Araştırma: ikinci el makine adla aranır, kartta sorular ve asgari kıym
   expect(hatalar).toEqual([]); expect(istekler).toEqual([]);
 });
 
-test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değişince kaybolmaz', async ({ page }) => {
+test('Araştırma: 2027 tarihinde yeni dönem, 2028 için doğrulama uyarısı', async ({ page }) => {
   await page.goto('/kart/?gtip=843351000029#tum-bilgiler');
   const p = page.locator('#belgeler .kul-panel');
   await expect(p).not.toHaveAttribute('open', '');
@@ -58,6 +58,10 @@ test('Araştırma: 2027 tarihinde 2026 kıymeti hesaplanmaz; cevaplar tarih değ
   await p.locator('[name=kul-agirlik]').fill('12.000');
   await expect(p.locator('.kul-tutar')).toHaveText('En az 360.000 $');
   await page.goto('/kart/?gtip=843351000029&tarih=2027-01-05#tum-bilgiler');
+  await p.locator('summary').first().click();
+  await expect(p).toContainText('15.02.2027');
+  await expect(p.locator('[name=kul-uretim]')).toBeVisible();
+  await page.goto('/kart/?gtip=843351000029&tarih=2028-01-05#tum-bilgiler');
   await p.locator('summary').first().click();
   await expect(p.locator('.kul-baslik')).toHaveText('Bu tarih için liste henüz işlenmedi');
   await expect(p.locator('.kul-sorular')).toBeHidden();
@@ -166,4 +170,27 @@ test('Sörf: listede sorular, liste dışında tek cümle, gıdada satır yok; k
   await expect(giysi.locator('.kul-panel')).toHaveCount(0);
   await expect(await ac('040610300000')).not.toContainText('yenileştirilmiş');
   await expect((await ac('040610300000', 'ikinci el 0406.10.30')).locator('.kul-baslik')).toHaveText('İzin gerekir: 0962 (liste dışı)');
+});
+
+test('Türkiye yılbaşında dişli kutusu dipnotu, belgeler ve belirsiz satır', async ({page})=>{
+  const kart='/kart/?gtip=848340519029#tum-bilgiler';
+  const row=page.locator('#belgeler .onlem-satir').filter({hasText:'Kullanılmış veya yenileştirilmiş eşya'}).last();
+  await page.clock.setFixedTime(new Date('2026-12-31T20:59:59Z'));
+  await page.goto(kart);
+  await expect(row).toContainText('İthalat: 2026/9');
+  await page.clock.setFixedTime(new Date('2026-12-31T21:00:01Z'));
+  await page.reload();
+  await expect(row).toContainText('İthalat: 2027/9');
+  await expect(row).toContainText('15.02.2027');
+  await expect(row.locator('a').first()).toHaveAttribute('href',/20261231M3-17.pdf$/);
+  const p=row.locator('.kul-panel');
+  await p.locator('summary').first().click();
+  await cevap(p,'tesvik','hayir').click();
+  await p.locator('[name=kul-agirlik]').fill('15000');
+  await expect(p.locator('.kul-tutar')).toHaveText('En az 225.000 $');
+  await expect(p).toContainText('beş iş gününde');
+  await page.goto('/kart/?gtip=392690979024&tarih=2027-01-01#tum-bilgiler');
+  await expect(row).toContainText('Doğrulanmadı');
+  await expect(row).not.toContainText('0970-TPS');
+  await expect(row.locator('.kul-panel')).toHaveCount(0);
 });

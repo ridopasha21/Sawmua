@@ -219,7 +219,7 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   let kontenjan = null, ugd = null, kullanilmis = null, izin = null;
   try { kontenjan = await kontenjanYukle(); } catch {}
   try { ugd = await ugdYukle(); } catch {}
-  try { kullanilmis = await kullanilmisYukle(); } catch {}
+  try { kullanilmis = await kullanilmisYukle(tarih); } catch {}
   try { izin = await izinYukle(); } catch {}
   if (gozetim) { try { gzVeri = await gozetimYukle(); } catch {} }
   let btb, btbKayitlari;

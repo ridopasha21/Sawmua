@@ -791,7 +791,7 @@ let takipNo = 0;
 async function takipCiz() {
   const no = ++takipNo, ul = $('takip-liste');
   if (!Object.keys(takipOku()).length) { takipSayisi(0); ul.replaceChildren(el('li', 'Henüz takip ettiğin kod yok. Bir kartı açıp “Takibe al”a dokun.', 'muted')); return; }
-  const [veri] = await Promise.all([onlemVerisi(), cetvel()]);
+  const [veri] = await Promise.all([onlemVerisi(bugun), cetvel()]);
   if (no !== takipNo) return;   // bu arada liste yeniden çizilmeye başlandı
   const t = takipOku(), satirlarLi = []; let degisen = 0, yazilacak = false;
   for (const kod of Object.keys(t)) {
@@ -1025,7 +1025,7 @@ async function ara(sayfa=0) {
   if (!kodListesi && q.length < 2) { ol.hidden = true; return; }
   const kul = kodla ? null : kullanilmisSorgu(q); // “ikinci el torna tezgahı”: konu ile eşyanın adı ayrılır
   const petrol = kodla || kul ? '' : petrolSorgu(q), konu = kul?.genel || petrol === 'konu';
-  const kulVeri = kul && await kullanilmisYukle().catch(() => null);
+  const kulVeri = kul && await kullanilmisYukle($('tarih').value || bugun).catch(() => null);
   await Promise.all([cetvel(), kodla ? null : metinYukle()]); if (no !== aramaNo) return;
   // “ikinci el 6309”: konunun yanına kod da yazılabilir
   const eslesen=kodListesi?satirlar.filter(r=>r[0].length===12&&r[0].startsWith(onek)).sort((a,b)=>a[0].localeCompare(b[0])):[];

@@ -1,6 +1,6 @@
 // Kullanılmış eşya satırının içindeki soru ve sonuç bölümü. Araştırma kartı ve GTİP Sörfü aynı bölümü kullanır.
 // Kurallar modules/kullanilmis-rehber.js’te. Cevaplar yalnız sayfa açıkken bellekte durur; kaydedilmez ve gönderilmez.
-import { kullanilmisBul } from './kullanilmis.js';
+import { kullanilmisBul, donem2027, dogrulanmadi } from './kullanilmis.js';
 import { degerlendir, istisnalar, sorular, miktarYaz, dolarYaz } from './kullanilmis-rehber.js';
 
 const el = (tag, text = '', cls = '') => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -44,8 +44,13 @@ function sonuc(host, veri, gtip, tarih, g) {
     k.append(katlanir('Nereye, nasıl başvurulur?', 'ol', [
       'e-Devlet’ten ya da ticaret.gov.tr’de E-Hizmetler, E-İşlemler, “İthalat Belge İşlemleri” yolundan e-imza ile gir (m.7/1). Firma adına başvuracak kişi önceden yetkilendirilmiş olmalı (m.7/2).',
       '“Başvuru Girişi” ekranında belge türünü “' + r.belge + '”, tebliğ olarak ' + teblig + ' seç.', 'Belgeleri yükle, e-imzayla tamamla.',
+      ...(donem2027(veri) ? [
+        'Yetkilendirme İthalat 2027/19 kapsamındadır. Ek-2 formunda ithalatçı ve beyan sahibinin kimlik, vergi ve iletişim bilgilerini, üretici ve ihracatçının YFKS, ülke ve iletişim bilgilerini bildirin.',
+        'GTİP, eşya tanımı ve ticari adı, kullanım amacı, menşe ve sevk ülkesi, miktar ve birimi, teslim şekli, toplam ve birim teslim ve CIF/gümrük değerlerini girin. Marka, model, imal yılı, seri/şasi numarası, teşvik belgesi tarih ve numarası, grup ve uygunluk yazısı bilgilerini tamamlayın. Bilgilerin doğruluğu, yerinde kontrol ve belgenin devredilmeyeceği taahhüt edilir.',
+        'Gümrük kaydı eksikliği nedeniyle TPS onayı yapılamazsa e-posta bildiriminden itibaren beş iş gününde kaydolup Genel Müdürlüğe bilgi verin. Aksi halde başvuru geçersiz olur. Ayrıca yazılı bildirim yapılmaz.',
+      ] : []),
       'Sonuç e-postayla gelir. 23 haneli belge numarası ve tarihi beyannamenin 44 no.lu kutusuna yazılır (m.8).', 'Belge altı ay geçerlidir, uzatılmaz; ithalatı belge sahibi yapar (m.9).']),
-    katlanir('Başvuruya eklenecek belgeler', 'ul', r.belgeler, 'Genel Müdürlük ek bilgi ve belge isteyebilir.'));
+    katlanir('Başvuruya eklenecek belgeler', 'ul', r.belgeler, donem2027(veri) ? 'Belge seçeneklerinden hiçbiri yoksa kendi ihtiyaç ve kullanımınızı gösteren belge veya başvuruyu destekleyen diğer bilgi ve belgeler sunulabilir. Genel Müdürlük ek belge, 0962 için birden fazla belge isteyebilir.' : 'Genel Müdürlük ek bilgi ve belge isteyebilir.'));
   }
   if (r.durum !== 'donem') k.append(katlanir('İstisnalar ve ayrıca bakılacaklar', 'ul', istisnalar(veri)));
   host.replaceChildren(k);
@@ -87,7 +92,8 @@ function doldur(kap, veri, gtip, tarih) {
  */
 export function kullanilmisPanel(veri, gtip, tarih, { acik = false } = {}) {
   const x = kullanilmisBul(veri, gtip);
-  if (!x && !acik && !ARANAN.has(gtip)) return null;
+  if (dogrulanmadi(veri, gtip, x)) return null;
+  if (!x && !acik && !ARANAN.has(gtip) && !donem2027(veri)) return null;
   const d = el('details', '', 'kul-panel');
   d.append(el('summary', x ? 'Kullanılmışsa izni ve asgari kıymeti hesapla' : 'Kullanılmışsa nasıl başvurulur?'));
   const ac = () => { if (d.open && !d.dataset.dolu) { d.dataset.dolu = '1'; const k = el('div', '', 'kul-ic'); doldur(k, veri, gtip, tarih); d.append(k); } const g = CEVAP.get(gtip); if (g) g.acik = d.open; };

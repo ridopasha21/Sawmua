@@ -50,7 +50,7 @@ export const SUZGEC_ONLEMLERI = Object.freeze([
 export async function veriYukle(tarih) {
   const al = p => p.catch(() => null);
   const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross] = await Promise.all(
-    [kosulluYukle(tarih), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
+    [kosulluYukle(tarih), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(tarih), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
   return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross };
 }
 

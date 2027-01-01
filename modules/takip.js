@@ -10,7 +10,7 @@ import { ugdBul, ugdYukle } from './urun-guvenligi.js';
 import { izinBul, izinGenel, izinYukle } from './ithalat-izin.js';
 import { ihtisasBul, ihtisasYukle } from './ihtisas.js';
 import { kontenjanBul, sanayiBul, kontenjanYukle, vergiMetni } from './kontenjan.js';
-import { kullanilmisBul, kullanilmisYukle } from './kullanilmis.js';
+import { kullanilmisBul, kullanilmisYukle, donem2027, dogrulanmadi } from './kullanilmis.js';
 import { kosulluUyarilar } from './mense.js';
 import { kosulluYukle } from './vergi-onlem.js';
 import { donemDisi } from './liste-donemi.js';
@@ -62,6 +62,11 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
     ]),
     kullanilmis: oku(veri.kullanilmis, v => {
       const x = kullanilmisBul(v, d);
+      if (donem2027(v) && x) {
+        if (dogrulanmadi(v, d, x)) return [satir('Doğrulanmadı · Ek-1 grup işareti eksik', [x.kod])];
+        if (x.dipnot.includes('ç')) return [satir('Dişli kutusu 15 ton altında 25, 15 ton ve üzerinde 15 ABD doları/kg', [x.kod])];
+        if (!x.grup1 && x.kiymet) return [satir('Grup 2 · Uygunluk yazısıyla kıymet aranmaz', [x.sivil, x.deniz])];
+      }
       return x ? [satir('Listede' + (x.kiymet ? ', en az ' + x.kiymet + ' ABD doları/' + x.birim : '') + (x.yas ? ', en çok ' + x.yas + ' yaş' : ''), [x.grup1, x.sivil, x.deniz, x.dipnot])] : [];
     }),
     askiya: kosullu(['V sayılı Liste']),
@@ -70,8 +75,8 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
 }
 
 /** Listeleri yükler; açılamayan liste null döner, ötekiler etkilenmez. */
-export async function onlemVerisi() {
-  const yukleyiciler = { gozetim: gozetimYukle, tpsa: tpsaYukle, ugd: ugdYukle, izin: izinYukle, ihtisas: ihtisasYukle, kontenjan: kontenjanYukle, kullanilmis: kullanilmisYukle, kosullu: kosulluYukle };
+export async function onlemVerisi(tarih) {
+  const yukleyiciler = { gozetim: gozetimYukle, tpsa: tpsaYukle, ugd: ugdYukle, izin: izinYukle, ihtisas: ihtisasYukle, kontenjan: kontenjanYukle, kullanilmis: () => kullanilmisYukle(tarih), kosullu: kosulluYukle };
   return Object.fromEntries(await Promise.all(Object.entries(yukleyiciler).map(async ([ad, fn]) => [ad, await fn().catch(() => null)])));
 }
 
