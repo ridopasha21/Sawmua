@@ -42,4 +42,4 @@ Kodlar üç yılın cetvelinde de vardır, sonuç üç yılda aynıdır.
 ## Bu pakette değişmeyenler
 
 - Plastik, lastik, kâğıt, cam ve kıymetli metal hurdası (39.15, 40.04, 47.07, 70.01, 71.12) 2024–2026’da hâlâ %20 görünür. Aynı istisna incelenmelidir.
-- 2026’da oranı kendiliğinden gelen 145 kod, 2027 hazırlığında (PR 446, 449 dahil) koşulludur; çoğu 42.02 ve tekstildedir. Oranların yanlış olduğu gösterilmedi, GTİP tek başına yetmeyebilir.
+- 2026’da oranı kendiliğinden gelen 145 kod, 2027 hazırlığında (PR 449 dahil) koşulludur; çoğu 42.02 ve tekstildedir. Oranların yanlış olduğu gösterilmedi, GTİP tek başına yetmeyebilir.
