@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 kord bezinde KDV seçeneği
+
+- 59.02’de %10 seçeneğinin adı düzeltildi: artık GİB’in %20 dediği kauçuk emdirilmiş lastik kord bezini kapsamıyor. Oranlar değişmedi. [Kaynak](kaynak/2027/kdv-50-60.md)
+
 ## 02.01.2027 · 2027 metal, makine ve elektrikli cihazda KDV
 
 - 72–76 ve 78–85. fasıllarda 3.699 GTİP’in 2027 KDV oranı işlendi (3.582’si %20, 117’si %10). 29 kodda oran eşyanın niteliğine göre seçilir, 80 yeni veya tanımı değişen kod doğrulanmadı.
