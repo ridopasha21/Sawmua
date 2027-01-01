@@ -31,3 +31,9 @@ test('Vergi Masası · 2026/16 arşivi ve geçiş sınırı',()=>{
   assert.doesNotMatch(kart('2027-02-28'),/\(2026\/16\)|süre doldu/);
   assert.match(kart('2027-03-01'),/\(2027\/16\).*süre doldu/);
 });
+
+test('3926.20.00.00.12 · ev eldiveni ve muayene eldiveni ayrı koşullardır',()=>{
+  const kart=ugd2027Bul('392620000012','2027-01-01');
+  assert.match(kart.find(x=>x.no==='2027/12').kosul,/evlerde kullanılan/);
+  assert.match(kart.find(x=>x.no==='2027/16').kosul,/yalnız muayene eldivenleri/);
+});
