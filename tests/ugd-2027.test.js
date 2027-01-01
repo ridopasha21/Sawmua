@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ugd2027Bul, ugd2027Satiri } from '../modules/ugd-2027.js';
+import { TASIT_GTP_2027, TASIT_HARIC_2027 } from '../data/ugd-2027.js';
+test('2027/31 ve /33 16 GTP, 3 hariç, iki dayanak',()=>{
+  assert.equal(TASIT_GTP_2027.length,16);
+  assert.deepEqual(TASIT_HARIC_2027,['870310110000','871680','871690']);
+  const r=ugd2027Satiri('870323191111','2027-01-01');
+  assert.equal(r.durum,'var');assert.equal(r.etiket,'2027/31, 2027/33');assert.equal(r.kaynaklar.length,2);
+  assert.match(r.liste[0], /Serbest Dolaşıma Giriş.*Uygunluk Yazısı/);
+  assert.match(r.liste[1], /tip onayına tabi.*AB ve STA.*İzin Belgesi.*A.TR.*TSE/);
+  assert.match(r.liste[1], /20 yetkili servis.*40 personelli/);
+  assert.match(r.metin,/Diğer tebliğ ve ekler henüz doğrulanmadı/);
+});
+test('Tarih sınırı, hariç, geçersiz kod; yok sonucu üretilmez',()=>{
+  for(const d of ['2026-12-31','2028-01-01']) assert.deepEqual(ugd2027Bul('870323191111',d),[]);
+  for(const k of ['871680001000','871690000000','851632000011','870399999999']){
+    assert.equal(ugd2027Satiri(k,'2027-01-01').durum,'bilgi');
+    assert.equal(ugd2027Satiri(k,'2027-01-01').donemDisi,'kontrol');
+  }
+});
+test('2026 eski eşleşme 2027 için yalnız olası; yeni tablo hariç genel kapsam bilinmiyor',()=>{
+  const r=ugd2027Satiri('851632000011','2027-01-01',['2026/9 CE']);
+  assert.equal(r.durum,'bilgi'); assert.equal(r.donemDisi,'olasi');assert.match(r.liste[0],/^2026 karşılaştırması:/);
+});
+
+test('8703.10.11 kodu tek başına muafiyet değil; tanım koşulu ayrıca yazılır',()=>{
+  const r=ugd2027Satiri('870310110000','2027-01-01');
+  assert.equal(r.durum,'bilgi');assert.equal(r.donemDisi,'olasi');assert.match(r.metin,/arama kurtarma.*paletli.*eşya tanımı/);
+});
+
+test('Araştırma ve Sörf 2027 belge eşleşmesini aynı kaynakla gösterir, geçmiş 2026 kalır',async()=>{
+  const {digerSatirlar}=await import('../modules/vergi-onlem.js');
+  const {satirOzeti}=await import('../modules/sorf.js');
+  const {readFileSync}=await import('node:fs');
+  const ugd=JSON.parse(readFileSync(new URL('../data/gumruk/urun-guvenligi.json',import.meta.url)));
+  const g='870323191111',t='2027-01-01';
+  const satir=digerSatirlar(g,t,{ugd}).find(x=>x.id==='denetim');
+  assert.equal(satir.durum,'var');assert.equal(satir.kaynaklar.length,2);
+  assert.equal(satirOzeti(g,t,{ugd}).onlem.denetim.etiket,'2027/31, 2027/33');
+  assert.equal(satirOzeti(g,t,{}).onlem.denetim.durum,'var');
+  assert.match(satirOzeti(g,'2026-12-31',{ugd}).onlem.denetim.etiket,/2026\/31/);
+  assert.notEqual(satirOzeti('851632000011',t,{ugd}).onlem.denetim.durum,'yok');
+  assert.match(digerSatirlar('851632000011',t,{ugd}).find(x=>x.id==='denetim').liste[0],/^2026 karşılaştırması:/);
+});

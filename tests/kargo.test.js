@@ -24,7 +24,7 @@ test('her dayanak ve metindeki her atıf bir maddeye bağlanır; sorularda tekra
   assert.deepEqual([...new Set(SORULAR.map(s => s.kat))].sort(), Object.keys(KATEGORILER).sort());
   for (const q of [...TEST.map(t => t.dayanak), ...KODLAR.map(k => k.d)]) assert.ok(!q.includes(':') || atifKaydi(q)?.madde, q);
   for (const q of TEST) assert.equal(new Set([q.d, ...q.y]).size, 4, q.s);
-  for (const d of DUZENLEMELER) { assert.ok(KATMANLAR.some(k => k.id === d.katman)); assert.match(d.url, /^https:\/\/(www\.mevzuat|ticaret)\.gov\.tr\//); }
+  for (const d of DUZENLEMELER) { assert.ok(KATMANLAR.some(k => k.id === d.katman)); assert.match(d.url, /^https:\/\/(www\.mevzuat|ticaret|www\.resmigazete)\.gov\.tr\//); }
 });
 test('kanun, karar, tebliğ ve yönetmelik maddelerinin resmî metni kitaplıkta', () => {
   for (const d of DUZENLEMELER.filter(x => ['kanun', 'k5607', 'karar', 'yonetmelik', 'kargo', 'ihryon', 'bitki'].includes(x.id)))
@@ -90,4 +90,18 @@ test('atıflar ve arama', () => {
   assert.equal(maddeBul('yok:m.1'), null);
   assert.equal(ara('10/10', SORULAR).maddeler[0].ref, 'kargo:m.10/10');
   assert.ok(ara('ayakkabı', SORULAR).sorular.length);
+});
+
+test('12193: 1 Ocak sınırı, 30 Avro ve 30 kg; Ar-Ge otomatik tercih veya muafiyet değildir', () => {
+  const x = { ...G, tur: 'arge2027', tarih: '2027-01-01', kiymet: '30', kg: '30' };
+  const sonuc = g => ithalatYolu(g).secenekler[0];
+  assert.match(sonuc({ ...x, tarih:'2026-12-31' }).neden, /yürürlüğe girer/);
+  assert.match(sonuc(x).neden, /Bakanlığın eşya\/ithalatçı belirlemeleri/);
+  for (const g of [{...x,kiymet:'30,01'}, {...x,kg:'30,01'}, {...x,ticari:true}]) assert.match(sonuc(g).neden, /sağlanmıyor/);
+  for (const g of [{...x,kiymet:''}, {...x,kg:''}, {...x,ticari:null}]) assert.match(sonuc(g).neden, /doğrulanmadan/);
+  assert.equal(sonuc(x).kod,'inceleme');
+  assert.equal(sonuc(x).kodu,undefined);
+  assert.equal(sonuc({ ...G,tur:'genel',kiymet:'20',tarih:'2027-01-01' }).kod, 'detayli');
+  assert.equal(sonuc({ ...G,tur:'model',sart:true,kiymet:'20',tarih:'2027-01-01' }).kod, 'bgb-muaf');
+  assert.equal(maddeBul('ck12193:m.1').duzenleme.url,'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf#page=2');
 });

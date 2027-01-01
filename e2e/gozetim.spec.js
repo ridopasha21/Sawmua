@@ -50,3 +50,26 @@ test('karpuz: 31 Aralık eski gözetim eşiği, 1 Ocak Kayıt Belgesi', async ({
   await expect(g.getByRole('link',{name:'31.12.2026 tarihli değişiklik'})).toHaveAttribute('href', /20261231-21\.htm/);
   await expect(g.locator('input')).toHaveCount(0);
 });
+
+test('31 Aralık tablo değişiklikleri: eski kod geçişi ve yeni kaynak', async ({page}) => {
+  const g=page.locator('#gozetim');
+  await page.goto('/kart/?gtip=940511900011&tarih=2027-01-01#tum-bilgiler');
+  await expect(g).toContainText('17 ABD $/kg (brüt ağırlık)');
+  await expect(g.locator('a[href*="20261231M4-5.pdf"]')).toBeVisible();
+  await page.goto('/kart/?gtip=850440839024&tarih=2027-01-01#tum-bilgiler');
+  await expect(g).toContainText('20.000 ABD $/adet');
+  await expect(g).toContainText('1 MW geçenler');
+  await expect(g.locator('a[href*="20261231M4-15.pdf"]')).toBeVisible();
+  await page.goto('/kart/?gtip=730840000019&tarih=2027-01-01#tum-bilgiler');
+  await expect(g).toContainText('4 ABD $/kg (brüt ağırlık)');
+  await expect(g.locator('a[href*="20261231M4-26.pdf"]')).toBeVisible();
+});
+test('31 Aralık eski aydınlatma kodunun eşiği kesin sayılmaz', async ({page}) => {
+  await page.goto('/kart/?gtip=940511900000&tarih=2026-12-30#tum-bilgiler');
+  const g=page.locator('#gozetim');
+  await expect(g).toContainText('60 ABD $/kg');
+  await page.locator('#tarih').fill('2026-12-31');
+  await expect(g).toContainText('Doğrulanmadı');
+  await expect(g).not.toContainText('8 ABD $/kg');
+  await expect(g.locator('a[href*="20261231M4-5.pdf"]')).toBeVisible();
+});

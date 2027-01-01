@@ -20,6 +20,7 @@ Her adımda resmî dosya indirilir, SHA-256 kaydedilir, çıktı PR'da önce/son
 1. **TGTC 2027** (Ticaret Bakanlığı, “Cumhurbaşkanı Kararı (BKK)” sayfası, ZIP):
    - `python3 scripts/import-tgtc.py <2027-TGTC.zip>` → `data/tgtc/` (paketin yılı ve klasör adı fark etmez; 97 fasılın tamamı bulunmazsa ya da koda benzeyen bir hücre okunamazsa betik durur)
    - `node scripts/export-tgtc-kodlari.mjs` → `data/tgtc-kodlari.js`
+   - 474 vergi hadleri: resmî 2027 ZIP'inin `scripts/import-vergi-haddi.py` betiğiyle, yıl/karar/RG/URL/SHA-256 parametreleri verilerek ayrı yıl dosyası oluşturulur. `modules/vergi-haddi.js` içine yeni yılın dosyası açıkça tanımlanır; 2026 korunur. 3351 m.2/3 değişiklikleri ayrıca doğrulanır. Bilinmeyen had sıfır sayılmaz.
    - `python3 scripts/import-tarife-ogretim.py <2027-TGTC.zip> --karar <sayı> --rg "<tarih / sayı>" --yururluk 2027-01-01 --url <adres>` → `data/tarife/`
    - `python3 scripts/import-tarife-agac.py <2027-TGTC.zip>` → `data/tarife/agac/` (tarife ağacı); ardından `node scripts/karistirma-dizini.mjs`
    - `node scripts/tarife-yili.mjs ekle 2027 [resmi-tablo.json]` → 2027 yıl seçimine girer, 2026 → 2027 farkı `data/tarife/korelasyon/2026-2027.json` olarak üretilir. Betiğin yazdığı sayılar PR’a konur ve en az 10 kod resmî metinle elle karşılaştırılır. Bakanlık korelasyon tablosu yayımlarsa ikinci girdi olarak verilir; yalnız o satırlar “resmî eşleştirme” diye görünür. Tablo yoksa karşılıklar “bölündü”, “tanımı aynı”, “aday” ya da “karşılığı doğrulanmadı” diye ayrılır.
@@ -53,3 +54,6 @@ Araştırma kartı: yeni cetvelden kalkan bir kod, eski tarih seçiliyken o yıl
 
 - 2026 oranları 2027 tarihine kopyalanmaz. Yeni karar işlenene kadar uyarı görünür; alan elle ya da kullanıcının bastığı “2026 oranlarıyla doldur” düğmesiyle dolar. Yeni dönem eklenince düğme kapanır; `tests/gecen-yil.test.js` ve `e2e/gecen-yil.spec.js` tarihleri bir yıl ileri alınır.
 - Doğrulama penceresi, kaynak okunmadan ileri alınmaz.
+
+### 2027 – 474 vergi haddi
+12174 sayılı Karar'ın Bakanlık Excel paketi RAR5 biçiminde yayımlandı. Özgün arşiv, iki resmî bağlantı, SHA-256, örnek PDF karşılaştırmaları ve aktarım komutu `kaynak/tgtc/2027/KAYNAKLAR.md` içinde. `scripts/import-vergi-haddi.py` ZIP ve RAR5 okuyabilir. `data/vergi-haddi-2027.js` ayrı dosyadır; 2026 ve 11507 korunur. 2027 vergi haddi yalnız bilgi alanıdır. Yeni GV+İGV tavanı ayrıca doğrulanmadan gösterilmez. 2027 ağaç ve vergi dönemini açan #411 yayında; hadler bu döneme ayrı bilgi olarak bağlanır.

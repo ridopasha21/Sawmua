@@ -15,6 +15,7 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   await expect(page.locator('#durum')).toContainText('süzgece uyan');
   const satir = page.locator('.sorf-satir', { hasText: '9613.80.00.00.11' });
   await expect(satir.locator('.sorf-rozet', { hasText: 'Damping' })).toBeVisible();
+  await expect(satir.locator('.sorf-rozet', { hasText: '474 vergi haddi:' })).toBeVisible();
   await satir.locator('summary').click();
   await expect(satir.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=961380000011');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#excel')]);
@@ -24,6 +25,8 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   const hedef = satirlar.find(r => r[0] === '9613.80.00.00.11');
   expect(hedef[1]).not.toBe('');
   expect(hedef[2]).not.toBe('');
+  expect(hedef[baslik.indexOf('474 vergi haddi')]).toMatch(/^%\d+/);
+  expect(hedef[baslik.indexOf('474 vergi haddi kaynağı')]).toContain('ticaret.gov.tr');
   expect(hedef[4]).toBe('Örnek · Birim CIF eşiği: 1.800 ABD $/ton (brüt ağırlık)');
   // Sonraki fasıl
   await page.locator('#onlem-secim label', { hasText: 'Damping' }).click();
@@ -61,6 +64,7 @@ for (const ekran of [
     await page.setViewportSize({ width: ekran.width, height: ekran.height });
     await page.emulateMedia({ colorScheme: ekran.colorScheme });
     await page.goto('/sorf/#8501');
+    await expect(page.locator('#durum')).toHaveText(/Fasıl 85.*GTİP/, { timeout: 20000 });
     for (const [gtip, ad] of [
       ['8501.10.91.00.00', '- - - Üniversal alternatif akım/doğru akım (AC/DC) motorları'],
       ['8501.20.00.90.00', '- - Diğerleri'],

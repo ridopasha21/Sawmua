@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
-import { toplamdanCif } from '../modules/cif-onhesap.js';
+import { toplamdanCif, cifGirdiDogrula } from '../modules/cif-onhesap.js';
 import { asTl, cents } from '../kemt/model.js';
 
 const girdi = { ...bosGirdi('2026-12-22'), gtip: '8516.32.00.00.11' };
@@ -48,4 +48,12 @@ test('elle bütün vergi tutarları girilse de geçersiz, kaldırılmış, erken
   assert.equal(toplamdanCif({...g,gtip:'285000200000',tarih:'2026-07-10'},'1',sabit).gerceklesen,100n);
   assert.equal(toplamdanCif({...g,gtip:'285000200011',tarih:'2026-07-11'},'1',sabit).gerceklesen,100n);
   assert.throws(()=>toplamdanCif({...g,tarih:'2028-01-05'},'1500',sabit),/tarife cetveli doğrulanmadı/);
+});
+
+
+test('ön hesap öncelikle tarihi, geçerli kodu ve normal ithalatı doğrular',()=>{
+  assert.doesNotThrow(()=>cifGirdiDogrula(girdi));
+  assert.throws(()=>cifGirdiDogrula({...girdi,tarih:'2028-01-05'}),/tarife cetveli doğrulanmadı/);
+  assert.throws(()=>cifGirdiDogrula({...girdi,gtip:'999999999999'}),/tarife cetvelinde geçerli değil/);
+  assert.throws(()=>cifGirdiDogrula({...girdi,ikiKat:true}),/235\/3/);
 });

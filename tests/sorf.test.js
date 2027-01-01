@@ -226,7 +226,7 @@ test('Excel sütun sırası ve gözetim eşiklerinin aktarımı', () => {
     satir(gozetim), satir({ ...gozetim, kurallar: [] }), satir({ ...gozetim, kurallar: [gozetim.kurallar[4]] }), satir(null),
   ]);
   assert.deepEqual(bas, ['GTİP', 'Üst tanımlar', 'Eşyanın tanımı', 'Ürün güvenliği ve denetimi', 'Gözetim', 'GV', 'İGV', 'ÖTV', 'KDV',
-    ...ONLEMLER.filter(o => !['denetim', 'gozetim'].includes(o.id)).map(o => o.ad)]);
+    ...ONLEMLER.filter(o => !['denetim', 'gozetim'].includes(o.id)).map(o => o.ad), '474 vergi haddi', '474 vergi haddi kaynağı']);
   assert.deepEqual(dolu.slice(0, 3), ['9613.80.00.00.11', 'Çakmaklar › Cep çakmakları', 'Gazlı çakmak']);
   assert.match(dolu[4], /A · Birim CIF eşiği: 1\.800 ABD \$\/ton \(brüt ağırlık\) · Örnek kapsam koşulu/);
   assert.match(dolu[4], /B · Birim kıymet eşiği: 2,5 ABD \$\/adet/);
@@ -247,5 +247,17 @@ test('Sörf: bira ve sigaranın özel ÖTV uyarısı ve tutarları', () => {
     assert.ok(o.ozelSatirlar.length);
     assert.equal(o.metin,'özel');
     assert.match(o.neden,/tek oranla bulunmaz.*yüksek olan alınır/);
+  }
+});
+
+test('474 vergi haddi iki yıl için ayrı Excel sütunudur; vergi oranına eklenmez', () => {
+  const gtip = '851632000019';
+  for (const [t, expected] of [['2026-12-31', '%60'], ['2027-01-01', '%60'], ['2028-01-01', 'Doğrulanmadı: bu yılın haddi yok']]) {
+    const ozet = satirOzeti(gtip, t, v);
+    assert.equal(ozet.vergiHaddi.metin, expected);
+    assert.ok(!Object.hasOwn(ozet.vergi, '474'));
+    const [bas, row] = tablo([{gtip, yol: [], tanim: 'Örnek', ozet}]);
+    assert.equal(row[bas.indexOf('474 vergi haddi')], expected);
+    assert.equal(row[bas.indexOf('474 vergi haddi kaynağı')], ozet.vergiHaddi.kaynak ?? '');
   }
 });
