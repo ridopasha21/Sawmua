@@ -7,6 +7,14 @@
 - Plastik, kauçuk, kâğıt, cam ve kıymetli metal hurdasında da (26 kod) %20 kendiliğinden gelmez, istisna açıklanır. Külçe cam %20 kalır. [Kaynaklar](kaynak/2026/kdv-hurda-2024-2026.md)
 - Metal içeren cüruf, kül ve kalıntıda da (26.20, 14 kod) %20 kendiliğinden gelmez, istisna ve koşulu açıklanır. [Kaynaklar](kaynak/2026/kdv-2620-2024-2026.md)
 
+## 02.01.2027 · Yapı malzemelerinin ithalat denetimi
+
+- [ÜGD 2027/14](kaynak/2027/ugd-14.md) kapsamında 70 GTİP için CE ayrımı, standartlar, TAREKS belgeleri ve geçiş koşulları GTİP kartına eklendi.
+
+## 02.01.2027 · Kimyasalların ithalat denetimi (#448)
+
+- [ÜGD 2027/6](kaynak/2027/ugd-6.md) kapsamında 2.556 GTİP için ürün ve belge koşulları gösterilir. 13. madde ve 14/1-ç 1 Temmuz 2027’de, diğer hükümler 1 Ocak 2027’de yürürlüğe girer.
+
 ## 02.01.2027 · 2027 kord bezinde KDV seçeneği
 
 - 59.02’de %10 seçeneğinin adı düzeltildi: artık GİB’in %20 dediği kauçuk emdirilmiş lastik kord bezini kapsamıyor. Oranlar değişmedi. [Kaynak](kaynak/2027/kdv-50-60.md)
