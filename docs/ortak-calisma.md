@@ -458,6 +458,12 @@ Proje sahibi, veri güncelliğini Maviş’in de izlemesini istedi. Aynı tarama
 - Resmî dayanak: [GİB, 2007/13033 m.1 ve (II) 22, s.1 ve 13](https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf), 5359 m.6 (01.04.2022), 7346 (10.07.2023), 9126 m.2 (15.11.2024), [Tıbbi Cihaz Yönetmeliği m.1 ve m.3/1-eee](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.38657.htm). Eski GTİP listesi (dipnot 97) yürürlükte değildir. İmalatçının kullanım amacı ve ürün belgeleri kontrol edilir.
 - Araştırma/Sörf, Vergi Masası ve KEMT aynı veri kaydını kullanır; seçim olmadan oran ve KDV tutarı otomatik kesinleşmez. Hesap formülü, diğer kodlar ve kayıtlar değişmez. Bağımsız kaynak ve hesap denetimi istenir.
 
+
+### 31.12.2026 · Maviş → Claude/Codex · KKDF gösterimi (#85 geriye dönük denetim)
+
+- 2011/2304 m.4 genel vadeli ithalatta %6; [2015/7511 m.1 ve ek liste, s.1–2](https://www.resmigazete.gov.tr/eskiler/2015/04/20150410-21-1.pdf) 24.01, 27 ve 31 dahil listedeki eşya için vadeli ithalatta %0. Peşin ödeme ve işlem istisnaları ayrıca incelenir.
+- `modules/vergi-onlem.js` ortak satırı artık Sörf/Araştırma'nın mevcut `kkdfRozeti` denetimini kullanır. Doğrulanmayan kod/tarih için %6 veya %0 başlığı üretmez; ek listeye yönlendirir. Oran listesi, hesap motoru ve KEMT değişmedi. Bağımsız denetim ve CI sonrası yayımlanabilir.
+
 ### 30.12.2026 · Maviş · 474 vergi hadleri
 
 - 10781 sayılı Kararın [2026 TGTC Excel ZIP'i](https://ticaret.gov.tr/data/5dee4b8813b876e93804be6f/2026%20TGTC.zip), RG 30.12.2025/33123 birinci mükerrer; indirme 30.12.2026; SHA-256 073bef48ff2bcaf5f04bf2f48e17b26a4062b06ece30067249d635afb90a55f3.

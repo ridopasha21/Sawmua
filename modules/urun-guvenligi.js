@@ -23,12 +23,14 @@ export function ugdBul(veri, gtip, tarih) {
   const d = rakam(gtip), kesin = [], olasi = [], baslamadi = [], eskiEk = [];
   if (d.length !== 12 || !veri) return { kesin, olasi, baslamadi, eskiEk };
   for (const t of veri.tebligler) for (const e of t.ekler) {
-    if ((e.haric ?? []).some(h => d.startsWith(h))) continue;
+    const kosulluHaric = (e.kosulluHaric ?? []).some(h => d.startsWith(h));
+    if (!kosulluHaric && (e.haric ?? []).some(h => d.startsWith(h))) continue;
     for (const [kod, sira, tanim] of e.satirlar) {
       const tam = d.startsWith(kod);
       if (!tam && !(kod.length > 8 && kod.slice(0, 8) === d.slice(0, 8) && !cetvelde(kod))) continue;
-      const kume = tarih && t.yururluk > tarih ? baslamadi : tarih && e.surumBaslangici > tarih ? eskiEk : tam ? kesin : olasi;
-      kume.push({ teblig: t, ek: e, kod, sira, tanim });
+      const baslangic = e.yururluk ?? t.yururluk;
+      const kume = tarih && baslangic > tarih ? baslamadi : tarih && e.surumBaslangici > tarih ? eskiEk : tam && !kosulluHaric ? kesin : olasi;
+      kume.push({ teblig: t, ek: e, kod, sira, tanim, ...(kosulluHaric ? { kosulluHaric: true } : {}) });
     }
   }
   return { kesin, olasi, baslamadi, eskiEk };
@@ -47,8 +49,8 @@ const trTarih = t => t.split('-').reverse().join('.');
 function tarihNotlari(veri, { baslamadi, eskiEk }, tarih) {
   const tek = (liste, metin) => [...new Set(liste.map(metin))];
   return [
-    ...tek(baslamadi, x => x.teblig.no + ' ' + x.teblig.ad + ' seçilen tarihte yürürlükte değildi; ' + trTarih(x.teblig.yururluk) + ' günü başladı.'),
-    ...tek(eskiEk, x => x.teblig.no + ' ' + x.ek.ek + ' ' + trTarih(x.ek.surumBaslangici) + ' günü değiştirildi. Bu kod yeni ekte var; seçilen tarihteki eki Resmî Gazete’den kontrol et.'),
+    ...tek(baslamadi, x => (x.ek.ilkTeblig ?? (x.teblig.no + ' ' + x.teblig.ad)) + ' seçilen tarihte yürürlükte değildi; ' + trTarih(x.ek.yururluk ?? x.teblig.yururluk) + ' günü başladı.'),
+    ...tek(eskiEk, x => x.ek.surumNotu ?? (x.teblig.no + ' ' + x.ek.ek + ' ' + trTarih(x.ek.surumBaslangici) + ' günü değiştirildi. Bu kod yeni ekte var; seçilen tarihteki eki Resmî Gazete’den kontrol et.')),
     ...(tarih && tarih < veri.meta.kontrol ? ['Liste ' + trTarih(veri.meta.kontrol) + ' günkü metinlerden alındı; seçilen tarihteki ekler farklı olabilir.'] : []),
   ].join(' ');
 }
@@ -60,9 +62,12 @@ export function ugdSatiri(veri, gtip, tarih) {
   const notlar = tarihNotlari(veri, bulunan, tarih), ek = notlar ? ' ' + notlar : '';
   const eksik = veri.dogrulanmadi.filter(x => !x.neden.startsWith('GTİP listesi yok'));
   const dogrulanmadi = eksik.length ? 'Şu tebliğler GTİP ile eşleştirilmedi: ' + eksik.map(x => x.no + ' ' + x.ad + ' (' + x.neden.replace(/\.$/, '') + ')').join('; ') + '.' : '';
-  if (kesin.length) return { durum: 'var', kaynak, liste: kesin.map(satirMetni),
+  const kosullu = olasi.filter(x => x.kosulluHaric);
+  if (kesin.length) return { durum: 'var', kaynak, liste: [...kesin.map(satirMetni), ...kosullu.map(x => 'Koşullu eşleşme: ' + satirMetni(x))],
     metin: 'Bu GTİP aşağıdaki tebliğ eklerinde geçiyor. Ürün ve rejim şartı kontrol edilmeli: eşyanın tanımı, istisnalar, muafiyetler ve kapsam dışı hâller tebliğde yazar; GTİP eşleşmesi denetimin kesin olduğu anlamına gelmez.' +
       (kesin.some(x => x.ek.tur === 'yasak') ? ' Eklerden biri ithali yasak ürünler listesidir.' : '') + ek };
+  if (kosullu.length) return { durum: 'bilgi', kaynak, liste: olasi.map(satirMetni),
+    metin: 'Kodda tanıma bağlı kapsam dışı hâl var. Eşyanın teknik niteliği, kullanım amacı ve ilgili tebliğ kontrol edilmeli; GTİP tek başına muafiyet sağlamaz.' + ek };
   if (olasi.length) return { durum: 'bilgi', kaynak, liste: olasi.map(satirMetni),
     metin: 'Tebliğde bu alt pozisyondan kodlar var, ama ulusal haneler 2026 cetvelinden farklı yazılmış. Eşya tanımına göre hangi satıra girdiğini tebliğden kontrol et.' + ek };
   // Geçmiş tarihte güncel listede bulunmamak “yok” sayılmaz.
