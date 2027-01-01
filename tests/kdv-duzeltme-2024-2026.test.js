@@ -63,8 +63,8 @@ test('2024–2026 hurda: işlenmiş granül açıklanır, külçe cam %20 kalır
 
 test('26.20: çinko kalıntısında özelge, kalanında koşul açıklanır; 26.18, 26.19 ve 26.21 değişmez', () => {
   for (const g of GUNLER) {
-    assert.match(vatGuidance('262019000000', g).message, /hangi işlemle elde edildiğine bakmadan KDV’den istisna saydı/, g);
-    for (const k of ['262011000000', '262021000000', '262040000000', '262060000000', '262099950000']) assert.match(vatGuidance(k, g).message, /ayrı bir GİB görüşü bulunamadı/, k + ' ' + g);
+    assert.match(vatGuidance('262019000000', g).message, /hangi işlemle elde edildiğine bakmadan KDV’den istisna saydı.*GTİP’i ve istisna koşullarını yeniden belirleyin; yalnız işlem türüne bakarak %20 uygulanmaz/, g);
+    for (const k of ['262011000000', '262021000000', '262040000000', '262060000000', '262099950000']) assert.match(vatGuidance(k, g).message, /ayrı bir GİB görüşü bulunamadı.*hurda\/atık niteliğini kaybedip mamul niteliğinde hammaddeye dönüşmüşse/, k + ' ' + g);
     for (const k of ['261800000000', '261900970013', '262110000000']) assert.equal(oran(k, g), '20', k + ' ' + g);
   }
 });
