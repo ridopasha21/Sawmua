@@ -5,7 +5,7 @@ import { tabloKapsami } from './gumruk-tablosu.js';
 import { ozgulMetni, ozgulSatir } from './ozgul-gv.js';
 import { ozelListeBul } from './otv-ozel-listeler.js';
 import { SON_DONEM } from './donem.js';
-import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, ucuncuListeNedeni, tagyirNedeni, BIRIM_ADI } from './ucuncu-liste.js';
+import { ucuncuListeBul, ucuncuListeMetni, ucuncuListedeMi, ucuncuListeNedeni, tekSecim, YALNIZ_BU_ESYA, tagyirNedeni, BIRIM_ADI } from './ucuncu-liste.js';
 
 export const TURLER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 export const noktali = d => d.slice(0, 4) + '.' + d.slice(4).match(/../g).join('.');
@@ -51,10 +51,10 @@ export function vergiOzeti(gtip, tarih) {
         asgari: k.minimum, birim: 'adet', maktu: k.specific, maktuBirim: 'adet',
         baslangic: k.start, bitis: k.checkedThrough, dayanak: k.authority, kaynak: k.source }];
       if (u.length) return [tur, { durum: 'ozel', iii: true, ozelSatirlar: u, neden: ucuncuListeNedeni(u), ...(ITHAL_EDILEMEZ.has(d) ? { ithalNotu: ITHAL_NOTU } : {}),
-        oran: u.length === 1 ? u[0].oran : null,
-        metin: 'III sayılı liste: ' + u.map(x => (u.length > 1 ? x.ad + ': ' : '') + ucuncuListeMetni(x)).join(' · '),
+        oran: u.length === 1 && !tekSecim(u) ? u[0].oran : null,
+        metin: 'III sayılı liste: ' + u.map(x => (u.length > 1 || x.secim ? x.ad + ': ' : '') + ucuncuListeMetni(x)).join(' · '),
         dayanak: u[0].dayanak, kaynak: u[0].kaynak, sure: u[0].baslangic.split('-').reverse().join('.') + ' – ' + u[0].bitis.split('-').reverse().join('.'),
-        aciklama: (u.length > 1 ? 'Eşyanın cinsine göre satır seçilir. ' : '') + 'Özel ÖTV: nispi ve asgari maktu tutarlardan yüksek olan alınır' +
+        aciklama: (u.length > 1 ? 'Eşyanın cinsine göre satır seçilir. ' : tekSecim(u) ? YALNIZ_BU_ESYA + ' ' : '') + 'Özel ÖTV: nispi ve asgari maktu tutarlardan yüksek olan alınır' +
           (u.some(x => x.maktu) ? '; ayrıca maktu tutar eklenir' : '') + '. Asgari maktu birimi: ' + [...new Set(u.map(x => BIRIM_ADI[x.birim]))].join(', ') + '.' }];
     }
     if (k) return [tur, { durum: k.notApplicable ? 'uygulanmaz' : 'oran', metin: taxRateText(k), oran: k.percent,
@@ -112,7 +112,7 @@ export function guncellik(tarifeKaynagi) {
     { ad: 'İGV', metin: meta.igv.karar + ' konsolide tablo · son değişiklik ' + tr(meta.igv.baslangic), url: meta.igv.url },
     { ad: 'KDV', metin: KAYNAKLAR.kdv.ad + ' · son değişiklik ' + KAYNAKLAR.kdv.sonDegisiklik, url: KAYNAKLAR.kdv.url },
     { ad: 'ÖTV', metin: ['otv1', 'otv2', 'otv3', 'otv4'].map(k => KAYNAKLAR[k].ad.match(/\((I+V?|IV)\)/)?.[1] + ': ' + tr(KAYNAKLAR[k].baslangic)).join(' · '), url: 'https://www.gib.gov.tr/yardim-ve-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oran-ve-tutarlari' },
-    { ad: 'Kontrol', metin: 'GV ve İGV kontrolü ' + tr(meta.kontrol) + ' · ÖTV/KDV önceki tam liste kontrolü ' + tr(KONTROL.verifiedOn) + '; kapsam ' + tr(KONTROL.checkedThrough) + '. 01.01.2027’de kısmi KDV ve IV sayılı ÖTV listesi oranları yeniden doğrulandı.' },
+    { ad: 'Kontrol', metin: 'GV ve İGV kontrolü ' + tr(meta.kontrol) + ' · ÖTV/KDV önceki tam liste kontrolü ' + tr(KONTROL.verifiedOn) + '; kapsam ' + tr(KONTROL.checkedThrough) + '. 01.01.2027’de (I)–(IV) sayılı ÖTV listeleri ve kısmi KDV oranları yeniden doğrulandı.' },
   ].filter(Boolean);
 }
 

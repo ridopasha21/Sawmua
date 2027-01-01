@@ -37,7 +37,10 @@ function nedenSatiri(r) {
     (r.maktu ? '; buna her ' + maktuTabani(r) + ' ' + r.maktuBirim + ' için ' + sayi(r.maktu) + ' TL maktu vergi eklenir' : '') + '.';
 }
 /** ÖTV'nin neden tek oranla bulunmadığını anlatan cümle; tutarlar satırın kendisinden gelir. */
-export const ucuncuListeNedeni = satirlar => satirlar.length === 1 ? 'ÖTV ' + nedenSatiri(satirlar[0]).replace(/^%/, 'tek oranla bulunmaz: %')
+// Aynı kodun öteki eşyasının tutarı bu tarihte yoksa kalan satır koda değil, yalnız adı yazan eşyaya aittir.
+export const YALNIZ_BU_ESYA = 'Yalnız bu eşya için. Aynı koddaki diğer eşyanın tutarı bu tarih için doğrulanmadı.';
+export const tekSecim = satirlar => satirlar.length === 1 && !!satirlar[0].secim;
+export const ucuncuListeNedeni = satirlar => satirlar.length === 1 && !tekSecim(satirlar) ? 'ÖTV ' + nedenSatiri(satirlar[0]).replace(/^%/, 'tek oranla bulunmaz: %')
   : 'ÖTV eşyanın türüne göre değişir. ' + satirlar.map(r => r.ad + ': ' + nedenSatiri(r)).join(' ');
 
 export function ucuncuListeMetni(r) {

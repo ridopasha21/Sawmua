@@ -28,8 +28,10 @@ test('karşılığı kesin olmayan ya da listede olmayan kodda hesap yok, sebep 
   assert.match(ozelListeBul('870321109011', T).yok, /uygulanmaz/);
   assert.equal(ozelListeBul('851762000000', T), null);
 });
-test('dönem dışında hiçbir tutar verilmez; 2027’ye yalnız telefon taşındı', () => {
-  for (const k of ['271012450011', '870323191100', '851713000011']) assert.ok(ozelListeBul(k, '2027-01-01').yok, k);
+test('dönem dışında hiçbir tutar verilmez; akaryakıt 30.06.2027’de biter', () => {
+  for (const k of ['271012450011', '851713000011', '271019440012']) assert.ok(ozelListeBul(k, '2027-07-01').yok, k);
+  for (const k of ['271012450011', '870323191111']) assert.ok(!ozelListeBul(k, '2027-01-01').yok, k);
+  assert.ok(ozelListeBul('870323191111', '2028-01-01').yok);
   assert.ok(ozelListeBul('851713000019', '2028-01-01').yok);
   assert.ok(ozelListeBul('271012450011', '2026-12-15').yok);
   assert.ok(ozelListeBul('870323191100', '2026-07-30').yok);
@@ -49,6 +51,20 @@ test('taşıt: asgari maktu, L sınıfı ve kapsam dışı sınıf', () => {
   assert.equal(tutar('870380100029', { ...ev, sinif: 'L' }), '30000.00');
   assert.equal(tutar('870380100029', { ...ev, sinif: 'yok' }), '25000.00');
   assert.throws(() => hesap('870380100029', { ...ev, sinif: undefined }), /seçim yap/);
+});
+test('taşıt 2027: asgari maktu 127.800 / L 38.300; hafif hibrit kodlarında motor gücü ve silindir aralığı', () => {
+  const y = (kod, c) => ozelListeHesapla(ozelListeBul(kod, '2027-01-01'), { ...binek, ...c });
+  const ev = { kw: '100', matrah: '100000' };
+  assert.equal(fixed(y('870380100029', ev).toplam), '127800.00');
+  assert.equal(fixed(y('870380100029', { ...ev, sinif: 'L' }).toplam), '38300.00');
+  assert.equal(fixed(y('870380100029', { ...ev, matrah: '1000000' }).toplam), '250000.00');
+  for (const k of ['870321101011', '870322101011', '870323191111', '870323191211', '870323191311', '870324101011'])
+    assert.ok(sorular(ozelListeBul(k, '2027-01-01'), { tur: 'binek' }).some(s => s.key === 'kw'), k);
+  assert.ok(!sorular(ozelListeBul('870323191119', '2027-01-01'), { tur: 'binek' }).some(s => s.key === 'kw'));
+  assert.equal(y('870323191111', { cc: '1598', kw: '12', matrah: '850000' }).oran, '75');
+  assert.equal(y('870323191211', { cc: '1798', kw: '51', matrah: '1250000' }).oran, '70');
+  for (const k of ['870323191111', '870323191119']) assert.throws(() => y(k, { cc: '1998', kw: '12', matrah: '1' }), /silindir hacmi aralığı/, k);
+  assert.equal(fixed(ozelListeHesapla(ozelListeBul('271012450011', '2027-01-04'), { miktar: '1000' }).toplam), '16277.70');
 });
 test('taşıt: elektrikli ve hibrit satırları', () => {
   const ev = (kw, matrah) => hesap('870380100029', { ...binek, kw, matrah }).oran;

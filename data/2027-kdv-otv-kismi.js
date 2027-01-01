@@ -3,8 +3,7 @@
 // Bu bir yıllık yeni vergi kararı değildir. Sonraki kararlar izlendiğinde pencere yeniden değerlendirilir.
 export const KISMI_2027 = Object.freeze({
   start: '2027-01-01', checkedThrough: '2027-12-31', verifiedOn: '2027-01-01', verificationOnly: true,
-  kdv: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf',
-  otv: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fozel-tuketim-vergisi-oranlari%2F24102025_IV_sayili_liste.pdf'
+  kdv: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf'
 });
 // Kaynak: GİB, 2007/13033 m.1 ve (I) A/1–9, B/3 (s.4–5), (II) 5, 7, 9, 13 (s.12).
 // Hariçler, eski 2006 cetvel kodlarıyla verilen istisnalar ve özel işlem/ÖTV bağımlı kayıtlar otomatik açılmaz.
@@ -54,9 +53,8 @@ export const OTV4_2027_DUZELTME = Object.freeze([
   // “(Katı yakıtlı)” ibaresinin koşul mu, açıklama mı olduğu listeden anlaşılmıyor.
   ['841919000011', null, 'IV · 84.19, s.2'],
 ]);
-// (I) 16.12.2026, (II) 31.07.2026, (III) 13.12.2026, (IV) 24.10.2025
-// Güncel dört listenin kapsamı karşılaştırıldı. 04.01.2027'de yürürlüğe giren 12185 (tütün) ve 12186 (akaryakıt) sayılı Kararlar (RG 31.12.2026/33477) bu grupları ve (IV) listeyi etkilemez.
-// ÖTV bulunmadığı doğrulanan sınırlı gruplar; diğer bilinmeyenler boş kalır.
-export const OTV_2027_YOK = '0101 0102 0103 0104 0105 02 03 04 0504 07 08 09 10 11 57 61 62 6301 6302 6303 6304 6401 6402 6403 6404 6405 4801 4802'.split(' ');
+// (I) 16.12.2026, (II) 31.07.2026, (III) 13.12.2026, (IV) 24.10.2025: dört listenin GİB dosyaları 01.01.2027'de aynı.
+// Hiçbir listede satırı olmayan kod 2027'de “uygulanmaz”dır; yeni (154) ve tanımı değişen (36) kodlar da listelerle karşılaştırıldı.
+// (I), (II) ve (III) listelerin tutarları süreleriyle data/otv-ozel-listeler.js, data/ucuncu-liste.js ve data/rates.js içindedir.
 // 2026–2027 karşılaştırmasında tanımı değişen 36 kod. Yeni kodları da ayrıca cetvel kümeleriyle denetle.
 export const TANIM_DEGISEN_2027 = Object.freeze(['030289310000','030389310000','030489210000','401512000011','401512000019','640610100000','640610901000','640610909000','640620100011','640620100012','640620900011','640620900012','640690300000','640690501011','640690501019','640690503011','640690503019','640690509011','640690509019','640690600000','640690901000','640690903000','640690909000','730890510000','841410811000','841410819000','846729510000','846729530000','846729590000','847730000000','853650800015','961511000000','961519000000','961590001000','961590002000','961590009000']);

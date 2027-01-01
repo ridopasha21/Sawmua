@@ -21,6 +21,20 @@ test('bira: 13.12.2026 öncesi Temmuz tutarı, sonrası 12129 sayılı Karar', (
   assert.equal(bir('220300090000', '2026-07-02').length, 0);
 });
 
+test('2027: 12185 sayılı Karar 4 Ocakta başlar; diğer tutarlar endeks ilanından önce biter', () => {
+  for (const g of ['240319900011', '240399100000']) if (bir(g).length) {
+    assert.deepEqual([bir(g, '2027-01-03')[0].oran, bir(g, '2027-01-03')[0].maktu], ['42', '23.7404'], g);
+    const y = bir(g, '2027-01-04'); assert.equal(y.length, 1); assert.deepEqual([y[0].oran, y[0].maktu, y[0].asgari], ['40', '28.0500', '2.2953'], g);
+    assert.equal(bir(g, '2027-06-30').length, 1); assert.equal(bir(g, '2027-07-01').length, 0);
+  }
+  assert.deepEqual(bir('240290000000', '2027-01-04').map(x => [x.secim, x.oran]), [['sigara', '40']]);
+  const karma = vergiOzeti('240290000000', '2027-01-04').ÖTV;
+  assert.equal(karma.oran, null); assert.match(karma.metin, /sigaralar: %40/); assert.match(karma.aciklama, /diğer eşyanın tutarı/); assert.match(karma.neden, /sigaralar/);
+  for (const g of ['220830300000', '220300090000', '240311000000', '481310008000']) { assert.equal(bir(g, '2027-01-03').length, 1, g); assert.equal(bir(g, '2027-01-04').length, 0, g); }
+  const o = t => vergiOzeti('240220900018', t).ÖTV.metin;
+  assert.match(o('2027-01-03'), /%42.*23,7404/); assert.match(o('2027-01-04'), /%40.*2,2953.*28,05/);
+});
+
 test('hariç kodlar ve kontrol aralığı dışı: kayıt yok (tahmin yok)', () => {
   for (const g of ['220430100000', '220890910000', '240391000000', '240399900000']) assert.deepEqual(bir(g), []);
   assert.deepEqual(bir('220830300000', '2027-01-04'), []);
