@@ -46,16 +46,16 @@ test('KEMT aynı kalemde 31 Ocak dahil eski oranı, 1 Şubat itibarıyla yeni or
   await page.goto('/kemt/');
   await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
   const alan = ad => page.locator('#row-calc [name="' + ad + '"]');
-  for (const [kod, ad, once, sonra] of [
-    ['2308.00.11.00.00', 'gv-rate', '4', '54.9'],
-    ['2515.11.00.00.00', 'igv-rate', '25', '30'],
-    ['2526.20.00.00.00', 'igv-rate', '0', '5'],
+  for (const [kod, ad, once, sonra, kdv] of [
+    ['2308.00.11.00.00', 'gv-rate', '4', '54.9', ''],
+    ['2515.11.00.00.00', 'igv-rate', '25', '30', '20'],
+    ['2526.20.00.00.00', 'igv-rate', '0', '5', '20'],
   ]) {
     await alan('gtip').fill(kod);
     for (const tarih of ['2026-12-31', '2027-01-01', '2027-01-31', '2027-02-01', '2027-01-31']) {
       await alan('taxDate').fill(tarih);
       await expect(alan(ad)).toHaveValue(tarih === '2027-02-01' ? sonra : once);
-      if (tarih.startsWith('2027')) await expect(alan('kdv-rate')).toHaveValue('');
+      if (tarih.startsWith('2027')) await expect(alan('kdv-rate')).toHaveValue(kdv);
     }
   }
 });
