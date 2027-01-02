@@ -45,7 +45,8 @@ test('GV belirsizken KDV uydurulmaz; elle GV yazılınca zincir tamamlanır', ()
 });
 test('çayda dipnottaki EMY belirlenmeden değer kesinleşmez, 0 yazılınca kesinleşir', () => {
   const cay = { gtip: '0902.30.00.00.00', kiymet: '1000', birim: 'kg' };
-  assert.deepEqual(h(cay).eksik.map(e => e.key), ['emy']);
+  // EMY KDV matrahına girer: belirlenmeden KDV de gösterilmez (önce EMY’siz matrahtan çıkan tutar görünüyordu).
+  assert.deepEqual(h(cay).eksik.map(e => e.key), ['emy', 'kdv']);
   assert.equal(h({ ...cay, elle: { emy: { tutar: '0' } } }).tamam, true);
 });
 test('sigara: karton → adet, paket fiyatı → toplam PSF; nispi, asgari ve maktu', () => {
