@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { acikKurallar, akisEksik, altAyrimlar, ayrim, basamaklar, gerekceKur, notAdaylari, notKaynaklari, yorumKurallari } from '../modules/gerekce.js';
+import { BOS_AKIS, akisDegis, akisEksik, akisKurallari, kararKurali, altAyrimlar, ayrim, basamaklar, gerekceKur, notAdaylari, notKaynaklari, yorumKurallari } from '../modules/gerekce.js';
 import { kelimeler } from '../modules/avci.js';
 
 const oku = yol => JSON.parse(readFileSync(new URL('../data/tarife/' + yol, import.meta.url)));
@@ -26,24 +26,41 @@ test('not adayları eşya ve pozisyona göre seçilir', () => {
 });
 test('eksikler ekranda söylenir, sayfaya uydurma cümle yazılmaz', () => {
   const yol = basamaklar(s85, '851632000011'), bos = gerekceKur({ esya: '', gtip: '851632000011', yol, tarih: '2026-12-22' });
-  assert.equal(bos.eksik.length, 2); assert.deepEqual(bos.bolumler.map(b => b.ad), ['Tarife pozisyonu']);
+  assert.equal(bos.eksik.length, 2); assert.deepEqual(bos.bolumler.map(b => b.ad), ['Durum: tamamlanmadı', 'Tarife pozisyonu']);
+  assert.match(bos.metin, /^Tarife sınıflandırma gerekçesi\nTarih: 22\.12\.2026\n\nDurum: tamamlanmadı\nEşyanın tanımı yazılmadı\./);
+  assert.match(gerekceKur({ esya: 'x', deger: 'y', gtip: '851632000011', yol, tarih: '2026-02-01', ekEksik: ['Kod doğrulanmadı.'] }).metin, /Durum: tamamlanmadı\nKod doğrulanmadı\./);
   const g = gerekceKur({ esya: 'Saç maşası', gtip: '851632000011', yol, deger: 'Isı ile kıvırır.', kurallar: [{ no: '1', metin: 'M' }], notlar: [{ kaynak: 'Fasıl 85 notu', metin: 'N' }],
     emsaller: [{ kurum: 'Türkiye BTB', no: 'TR1', tarih: '2026-01-02', kod: '8516.32.00.00.11', tanim: 'T' }], karsi: [{ gtip: '851631000019', ayrim: ayrim(yol, basamaklar(s85, '851631000019'), true), neden: 'Kurutmaz.' }], tarih: '2026-12-22' });
   assert.deepEqual(g.eksik, []); assert.match(g.metin, /Tarih: 22\.12\.2026/); assert.match(g.metin, /Kurutmaz\./); assert.match(g.metin, /Türkiye BTB TR1 \(02\.01\.2026\)/);
   assert.doesNotMatch(g.metin, /taslak|resmî değildir|undefined|null/i);
 });
 
-test('GYK sırası: 2–4 yalnız Kural 1 sonucuna göre açılır, 1 ve 6 kendiliğinden sayılmaz', () => {
-  assert.deepEqual(acikKurallar(''), ['5 (a)', '5 (b)']); assert.deepEqual(acikKurallar('tek'), ['5 (a)', '5 (b)']);
-  assert.ok(acikKurallar('cok').includes('3 (a)')); assert.ok(!acikKurallar('eksik').includes('3 (a)')); assert.ok(acikKurallar('hic').includes('4') && !acikKurallar('cok').includes('4'));
-  const bos = { sonuc: '', notlar: false, alt: false, izahname: '' }, tam = { sonuc: 'tek', notlar: true, alt: true, izahname: 'ornekyok' };
-  assert.equal(akisEksik(bos, { gtip: '851632000011' }).length, 4);
-  assert.deepEqual(akisEksik(tam, { gtip: '851632000011' }), []);
-  assert.deepEqual(akisEksik({ ...tam, izahname: '', alt: false }, { gtip: '990500000000', izahnameVar: false, altVar: false }), []);
-  const cok = { ...tam, sonuc: 'cok' };
-  assert.equal(akisEksik(cok, { gtip: '851632000011', karsi: '851631000019' }).length, 2);
-  assert.match(akisEksik(cok, { gtip: '851632000011', karsi: '961511000000', secili: ['3 (c)'] }).join(), /96\.15 daha sonra/);
-  assert.deepEqual(akisEksik(cok, { gtip: '961511000000', karsi: '851632000011', secili: ['3 (c)'] }), []);
+const akis = (...adim) => adim.reduce((a, [k, v]) => akisDegis(a, k, v), { ...BOS_AKIS });
+const N = ['notlar', true], SON = [['alt', true], ['izahname', 'destek']], A = (...k) => k.map(kod => ({ kod, okundu: true }));
+test('GYK sırası: her kural öncekinin sonucuna bağlıdır, 1 ve 6 kendiliğinden sayılmaz', () => {
+  assert.deepEqual(akisKurallari(BOS_AKIS), []); assert.equal(kararKurali(BOS_AKIS), '');
+  assert.equal(akisEksik(BOS_AKIS, { gtip: '851632000011' }).length, 4);
+  assert.deepEqual(akisEksik(akis(N, ['sonuc', 'tek'], ...SON), { gtip: '851632000011' }), []);
+  assert.deepEqual(akisEksik(akis(N, ['sonuc', 'tek']), { gtip: '990500000000', izahnameVar: false, altVar: false }), []);
+  // 3 (c), 3 (a) ve 3 (b) “sonuç vermedi” denmeden karar kuralı olamaz.
+  assert.equal(kararKurali(akis(N, ['sonuc', 'cok'], ['k3c', true])), '');
+  const c = akis(N, ['sonuc', 'cok'], ['k3a', 'hayir'], ['k3b', 'hayir'], ['k3c', true], ...SON);
+  assert.equal(kararKurali(c), '3 (c)'); assert.deepEqual(akisKurallari(c).map(x => x.no), ['1', '3 (a)', '3 (b)', '3 (c)', '6']);
+  assert.match(akisKurallari(c)[1].not, /sonuç vermedi/);
+  assert.deepEqual(akisEksik(c, { gtip: '961511000000', adaylar: A('851632000011', '841510100000') }), []);
+  assert.match(akisEksik(c, { gtip: '851632000011', adaylar: A('841510100000', '961511000000') }).join(), /96\.15 daha sonra/);
+  assert.match(akisEksik(akis(N, ['sonuc', 'cok'], ['k3a', 'evet'], ...SON), { gtip: '851632000011', adaylar: A('851631000019') }).join(), /öbür pozisyondan/);
+  // Kural 4 yalnız önceki kuralların sonuç vermediği ve benzeyen eşya yazılınca.
+  const d = akis(N, ['sonuc', 'hic'], ['k4', true]);
+  assert.equal(kararKurali(d), ''); assert.equal(kararKurali({ ...d, benzer: 'Saç maşası' }), '4');
+});
+test('önceki adım değişince sonraki teyitler boşalır; çelişen izahname eksik sayılır', () => {
+  const tam = akis(N, ['sonuc', 'cok'], ['k3a', 'hayir'], ['k3b', 'evet'], ...SON);
+  assert.deepEqual(akisDegis(tam, 'notlar', false), BOS_AKIS);
+  const a = akisDegis(tam, 'k3a', 'evet'); assert.equal(a.k3b, ''); assert.equal(a.alt, false); assert.equal(a.izahname, '');
+  const t = akisDegis(tam, 'sonuc', 'tek'); assert.deepEqual(akisKurallari(t).map(x => x.no), ['1']);
+  assert.match(akisEksik({ ...akis(N, ['sonuc', 'tek'], ...SON), izahname: 'celisiyor' }, { gtip: '851632000011' }).join(), /çelişiyor/);
+  assert.match(akisEksik(tam, { gtip: '851632000011', adaylar: [{ kod: '12', okundu: false }] }).join(), /Aday kod 12/);
 });
 test('Kural 6 yalnız aynı düzeydeki seçenekleri karşılaştırır', () => {
   const a = altAyrimlar(s85, '850110910000');

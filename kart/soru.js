@@ -1,4 +1,5 @@
 // Araştırma › Ne sormalı? Pozisyonun ayrımlarını tek tek sorar. Sınıflandırmada her ayrım, vergi karşılaştırmasında yalnız sonucu değiştiren ayrım sorulur.
+import { donemBul } from '../modules/donem.js';
 import { kodSonucu, pozisyonAgaci, sonrakiSoru } from '../modules/ayirt-edici.js';
 import { cetvelAnahtari, cetvelDonemi } from '../modules/cetvel-donemi.js';
 import { notKaynaklari } from '../modules/gerekce.js';
@@ -34,14 +35,17 @@ export function soruKur(host, { kodaGit, gerekceyeGit, tarih }) {
     if (!kok) { host.replaceChildren(el('p', agac ? nokta4(p) + ' pozisyonu ' + donem.yil + ' cetvelinde yok.' : donem.uyari.join(' '), 'muted')); return; }
     await ciz(false);
   }
+  // Cetvel arşivi vergi kayıtlarından eskiye gider: o yılların vergisi başka yıldan gösterilmez.
+  const vergiVar = () => String(donemBul(tarih()).yil) === tarih().slice(0, 4);
   const vergiMetni = o => {
+    if (!vergiVar()) return 'Vergi doğrulanmadı';
     if (o.vergiSonuclari === 1) return Object.entries(o.ornek.vergi).filter(([, v]) => !/^uygulanmaz/.test(v)).map(([t, v]) => t + ' ' + (v.length > 70 ? v.slice(0, 68) + '…' : v)).join(' · ') || 'Vergi uygulanmaz';
     if (o.bilinmeyen === o.kodlar.length) return 'Vergi kaydı eksik; TARA’dan kontrol et';
     return o.yuk ? '100 TL kıymette ' + tl(o.yuk[0]) + (o.yuk[1] - o.yuk[0] > 0.005 ? '–' + tl(o.yuk[1]) : '') + ' TL vergi' : 'Vergi sonraki cevaba göre değişir';
   };
   async function ciz(odakla = true) {
     const benim = no, { veri, eksik } = await veriYukle(); if (benim !== no) return;
-    const t = tarih(), sonuc = kod => { if (!onbellek.has(kod)) onbellek.set(kod, kodSonucu(kod, t, veri)); return onbellek.get(kod); };
+    const t = tarih(), sonuc = kod => { if (!onbellek.has(kod)) onbellek.set(kod, vergiVar() ? kodSonucu(kod, t, veri) : { kod, vergi: {}, yuk: null, belge: [], bilinmeyen: ['kayıt yok'], vergiAnahtari: kod, anahtar: kod }); return onbellek.get(kod); };
     const s = sonrakiSoru(yol.at(-1) ?? kok, sonuc, { hepsi }), parca = [];
     const mod = el('div', '', 'soru-mod'); mod.setAttribute('role', 'group'); mod.setAttribute('aria-label', 'Soru türü');
     for (const [v, ad] of [[true, 'Sınıflandırma'], [false, 'Yalnız vergi farkı']]) { const b = el('button', ad); b.type = 'button'; b.setAttribute('aria-pressed', String(v === hepsi)); b.onclick = () => { if (hepsi !== v) { hepsi = v; yol = []; ciz(false).then(() => host.querySelector('.soru-mod [aria-pressed=true]')?.focus()); } }; mod.append(b); }
@@ -65,7 +69,7 @@ export function soruKur(host, { kodaGit, gerekceyeGit, tarih }) {
     }
     const h = el('h3', '', 'soru-cumle'); h.tabIndex = -1;
     if (s.bitti) {
-      h.textContent = !yol.length ? 'Bu pozisyonda sorulacak ayrım yok' : hepsi ? 'Ayrımlar bitti' : 'Sorular bitti: sonuç değişmiyor';
+      h.textContent = !yol.length ? 'Bu pozisyonda sorulacak ayrım yok' : hepsi ? 'Ayrımlar bitti' + (donem.uyari.length ? '; kod bu tarih için doğrulanmadı' : '') : 'Sorular bitti: sonuç değişmiyor';
       parca.push(h, el('p', s.kodlar.length > 1 ? 'Kalan ' + s.kodlar.length + ' kodun vergisi, belgesi ve önlemi aynı. Kodu yine de eşyanın tanımına göre seç.' : (yol.length ? 'Bu cevaplar tek koda götürüyor.' : 'Pozisyonun tek kodu var.') + (hepsi ? ' Karar vermeden notları ve izahnameyi kontrol et.' : ''), 'muted'));
       parca.push(el('p', vergiMetni(s), 'soru-vergi num'));
       if (s.ornek.belge.length) { const ul = el('ul', '', 'soru-belge'); for (const b of s.ornek.belge) { const li = el('li'); li.append(el('strong', b.ad + ': '), b.metin); ul.append(li); } parca.push(ul); }
@@ -97,7 +101,7 @@ export function soruKur(host, { kodaGit, gerekceyeGit, tarih }) {
       geri.type = bas_.type = 'button'; geri.onclick = () => { yol.pop(); ciz(); }; bas_.onclick = () => { yol = []; ciz(); }; d.append(geri, bas_); parca.push(d);
     }
     if (eksik.length) parca.push(el('p', 'Yüklenemediği için karşılaştırılmadı: ' + eksik.join(', ') + '. Fark yok anlamına gelmez.', 'degisim'));
-    parca.push(el('p', 'Vergiler “Diğer Ülkeler” oranıyla, ' + t.split('-').reverse().join('.') + ' tarihine göre. Kaydı olmayan oran sıfır sayılmaz.', 'muted'));
+    parca.push(el('p', !vergiVar() ? t.slice(0, 4) + ' vergi, belge ve önlem kayıtları sitede yok; doğrulanmadı.' : 'Vergiler “Diğer Ülkeler” oranıyla, ' + t.split('-').reverse().join('.') + ' tarihine göre. Kaydı olmayan oran sıfır sayılmaz.', 'muted'));
     host.replaceChildren(...parca);
     if (odakla) h.focus();
   }

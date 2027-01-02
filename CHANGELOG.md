@@ -29,7 +29,8 @@
 
 - Araştırma’daki Gerekçe sayfası Kural 1, gerekiyorsa 2–5, sonra Kural 6 sırasını izler. Kural 1 ve 6 artık önceden işaretli gelmez; öbür adayın metni ve notları da okunur, notların tamamı açılabilir.
 - Ne sormalı’da iki seçenek var: Sınıflandırma, vergisi aynı olan kodları da sonuna kadar ayırır; Yalnız vergi farkı eskisi gibi çalışır.
-- İki araç da seçili tarihin cetvelini okur. Notu sitede olmayan yılda “doğrulanmadı” yazar.
+- Kurallar sırayla açılır; eşya ya da aday kod değişince önceki teyitler silinir. Eksik kalan ve doğrulanmayan her şey yazdırılan, kopyalanan ve Kararlarım’a eklenen gerekçede de yazar.
+- İki araç da seçili tarihin cetvelini okur (2018–2027). Notu ya da vergisi sitede olmayan yılda “doğrulanmadı” yazar.
 - GTİP Saptırması Avcısı, “Diğerleri” ve set uyarılarında Kural 3’ü ancak Kural 1 (altpozisyonda 6) sonuç vermezse önerir.
 
 ## ORK-26 · Vergi motoru denetimi

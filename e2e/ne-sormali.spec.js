@@ -57,6 +57,49 @@ test('Gerekçe: öbür pozisyonun notları gelir, Kural 1 onayı yenilenir; eski
   await page.goto('/kart/?gtip=851632000011&tarih=2025-06-20#gerekce-kap');
   await expect(page.locator('#gerekce .degisim').first()).toContainText('doğrulanmadı');
   await expect(page.locator('#gerekce-kagit')).not.toContainText('2027');
+  await page.goto('/kart/?gtip=851632000011&tarih=2022-02-01#gerekce-kap');
+  await expect(page.locator('#gerekce-kagit')).toContainText('29.03.2022 tarihinde yürürlüğe girdi; işlem tarihi için doğrulanmadı');
+});
+
+test('Gerekçe: eşya ya da aday değişince teyit ve not taşınmaz; eksik gerekçe çıktıda ve kopyada yazar', async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => {}; navigator.clipboard.writeText = async t => { window.kopya = t; }; });
+  await page.goto('/kart/?gtip=851632000011#gerekce-kap');
+  const onay = page.locator('.g-kutu', { hasText: 'Kontrol ettim:' }).locator('input'), kagit = page.locator('#gerekce-kagit');
+  await page.locator('#g-esya').fill('Saç maşası');
+  await page.locator('#g-karsi').fill('961511000000');
+  await expect(page.locator('.g-tumnot summary')).toContainText('Fasıl 96');
+  await page.locator('.g-tumnot summary').click();
+  await page.locator('.g-tumnot [data-not="Fasıl 96 notu#1"] input').check();
+  await expect(kagit).toContainText('Fasıl 96 notu');
+  await onay.check();
+  await page.getByLabel('Birden çok pozisyona girebiliyor').check();
+  await page.getByLabel('Sonuç vermiyor; pozisyonlar eşit derecede özel').check();
+  await page.getByLabel('Sonuç vermiyor; esas nitelik belirlenemiyor').check();
+  await page.locator('.g-kutu', { hasText: 'Kural 3 (c)' }).locator('input').check();
+  await expect(page.locator('.g-eksik')).toContainText('96.15 daha sonra');
+  await page.locator('#g-karsi').fill('');
+  await expect(onay).not.toBeChecked();
+  await expect(kagit).not.toContainText('Fasıl 96 notu');
+  await expect(kagit).not.toContainText('Kural 3');
+  await onay.check(); await page.getByLabel('Tek pozisyona götürüyor').check();
+  await page.locator('#g-esya').fill('Saç kurutma makinesi');
+  await expect(onay).not.toBeChecked();
+  await page.getByRole('button', { name: 'Metni kopyala' }).click();
+  expect(await page.evaluate(() => window.kopya)).toContain('Durum: tamamlanmadı');
+  await page.getByRole('button', { name: 'Yazdır / PDF kaydet' }).click();
+  await expect(page.locator('#gerekce-cikti')).toContainText('Durum: tamamlanmadı');
+  await page.getByRole('button', { name: 'Kararlarıma ekle' }).click();
+  await expect(page.locator('#karar-liste')).toContainText('Tamamlanmamış gerekçe.');
+});
+
+test('Ne sormalı: vergi kaydı olmayan yılda cetvel okunur, vergi uydurulmaz', async ({ page }) => {
+  await page.goto('/kart/?tarih=2023-05-05');
+  await page.locator('#tarih').fill('2023-05-05');
+  await page.locator('#q').fill('8501');
+  await page.getByRole('button', { name: 'Ne sormalı: 85.01' }).click();
+  await expect(page.locator('#soru .soru-secenek button').first()).toContainText('Vergi doğrulanmadı');
+  await expect(page.locator('#soru')).toContainText('2023 vergi, belge ve önlem kayıtları sitede yok');
+  await expect(page.locator('#soru')).not.toContainText('2023 cetveli sitede yok');
 });
 
 test('Gerekçe: fasıl notu yüklenemezse “not yok” denmez', async ({ page }) => {
@@ -99,17 +142,20 @@ test('Gerekçe sayfası: seçilenleri toplar, yalnız kendini yazdırır, karara
   await page.locator('#g-neden').fill('Hava üflemez, kurutmaz.');
   await expect(page.locator('#gerekce-kagit')).toContainText('Ayrım “');
   // Kural 1 ve 6 kullanıcı işaretlemeden sayfaya yazılmaz; 2–4 yalnız gerekince açılır.
-  await expect(page.locator('#gerekce-kagit')).not.toContainText('Kural 1');
+  await expect(page.locator('#gerekce-kagit')).not.toContainText('Genel yorum kuralları');
   await expect(page.locator('.g-eksik')).toContainText('Kural 6');
   await page.locator('.g-kutu', { hasText: 'Kontrol ettim:' }).locator('input').check();
-  await expect(page.locator('.g-kutu', { hasText: 'Kural 3 (a)' })).toHaveCount(0);
+  await expect(page.getByText('Kural 3 (a): daha özel tanım var mı?')).toHaveCount(0);
   await page.getByLabel('Birden çok pozisyona girebiliyor').check();
-  await expect(page.locator('.g-kutu', { hasText: 'Kural 3 (a)' })).toHaveCount(1);
+  await expect(page.getByText('Kural 3 (a): daha özel tanım var mı?')).toBeVisible();
+  await expect(page.getByText('Kural 3 (b): esas niteliği ne veriyor?')).toHaveCount(0);
+  await expect(page.locator('#gerekce-kagit')).toContainText('Durum: tamamlanmadı');
   await page.getByLabel('Tek pozisyona götürüyor').check();
   await page.locator('.g-kutu', { hasText: 'Karşılaştırdım:' }).locator('input').check();
   await page.getByLabel('Eşya örneklerde yok').check();
   await expect(page.locator('#gerekce-kagit')).toContainText('tek başına dışlama nedeni değildir');
   await expect(page.locator('.g-eksik')).toBeHidden();
+  await expect(page.locator('#gerekce-kagit')).not.toContainText('tamamlanmadı');
   await expect(page.locator('#gerekce')).toContainText('ABD CROSS H157778', { timeout: 15000 });
   await page.locator('.g-kutu', { hasText: 'H157778' }).locator('input').check();
   await expect(page.locator('#gerekce-kagit')).toContainText('H157778');
