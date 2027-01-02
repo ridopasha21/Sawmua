@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Ticari kalite denetimi, 2027/21 (ORK-11)
+
+- 168 tarım ürünü kodunda GTİP kartı 2027/21'i, ekini, standardını ve TAREKS kurallarını gösterir. 2026 tarihlerinde 2026/21 görünmeye devam eder.
+- “İhraç edilecekse” satırına “denetim” eklendi: TAREKS numarası ve yaş meyve sebzede Bitki Sağlık Sertifikası bilgisi beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez. [Kaynak](kaynak/2027/ugd-21.md)
+- Karışık ambalajlı yaş sebze ve meyve ile ham (lampant) zeytinyağı hükümleri yalnız şarta bağlı uyarıdır.
+
 ## 02.01.2027 · Yassı çelik (2026/17)
 
 - Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.
