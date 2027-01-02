@@ -212,3 +212,34 @@ test('30 Ocak tarihli gözetim: eski muafiyet, yeni istisna, birim ve koşullar'
   assert.equal(b('901890500013','2027-01-30','2026/38')[0].birim,'adet');
   assert.ok(gozetimBul(veri,'870891990011','2027-01-29').ocakGecis.some(x=>x.teblig==='2008/16'));
 });
+
+test('2027 cetvelinde bölünen kod: tebliğ eski kodu yazıyorsa eşik kesin sayılmaz, kayıt da yok denmez', async () => {
+  const ac = m => m.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(k => b + k); });
+  const yeni = ac((await import('../data/tgtc-kodlari.js')).TGTC_KODLARI), eski = new Set(ac((await import('../data/arsiv/2026/tgtc-kodlari.js')).TGTC_KODLARI)), yeniSet = new Set(yeni);
+  const gecis = (k, t) => (gozetimBul(veri, k, t).kodGecis ?? []).map(g => [g.teblig, ...g.satirlar.map(s => s.kod + ':' + (s.deger ?? s.tur))].join(' '));
+  for (const [k, beklenen] of [
+    ['151211910011', '2022/1 151211910000:kayit'], ['151211910019', '2022/1 151211910000:kayit'],
+    ['701342000011', '2017/9 701342000000:2500'], ['701342000019', '2017/9 701342000000:2500'],
+    ['842720110011', '2024/12 842720110000:4'], ['842720110019', '2024/12 842720110000:4'],
+    ['850760900022', '2026/19 850760000022:12'], ['850760900023', '2026/19 850760000023:15'],
+    ['850760100020', '2026/19 850760000022:12 850760000023:15'],
+  ]) {
+    assert.ok(yeniSet.has(k) && !eski.has(k), k);
+    for (const t of ['2027-01-01', '2027-01-29', '2027-01-30']) assert.deepEqual(gecis(k, t), [beklenen], k + ' ' + t);
+    assert.deepEqual(gecis(k, '2026-12-31'), []);
+    assert.ok(!gozetimBul(veri, k, '2027-01-02').kesin.some(x => x.teblig === beklenen.split(' ')[0]), k);
+  }
+  // 2026/37: .11 yalnız yeni tablo yürürlüğe girene kadar belirsiz; .19 yeni tabloda.
+  assert.deepEqual(gecis('848140100011', '2027-01-29'), ['2026/37 848140100000:10']);
+  assert.deepEqual(gecis('848140100011', '2027-01-30'), []);
+  assert.equal(gozetimBul(veri, '848140100019', '2027-01-30').kesin.find(x => x.teblig === '2026/37').deger, '10');
+  // Eski kodların 2026 kaydı değişmedi.
+  for (const [k, v] of [['842720110000', '4'], ['850760000022', '12'], ['850760000023', '15'], ['701342000000', '2500']])
+    assert.ok(gozetimBul(veri, k, '2026-12-31').kesin.some(x => x.deger === v), k);
+  // Kalkan her gözetim kodunun geçişi kayıtlı: yeni bir bölünme sessiz kalmaz.
+  const bagli = new Set(Object.values(veri.tebligler).flatMap(t => Object.values(t.kodGecisi?.kodlar ?? {}).flat()));
+  for (const [k, no] of veri.kurallar) if (eski.has(k) && !yeniSet.has(k)) {
+    const t = veri.tebligler[no];
+    assert.ok(bagli.has(k) || t.tabloDegisim?.tarih <= '2027-01-01' || t.tabloDegisim?.ocakBelirsiz?.some(x => x.startsWith(k.slice(0, 8))), no + ' ' + k);
+  }
+});

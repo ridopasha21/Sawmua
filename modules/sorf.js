@@ -17,7 +17,7 @@ import { ebtiEsle, ebtiYukle } from './ebti.js';
 import { crossEsle, crossYukle } from './cross.js';
 import { btbIndexYukle } from './btb.js';
 import { donemDisi } from './liste-donemi.js';
-import { gozetimYukle, gozetimBul, esikMetni, yururlukDurumu } from './gozetim.js';
+import { gozetimYukle, gozetimBul, gozetimBelirsiz, esikMetni, yururlukDurumu } from './gozetim.js';
 
 export const VERGILER = ['GV', 'İGV', 'ÖTV', 'KDV'];
 
@@ -127,7 +127,7 @@ export function satirOzeti(gtip, tarih, v) {
   }
   if (v.gozetim) {
     const g = gozetimBul(v.gozetim, gtip, tarih);
-    onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', '), excel: [...new Set(g.kesin.map(k => gozetimExcel(k, tarih)))].join(' | ') } : g.olasi.length ? { durum: 'olasi' } : { durum: 'yok' };
+    onlem.gozetim = g.kesin.length ? { durum: 'var', etiket: [...new Set(g.kesin.map(k => k.teblig).filter(Boolean))].join(', '), excel: [...new Set(g.kesin.map(k => gozetimExcel(k, tarih)))].join(' | ') } : g.olasi.length || gozetimBelirsiz(g) ? { durum: 'olasi' } : { durum: 'yok' };
   } else onlem.gozetim = { durum: 'yuklenemedi' };
   const kultur = kulturKesintisi(gtip, tarih);
   onlem.kultur = kultur ?? { durum: 'yok' };

@@ -95,3 +95,14 @@ test('30 Ocak telefon ve 15.000 BTU koşulu tarihli gözetim',async({page})=>{
  await expect(g).toContainText('400 ABD $/adet');
  await expect(g).toContainText('15.000 BTU');
 });
+test('2027 cetvelinde bölünen akü ve forklift kodu: eski eşik uyarıyla görünür', async ({page}) => {
+  const g=page.locator('#gozetim');
+  await page.goto('/kart/?gtip=850760900022&tarih=2027-01-02#tum-bilgiler');
+  await expect(g).toContainText('Doğrulanmadı');
+  await expect(g).toContainText('8507.60.00.00.22');
+  await expect(g).toContainText('12 ABD $/kg (brüt ağırlık)');
+  await expect(g).not.toContainText('kayıt yok');
+  await page.goto('/kart/?gtip=842720110011&tarih=2027-01-30#tum-bilgiler');
+  await expect(g).toContainText('8427.20.11.00.00');
+  await expect(g).toContainText('4 ABD $/kg (brüt ağırlık)');
+});

@@ -4,7 +4,7 @@
 import { TGTC_DEGISIKLIK } from '../data/arsiv/2026/tgtc-degisiklik.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 import { TURLER } from './gtip-karti.js';
-import { gozetimBul, gozetimYukle, sayiTr, BIRIMLER, TURLER as GOZETIM_TURLERI } from './gozetim.js';
+import { gozetimBul, gozetimBelirsiz, gozetimYukle, sayiTr, BIRIMLER, TURLER as GOZETIM_TURLERI } from './gozetim.js';
 import { dampingBul, korunmaBul, korunmaDonemi, tpsaYukle, trTarih } from './tpsa.js';
 import { ugdBul, ugdYukle } from './urun-guvenligi.js';
 import { izinBul, izinGenel, izinYukle } from './ithalat-izin.js';
@@ -48,7 +48,7 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
   const oku = (v, fn) => !v || donemDisi(v, tarih) ? null : tekSirali(fn(v));
   const kosullu = liste => oku(veri.kosullu, v => kosulluUyarilar(v, d).filter(u => liste.includes(u.liste)).map(kosulluMetni));
   return {
-    gozetim: veri.gozetim && (gozetimBul(veri.gozetim, d, tarih).gecis || gozetimBul(veri.gozetim, d, tarih).ocakGecis) ? null : oku(veri.gozetim, v => gozetimBul(v, d, tarih).kesin.map(k => satir(gozetimSatiri(k), [k.kod, k.kosul, k.haric, k.merkez]))),
+    gozetim: veri.gozetim && gozetimBelirsiz(gozetimBul(veri.gozetim, d, tarih)) ? null : oku(veri.gozetim, v => gozetimBul(v, d, tarih).kesin.map(k => satir(gozetimSatiri(k), [k.kod, k.kosul, k.haric, k.merkez]))),
     damping: oku(veri.tpsa, v => dampingBul(v, d, tarih).kesin.map(r => satir(kisa(r.madde) + ', ' + menseAdi(r) + ': ' + (r.oran || 'oran tabloda yok') + ' (Tebliğ ' + r.teblig + ')', [r.tur, r.firma, r.gecici, r.abHaric]))),
     korunma: tarih >= '2027-01-01' ? null : oku(veri.tpsa, v => korunmaBul(v, d).kesin.map(r => korunmaMetni(r, tarih))),
     // Tebliğ numarası her yıl değişir; aynı denetim yeni numarayla sürüyorsa haber sayılmaz.
