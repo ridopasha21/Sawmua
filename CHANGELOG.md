@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Menşe TEV tarih kontrolü (ORK-30)
+
+Veri kontrol sınırından sonra anlaşma tablosuna dayanan TEV sonuçları için teyit istenir. Ukrayna’nın tercihli başlangıç tarihi korunur.
+
 ## 02.01.2027 · 2027 KDV’sinde kalan 139 kod (ORK-02)
 
 - 2027’de açılan ya da tanımı değişen 129 kodda KDV oranı kendiliğinden gelir (lityum pil, hibrit otomobil, şarj istasyonu, el aleti uçları, viskoz lifi vb.). 10 kodda oran ürünün niteliğine göre seçilir; 16.01 ve 16.02’de böcekten ürün için oran elle girilir.

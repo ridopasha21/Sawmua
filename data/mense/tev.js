@@ -4,7 +4,7 @@
 // Özel danışmanlık tabloları kaynak değildir. Yeni bir yazı, yönetmelik değişikliği ya da PEM Matrisi çıkınca bu dosya yeniden okunur.
 
 export const KONTROL = '2026-12-26';
-/** Kurallar bu güne kadar kontrol edildi; sonrası için sonuç uyarıyla gösterilir. */
+/** Veri kontrol sınırı. Mevzuatın yürürlük bitiş tarihi değildir. */
 export const GECERLI = '2026-12-31';
 export const YAZI_URL = 'https://dkib.org.tr/files/downloads/Revize%20PEM%20Mense%20Kurallari%20Kapsaminda%20TEV%20Uygulamasi.pdf';
 
