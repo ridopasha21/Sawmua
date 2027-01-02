@@ -19,9 +19,9 @@ test('İhracat: yazılan her kod bugünkü cetvelde var, “eski” denen kod ge
 
 test('İhracat: yürürlükteki her madde ya kartta ya “koda bağlanamayan” listesinde, bir kez', () => {
   const hepsi = [...KAYITLAR.map(r => r.no), ...KODSUZ.map(r => r[0])], aralik = (h, son, cikan = []) => Array.from({ length: son }, (_, j) => j + 1).filter(n => !cikan.includes(n)).map(n => h + n);
-  // O: 2023/4, T: ÜGD 2027/21, S: 2017/7 (kendi testlerinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
+  // O: 2023/4, T: ÜGD 2027/21, S: 2017/7, C: 2011/1 (kendi testlerinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
   const beklenen = [...aralik('Y', 12), ...aralik('İ', 24), ...aralik('K', 73, [25, 35, 36, 37, 38, 49, 50, 51])];
-  assert.deepEqual(hepsi.filter(n => !/^[OST]/.test(n)).sort(), beklenen.sort());
+  assert.deepEqual(hepsi.filter(n => !/^[COST]/.test(n)).sort(), beklenen.sort());
   assert.equal(new Set(hepsi).size, hepsi.length);
 });
 
@@ -53,7 +53,7 @@ test('İhracat: madde, listeye eklendiği günden önce görünmez', () => {
 
 test('İhracat: başlık kesin olmayan yasağı kesin yazmaz', () => {
   const o = g => ihracatOzeti(ihracatBul(g));
-  assert.equal(o('440795990000'), 'şartlı kayıt · yasak olabilir');
+  assert.equal(o('440795990000'), 'şartlı kayıt, şartlı CITES belgesi · yasak olabilir');
   assert.equal(o('842410000011'), 'şartlı yasak, şartlı izin');
   assert.equal(o('071490200012'), 'yasak');
   assert.equal(o('121190860018'), 'kayıt olabilir');
@@ -63,7 +63,7 @@ test('İhracat: yalnız bir bölümü kapsanan kodda kesin sonuç yazılmaz', ()
   const o = g => ihracatOzeti(ihracatBul(g));
   for (const k of kodlar.filter(k => k.startsWith('5603'))) assert.equal(o(k), 'şartlı kayıt', k);
   assert.equal(o('847180000000'), 'şartlı kayıt');
-  assert.equal(o('060110901000'), 'şartlı yasak, şartlı izin');
+  assert.equal(o('060110901000'), 'şartlı yasak, şartlı izin, şartlı CITES belgesi');
   assert.equal(o('290349900000'), 'şartlı izin · kayıt olabilir');
   // Halonlu yangın söndürücü yasağın dışında, izne tabi (2023/4 m.5/2)
   const s = ihracatBul('842410000011');

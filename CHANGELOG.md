@@ -25,6 +25,11 @@
 - GTİP kartının “İhraç edilecekse” satırı, 2017/7'nin 94 kodunda yasağı, izni, uygunluk belgesini, başvuru yerini ve süreyi gösterir.
 - 51 kod aynen duruyor, 39'unun bugünkü karşılığı ithalat listesinden bulundu (“teyit gerekli” yazar), 4'ü “Doğrulanmadı”. Genel tanıma uyabilecek 7 kod da “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2017-7.md)
 
+## 02.01.2027 · İhracatta CITES belgesi, 2011/1 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, Dış Ticaret 2011/1'in altı ekindeki 114 kod satırında CITES belgesini, listedeki türleri, belgeyi veren kurumu ve süreyi gösterir. Yalnız sayılan türler kapsamda olduğu için hep “şartlı” yazar.
+- Yılan balığı (2021/9) ve tıbbi sülük (2021/50) kodlarında yıllık ihracat kotası hatırlatılır. Kota miktarı işlenmedi. [Kaynak](kaynak/cites-2011-1.md)
+
 ## ORK-26 · Vergi motoru denetimi
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.

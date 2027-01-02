@@ -5,11 +5,13 @@
 //   karsilik: kodu değişmiş ama karşılığı resmî bir listede aynı maddeyle yazılı olan kod, [bugünkü kod, eşya, tebliğdeki kod, neden] → “Madde listede, kod karşılığı teyit gerekli”; başlıkta “olabilir”. karsilikBas: karşılığın doğrulandığı ilk gün, öncesi “Doğrulanmadı”
 //   aday : tebliğ kod yazmıyor; cetvel metnindeki eşya adına bakılarak bulundu, resmî eşleştirme değildir → “Doğrulanmadı”
 //          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
+//   kod satırının üçüncü öğesi: o satırın dışında tuttuğu kodlar; dördüncü ve beşinci: satırın ilk günü ve listeden çıktığı gün
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
 //   bit  : maddenin doğrulandığı son gün; sonrasındaki tarihte satır görünmez
 // Her maddenin numarası ya KAYITLAR’da ya KODSUZ’dadır (tests/ihracat-kontrol.test.js). Kurum adları tebliğdeki hâliyledir.
+import { cites, CITES_EK_URL, CITES_URL, citesTarihli, SULUK_URL, YILAN_URL } from './cites-2011-1.js';
 import { kimyasal, KIMYASAL_ADAY, KIMYASAL_BASKA, KIMYASAL_URL } from './kimyasal-silah-2017-7.js';
 import { KARISIK, LAMPANT, ticariEk, TICARI_URL, YAS_DEGIL, YAS_POZISYON } from './ugd-ticari-2027.js';
 const TB = 'https://ticaret.gov.tr/ihracat/mevzuat/ihracat-rejimi/ihracat-tebligleri';
@@ -19,6 +21,9 @@ export const TEBLIGLER = Object.freeze({
   '2006/7': { ad: 'İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7)', url: TB, son: '2025-09-11' },
   '2023/4': { ad: 'Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat: 2023/4)', url: TB, son: '2023-04-28' },
   '2017/7': { ad: 'Kimyasal Silahlar Sözleşmesi Ekinde Yer Alan Kimyasal Maddelerin İhracatına İlişkin Tebliğ (İhracat: 2017/7)', url: KIMYASAL_URL, son: '2020-09-18' },
+  '2011/1': { ad: 'Nesli Tehlike Altında Olan Yabani Hayvan ve Bitki Türlerinin Dış Ticaretine İlişkin Tebliğ (Dış Ticaret: 2011/1)', kisa: 'Dış Ticaret 2011/1', url: CITES_URL, ek: CITES_EK_URL, son: '2023-09-01' },
+  '2021/9': { ad: 'Yılan Balığı (Anguilla anguilla) İhracat Kotasının Kullandırılması ve CITES Belgesi Düzenlenmesi Hakkında Tebliğ (Tebliğ No: 2021/9)', kisa: 'Tarım ve Orman 2021/9', url: YILAN_URL, son: '2025-03-18' },
+  '2021/50': { ad: 'Tıbbi Sülük Yıllık İhracat Kotasının Tahsisi ve CITES Belgesi Düzenlenmesi Hakkında Tebliğ (Tebliğ No: 2021/50)', kisa: 'Tarım ve Orman 2021/50', url: SULUK_URL, son: '2025-03-18' },
   // Yıllık tebliğ; kodlar data/ugd-ticari-2027.js’ten gelir. Önceki yılın denetimi “Ürün güvenliği ve denetimi” satırındadır.
   '2027/21': { ad: 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2027/21)', kisa: 'ÜGD 2027/21', url: TICARI_URL, son: '2027-01-01' },
 });
@@ -44,6 +49,16 @@ const kimKod = (ek, d) => kimyasal.filter(x => x[0] === ek && x[5] === d).map(([
 const kim = (no, tur, ek, yer, ad, diger) => ({ tur, teblig: '2017/7', yer, no, ad, bas: '2017-08-04', metin: '2020-09-18', ...(tur === 'izin' ? { kurum: KIM_KURUM } : {}),
   kod: kimKod(ek, '').map(x => x.slice(0, 2)), karsilik: kimKod(ek, 'K'), karsilikBas: '2026-01-01', karsilikNot: 'Aynı madde İthalat 2026/17 Ek-' + ek + '’de bu kodla yazılı, ama ithalat listesi ihracat tebliğini değiştirmez; kod karşılığını beyandan önce teyit et.',
   eski: kimKod(ek, 'D'), eskiNot: 'Tebliğ bu satırda yalnız “Diğerleri” yazıyor; karşılığı cetveldeki üst başlıktan bulundu.', ...diger });
+
+// 2011/1: kodlar data/cites-2011-1.js’ten gelir. Her kodda yalnız listedeki türler kapsamdadır, bu yüzden hepsi şartlıdır.
+const CITES_NOT = 'Yeniden ihracatta da aranır. Başvuru Tek Pencere’den yapılır; 1007 kodlu belgenin numarası ve tarihi beyannamenin 44. kutusuna yazılır. Karşı ülke istediği için ihracatta ıslak imzalı belge de gümrüğe sunulur (Genelge 2019/33). İhracat belgesi 6 ay geçerlidir, uzatılmaz (m.3/3).';
+const CITES_ISTISNA = ' Muafiyet ve özel hâller (üretilmiş örnek, transit, zati ve ev eşyası, bilimsel amaç, gezici sergi, Sözleşme öncesi örnek) için CITES Yönetmeliği m.23–28’e bakılır.';
+const CITES_BITKI = ' Bitkide hangi parça ve ürünün kapsandığı, türün yanındaki # ve P dipnotlarına bağlıdır.';
+const CITES_TEYIT = ' Tür, ülke ve popülasyon, dipnot ve işlem tarihi resmî ekten teyit edilmeli. Ekler 01.09.2023 tarihlidir; CITES Sözleşmesi’nin güncel listeleriyle aynı olduğu doğrulanmadı.';
+const citesKod = harf => [...cites.filter(x => x[0].endsWith(harf)).map(([liste, kod, tur, uzun, haric]) => [kod, 'Ek ' + liste + ' listesindeki türler: ' + tur + (uzun ? ' (kısaltıldı; tam metin resmî ekte)' : ''), haric]),
+  ...citesTarihli.filter(x => x[0].endsWith(harf)).map(([liste, kod, tur, ilk, son]) => [kod, 'Ek ' + liste + ', ' + (ilk || son).split('-').reverse().join('.') + (ilk ? ' tarihinden itibaren: ' : ' tarihine kadar: ') + tur, undefined, ilk, son])];
+const citesTur = re => cites.filter(x => re.test(x[2])).map(x => [x[1]]);
+const c = (no, teblig, yer, ad, ek) => ({ tur: 'belge', teblig, yer, no, ad, sartli: true, ...ek });
 
 const OZON_YASAK = {
   kod: [
@@ -316,6 +331,17 @@ export const KAYITLAR = Object.freeze([
     adayNot: { ...Object.fromEntries(KIMYASAL_ADAY.map(k => [k, KIM_TANIM])), [KIMYASAL_BASKA]: 'Tebliğ bu kodu Quinüklidin-3-ol (CAS 1619-34-7) için yazıyor; bugünkü cetvelde kod Norfentanil’in, Quinüklidin-3-ol 2933.35.00.00.00’da. Tebliğdeki eşya bu değil.' },
     not: KIM_BELGE + ' İzin 1 yıl geçerlidir, uzatılmaz (m.4/2).' + KIM_SONRA }),
   kim('S3', 'izin', 3, 'm.2/3, 3, 4/2 ve 5, Ek-3', 'Kimyasal Silahlar Sözleşmesi, 3. liste maddeleri, bütün ülkelere', { not: KIM_BELGE + ' İzin 1 yıl geçerlidir, uzatılmaz (m.4/2).' + KIM_SONRA }),
+  // ---------- 2011/1, 2021/9 ve 2021/50: CITES belgesi ----------
+  ...[['C1', 'A', 'Balıkçılık ve Su Ürünleri Genel Müdürlüğü ile Bitkisel Üretim Genel Müdürlüğü'], ['C2', 'B', 'Doğa Koruma ve Milli Parklar Genel Müdürlüğü ile Orman Genel Müdürlüğü']].map(([no, harf, kurum]) =>
+    c(no, '2011/1', 'm.3, Ek I-' + harf + ', II-' + harf + ' ve III-' + harf, 'Nesli tehlike altındaki yabani hayvan ve bitki türleri (CITES)', { kod: citesKod(harf), kurum: 'Tarım ve Orman Bakanlığı ' + kurum + ', türüne göre', not: CITES_NOT + CITES_ISTISNA + CITES_BITKI + CITES_TEYIT, bas: '2011-02-27', metin: '2023-09-01' })),
+  c('C3', '2021/9', 'm.5 ve 6', 'Yılan balığı (Anguilla anguilla): yıllık ihracat kotası', { kod: citesTur(/^Anguilla anguilla$/), bas: '2021-01-01', metin: '2025-03-18',
+    not: 'Yıllık kota dolunca CITES belgesi düzenlenmez. Başvuru citesbasvuru.tarimorman.gov.tr adresinden yapılır (m.6/4-b). Belge için il müdürlüğünden av sertifikası alınır; canlı ihracatta nakil/menşe belgesinin onayıyla başvuru arasında en çok 15 gün olabilir. Kota miktarı burada yoktur.',
+    gerekce: 'Tebliğ kod yazmıyor; ihracatın Dış Ticaret 2011/1’deki yılan balığı kodlarından yapılacağını söylüyor (m.6/4-a).' }),
+  c('C4', '2021/50', 'm.5–10', 'Tıbbi sülük (Hirudo türleri): yıllık ihracat kotası', { kod: citesTur(/Hirudo/), bas: '2021-12-31', metin: '2025-03-18',
+    not: 'Kotası ilan edilmeyen türün ticari ihracatına izin verilmez. Doğadan toplanan sülükte kota başvurusu bir önceki yılın aralık ayında yapılır; firmanın kotası dolunca CITES belgesi düzenlenmez. CITES belgesi başvurusu citesbasvuru.tarimorman.gov.tr adresinden yapılır (m.10/1-b); yetiştirilen sülükte belge için doğrudan başvurulur. Kota miktarı burada yoktur.',
+    gerekce: 'Tebliğ kod yazmıyor; ihracatın Dış Ticaret 2011/1’deki tıbbi sülük kodlarından yapılacağını söylüyor (m.10/1-a).' }),
+  c('C5', '2011/1', 'm.3, Ek II-A', 'Kardelen (Galanthus), Sternbergia ve siklamen soğanları (CITES)', { aday: ['060110901000'], bas: '2011-02-27', metin: '2023-09-01',
+    adayNot: { '060110901000': 'Ek II-A bu kodda yalnız orkideyi yazıyor; Galanthus ve Sternbergia 06.02’de, siklamen 06.01’in öbür kodlarında ve 06.02’de yazılı. Soğan bu kodla beyan edilecekse tür, örnek, dipnot ve güncel cetvel teyit edilmeli; belge gerekip gerekmediğini Bitkisel Üretim Genel Müdürlüğüne sor.' } }),
   // ---------- 2027/21: ihracatta ticari kalite denetimi ----------
   ...[['T1', 'Ek-1/A, B, D ve Ek-2', e => e !== 'Ek-1/C', ''], ['T2', 'Ek-1/C', e => e === 'Ek-1/C', SERTIFIKA]].map(([no, ek, uyar, sertifika]) => t(no, 'denetim', ek + ', m.15 ve 24', 'Ticari kalite denetimine tabi tarım ürünleri', {
     kod: [...new Map(ticariEk.filter(x => uyar(x[0])).flatMap(x => x[3]))], not: TAREKS + sertifika + ' Hariçte işleme, bedelsiz ihracat ve kapsam dışı ürünün özel referansları “Ürün güvenliği ve denetimi” satırındadır.' })),
@@ -337,4 +363,5 @@ export const KODSUZ = Object.freeze([
   ['K6', 'kayit', 'Birleşmiş Milletler kararıyla ekonomik yaptırım uygulanan ülkelere ihracat'],
   ['K7', 'kayit', 'Organik tarım sertifikalı mallar'],
   ['O4k', 'yasak', 'Tebliğdeki eski 3824.79.00.00.00 kodlu karışımlar, Pekin değişikliklerine taraf olmayan ülkelere (İhracat 2023/4 Ek-2). Bugünkü kodu doğrulanmadı.'],
+  ['C0', 'belge', 'CITES listelerindeki türlerin, kodu Dış Ticaret 2011/1 eklerinde yazmayan parça ve türevleri (ör. deri, cüzdan, ayakkabı). Tebliğ, listedeki türün kolayca tanınan her parçasını ve türevini kapsar (m.2).'],
 ]);
