@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · PEM Ek-1 geçirgenlik teyidi (ORK-30C)
+
+Bakanlığın 1.1.2027 Türkiye PEM Matrisi Ek-1’inde açıkça sayılmayan EFTA–Ukrayna–Türkiye ve Mısır–Fas–AB zincirlerinde (iki yön) uygulama teyidi istenir. Genel m.58 koşulları, matris ve TEV hesap sonucu değişmedi; geçmiş işlem tarihleri korunur.
+
 ## 02.01.2027 · Türkiye PEM Matrisi (ORK-30B)
 
 [31 Aralık duyurusundaki](https://ticaret.gov.tr/dis-iliskiler/avrupa-birligi/pan-avrupa-akdeniz-tercihli-mense-kurallari/pem-turkiye-matrisi/31-aralik-2026-tarihli-duyuru) 1 Ocak 2027 matrisi işlendi. Ukrayna eklendi. Kosova ve Faroe bağlarında Tablo II başlangıçları esas alındı. TEV kontrol sınırı değişmedi.

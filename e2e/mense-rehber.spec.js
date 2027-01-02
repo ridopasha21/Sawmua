@@ -34,6 +34,12 @@ test('Menşe: belge, süre, kümülasyon, hesap, anlaşma, olay ve mevzuat; veri
   await page.selectOption('#c-v', 'MK'); await page.click('#capraz-form button[type=submit]');
   await expect(page.locator('#capraz-sonuc .sonuc-baslik')).toHaveText('Çapraz kümülasyon kurulur');
 
+  await page.selectOption('#c-g1', 'CH'); await page.selectOption('#c-u', 'UA'); await page.selectOption('#c-v', 'TR');
+  await page.click('#capraz-form button[type=submit]');
+  await expect(page.locator('#capraz-sonuc')).toContainText('Ek-1 listesinde bu zincir açıkça sayılmıyor');
+  await page.selectOption('#c-v', 'EU'); await page.click('#capraz-form button[type=submit]');
+  await expect(page.locator('#capraz-sonuc')).not.toContainText('Ek-1 listesinde bu zincir açıkça sayılmıyor');
+
   await page.click('#t-hesap');
   await page.selectOption('#h-anlasma', 'karadag'); await page.fill('#h-fabrika', '1.000'); await page.fill('#h-yabanci', '320'); await page.fill('#h-disi', '90'); await page.selectOption('#h-basit', '0');
   await page.click('#hesap-form button[type=submit]');

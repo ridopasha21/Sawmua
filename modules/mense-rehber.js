@@ -135,7 +135,13 @@ export function caprazKontrol({ girdiler = [], uretici, varis, fasil = null, tar
   // Bakanlık tablosunun teyit edilemeyen hücresi, öbür resmî tablodaki harfle okununca zincirin kuralını değiştiriyor mu?
   const supheli = ciftler.map(c => matrisBelirsiz(c.a, c.b, tarih)).filter(Boolean), diger = supheli.length ? ['2023', '2012'].filter(k => ciftler.every(c => digerKural(c.a, c.b, tarih).includes(k))) : kurallar;
   const belirsiz = diger.join() === kurallar.join() ? [] : supheli;
-  return { kurallar, ciftler, kopuk, belirsiz, gecirgenlik, yalnizIkili: zincir.length === 2, kural: KURALLAR[kurallar[0] === '2023' ? 'pem' : 'pem2012'] };
+  // 1.1.2027 Türkiye PEM Matrisi, Ek-1 (s.7–8): bu dört zincir açıkça sayılmıyor.
+  // Bu, yasak hükmü değildir; m.58’in genel koşulları ile Bakanlık listesinin farklılığı için teyit uyarısıdır.
+  const efta = k => ['CH', 'IS', 'NO'].includes(k);
+  const ek1Disi = (girdi) => (varis === 'TR' && ((efta(girdi) && uretici === 'UA') || (girdi === 'UA' && efta(uretici)))) ||
+    (varis === 'EU' && ((girdi === 'EG' && uretici === 'MA') || (girdi === 'MA' && uretici === 'EG')));
+  const gecirgenlikEk1Teyit = (!tarih || tarih >= '2027-01-01') && ['olabilir', 'fasil'].includes(gecirgenlik) && g.some(ek1Disi);
+  return { kurallar, ciftler, kopuk, belirsiz, gecirgenlik, gecirgenlikEk1Teyit, yalnizIkili: zincir.length === 2, kural: KURALLAR[kurallar[0] === '2023' ? 'pem' : 'pem2012'] };
 }
 
 // ---------- 5. Menşe oranı ----------

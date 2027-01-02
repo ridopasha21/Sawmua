@@ -120,3 +120,25 @@ test('Ukrayna: anlaşma yürürlükte olsa da vergi indirimi 1.1.2027’den önc
   const sonra = belgeRehberi({ yon: 'ithalat', ulke: 'Ukrayna', esya: 'sanayi', onlem: 'yok', tarih: '2027-01-01' });
   assert.match(sonra.baslik, /^İndirimli vergi için/); assert.equal(sonra.durum, 'uygun');
 });
+
+test('2027 PEM Ek-1’de sayılmayan geçirgenlik zincirleri teyit ister; matris ve geçmiş tarih değişmez', () => {
+  const c = (girdi, uretici, varis, tarih = '2027-01-01', fasil = '72') => caprazKontrol({ girdiler: [girdi], uretici, varis, tarih, fasil });
+  for (const efta of ['CH', 'IS', 'NO']) {
+    for (const [girdi, uretici] of [[efta, 'UA'], ['UA', efta]]) {
+      const r = c(girdi, uretici, 'TR');
+      assert.equal(r.gecirgenlik, 'olabilir');
+      assert.equal(r.gecirgenlikEk1Teyit, true);
+      assert.equal(c(girdi, uretici, 'TR', '2026-12-31').gecirgenlikEk1Teyit, false);
+      assert.equal(c(girdi, uretici, 'EU').gecirgenlikEk1Teyit, false);
+      assert.equal(c(girdi, uretici, 'TR', '2027-01-01', '20').gecirgenlikEk1Teyit, false);
+    }
+  }
+  for (const [girdi, uretici] of [['EG', 'MA'], ['MA', 'EG']]) {
+    assert.equal(c(girdi, uretici, 'EU').gecirgenlikEk1Teyit, true);
+    assert.equal(c(girdi, uretici, 'EU', '2026-12-31').gecirgenlikEk1Teyit, false);
+    assert.equal(c(girdi, uretici, 'TR').gecirgenlikEk1Teyit, false);
+  }
+  assert.equal(c('CH', 'UA', 'TR', '2027-01-01', '').gecirgenlikEk1Teyit, true);
+  assert.equal(c('CH', 'MA', 'EU').gecirgenlikEk1Teyit, false);
+  assert.equal(c('TR', 'UA', 'EU').gecirgenlikEk1Teyit, false);
+});
