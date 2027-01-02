@@ -52,3 +52,15 @@ test('bilinmeyen oran sıfır sayılmaz; belge metinleri okunur', () => {
   const izinli = ['930200000000', '360410000000', '380861000000'].map(k => kodSonucu(k, TARIH, veri)).flatMap(x => x.belge);
   assert.ok(izinli.length); assert.ok(izinli.every(b => !/object|undefined/.test(b.metin)));
 });
+
+test('sınıflandırma modu vergisi aynı olan kodları da tek koda kadar ayırır', () => {
+  const S = k => kodSonucu(k, TARIH, veri), kok = pozisyonAgaci(oku('tarife/agac/85.json').satirlar, '8501'), biten = [];
+  let esit = 0;
+  (function gez(d) {
+    const s = sonrakiSoru(d, S, { hepsi: true });
+    if (s.bitti) { assert.equal(s.kodlar.length, 1); biten.push(...s.kodlar); return; }
+    if (s.sonuclar === 1) { esit++; assert.equal(sonrakiSoru(d, S).bitti, true); }
+    s.secenekler.forEach(o => gez(o.dugum));
+  })(kok);
+  assert.ok(esit > 0); assert.deepEqual(biten.sort(), yapraklar(kok).sort());
+});
