@@ -23,7 +23,7 @@ export function ihracatBul(gtip, tarih = '9999-12-31') {
       const esya = kod.map(x => x[1]).filter(Boolean), sartli = r.sartli || kod.every(x => /^yaln[ıi]z|\(yaln[ıi]z/i.test(x[1] ?? ''));
       const yillik = r.kodNotu?.filter(([g]) => g <= tarih).at(-1)?.[1];
       const eskiMetin = r.metin && tarih < r.metin ? 'Madde ' + gun(r.metin) + ' tarihinde değişti; seçilen tarihteki hâli doğrulanmadı.' : r.kodNotu && !yillik ? 'Kodu yazan yıllık tebliğin seçilen tarihteki hâli doğrulanmadı.' : '';
-      return [{ ...r, esya, sartli, durum: eskiMetin ? 'dogrulanmadi' : 'listede', neden: eskiMetin || yillik || 'Tebliğ bu kodu yazıyor: ' + kod.map(x => noktali(x[0])).join(', ') + '.' }];
+      return [{ ...r, esya, sartli, durum: eskiMetin ? 'dogrulanmadi' : 'listede', neden: eskiMetin || yillik || r.gerekce || 'Tebliğ bu kodu yazıyor: ' + kod.map(x => noktali(x[0])).join(', ') + '.' }];
     }
     const eski = r.eski?.filter(([p]) => uyar(p)) ?? [];
     if (eski.length) return [{ ...r, durum: 'dogrulanmadi', esya: [...new Set(eski.map(x => x[1]).filter(Boolean))], neden: 'Tebliğdeki kod (' + eski.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde yok; karşılığı eşya adından bulundu.' }];

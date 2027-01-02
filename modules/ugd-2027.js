@@ -1,4 +1,4 @@
-import { ticariBul } from './ugd-ticari-2027.js';
+import { karisikUyari, ticariBul } from './ugd-ticari-2027.js';
 import { makineBul } from './ugd-makine-2027.js';
 import { tekstilBul } from './ugd-tekstil-2027.js';
 import { bebekBul } from './ugd-bebek-2027.js';
@@ -12,6 +12,7 @@ import { kkdBul } from './ugd-kkd-2027.js';
 import { tuketiciBul } from './ugd-tuketici-2027.js';
 import { oyuncakBul } from './ugd-oyuncak-2027.js';
 import { elektrikBul } from './ugd-elektrik-2027.js';
+import { TICARI_URL } from '../data/ugd-ticari-2027.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 import { TASIT_GTP_2027, TASIT_HARIC_2027, UGD_TASIT_2027 } from '../data/ugd-2027.js';
 const rakam=s=>String(s??'').replace(/\D/g,'');
@@ -47,12 +48,12 @@ export function ugd2027Satiri(gtip,tarih,eskiListe=[]) {
     };
   }
   if(!bulunan.length) {
-    const d=rakam(gtip);
+    const d=rakam(gtip), karisik=ugd2027Donemi(tarih)&&kodGecerli(d)?karisikUyari(d):'';
     const paletli=d==='870310110000' && ugd2027Donemi(tarih);
     const romork=TASIT_HARIC_2027.slice(1).some(k=>d.startsWith(k)) && ugd2027Donemi(tarih);
     const not=paletli ? ' 2027/31 ve /33 m.3: 8703.10.11.00.00 kapsamındaki arama kurtarma/acil müdahale amaçlı paletli araçlar hariç tutulur; eşya tanımı teyit edilmeden bu kodda kesin muafiyet verilemez.' :
       romork ? ' 2027/31 ve /33 m.3 kapsamındaki 87.16 satırında 8716.80 ve 8716.90 hariçtir.' : '';
-    return {durum:'bilgi',donemDisi:eskiListe.length||paletli?'olasi':'kontrol',metin:'Bu GTİP için kapsam doğrulanmadı. '+uyari+(not?' '+not:'')+eski,kaynak:FIHRIST,...(paletli||romork?{kaynaklar}:{}),liste:eskiListe.map(s=>'2026 karşılaştırması: '+s),yil2027:true};
+    return {durum:'bilgi',donemDisi:eskiListe.length||paletli?'olasi':'kontrol',metin:'Bu GTİP için kapsam doğrulanmadı. '+uyari+(not?' '+not:'')+eski,kaynak:FIHRIST,...(paletli||romork?{kaynaklar}:karisik?{kaynaklar:[{ad:'2027/21 — Resmî Gazete, metin ve ekler',url:TICARI_URL}]}:{}),liste:[...(karisik?[karisik]:[]),...eskiListe.map(s=>'2026 karşılaştırması: '+s)],yil2027:true};
   }
   return {durum:'var',metin:'Bu GTİP iki tebliğin GTP tablosuyla eşleşiyor; eşya tanımı, tip onayı, menşe, rejim ve belgeler ayrıca kontrol edilmeli. '+uyari+eski,
     liste:[...bulunan.map(t=>t.ad+' ('+t.no+') · '+t.kosul),...eskiListe.map(s=>'2026 karşılaştırması: '+s)],kaynak:FIHRIST,kaynaklar,etiket:bulunan.map(t=>t.no).join(', '),yil2027:true};

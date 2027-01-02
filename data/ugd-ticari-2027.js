@@ -3,6 +3,11 @@ export const TICARI_URL = 'https://www.resmigazete.gov.tr/eskiler/2026/12/202612
 const A5 = 'Net ağırlığı 5 kg’ı geçmeyen hazır ambalajlarda olanlar', A18 = 'Net ağırlığı 5 kg’ı geçen 18 kg’ı geçmeyen hazır ambalajlarda olanlar', D = 'Diğerleri';
 const DEFNE = 'Teknik veya sınai amaçlarla kullanılanlar (insan gıdası olarak kullanılan ürünlerin imalinde kullanılanlar hariç) (yalnız defne yağı)';
 const KG20 = ' (yalnız net 20 kg ve üzeri ambalajlarda olanlar)';
+// Ek-1/C sıra 48 kod değil “7. Fasıl” ve “8. Fasıl” yazar. Aşağıdaki pozisyonlar cetvelde taze ürünü de kapsayanlardır; yalnız kurutulmuş ya da dondurulmuş alt açılımlar hariçtir.
+export const YAS_POZISYON = ['0701', '0702', '0703', '0704', '0705', '0706', '0707', '0708', '0709', '0714', '0801', '0802', '0803', '0804', '0805', '0806', '0807', '0808', '0809', '0810'];
+export const YAS_DEGIL = ['071420901000', '071490901000', '080111', '080310900000', '080390900000', '080420900011', '080420900019', '080590000012', '080620'];
+export const KARISIK = 'Yalnız karışık olarak 3 kg’a kadar ambalajlanmış yaş sebze veya meyvede: ambalajdaki ürünlerin tamamı bu listedeyse her ürün kendi standardına göre, biri veya birkaçı listede değilse parti TS/13286’ya göre denetlenir. Tek ürünlük ambalaj, dondurulmuş ve kurutulmuş ürün bu satıra girmez.';
+export const LAMPANT = 'Ham (lampant) zeytinyağının ihracatına izin verilmez. Bu hüküm ürünün niteliğine bağlıdır; diğer zeytinyağlarını yasaklamaz. Ürünün sınıfını analizle doğrula.';
 export const ticariEk = [
   ['Ek-1/A', 1, 'TS/890 Yemeklik Soya Yağı - Nisan 2016', [['150790900000', 'Diğerleri (Soya yağı, yemeklik)']]],
   ['Ek-1/A', 2, 'TS/891 Yemeklik Yerfıstığı Yağı - Şubat 2016', [['150890900000', 'Diğerleri (Yer fıstığı yağı, yemeklik)']]],

@@ -4,6 +4,7 @@
 
 - 168 tarım ürünü kodunda GTİP kartı 2027/21'i, ekini, standardını ve TAREKS kurallarını gösterir. 2026 tarihlerinde 2026/21 görünmeye devam eder.
 - “İhraç edilecekse” satırına “denetim” eklendi: TAREKS numarası ve yaş meyve sebzede Bitki Sağlık Sertifikası bilgisi beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez. [Kaynak](kaynak/2027/ugd-21.md)
+- Karışık ambalajlı yaş sebze ve meyve ile ham (lampant) zeytinyağı hükümleri yalnız şarta bağlı uyarıdır.
 
 ## 02.01.2027 · Yassı çelik (2026/17)
 

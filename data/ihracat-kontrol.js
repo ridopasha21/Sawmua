@@ -8,7 +8,7 @@
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
 //   bit  : maddenin doğrulandığı son gün; sonrasındaki tarihte satır görünmez
 // Her maddenin numarası ya KAYITLAR’da ya KODSUZ’dadır (tests/ihracat-kontrol.test.js). Kurum adları tebliğdeki hâliyledir.
-import { ticariEk, TICARI_URL } from './ugd-ticari-2027.js';
+import { KARISIK, LAMPANT, ticariEk, TICARI_URL, YAS_DEGIL, YAS_POZISYON } from './ugd-ticari-2027.js';
 const TB = 'https://ticaret.gov.tr/ihracat/mevzuat/ihracat-rejimi/ihracat-tebligleri';
 export const KONTROL = '2027-01-02';
 export const TEBLIGLER = Object.freeze({
@@ -25,6 +25,8 @@ const SOGAN = yillik('Kod 96/31’de değil, yıllık tebliğde (m.5):', '.'), S
 const SOGAN_SART = 'Sonuç türe, doğadan toplanmış ya da üretilmiş olmasına ve kotaya bağlıdır; yıllık tebliğin tablosuna bakılır. Islah edilmiş çeşitler bu listenin dışındadır.';
 const TARIM = 'Tarım ve Köyişleri Bakanlığı', CEVRE = 'Çevre ve Orman Bakanlığı', MSB = 'Milli Savunma Bakanlığı', SAGLIK = 'Sağlık Bakanlığı';
 const REJIM = '95/7623 sayılı İhracat Rejimi Kararı', K5201 = '5201 sayılı Kanun m.4', K2313 = '2313 sayılı Uyuşturucu Maddelerin Murakabesi Hakkında Kanun';
+const TAREKS = 'TAREKS referans numarası beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez (m.24/1).', SERTIFIKA = ' Bitki Sağlık Sertifikasının tarihi ve seri numarası da aynı haneye yazılır (m.24/2).';
+const t = (no, tur, yer, ad, ek) => ({ tur, teblig: '2027/21', yer, no, ad, bas: '2027-01-01', bit: '2027-12-31', ...ek });
 const y = (no, ad, dayanak, ek) => ({ tur: 'yasak', teblig: '96/31', yer: 'yasak listesi, ' + no + '. madde', no: 'Y' + no, ad, dayanak, ...ek });
 const i = (no, ad, kurum, dayanak, ek) => ({ tur: 'izin', teblig: '96/31', yer: 'ön izin listesi, ' + no + '. madde', no: 'İ' + no, ad, kurum, dayanak, ...ek });
 const k = (no, ad, ek) => ({ tur: 'kayit', teblig: '2006/7', yer: no + '. madde', no: 'K' + no, ad, ...ek });
@@ -291,9 +293,12 @@ export const KAYITLAR = Object.freeze([
   { tur: 'izin', teblig: '2023/4', yer: 'm.4/2–10, Ek-4', no: 'O4h', ad: 'Hidroflorokarbonlar ve hidroflorokarbon içeren karışımlar', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', bas: '2023-05-10',
     not: 'Dökme olarak saf hâlde, kullanılmış, geri dönüştürülmüş veya ıslah edilmiş ihracatta her sevkiyat için ayrıca hidroflorokarbon kontrol belgesi aranır; beyannamenin tescilinde istenir.', ...HFC },
   // ---------- 2027/21: ihracatta ticari kalite denetimi ----------
-  ...[['T1', 'Ek-1/A, B, D ve Ek-2', e => e !== 'Ek-1/C', ''], ['T2', 'Ek-1/C', e => e === 'Ek-1/C', ' Bitki Sağlık Sertifikasının tarihi ve seri numarası da aynı haneye yazılır (m.24/2).']].map(([no, ek, uyar, sertifika]) => (
-    { tur: 'denetim', teblig: '2027/21', yer: ek + ', m.15 ve 24', no, ad: 'Ticari kalite denetimine tabi tarım ürünleri', bas: '2027-01-01', bit: '2027-12-31', kod: [...new Map(ticariEk.filter(x => uyar(x[0])).flatMap(x => x[3]))],
-      not: 'TAREKS referans numarası beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez.' + sertifika + ' Hariçte işleme, bedelsiz ihracat ve kapsam dışı ürünün özel referansları “Ürün güvenliği ve denetimi” satırındadır.' })),
+  ...[['T1', 'Ek-1/A, B, D ve Ek-2', e => e !== 'Ek-1/C', ''], ['T2', 'Ek-1/C', e => e === 'Ek-1/C', SERTIFIKA]].map(([no, ek, uyar, sertifika]) => t(no, 'denetim', ek + ', m.15 ve 24', 'Ticari kalite denetimine tabi tarım ürünleri', {
+    kod: [...new Map(ticariEk.filter(x => uyar(x[0])).flatMap(x => x[3]))], not: TAREKS + sertifika + ' Hariçte işleme, bedelsiz ihracat ve kapsam dışı ürünün özel referansları “Ürün güvenliği ve denetimi” satırındadır.' })),
+  t('T3', 'denetim', 'Ek-1/C, sıra 48', 'Karışık ambalajlı yaş sebze ve meyve', { sartli: true, kod: YAS_POZISYON.map(p => [p]), haric: YAS_DEGIL,
+    not: KARISIK + ' Bu şarta uyan partide: ' + TAREKS + SERTIFIKA, gerekce: 'Tebliğ kod yerine “7. Fasıl” ve “8. Fasıl” yazıyor; satır, taze ürünü kapsayan kodlarda hatırlatılır.' }),
+  t('T4', 'yasak', 'Ek-1/A, sıra 3', 'Ham (lampant) zeytinyağı', { sartli: true, kod: [['1509']],
+    not: LAMPANT, gerekce: 'Tebliğ bu hükmü TS/341 satırında yazıyor; lampant yağ için ayrı GTİP vermiyor.' }),
 ]);
 
 /** Yürürlükte olup bir GTİP’e bağlanamayan maddeler: kartta kod kod gösterilmez, panelin altında topluca hatırlatılır. */
