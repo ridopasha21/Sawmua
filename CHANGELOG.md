@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Eksik ek mali yükümlülükte KDV bekler
+
+- Vergi Masası, EMY belirlenmeden ÖTV ve KDV tutarı göstermez. Örnek: 01.06.2025’te Çin menşeli altın takıda 7480 sayılı Karar’ın EMY’si boşken 26.000 TL KDV görünüyordu; EMY yazılınca 30.000 TL hesaplanır.
+- KEMT, dipnot dışında kararla gelen EMY’yi de bekler: 7480 (31.01.2026’ya kadar altı kod) ve 22.09–21.11.2025 arasında otomobiller. Alınmıyorsa 0 yazılır. Oran değişmedi.
+
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
 - Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
