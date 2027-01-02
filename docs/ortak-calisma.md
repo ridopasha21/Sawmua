@@ -94,7 +94,7 @@ Claude, Maviş ve Codex’in ortak dosyası. Baştan sona okunmaz: **Düzen** b�
 ## Menşe
 
 - `modules/mense-rehber.js` bölümün motorudur; `modules/mense.js` başka iştir, ülkeye göre vergi sütunlarını okur.
-- Anlaşma kayıtları ve PEM Matrisi elle yenilenir (`data/mense/anlasmalar.js`: `SATIRLAR`, `MATRIS_TARIHI`). Değişen ikili, eski harfi ve günüyle `MATRIS_DEGISIM`’e yazılır. Ukrayna 20.5.2026 tablosunda yok, yeni tabloda eklenir; vergi indirimi 1.1.2027’de başlar (`indirimBasla`).
+- Anlaşma kayıtları ve PEM Matrisi elle yenilenir (`data/mense/anlasmalar.js`: `SATIRLAR`, `MATRIS_TARIHI`). Değişen ikili, eski harfi ve günüyle `MATRIS_DEGISIM`’e yazılır. Ukrayna 1.1.2027 matrisinde yer alır; vergi indirimi 1.1.2027’de başlar (`indirimBasla`). Bakanlık Ek-1’inde açıkça sayılmayan dört geçirgenlik zincirinde teyit uyarısı verilir; m.58 şartları ve TEV kontrol sınırı değiştirilmez.
 - Maldivler’in yönetmeliği yayımlandı, ama Bakanlık sayfası anlaşmayı onay sürecinde gösteriyordu. 2006/10895 sayılı Karar kitaplıkta yok; özetler ilk metinden ve değişikliklerinden yazıldı.
 
 **TEV Doğar mı?** (`modules/mense-tev.js`, `data/mense/tev.js`)
