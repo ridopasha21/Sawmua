@@ -80,7 +80,7 @@ Claude, Maviş ve Codex’in ortak dosyası. Baştan sona okunmaz: **Düzen** b�
 
 - Sütunlar, hesap yapısı ve çıktı kuralları `CLAUDE.md`’dedir. Yeni araç ya da bağlantı çıktıda görünmez (`no-print`).
 - “Kaydet” ve “Kaydet ve sonraki kaleme geç” yalnız varakaya yazar; havuz ayrı düğmedir (29.12.2026). Açıkça girilen 0 TL ÖTV havuzda korunur.
-- Oranı menşenin DTÖ üyeliğine bağlı kodda (`menseyeBagli`) GV ve İGV kendiliğinden dolmaz, girilene kadar eksik sayılır. Tarım payı alınan kodda EMY tutarı girilmeden KDV hesaplanmaz.
+- Oranı menşenin DTÖ üyeliğine bağlı kodda (`menseyeBagli`) GV ve İGV kendiliğinden dolmaz, girilene kadar eksik sayılır. Tarım payı, ton başına EMY ya da 87. fasıldaki “en az … dolar/adet” EMY varsa (`emyBekleyen`) EMY girilmeden otomatik KDV hesaplanmaz; yüzdeli EMY kendiliğinden dolar.
 - Aktarılan kalemdeki avro kuru uyarısı (`_savedCalc.avroKuru`) GV ya da tarım payı tutarı değişince kalkar; matrah ya da oran yazmak kaldırmaz.
 - “Ek notlar” kutusunda yalnız memurun yazdığı not çıkar.
 - GTİP listesinde başlığa tıklanınca altındaki 12 haneli kodlar gelir (`headingSuggestions`); alana yalnız 12 haneli kod yazılır.

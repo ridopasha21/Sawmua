@@ -19,7 +19,7 @@ import { miktarlaOlcekle } from './olcek.js';
 import { trtBandrolSatirlari, trtOlasi } from '../modules/vergi-onlem.js';
 import { payMetni, tarimPayi } from '../modules/tarim-payi.js';
 import { ozgulMetni, ozgulSatir } from '../modules/ozgul-gv.js';
-import { donemUyarilari, dtoDipnotu, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
+import { donemUyarilari, dtoDipnotu, emyBekleyen, emyDipnotlari, tabloOrani, uyariMetni } from '../modules/gumruk-tablosu.js';
 import { kulceDusumluKdv, requiresSpecialExcise } from '../modules/ithalat-otv-kdv.js?v=kulce-kdv';
 import { ucuncuListeBul, ucuncuListeMetni, maktuTabani, tagyirNedeni, TUTAR_YOK } from '../modules/ucuncu-liste.js';
 import { birimCarpimi, birimBolumu, birimToplami, birimGecerli, birimKiymetYaz, hazirIbare, kulceBedeli, AYAR_MILYEM, kulceKodu } from './birim.js?v=toplam-birim';
@@ -671,7 +671,8 @@ function updateCalcPreview() {
   $('calc-emy-note').textContent='';
   const emyGv=matches.find(r=>r.kind==='GV'&&r.emy);
   const pay=importing&&!form.elements.manualTariff.checked?tarimPayi(code,date):null,payVar=Boolean(pay&&!pay.pay.sifir);
-  emySatiri(Boolean(emyGv||payVar||gecen?.alanlar.emy||gecen?.eksik.includes(TARIM_EKSIK)));
+  const emyBekler=importing&&!form.elements.manualTariff.checked?emyBekleyen(code,date):null;
+  emySatiri(Boolean(emyBekler||emyGv||payVar||gecen?.alanlar.emy||gecen?.eksik.includes(TARIM_EKSIK)));
   if(payVar)$('calc-emy-note').textContent='Tarım payı: '+payMetni(pay.pay)+' (Diğer Ülkeler). TL tutarını EMY satırına yaz; Vergi Masası net kilo, kur ve bileşimden hesaplar. Alınmıyorsa 0 yaz.'+(pay.notlar.length?' '+pay.notlar.map(n=>n.metin).join(' '):'');
   if(emyGv)$('calc-emy-note').textContent='Bu GTİP için Ek Mali Yükümlülük %'+emyGv.emy.replace('.',',')+' (Diğer Ülkeler) ayrıca uygulanır; EMY satırına yazılır.';
   renderGeneralVatChoice($('calc-kdv-guide'),{

@@ -1,8 +1,10 @@
+import { calculateItem } from '../kemt/calculate.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { tabloOrani, donemUyarilari } from '../modules/gumruk-tablosu.js';
+import { tabloOrani, donemUyarilari, emyBekleyen, gvKodlari, tonEmyVar } from '../modules/gumruk-tablosu.js';
+import { DONEMLER } from '../data/donemler.js';
 import { donemBul, donemKodlari } from '../modules/donem.js';
 import { TON_EMY } from '../data/gumruk-2027-emy.js';
 
@@ -60,6 +62,7 @@ test('maktu EMY, yeni asgari tutar ve III sayılı liste dipnotu tarihlidir', ()
   for (const [k, [, eski, yeni]] of Object.entries(TON_EMY)) {
     const uyari = t => donemUyarilari(k, t)[0].metin;
     assert.equal(tabloOrani('GV', k, tarihler[0]).percent, oncekiGv[k], k);
+    assert.deepEqual(tarihler.map(t => tonEmyVar(k, t)), [!!eski, !!eski, !!eski, true], k);
     for (const t of [tarihler[1], tarihler[2]]) {
       assert.ok(uyari(t).includes('Diğer Ülkeler için GV %' + oncekiGv[k].replace('.', ',') + ';'), k + ' ' + t);
       assert.ok(uyari(t).includes(eski ? eski + ' USD/ton' : 'henüz uygulanmaz'), k);
@@ -92,4 +95,56 @@ test('ortak kodlarda ocakta artış geçirilmez, düşüşler işlem tarihinde u
     }
   }
   assert.deepEqual(say, { GV: 3, İGV: 121, yeni: 15 });
+});
+
+test('KEMT: ton başına EMY boşken KDV ve kesin toplam verilmez', () => {
+  const row = { gtip: '0802.11.10.00.00', quantity: '1', unit: 'ton', description: 'Badem' };
+  const hesap = (taxDate, rate, amount, kdv = { rate: '1' }) => calculateItem(row, {
+    taxDate, cif: '100000', useTariff: true, complete: true, standardImport: true,
+    taxes: { gv: { rate }, emy: { amount }, kdv, trt: { amount: '0' }, culture: { amount: '0' }, otvTotal: { amount: '0' } },
+  }, 'İthalat');
+  // CIF 100.000 TL, bir ton, 40 TL/USD. Diğer vergiler sıfır, örnek KDV %1.
+  for (const t of tarihler) {
+    const subat = t === '2027-02-01', gv = subat ? '0' : '15';
+    assert.throws(() => hesap(t, gv), /ton başına EMY/);
+    const eksik = hesap(t, gv, '', { amount: '0' });
+    assert.equal(eksik.complete, false);
+    assert.deepEqual(eksik.missingTariff, ['emy']);
+    assert.equal(hesap(t, gv, subat ? '48400' : '23200').fields.value, subat ? '149884,00' : '139582,00');
+    assert.equal(hesap(t, '0', '0').complete, true);
+    // BAE belgesi, %1 GV ve 226 USD/ton (2027 dipnot 9).
+    assert.equal(hesap(t, '1', '9040').fields.value, '111140,40');
+  }
+});
+
+test('KEMT: dipnotla gelen ton ya da adet başına EMY boşken kesin toplam verilmez, 0 yazılınca eski sonuç çıkar', () => {
+  const hesap = (gtip, taxDate, gv, emy, kdv = { rate: '1' }) => calculateItem({ gtip, quantity: '1', unit: 'ton', description: 'Eşya' }, {
+    taxDate, cif: '100000', useTariff: true, complete: true, standardImport: true,
+    taxes: { gv: { rate: gv }, igv: { rate: '0' }, emy: { amount: emy }, kdv, trt: { amount: '0' }, culture: { amount: '0' }, otvTotal: { amount: '0' } },
+  }, 'İthalat');
+  // Değişiklikten önce EMY boşken de bu toplam kesin sayılıyordu.
+  for (const [k, gv, ad, eski] of [
+    ['090240000000', '7', 'ton başına EMY', '108070,00'], ['080390900000', '7', 'ton başına EMY', '108070,00'],
+    ['070320000011', '2', 'ton başına EMY', '103020,00'], ['870323191100', '10', 'en az tutarlı EMY', '111100,00'],
+  ]) for (const t of ['2026-02-01', '2026-12-31']) {
+    assert.throws(() => hesap(k, t, gv, ''), new RegExp(ad), k + ' ' + t);
+    const eksik = hesap(k, t, gv, '', { amount: '0' });
+    assert.deepEqual([eksik.complete, eksik.missingTariff], [false, ['emy']], k + ' ' + t);
+    assert.equal(hesap(k, t, gv, '0').fields.value, eski, k + ' ' + t);
+  }
+  // Çay, 1 ton, 3.620 $/ton, varsayımsal 40 TL/$: (100.000 + 7.000 + 144.800) × 1,01.
+  assert.equal(hesap('090240000000', '2027-02-01', '7', '144800').fields.value, '254318,00');
+  // 2024 ve 2025’te badem de bekler. Dipnotu olmayan kodda sonuç değişmez.
+  for (const t of ['2024-06-01', '2025-06-01']) assert.throws(() => hesap('080211100000', t, '15', ''), /ton başına EMY/);
+  assert.equal(hesap('010121000000', '2026-12-31', '7', '').complete, true);
+});
+
+test('dipnotla EMY beklenen kodların sayısı yıllara göre', () => {
+  const say = t => { const d = DONEMLER.map(x => x.gumruk).findLast(x => t >= (x.sonraki ?? x.onceki ?? { ilkGun: x.META.gv.baslangic }).ilkGun && t <= x.META.gv.bitis), s = {};
+    for (const k of new Set([...gvKodlari(d), ...Object.keys(TON_EMY)])) { const b = emyBekleyen(k, t); if (b) s[b] = (s[b] ?? 0) + 1; } return s; };
+  assert.deepEqual(say('2024-06-01'), { 'ton başına EMY': 31 });
+  assert.deepEqual(say('2025-06-01'), { 'ton başına EMY': 31 });
+  assert.deepEqual(say('2026-12-31'), { 'ton başına EMY': 31, 'en az tutarlı EMY': 33 });
+  assert.deepEqual(say('2027-01-31'), { 'ton başına EMY': 31, 'en az tutarlı EMY': 39 });
+  assert.deepEqual(say('2027-02-01'), { 'ton başına EMY': 35, 'en az tutarlı EMY': 39 });
 });
