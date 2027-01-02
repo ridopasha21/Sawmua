@@ -1,13 +1,14 @@
 // İhracat yasağı, izni, kaydı ve ticari kalite denetimi: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
 import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER } from '../data/ihracat-kontrol.js';
 
-const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi' };
+const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi' };
 const NE_DEMEK = {
   yasak: 'Tanıma uyan eşya ihraç edilemez.',
   izin: 'İhracattan önce yazılı kurumdan izin alınır (İhracat Yönetmeliği m.6).',
   kayit: 'Gümrük beyannamesi ihracattan önce İhracatçı Birlikleri Genel Sekreterliğince kayda alınır; kayda alınan beyanname 30 gün içinde gümrüğe sunulur (İhracat Yönetmeliği m.7).',
   denetim: 'İhracattan önce TAREKS üzerinden başvurulur; fiili denetime gerek olup olmadığını risk analizi belirler.',
   belge: 'Listedeki türün canlısı, ölüsü, kolayca tanınabilir parçası ve türevi için CITES belgesi alınır; gümrük idaresi belgeyi beyannamenin tescilinde arar (Dış Ticaret 2011/1 m.2, 3). Bu uyarı ihracata izin verildiği anlamına gelmez; Ek I türlerinin ticaretine yalnız istisnai durumlarda izin verilir (CITES Yönetmeliği m.5).',
+  imei: 'IMEI numarası taşıyan eşya için beyan sahibi, ihracattan önce Tek Pencere’den BTK’ya başvurur. IMEI numarası beyan sistemine girilir; gümrük idaresi uygunluk yazısını beyannamenin tescilinde arar (İhracat 2019/5 m.4).',
 };
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d\d)(\d*)$/, (_, a, b, c) => [a, b, ...(c.match(/\d{1,2}/g) ?? [])].join('.'));
 const gun = t => t.split('-').reverse().join('.');
@@ -48,11 +49,11 @@ function doldur(kap, kayitlar, tarih) {
     bolum.append(el('strong', TURLER[tur]), el('p', NE_DEMEK[tur], 'ptr-not'), ul);
     for (const r of grup) {
       const li = el('li'), bas = el('div', '', 'ptr-bas'), kaynak = el('p', '', 'ptr-dayanak'), t = TEBLIGLER[r.teblig]; li.dataset.no = r.no;
-      bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : (r.kodDegisti ? 'Madde listede, kod karşılığı teyit gerekli' : 'Kod listede') + (r.sartli ? ', şarta bağlı' : ''), 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
+      bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : (r.kodDegisti ? 'Madde listede, kod karşılığı teyit gerekli' : r.kodYazmaz ? 'Tebliğ kod yazmıyor' : 'Kod listede') + (r.sartli ? ', şarta bağlı' : ''), 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
       li.append(bas);
       if (r.tur === 'belge') li.append(...r.esya.map(x => el('p', x)));
       else if (r.esya.length) li.append(el('p', 'Tebliğdeki eşya: ' + r.esya.join('; ')));
-      if (r.kurum) li.append(el('p', (r.tur === 'belge' ? 'Belgeyi veren: ' : 'İzni veren kurum: ') + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
+      if (r.kurum) li.append(el('p', (r.tur === 'belge' ? 'Belgeyi veren: ' : r.tur === 'imei' ? 'Yazıyı veren: ' : 'İzni veren kurum: ') + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
       if (r.not) li.append(el('p', r.not));
       li.append(el('p', r.neden, 'ptr-not'));
       kaynak.append(Object.assign(el('a', t.kisa ?? 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
@@ -71,7 +72,7 @@ function doldur(kap, kayitlar, tarih) {
 
 /** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan ya da başka listeden bulunan “olabilir” diye yazılır. */
 export function ihracatOzeti(kayitlar) {
-  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi' }, kesin = [], olasi = [];
+  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı' }, kesin = [], olasi = [];
   for (const tur of Object.keys(TURLER)) {
     const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede' && !r.kodDegisti);
     if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);

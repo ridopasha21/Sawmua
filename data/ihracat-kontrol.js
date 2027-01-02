@@ -6,6 +6,7 @@
 //   aday : tebliğ kod yazmıyor; cetvel metnindeki eşya adına bakılarak bulundu, resmî eşleştirme değildir → “Doğrulanmadı”
 //          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
 //   kod satırının üçüncü öğesi: o satırın dışında tuttuğu kodlar; dördüncü ve beşinci: satırın ilk günü ve listeden çıktığı gün
+//   kodYazmaz: tebliğ kod yazmıyor ama adını andığı eşya cetvelde tek başına bir pozisyon; “Kod listede” yerine “Tebliğ kod yazmıyor” yazılır, gerekce zorunludur
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
@@ -24,6 +25,7 @@ export const TEBLIGLER = Object.freeze({
   '2011/1': { ad: 'Nesli Tehlike Altında Olan Yabani Hayvan ve Bitki Türlerinin Dış Ticaretine İlişkin Tebliğ (Dış Ticaret: 2011/1)', kisa: 'Dış Ticaret 2011/1', url: CITES_URL, ek: CITES_EK_URL, son: '2023-09-01' },
   '2021/9': { ad: 'Yılan Balığı (Anguilla anguilla) İhracat Kotasının Kullandırılması ve CITES Belgesi Düzenlenmesi Hakkında Tebliğ (Tebliğ No: 2021/9)', kisa: 'Tarım ve Orman 2021/9', url: YILAN_URL, son: '2025-03-18' },
   '2021/50': { ad: 'Tıbbi Sülük Yıllık İhracat Kotasının Tahsisi ve CITES Belgesi Düzenlenmesi Hakkında Tebliğ (Tebliğ No: 2021/50)', kisa: 'Tarım ve Orman 2021/50', url: SULUK_URL, son: '2025-03-18' },
+  '2019/5': { ad: 'Elektronik Kimlik Bilgisini Haiz Eşyanın İhracatı Hakkında Tebliğ (İhracat: 2019/5)', url: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=32602&MevzuatTur=9&MevzuatTertip=5', son: '2019-07-12' },
   // Yıllık tebliğ; kodlar data/ugd-ticari-2027.js’ten gelir. Önceki yılın denetimi “Ürün güvenliği ve denetimi” satırındadır.
   '2027/21': { ad: 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2027/21)', kisa: 'ÜGD 2027/21', url: TICARI_URL, son: '2027-01-01' },
 });
@@ -59,6 +61,12 @@ const citesKod = harf => [...cites.filter(x => x[0].endsWith(harf)).map(([liste,
   ...citesTarihli.filter(x => x[0].endsWith(harf)).map(([liste, kod, tur, ilk, son]) => [kod, 'Ek ' + liste + ', ' + (ilk || son).split('-').reverse().join('.') + (ilk ? ' tarihinden itibaren: ' : ' tarihine kadar: ') + tur, undefined, ilk, son])];
 const citesTur = re => cites.filter(x => re.test(x[2])).map(x => [x[1]]);
 const c = (no, teblig, yer, ad, ek) => ({ tur: 'belge', teblig, yer, no, ad, sartli: true, ...ek });
+
+// 2019/5: kapsam kodla değil, eşyanın IMEI numarası taşımasıyla belirlenir. Yayımdan 20 gün sonra yürürlükte (m.6): 08.07.2019.
+const IMEI_NOT = 'BTK numarayı marka ve modelle tutarlılık, kayıp, çalıntı ve değiştirilmiş IMEI yönünden kontrol eder (m.4/2). Uygun işlem yapmaktan ihracatçı sorumludur. Yazı, başka izin ve belgelerin yerine geçmez (m.5).';
+const IMEI_ADAY = ['851762001000', '851762009011', '851762009019', '852691800019', '852859000000', '903289000000'];
+const IMEI_GECICI = 'Tebliğ kapsamı kodla saymıyor; eşyada IMEI numarası varsa yazı aranır. Bu kodu yalnız süresi 31.12.2019’da biten geçici madde, araç üreticisi ihracatçılar için anıyor.';
+const b = (no, yer, ad, ek) => ({ tur: 'imei', teblig: '2019/5', yer, no, ad, kurum: 'Bilgi Teknolojileri ve İletişim Kurumu (BTK)', bas: '2019-07-08', ...ek });
 
 const OZON_YASAK = {
   kod: [
@@ -349,6 +357,12 @@ export const KAYITLAR = Object.freeze([
     not: KARISIK + ' Bu şarta uyan partide: ' + TAREKS + SERTIFIKA, gerekce: 'Tebliğ kod yerine “7. Fasıl” ve “8. Fasıl” yazıyor; satır, taze ürünü kapsayan kodlarda hatırlatılır.' }),
   t('T4', 'yasak', 'Ek-1/A, sıra 3', 'Ham (lampant) zeytinyağı', { sartli: true, kod: [['1509']],
     not: LAMPANT, gerekce: 'Tebliğ bu hükmü TS/341 satırında yazıyor; lampant yağ için ayrı GTİP vermiyor.' }),
+  // ---------- 2019/5: IMEI numarası taşıyan eşya ----------
+  b('B1', 'm.4', 'IMEI numarası taşıyan cep telefonu ve diğer hücresel telefonlar', { sartli: true, kodYazmaz: true, kod: [['851713'], ['851714']],
+    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük, cep telefonunda bunu ayrıca araştırabilir; “araştırma yapılmaz” kuralı cep telefonunu kapsamaz (m.4/1).',
+    gerekce: 'Tebliğ kod yazmıyor, IMEI numarası taşıyan eşyayı kapsıyor ve cep telefonunu adıyla anıyor; kod cetveldeki telefon adından bulundu.' }),
+  b('B2', 'm.4 ve geçici m.1', 'IMEI numarası taşıyan diğer cihazlar', { aday: IMEI_ADAY, adayNot: Object.fromEntries(IMEI_ADAY.map(k => [k, IMEI_GECICI + (/^8517620090/.test(k) ? ' Maddedeki kod (8517.62.00.90.00) bugünkü cetvelde ikiye bölündü.' : '')])),
+    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük, cep telefonu dışındaki eşyada ayrıca araştırma yapmaz; bu, yükümlülüğü kaldırmaz (m.4/1).' }),
 ]);
 
 /** Yürürlükte olup bir GTİP’e bağlanamayan maddeler: kartta kod kod gösterilmez, panelin altında topluca hatırlatılır. */
@@ -364,4 +378,5 @@ export const KODSUZ = Object.freeze([
   ['K7', 'kayit', 'Organik tarım sertifikalı mallar'],
   ['O4k', 'yasak', 'Tebliğdeki eski 3824.79.00.00.00 kodlu karışımlar, Pekin değişikliklerine taraf olmayan ülkelere (İhracat 2023/4 Ek-2). Bugünkü kodu doğrulanmadı.'],
   ['C0', 'belge', 'CITES listelerindeki türlerin, kodu Dış Ticaret 2011/1 eklerinde yazmayan parça ve türevleri (ör. deri, cüzdan, ayakkabı). Tebliğ, listedeki türün kolayca tanınan her parçasını ve türevini kapsar (m.2).'],
+  ['B0', 'imei', 'IMEI numarası taşıyan ve kodu GTİP kartında gösterilmeyen her eşya (İhracat 2019/5 m.4). Tebliğ kapsamı kodla değil, IMEI numarasıyla belirler.'],
 ]);
