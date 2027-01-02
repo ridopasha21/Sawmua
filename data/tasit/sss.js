@@ -217,7 +217,7 @@ export const SORULAR = [
 
   // G. İhlaller ve yaptırımlar
   { id: 'g1', kat: 'G', s: 'Süre aşımında hangi hüküm uygulanır?',
-    c: 'Sürenin bitiminden sonra üç ayı aşmayan sürede taşıt yurt dışı edilirse 4458 sayılı Kanunun 241. maddesi (Bakanlık uygulamasında bir, iki ve üç aya kadar temel tutarın iki, dört ve altı katı) uygulanır. Üç ayı geçen aşımda 238/1-b uyarınca taşıtın gümrük vergileri tutarının dörtte biri idari para cezası verilir. Tutarlar her yıl değişir.',
+    c: 'Sürenin bitiminden sonra üç ayı aşmayan sürede taşıt yurt dışı edilirse 4458 sayılı Kanunun 241. maddesi (Bakanlık uygulamasında bir, iki ve üç aya kadar temel tutarın iki, dört ve altı katı) uygulanır. Üç ayı geçen aşımda 238/1-b uyarınca taşıtın gümrük vergileri tutarının dörtte biri hesaplanır. Ceza 241/1 tutarının sekiz katından az olamaz (238/3). Tutarlar her yıl değişir.',
     d: ['kanun:m.241', 'kanun:m.238', 'teblig:m.19'], k: 'SSS 13' },
   { id: 'g2', kat: 'G', s: 'Yetkisiz kişi taşıtı kullanırsa ne olur?',
     c: '238. madde uyarınca işlem yapılır, geçici ithal izni iptal edilir ve taşıt teslim alınır. Bakanlık açıklamasına göre hak sahibi ve taşıtı kullanan hakkında ayrı ayrı işlem yapılır ve taşıt yurt dışı edilir. 5607 sayılı Kanun hükümleri saklıdır.',

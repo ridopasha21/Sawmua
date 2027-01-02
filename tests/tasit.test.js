@@ -198,3 +198,16 @@ test('185 gün: iç içe ve kısmen çakışan seyahatler bir kez sayılır ve k
   assert.equal(sonuc.yeterli, null);
   assert.equal(sonuc.kesintisiz185, null);
 });
+
+test('238/3 yalnız üç ay aşılınca doğrulanmış yılın alt sınırını uygular', () => {
+  const hesap = (yil, vergi, gun = '02') => sureAsimi(yil + '-03-01', yil + '-06-' + gun, vergi);
+  assert.equal(hesap(2027, 20000, '01').tutar, 11454);
+  assert.equal(hesap(2026, 20000).ham, 5000);
+  assert.equal(hesap(2026, 20000).tutar, 11952);
+  assert.equal(hesap(2027, 20000).tutar, 15272);
+  assert.equal(hesap(2027, 80000).tutar, 20000);
+  for (const r of [hesap(2028, 20000), sureAsimi('2026-11-01', '2027-02-02', 20000)]) {
+    assert.equal(r.altSinir, null);
+    assert.equal(r.tutar, null);
+  }
+});

@@ -154,7 +154,7 @@ export function ticariMahiyet(g = {}) {
 }
 function paket(sonuc, gerekce, lehe, aleyhe, kontrol, dayanak, grup) {
   const sonraki = { kisisel: 'Muafiyet ve sınır hesabına geç (Ek-9, 430/150 Avro, tek ve maktu vergi).',
-    kuvvetli: 'Hat ve beyan durumuna göre işlem: yeşil hatta 5607 m.6/4 değerlendirmesi; kırmızı hatta doğru beyan ise ithalat rejimi, yanlış beyan ise GK 235/1.',
+    kuvvetli: 'Hat ve beyan durumuna göre işlem: yeşil hatta 5607 m.6/4 değerlendirmesi; kırmızı hatta doğru beyan ise ithalat rejimi, yanlış beyan ise ilgili kanuni bendin koşulları incelenir.',
     tereddut: 'Açıklama alın, belge isteyin, tutarlılığı tutanağa yazın; amire danışın. Tereddüt giderilmeden adli işlem önerilmez.',
     yetersiz: 'Eşyanın türünü, miktarını ve aynı modelden kaç adet olduğunu girin.' }[sonuc];
   return { sonuc, baslik: SONUC[sonuc], gerekce, lehe, aleyhe, kontrol, dayanak, sonraki, grup: grup?.ad ?? null };
@@ -218,8 +218,8 @@ export function islemKarari(g = {}) {
     return paketle(adimlar, secenekler, dikkat);
   }
   if (g.yasak === 'izin') {
-    adim('İthali izne veya uygunluk belgesine bağlı mı?', 'Evet; belge yok.', ['karar:m.112']);
-    if (g.ticari === 'kuvvetli') dikkat.push('Ticari eşyada izin veya belge şartı ithalat rejiminde aranır; belge alınmış gibi beyan 235/1-c (gümrüklenmiş değerin iki katı) konusudur.');
+    adim('İthali izne veya uygunluk belgesine bağlı mı?', 'Evet, belge durumunu doğrulayın.', ['karar:m.112']);
+    if (g.ticari === 'kuvvetli') dikkat.push('Ticari eşyada izin veya belge şartı ithalat rejiminde aranır; belge aranmıyor veya alınmış gibi gerçeğe aykırı beyan 235/1-c (gümrüklenmiş değerin iki katı) konusudur.');
     else dikkat.push('Ticari olmayan yolcu beraberi eşyada Karar m.112 uyarınca diğer mevzuattan kaynaklanan tahdidi ve takyidi hükümler dikkate alınmaz (235/3 eşyası dahil, Genelge m.4). Sağlık, veteriner ve bitki sağlığı kontrolleri gibi özel kanun hükümlerinin bu kapsamda olup olmadığı ayrıca değerlendirilmeli.');
   }
 
@@ -242,17 +242,16 @@ export function islemKarari(g = {}) {
     sec('inceleme', 'Eşyanın türü, miktarı ve getirilme amacını doğrulayın. Ticari mahiyet netleşmeden muafiyet veya adli sonuç önerilmez.', ['karar:m.59']);
     return paketle(adimlar, secenekler, dikkat, true);
   }
-  if (hat === 'kirmizi' && g.beyanDogru !== true && (g.beyanDogru == null || ticari !== 'kuvvetli')) {
+  if (hat === 'kirmizi' && g.beyanDogru !== true) {
     k5607Adim(g.beyanDogru === false ? 'Beyan farkı kaydedildi. Fark tek başına 5607 m.3/2 sonucu doğurmaz; nedeni ve vergiye etkisi incelenmeli.' : 'Beyan doğruluğu belirlenmeden 5607 yönünden sonuç verilemez.', ['k5607:m.3/2', 'genelge:m.2']);
-    sec('inceleme', 'Muafiyet veya teslim işleminden önce kırmızı hat beyanıyla bulunan eşyayı ve varsa ödenmesi gereken vergileri karşılaştırın.', ['genelge:m.2']);
+    if (ticari === 'kuvvetli' && g.beyanDogru === false) sec('inceleme', '2014/2 Genelge yönlendirmesi tek başına ceza için yeterli değildir. GK 235/1 için ilgili bendin tüm koşullarını doğrulayın. İdari ithal yasağını (a) ve zorunlu belge veya bilgi aranmıyor ya da alınmış gibi gerçeğe aykırı beyanı (c) ayrı inceleyin. Belge eksikliği tek başına yeterli değildir.', ['kanun:m.235/1', 'genelge:m.2']);
+    else sec('inceleme', 'Muafiyet veya teslim işleminden önce kırmızı hat beyanıyla bulunan eşyayı ve varsa ödenmesi gereken vergileri karşılaştırın.', ['genelge:m.2']);
     return paketle(adimlar, secenekler, dikkat, true);
   }
 
   const ticariDal = () => {
     if (hat === 'yesil') sec('k5607', 'Yeşil hatta beyana aykırı ve ticari miktar ve mahiyetteki eşya: 5607 m.6/4 yollamasıyla 3. madde. Olay ve deliller tespit edilir, Cumhuriyet savcılığına bildirilir; hüküm ve el koyma kararı yetkili makamındır.', ['k5607:m.6/4', 'k5607:m.3/1', 'genelge:m.1'], 'Tespit tutanağı, eşyanın ayırıcı özellikleri, yolcu ifadesi, fatura ve görüntüler; el koyma ve muhafaza 5607 m.9/2, m.11.');
-    else if (g.beyanDogru === true) sec('ithalat', 'Kırmızı hatta doğru beyan edilen ticari eşya: ithalat rejimi hükümleri (beyanname, belgeler, ithalat vergileri).', ['genelge:m.2'], 'Yolcu ithalat işlemini yapmak istemezse eşyanın yurt dışı edilmesi veya ambar seçenekleri yolcuya açıklanır.');
-    else if (g.beyanDogru === false) sec('g2351', 'Kırmızı hatta yanlış beyan edilen ticari eşya: GK 235/1 (2014/2 Genelge m.2). 235/1 bentlerinden hangisinin uygulanacağı fiilin niteliğine göre belirlenir.', ['kanun:m.235/1', 'genelge:m.2']);
-    else sec('inceleme', 'Kırmızı hatta ticari eşyada beyanın doğru olup olmadığı belirlenmeli.', ['genelge:m.2']);
+    else sec('ithalat', 'Kırmızı hatta doğru beyan edilen ticari eşya: ithalat rejimi hükümleri (beyanname, belgeler, ithalat vergileri).', ['genelge:m.2'], 'Yolcu ithalat işlemini yapmak istemezse eşyanın yurt dışı edilmesi veya ambar seçenekleri yolcuya açıklanır.');
   };
   const kisiselDal = () => {
     if (hat === 'yesil') {
@@ -295,8 +294,8 @@ function paketle(adimlar, secenekler, dikkat, beklemede = false) {
 export const SENARYOLAR = Object.freeze([
   { id: 'A', ad: 'Yolcu doğru beyanda bulunmuş ve eşya ticari mahiyette', hukum: 'İthalat rejimi (2014/2 Genelge m.2, EK-2)', adli: false,
     aciklama: 'Doğru beyan kaçakçılık kastını dışlar; 5607 uygulanmaz. Eşya ticari olduğu için yolcu muafiyeti ve tek ve maktu vergi de uygulanmaz; beyanname ve ithalat belgeleriyle işlem yapılır.', dayanak: ['genelge:m.2'] },
-  { id: 'B', ad: 'Yolcu yanlış beyanda bulunmuş ve eşya ticari mahiyette', hukum: 'GK 235/1 (2014/2 Genelge m.2, EK-2)', adli: false,
-    aciklama: 'Kırmızı hatta beyan yapılmış ama beyan gerçeğe aykırı: Genelge bu hâli idari yaptırıma (235/1) bağlar. Aldatıcı davranış gibi ek unsurlar varsa ayrıca değerlendirilir; otomatik adli işlem yoktur.', dayanak: ['kanun:m.235/1', 'genelge:m.2'] },
+  { id: 'B', ad: 'Yolcu yanlış beyanda bulunmuş ve eşya ticari mahiyette', hukum: 'GK 235/1 koşullarının incelenmesi (2014/2 Genelge m.2, EK-2)', adli: false,
+    aciklama: 'Kırmızı hatta beyan yapılmış ama beyan gerçeğe aykırı: Genelge 235/1’e yönlendirir. Beyan farkı tek başına yeterli değildir. İlgili bendin tüm koşulları belirlenmelidir. Aldatıcı davranış gibi ek unsurlar varsa ayrıca değerlendirilir; otomatik adli işlem yoktur.', dayanak: ['kanun:m.235/1', 'genelge:m.2'] },
   { id: 'C', ad: 'Yeşil hattan geçen yolcunun beyanına aykırı gayriticari eşyası', hukum: 'GK 235/3', adli: false,
     aciklama: 'Gümrük vergileri iki kat alınır ve eşya teslim edilir; ödenmezse eşya gümrüğe terk edilmiş sayılır. 5607 uygulanmaz.', dayanak: ['kanun:m.235/3', 'genelge:m.1'] },
   { id: 'D', ad: 'Yeşil hattan geçen yolcunun beyanına aykırı ticari eşyası', hukum: '5607 m.6/4 → m.3', adli: true,
@@ -304,7 +303,7 @@ export const SENARYOLAR = Object.freeze([
   { id: 'E', ad: 'İthali yasak eşya tespit edilmiş', hukum: 'Yeşil hatta 5607 m.6/4; kırmızı hatta özel kanun veya 235/1-a', adli: 'kosullu',
     aciklama: 'Yasağın dayanağı belirleyicidir: kanunla yasak eşyada 5607 m.3/7; genel düzenleyici idari işlemle yasak eşya kırmızı hatta beyan edildiyse 235/1-a. Yeşil hatta idari yasaklı eşyada suçun unsurları ayrıca değerlendirilir.', dayanak: ['k5607:m.3/7', 'k5607:m.6/4', 'kanun:m.235/1', 'genelge:m.2'] },
   { id: 'F', ad: 'İthali izne veya uygunluk belgesine tabi eşya', hukum: 'Yasak değil, kısıtlama: ticari değilse Karar m.112; ticari ise ithalat rejiminde belge veya 235/1-c', adli: false,
-    aciklama: 'Belge eksikliği ithal yasağı değildir. Ticari olmayan yolcu eşyasında diğer mevzuattaki tahdidi ve takyidi hükümler dikkate alınmaz (Karar m.112, Genelge m.4). Ticari eşyada belge alınmış gibi beyan 235/1-c konusudur.', dayanak: ['karar:m.112', 'genelge:m.4', 'kanun:m.235/1'] },
+    aciklama: 'Belge eksikliği ithal yasağı değildir. Ticari olmayan yolcu eşyasında diğer mevzuattaki tahdidi ve takyidi hükümler dikkate alınmaz (Karar m.112, Genelge m.4). Ticari eşyada belge aranmıyor veya alınmış gibi gerçeğe aykırı beyan 235/1-c konusudur.', dayanak: ['karar:m.112', 'genelge:m.4', 'kanun:m.235/1'] },
 ]);
 
 /** Adli işlem değerlendirme ekranı: kesin hüküm değil, yetkili personelin değerlendireceği başlıklar. */

@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Hızlı Kargo, Yolcu ve Taşıt cezaları
+
+- Belge eksikliği ile gerçeğe aykırı beyan ayrıldı. Ticari yolcu eşyasında beyan farkı için inceleme adımı, kargo örneği ve üç ayı aşan taşıt süresi için tarihli ceza alt sınırı eklendi.
+
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
 - Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
