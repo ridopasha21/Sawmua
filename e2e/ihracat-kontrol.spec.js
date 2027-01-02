@@ -35,7 +35,7 @@ test('İhracat kontrolü: koda bağlanamayan maddeler GTİP seçmeden de açıl�
   await page.goto('/kart/#ihracat-genel');
   const g = page.locator('#ihracat-genel');
   await expect(g).toHaveAttribute('open', '');
-  await expect(g.locator('li')).toHaveCount(13);
+  await expect(g.locator('li')).toHaveCount(16);
   await expect(g).toContainText('Datça hurması'); await expect(g).toContainText('ihracatın serbest olduğu anlamına gelmez');
   expect(await sigar(page)).toBe(true);
 });
@@ -124,4 +124,30 @@ for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontro
   await expect(p.locator('[data-tur=tasima]')).toContainText('deniz, hava ve boru hattıyla');
   await p.screenshot({ path: bilgi.outputPath('petrol.png') });
   expect(await p.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().right <= innerWidth)).toBe(true); expect(hatalar).toEqual([]);
+});
+
+for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontrolü: harp malzemesinde izin ve transit yazısı ayrı gösterilir, taşmaz (${tema}, ${en})`, async ({ page }, bilgi) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message)); page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
+  await page.emulateMedia({ colorScheme: tema }); await page.setViewportSize({ width: en, height: 844 });
+  await page.goto('/kart/?gtip=930200000000#tum-bilgiler');
+  const p = page.locator('#belge-bolum .ihr-panel');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse izin, transitte uygunluk yazısı olabilir');
+  await p.locator('summary').first().click();
+  for (const no of ['İ1', 'H1']) await expect(p.locator(`[data-no=${no}] .ptr-sonuc`)).toHaveText('Doğrulanmadı');
+  await expect(p.locator('[data-no=H1]')).toContainText('Yazıyı veren: Ticaret Bakanlığı');
+  await expect(p.locator('[data-no=İ1] .ptr-dayanak a').nth(1)).toHaveAttribute('href', /20260630-2\.htm$/);
+  expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
+  await p.scrollIntoViewIfNeeded(); await p.screenshot({ path: bilgi.outputPath('harp.png') });
+});
+
+test('İhracat kontrolü: harp malzemesinde tarih geriye alınınca 2026 listesinin hükmü ve bağlantısı görünmez', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const p = page.locator('#belge-bolum .ihr-panel'), ac = async t => { await page.goto('/kart/?gtip=930200000000&tarih=' + t + '#tum-bilgiler'); await p.locator('summary').first().click(); };
+  await ac('2026-03-16');
+  await expect(p.locator('[data-no=İ1]')).toContainText('seçilen tarihteki liste işlenmedi'); await expect(p.locator('[data-no=H1]')).toHaveCount(0);
+  await ac('2026-06-29');
+  for (const no of ['İ1', 'H1']) { await expect(p.locator(`[data-no=${no}]`)).toContainText('seçilen tarihteki liste işlenmedi'); await expect(p.locator(`[data-no=${no}]`)).not.toContainText('Liste m.1/1'); }
+  await expect(p.locator('a[href*="20260630-2"]')).toHaveCount(0);
+  await ac('2026-06-30');
+  await expect(p.locator('[data-no=İ1]')).toContainText('Liste m.1/1-i-5'); await expect(p.locator('[data-no=H1] a[href*="20260630-2"]')).toHaveCount(1);
 });

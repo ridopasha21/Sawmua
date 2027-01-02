@@ -68,6 +68,11 @@
 - GTİP kartının “İhraç edilecekse” satırı, ham petrol, akaryakıt, LPG ve asfalt kodlarında karayolu ve demiryoluyla ihracat kısıtını, izin yetkisini ve istisnaları gösterir. Deniz, hava ve boru hattı bu Kararın kapsamında değildir.
 - Akaryakıt kodları EPDK'nin 13070 sayılı kararından alındı. Cetvelde akaryakıt başlığında duran öbür kodlarda “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2011-2033.md)
 
+## 02.01.2027 · Harp malzemesinin ihracatı ve transiti, MSB 2026 listesi ve Karar 11068 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, Millî Savunma Bakanlığının 2026 listesindeki eşyaya uyabilecek kodlarda ihracat iznini, listedeki tanımı ve istisnaları gösterir. Tabanca, yivli tüfek, mühimmat, patlayıcı, paraşüt ve gaz maskesi kodları eklendi.
+- Aynı kodlarda 17.03.2026’dan beri transit ve transit ticarette aranan Ticaret Bakanlığı uygunluk yazısı ayrıca yazılır. Liste kod vermediği için hepsi “Doğrulanmadı”dır. [Kaynak](kaynak/ihracat-harp-malzemesi.md)
+
 ## ORK-26 · Vergi motoru denetimi
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
