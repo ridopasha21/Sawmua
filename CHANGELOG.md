@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Akademi: 657 disiplin konuları (ORK-17)
+
+- Disiplin cezaları ve disiplin usulü konuları (anlatım, kartlar, 28 soru) 657 sayılı Kanunun güncel metniyle okundu; cevap anahtarında yanlış çıkmadı.
+- Yargı kararıyla iptal edilen cezanın yeniden verilmesinde sürenin, kararın idareye ulaşmasıyla başladığı yazıldı (m.127). Savunmayı disiplin amirinin istediği, Disiplin Yönetmeliği m.30 ile birlikte açıklandı. İtirazın kabulü, benzer fiiller ve başarı belgesi için kısa notlar eklendi.
+- Silinme sorusunun dayanağı m.133/1 olarak düzeltildi, eksik alt bentler yazıldı.
+- Soru kökleri, şıklar, doğru cevaplar ve hazır ses kayıtları değişmedi.
+
 ## 02.01.2027 · Akademi: Gümrük Kanunu m.234–242 (ORK-17)
 
 - Ceza ve itiraz anlatımı ile sekiz soru güncel metinle okundu. Vergi farkı ve noksan kıymet cezasını hesaplatan iki soru rejimi söylemiyordu; dahilde işlemede ceza farkın yarısı olduğundan ikinci bir şık da doğru sayılabilirdi. Sorular artık serbest dolaşıma girişi açıkça yazar.
