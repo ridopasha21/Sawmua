@@ -17,7 +17,7 @@ for (const width of [390, 1366]) {
       await expect(row).toContainText(metin);
     }
     await expect(row).not.toContainText('(2026/18)');
-    await expect(row.getByRole('link',{name:/2027\/18/})).toHaveAttribute('href',/20261231M4-42.pdf$/);
+    await expect(row.getByRole('link',{name:/2027\/18/})).toHaveAttribute('href',/20261231M4-44[.]pdf$/);
     for (const theme of ['light','dark']) {
       await page.evaluate(t => document.documentElement.dataset.theme = t, theme);
       await expect(row).toBeVisible();
@@ -36,4 +36,11 @@ test('Tarihli kart · ayakkabı arşivi ve 2027/18 başvuru sınırı', async ({
     if(tarih==='2027-03-01') await expect(row).toContainText('Yeni başvurular için süre doldu');
     else await expect(row).not.toContainText('Yeni başvurular için süre doldu');
   }
+});
+
+test('Sörf · koruyucu ayakkabının iki denetimi birlikte görünür', async ({page})=>{
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00+03:00'));
+  await page.goto('/sorf/#64');
+  const row=page.locator('.sorf-satir',{hasText:'6401.10.00.00.00'});
+  await expect(row.locator('.sorf-rozet',{hasText:'2027/18'})).toContainText('2027/11',{timeout:20000});
 });
