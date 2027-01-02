@@ -48,7 +48,8 @@ TEBLIGLER = {
     42856: dict(no='2026/10', ad='Banknot ve benzeri kıymetli evraka mahsus kâğıtlar', baslik='BANKNOT VE BENZERİ KIYMETLİ EVRAKA',
                 kurum='Ticaret Bakanlığı İthalat Genel Müdürlüğü (SPK uygunluk yazısı varsa ayrıca aranmaz)',
                 belge='İzin Belgesi (TPS-983) veya SPK Uygunluk Yazısı (m.4)', rejim='Serbest dolaşım, dahilde ve hariçte işleme, geçici ithalat',
-                not_='TCMB ve bankaların ithalatında izin belgesi aranmaz. Banknot kâğıdını yalnız TCMB, çek kâğıdını yalnız bankalar ithal eder (m.7, m.8).'),
+                not_='TCMB ve bankaların yaptığı ithalatta ve SPK Uygunluk Yazısı alınan eşyada izin belgesi aranmaz (m.4/2-3). Payları Borsada işlem görmeyen halka açık şirketlerin sermaye piyasası araçlarının basımında kullanılan kâğıtta SPK Uygunluk Yazısı aranır (m.6). 6362 sayılı Kanun kapsamı dışında kalan ve halka açık ortaklık statüsü olmayan şirketlerin hisse senetleri için filigranlı kâğıt bunun dışındadır: izin belgesi başvurusuna Bakanlık İç Ticaret Genel Müdürlüğünün Uygunluk Yazısı eklenir (m.5/4). Banknot ve benzeri kıymetli evraka mahsus kâğıdı, devlet iç borçlanma senetleri ile özelleştirme idaresinin çıkardığı menkul kıymetlerin basım kâğıdını yalnız TCMB (m.7), çek kâğıdını yalnız bankalar (m.8) ithal eder.',
+                ozel={'4907': dict(kurum='Sermaye Piyasası Kurulu', belge='SPK Uygunluk Yazısı (m.6); bu kodda İzin Belgesi (TPS-983) aranmaz', **{'not': None})}),
     42857: dict(no='2026/11', ad='Patlayıcı maddeler, ateşli silahlar, bıçaklar ve benzeri aletler', baslik='PATLAYICI MADDELER, ATEŞLİ SİLAHLAR, BIÇAKLAR',
                 kurum='İçişleri Bakanlığı Emniyet Genel Müdürlüğü', belge='Uygunluk Yazısı (m.3)',
                 rejim='Serbest dolaşım, transit, antrepo, dahilde ve hariçte işleme, gümrük kontrolü altında işleme ve geçici ithalat',
@@ -192,7 +193,7 @@ def main():
             raise SystemExit(f'{n}: başlık bulunamadı ({t["baslik"]})')
         tebligler.append({'no': t['no'], 'ad': t['ad'], 'kurum': t['kurum'], 'belge': t['belge'], 'rejim': t.get('rejim'),
                           'tur': t.get('tur', 'belge'), 'not': t.get('not_'), 'ekler': t.get('ekler'), 'dipnot': t.get('dipnot'),
-                          'url': MEVZUAT.format(n), **({'rg': t['rg']} if 'rg' in t else {})})
+                          'url': MEVZUAT.format(n), **{a: t[a] for a in ('rg', 'ozel') if a in t}})
         if n == kss:
             sat = kss_ekleri(veri, kss)
         elif n == banknot:

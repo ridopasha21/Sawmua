@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { izinBul, izinSatiri } from '../modules/ithalat-izin.js';
 import { digerSatirlar } from '../modules/vergi-onlem.js';
 import { muayeneKontrolListesi, kontrolGirdisi } from '../modules/muayene-kontrol.js';
+import { satirOzeti, tablo } from '../modules/sorf.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 
 const oku = ad => JSON.parse(readFileSync(new URL('../data/gumruk/' + ad + '.json', import.meta.url)));
@@ -54,6 +55,28 @@ test('kart satırı yılın listesini kullanır; yanlış yılın listesi kesin 
   assert.equal(yok.durum, 'yok');
   assert.match(yok.metin, /aranmadığı anlamına gelmez.*2027\/5.*2027\/15.*Negatif Liste.*2027\/7/);
   assert.doesNotMatch(yok.metin, /2026/);
+});
+
+test('2027/10: 48.02 izin belgesi, 49.07 yalnız SPK yazısı; m.5/4, m.6 ve m.7 ayrımı', () => {
+  for (const v of [v26, v27]) {
+    const kagit = izinSatiri(v, '480255159911').liste.join(' '), arac = izinSatiri(v, cetvel.find(c => c.startsWith('490700'))).liste.join(' ');
+    assert.match(kagit, /TPS-983.*Borsada işlem görmeyen halka açık.*filigranlı kâğıt.*İç Ticaret.*m\.5\/4.*devlet iç borçlanma.*özelleştirme.*TCMB \(m\.7\)/);
+    assert.match(arac, /Sermaye Piyasası Kurulu: SPK Uygunluk Yazısı/);
+    assert.doesNotMatch(arac, /filigranlı|İthalat Genel Müdürlüğü/);
+  }
+});
+
+test('IMEI hatırlatması 85.17 dışındaki her kodda, listede olsun olmasın görünür', () => {
+  for (const g of ['880621900000', '310230900000', '640399980000']) assert.match(izinSatiri(v27, g).metin, /IMEI numarası taşıyorsa.*2027\/7/, g);
+  assert.doesNotMatch(izinSatiri(v27, '851713000019').metin, /IMEI numarası taşıyorsa/);
+  assert.match(izinSatiri(v27, '851713000019').liste.join(' '), /m\.4\/1/);
+});
+
+test('listede olmayan kod kartta ve Sörf tablosunda “izin yok” gibi görünmez', () => {
+  assert.equal(izinSatiri(v27, '640399980000').durumYazi, 'Listede yok');
+  const ozet = satirOzeti('640399980000', '2027-01-02', { izin: v27 });
+  const [bas, satir] = tablo([{ gtip: '640399980000', yol: [], tanim: '', ozet }]);
+  assert.equal(satir[bas.indexOf('İthalatı izne tabi eşya')], 'listede yok; genel hükümleri kontrol et');
 });
 
 test('muayene kontrol listesi 2027 tebliğini gösterir', () => {

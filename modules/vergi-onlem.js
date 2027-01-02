@@ -198,7 +198,7 @@ function satirCiz(s) {
   const li = el('li', '', 'onlem-satir onlem-' + s.durum);
   const bas = el('p', '', 'onlem-bas');
   // Ödeme şekline bağlı oran (KKDF) durum yerine oranıyla gösterilir.
-  bas.append(el('strong', s.ad), el('span', s.donemDisi ? 'Kontrol et' : s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : DURUMLAR[s.durum], 'onlem-durum'));
+  bas.append(el('strong', s.ad), el('span', s.donemDisi ? 'Kontrol et' : s.oran ? '%' + s.oran.replace('.', ',') + ' · vadeli ithalatta' : s.durumYazi ?? DURUMLAR[s.durum], 'onlem-durum'));
   const m = el('p', '', 'onlem-metin'); m.append(atifliMetin(s.metin)); li.append(bas, m);
   if (s.liste?.length) { const ul = el('ul', '', 'onlem-alt'); for (const x of s.liste) ul.append(el('li', x)); li.append(ul); }
   if (s.kaynak?.url) {

@@ -32,7 +32,8 @@ export function izinBul(veri, gtip) {
   if (!veri || d.length !== 12) return [];
   const eskiler = Object.keys(TGTC_DEGISIKLIK.kaldirilan).filter(o => TGTC_DEGISIKLIK.kaldirilan[o].includes(d));
   return veri.satirlar.filter(s => d.startsWith(s[0]) || (s[6] && eskiler.includes(s[0]))).map(([kod, i, ek, tanim, dipnot, cas, eski]) => {
-    const t = veri.tebligler[i];
+    // ozel: tebliğin bazı kodlarda ayrı kurum ve belge araması (…/10'da 4907.00 yalnız SPK yazısına tabidir).
+    const asil = veri.tebligler[i], oz = Object.keys(asil.ozel ?? {}).find(o => kod.startsWith(o)), t = oz ? { ...asil, ...asil.ozel[oz] } : asil;
     return { teblig: t, ek, ekAd: ek && t.ekler ? t.ekler[ek] ?? 'Ek-' + ek : null, kod, tanim, dipnot: dipnot && t.dipnot ? t.dipnot[dipnot] : null, cas, eski: eski ? noktali(eski) : null };
   });
 }
@@ -40,6 +41,7 @@ export function izinBul(veri, gtip) {
 /** GTİP listesi olmayan ama bu koda ilişkin olabilecek tebliğler (ör. IMEI'li eşya için 85.17). */
 export const izinGenel = (veri, gtip) => (veri?.genel ?? []).filter(g => g.onek?.some(o => rakam(gtip).startsWith(o)));
 
+const IMEI_KISA = ' Eşya IMEI numarası taşıyorsa İthalat: 2027/7 kapsamındaki IMEI Numarası Kontrol Yazısını kontrol et.';
 const rgKaynagi = t => ({ ad: 'İthalat ' + t.no + ' · ' + RG_2027, url: t.rg });
 
 export function izinSatiri(veri, gtip) {
@@ -49,10 +51,10 @@ export function izinSatiri(veri, gtip) {
   const genelSatir = genel.map(g => 'İthalat ' + g.no + ' · ' + g.ad + ': ' + g.metin);
   if (y27 && genel.length) genelSatir.push(...IMEI_2027);
   if (!x.length) {
-    return { durum: genel.length ? 'bilgi' : 'yok', kaynak, ...(y27 && genel.length ? { kaynaklar: genel.map(rgKaynagi) } : {}), liste: genelSatir.length ? genelSatir : undefined,
+    return { durum: genel.length ? 'bilgi' : 'yok', ...(genel.length ? {} : { durumYazi: 'Listede yok' }), kaynak, ...(y27 && genel.length ? { kaynaklar: genel.map(rgKaynagi) } : {}), liste: genelSatir.length ? genelSatir : undefined,
       metin: 'Bu GTİP, GTİP listesi olan ' + veri.tebligler.length + ' ithalat tebliğinin (izin, uygunluk yazısı, kontrol belgesi) hiçbirinde yok.' +
         ' Bu, izin veya belge aranmadığı anlamına gelmez. Harita bilgisi içeren eşya serbest dolaşıma giriyorsa İthalat: ' + yil + '/5 kapsamındaki uygunluk belgesini kontrol et. İthalatçı 4734 sayılı Kanun m.2 kapsamındaki bir kamu kurumuysa serbest dolaşıma girişte İthalat: ' + yil + '/15 kapsamını ve m.5’teki istisnaları ayrıca incele.' +
-        (y27 ? ' Aynı tebliğin Ek-2 Negatif Listesindeki eşyaya izin verilmez; istisnalar m.6’dadır.' + (genel.length ? '' : ' Eşya IMEI numarası taşıyorsa İthalat: 2027/7 kapsamındaki IMEI Numarası Kontrol Yazısını kontrol et.') : '') };
+        (y27 ? ' Aynı tebliğin Ek-2 Negatif Listesindeki eşyaya kural olarak izin belgesi düzenlenmez; istisnalar m.6’dadır.' + (genel.length ? '' : IMEI_KISA) : '') };
   }
   // Aynı tebliğden gelen satırlar birlikte yazılır.
   const gruplar = new Map();
@@ -70,5 +72,5 @@ export function izinSatiri(veri, gtip) {
   const tebligler = [...gruplar.values()].map(ss => ss[0].teblig);
   return { durum: 'var', ...(y27 ? { kaynak: rgKaynagi(tebligler[0]), ...(tebligler.length > 1 ? { kaynaklar: tebligler.slice(1).map(rgKaynagi) } : {}) }
     : { kaynak: { ad: 'İthalat ' + [...gruplar.keys()].join(', ') + ' · Mevzuat Bilgi Sistemi', url: x[0].teblig.url } }), liste,
-    metin: 'Eşya tanımı uyuyorsa ithalatı izne veya belgeye bağlı: ' + adlar.join('; ') + '. Tebliğ satırındaki “yalnız” ve “hariç” koşullarına bak.' };
+    metin: 'Eşya tanımı uyuyorsa ithalatı izne veya belgeye bağlı: ' + adlar.join('; ') + '. Tebliğ satırındaki “yalnız” ve “hariç” koşullarına bak.' + (y27 && !genel.length ? IMEI_KISA : '') };
 }
