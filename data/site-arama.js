@@ -152,6 +152,7 @@ export const HEDEFLER = Object.freeze([
   ['mevzuat/#rejim=5', 'Geçici ithalat mevzuatı', 'Mevzuat › Geçici ithalat rejimi', 'geçici ithalat rejimi, geçici ithalat mevzuatı'],
   ['mevzuat/#rejim=8', 'Serbest bölge mevzuatı', 'Mevzuat › Serbest bölge', 'serbest bölge, serbest bölge mevzuatı'],
   ['akademi/', 'Sınava hazırlan', 'Akademi', 'akademi, sınav, görevde yükselme, gümrük müşavirliği sınavı, müşavir yardımcılığı sınavı, müşavir olmak, çıkmış sorular, deneme sınavı, ders'],
+  ['ingilizce/', 'İngilizce öğren', 'İngilizce', 'ingilizce, ingilizce öğrenmek, ingilizce kursu, ingilizce dersi, gümrük ingilizcesi, mesleki ingilizce, yabancı yolcuyla konuşmak, ingilizce seviye testi, dinleme, telaffuz, english'],
   ['egitim/', 'Muayene memuru temel eğitimi', 'Eğitim', 'eğitim, temel eğitim, yeni memur'],
   ['oyunlar/', 'Oyunlar', 'Oyunlar', 'oyun, oyunlar, gtip arena, bavul röntgeni, x-ray, röntgen, yapboz'],
   ['oyunlar/#mevzuat', 'Mevzuat oyunları', 'Oyunlar', 'mevzuat oyunu, madde madde, rejim dedektifi'],

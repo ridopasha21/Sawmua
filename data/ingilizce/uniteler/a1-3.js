@@ -1,0 +1,70 @@
+export default {
+  id: 'a1-3', aksan: 'gb',
+  kelimeler: [
+    ['shift', 'vardiya', 'ʃɪft', 'My shift starts at eight.', 'Vardiyam sekizde başlıyor.', { b: ['night shift (gece vardiyası)', 'day shift (gündüz vardiyası)', 'on shift (vardiyada)'] }],
+    ['start', 'başlamak', 'stɑːt', 'We start work at eight.', 'İşe sekizde başlarız.', { e: ['begin'] }],
+    ['finish', 'bitmek, bitirmek', 'ˈfɪnɪʃ', 'He finishes at four.', 'Dörtte bitiriyor.', { e: ['end'] }],
+    ['get up', 'kalkmak (yataktan)', 'ˌɡet ˈʌp', 'I get up at six.', 'Altıda kalkarım.', { n: '“Wake up” uyanmak, “get up” yataktan kalkmaktır.' }],
+    ['breakfast', 'kahvaltı', 'ˈbrekfəst', 'We have breakfast at seven.', 'Yedide kahvaltı ederiz.', { b: ['have breakfast (kahvaltı etmek)'], n: '“Make breakfast” hazırlamak, “have breakfast” yemektir.' }],
+    ['break', 'mola', 'breɪk', 'The break is at ten.', 'Mola onda.', { b: ['have a break (mola vermek)', 'lunch break (öğle arası)'] }],
+    ['usually', 'genellikle', 'ˈjuːʒuəli', 'I usually walk to work.', 'İşe genellikle yürürüm.', { n: 'Fiilden önce, be’den sonra gelir.' }],
+    ['never', 'asla, hiç', 'ˈnevə', 'She never works on Sunday.', 'Pazar günü hiç çalışmaz.', { n: 'Zaten olumsuzdur; don’t ile birlikte kullanılmaz.' }],
+    ['tired', 'yorgun', 'ˈtaɪəd', 'I am tired after the night shift.', 'Gece vardiyasından sonra yorgunum.'],
+    ['sleep', 'uyumak; uyku', 'sliːp', 'They sleep in the morning.', 'Sabahları uyurlar.', { b: ['go to sleep (uykuya dalmak)', 'go to bed (yatmak)'] }],
+  ],
+  dil: {
+    konu: [
+      { b: 'Her gün yapılan işler', p: 'Alışkanlık ve düzeni yalın fiille söylersin: I work, you work, we work, they work. He, she, it olunca fiile -s gelir: she works. Başka kişi eki yoktur.', o: [['I start at eight.', 'Sekizde başlarım.'], ['She starts at four.', 'Dörtte başlar.'], ['He goes, she finishes, he has', 'gider, bitirir, sahiptir / yer']], h: [['She start at four.', 'She starts at four.', 'Üçüncü tekilde -s unutulur; en sık hatadır.'], ['I am work at night.', 'I work at night.', 'Yalın fiilin önüne “am” gelmez.']] },
+      { b: 'Olumsuz ve soru: do / does', p: 'don’t / doesn’t + yalın fiil. Soruda Do / Does başa gelir. Does geldiğinde asıl fiildeki -s düşer.', o: [['I don’t work on Friday.', 'Cuma çalışmam.'], ['He doesn’t drink coffee.', 'Kahve içmez.'], ['Does she work at night?', 'Gece çalışıyor mu?'], ['What time do you finish?', 'Kaçta bitiriyorsun?']], h: [['Does she works at night?', 'Does she work at night?', '-s bir kez gelir; does almıştır.']] },
+      { b: 'always, usually, sometimes, never', p: 'Sıklık sözü asıl fiilden önce, be’den sonra gelir.', o: [['I always have breakfast.', 'Her zaman kahvaltı ederim.'], ['He is never late.', 'Hiç gecikmez.']], h: [['I don’t never sleep.', 'I never sleep.', 'Türkçedeki çift olumsuzluk (“hiç uyumam”) İngilizceye taşınmaz.']] },
+    ],
+    alis: [
+      { s: 'My colleague ___ at 16.00.', c: ['finishes', 'finish', 'finishs'], a: 'He / she + -es: “sh” ile biten fiile -es gelir.' },
+      { s: '___ she work on Saturday?', c: ['Does', 'Do', 'Is'], a: 'She ile soru: Does.' },
+      { s: 'He ___ drink tea at night. (olumsuz)', d: ['doesn’t', 'does not'], a: 'He + doesn’t + yalın fiil.' },
+      { s: 'Hangisi doğru?', c: ['I never work on Sunday.', 'I don’t never work on Sunday.', 'I work never on Sunday.'], a: '“Never” fiilden önce gelir ve ikinci bir olumsuz almaz.' },
+      { s: 'What time ___ you get up?', d: ['do'], a: 'Soru sözcüğü + do + you + yalın fiil.' },
+      { s: 'She ___ breakfast at home.', c: ['has', 'have', 'haves'], a: 'Have’in üçüncü tekili has’tır.' },
+    ],
+  },
+  telaffuz: { b: 'works, drives, finishes', p: 'Üçüncü tekil -s, çoğul -s ile aynı kurala uyar: works /s/, drives /z/, finishes /ɪz/ (bir hece fazla). “shift” sözcüğünde /ʃ/ ve kısa /ɪ/ var; “sheft” değil.', cift: [['live', 'leave', 'yaşamak / ayrılmak'], ['ship', 'sheep', 'gemi / koyun']] },
+  oku: {
+    b: 'Day shift, night shift', tur: 'Kısa yazı', metin: ['Murat and Julia work at a big port. They are colleagues, but they usually don’t see each other.', 'Julia works the day shift. She gets up at six and has breakfast with her children. She starts work at eight and finishes at four. In the evening she cooks, and the family has dinner at seven.', 'Murat works the night shift three days a week. He starts at eight in the evening and finishes at eight in the morning. He has a break at midnight. After work he goes home, has a light breakfast and sleeps. He never drinks coffee after 4 a.m. “I’m always tired on the first day,” he says, “but the port is quiet at night, and I like that.”'],
+    tr: ['Murat ve Julia büyük bir limanda çalışıyor. İş arkadaşılar ama genellikle birbirlerini görmüyorlar.', 'Julia gündüz vardiyasında çalışıyor. Altıda kalkıyor, çocuklarıyla kahvaltı ediyor. Sekizde işe başlıyor, dörtte bitiriyor. Akşam yemek yapıyor; aile yedide akşam yemeği yiyor.', 'Murat haftada üç gün gece vardiyasında çalışıyor. Akşam sekizde başlıyor, sabah sekizde bitiriyor. Gece yarısı molası var. İşten sonra eve gidiyor, hafif bir kahvaltı ediyor ve uyuyor. Sabah dörtten sonra hiç kahve içmiyor. “İlk gün hep yorgun oluyorum” diyor, “ama liman gece sessiz, bunu seviyorum.”'],
+    soru: [
+      { t: 'ana', s: 'Yazı en çok neyi anlatıyor?', c: ['İki kişinin farklı iş düzenini', 'Limanda bir kazayı', 'Julia’nın çocuklarını'], a: 'Bir bölüm gündüz, bir bölüm gece vardiyasını anlatıyor.' },
+      { t: 'ayrinti', s: 'Murat’ın vardiyası kaç saat?', c: ['12', '8', '4'], a: 'Akşam sekizden sabah sekize: on iki saat.' },
+      { t: 'cikarim', s: 'Neden genellikle birbirlerini görmüyorlar?', c: ['Çalışma saatleri farklı', 'Farklı limanlarda çalışıyorlar', 'Birbirlerini sevmiyorlar'], a: 'Aynı limandalar; ama biri gündüz, biri gece çalışıyor.' },
+      { t: 'ayrinti', s: 'Murat saat kaçtan sonra kahve içmiyor?', c: ['Sabah 4', 'Öğleden sonra 4', 'Gece yarısı'], a: '“a.m.” gece yarısından öğlene kadar olan saattir: 4 a.m. = 04.00.' },
+      { t: 'anlam', s: '“a light breakfast” ne demek?', c: ['hafif bir kahvaltı', 'aydınlık bir kahvaltı', 'erken bir kahvaltı'], a: '“Light” hem ışık hem hafif demektir; yemekle birlikte hafif anlamındadır.' },
+      { t: 'ayrinti', s: 'Murat gece vardiyasının nesini seviyor?', c: ['Sessizliğini', 'Parasını', 'Kısa olmasını'], a: '“The port is quiet at night, and I like that.”' },
+    ],
+  },
+  dinle: {
+    b: 'Are you on nights?', durum: 'İki iş arkadaşı gelecek haftanın vardiyasını konuşuyor.', kisi: { A: ['Lucy', 'gbk'], B: ['Peter', 'gbe'] },
+    satir: [['A', 'Hi, Peter. You look tired.', 'Selam, Peter. Yorgun görünüyorsun.'], ['B', 'I am. I work the night shift this week.', 'Yorgunum. Bu hafta gece vardiyasında çalışıyorum.'], ['A', 'What time do you finish?', 'Kaçta bitiriyorsun?'], ['B', 'At seven in the morning. Then I go home and sleep.', 'Sabah yedide. Sonra eve gidip uyuyorum.'], ['A', 'Do you have breakfast first?', 'Önce kahvaltı ediyor musun?'], ['B', 'Sometimes. I usually have tea and some fruit.', 'Bazen. Genellikle çay ve biraz meyve.'], ['A', 'Does your wife work at night, too?', 'Eşin de gece mi çalışıyor?'], ['B', 'No, she doesn’t. She’s a teacher. She starts at half past eight.', 'Hayır. O öğretmen. Sekiz buçukta başlıyor.']],
+    soru: [
+      { t: 'ayrinti', s: 'Peter kaçta bitiriyor?', c: ['07.00', '08.30', '19.00'], a: '“At seven in the morning.” 08.30 eşinin başlama saati.' },
+      { t: 'ayrinti', s: 'Peter işten sonra genellikle ne yiyip içiyor?', c: ['Çay ve meyve', 'Kahve ve ekmek', 'Hiçbir şey'], a: '“I usually have tea and some fruit.”' },
+      { t: 'ayrinti', s: 'Peter’ın eşi ne iş yapıyor?', c: ['Öğretmen', 'Hemşire', 'O da gece vardiyasında'], a: '“She’s a teacher.”' },
+      { t: 'cikarim', s: 'Peter eve geldiğinde eşi büyük olasılıkla ne yapıyor?', c: ['İşe gitmeye hazırlanıyor', 'Uyuyor', 'İşten dönüyor'], a: 'Peter yedide bitiriyor, eşi sekiz buçukta başlıyor; sabah bu iki saatin arasında karşılaşırlar.' },
+    ],
+    bosluk: [['What time ___ you finish?', 'do'], ['I ___ have tea and some fruit.', 'usually'], ['She starts at half ___ eight.', 'past']],
+    dikte: ['She starts work at four.', 'I don’t work on Sunday.', 'He usually sleeps in the morning.'],
+  },
+  konus: {
+    tekrar: ['I work the night shift.', 'What time do you finish?', 'She usually starts at eight.', 'He doesn’t work on Friday.'], odak: '“works”, “starts” sonundaki -s’yi yutma; “finishes” üç hecedir: fi-ni-shiz.',
+    rol: { durum: 'Yeni iş arkadaşın çalışma düzenini soruyor. Bu hafta gece vardiyasındasın: 20.00–08.00.', adim: [['Lucy', 'Hi! What time do you start this week?'], [null, 'Gece vardiyasında olduğunu ve başlama saatini söyle.', ['I work the night shift this week. I start at eight in the evening.', 'I start at eight in the evening.']], ['Lucy', 'Oh! When do you sleep?'], [null, 'Sabah işten sonra uyuduğunu söyle.', ['I go home and sleep in the morning.', 'I usually sleep in the morning after work.']], ['Lucy', 'Do you like it?'], [null, 'Sevdiğin ve sevmediğin birer şey söyle (but ile).', ['Yes, it is quiet, but I’m always tired.', 'I like the quiet, but I don’t like the time.']]] },
+    soru: [['Tell me about your usual day.', 'Her zamanki gününü anlat (45 saniye, en az beş fiil).', ['I get up at six. I have breakfast at half past six. I start work at eight. I have a break at twelve. I finish at five.']], ['What do you never do before work?', 'İşten önce hiç yapmadığın bir şey?', ['I never watch TV before work.']]],
+    gorsel: { sahne: 'gunluk', y: 'Resimde Ali’nin dört işi ve saati var. Sırayla anlat; -s’yi unutma.', model: ['Ali gets up at six.', 'He has breakfast at seven.', 'He starts work at eight.', 'He goes to bed at eleven.'] },
+  },
+  yaz: {
+    sirala: ['She never works on Sunday.', 'What time do you get up?', 'He doesn’t start at eight.'],
+    cumle: [
+      { s: 'Genellikle altıda kalkarım.', d: ['I usually get up at six.', 'I usually get up at six o’clock.', 'I usually get up at 6.', 'Usually, I get up at six.'], a: '“Usually” fiilden önce ya da cümle başında olabilir.' },
+      { s: 'O (kadın) gece çalışmaz.', d: ['She doesn’t work at night.', 'She does not work at night.', 'She doesn’t work nights.'], a: 'She + doesn’t + yalın fiil.' },
+      { s: 'Kaçta bitiriyorsun?', d: ['What time do you finish?', 'When do you finish?', 'What time do you finish work?', 'When do you finish work?'], a: '“What time” ve “When” ikisi de olur.' },
+    ],
+    gorev: { y: 'Bir iş gününü ya da gece vardiyanı anlat: saatler, mola, işten sonra ne yaptığın. Bir cümlede usually ya da never kullan.', enaz: 40, kalip: ['I get up at …', 'My shift starts at …', 'After work, I …'], gerek: [['saat', /\bat (\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|midnight|noon)/i], ['sıklık sözü', /\b(always|usually|often|sometimes|never)\b/i], ['işten sonra', /\b(after|then|in the evening|in the morning)\b/i]], kontrol: ['“I am work” yazmadım.', 'He / she cümlelerinde -s var.', 'Saatlerden önce at var.', 'Cümlelerimin hepsi I ile başlamıyor; After work, Then … de kullandım.'], model: ['My shift starts at eight in the evening. I usually have dinner at home at six. At work, I have a break at midnight. I finish at eight in the morning. After work, I go home and sleep. I never drink coffee in the morning. In the afternoon, I read or walk.', 'I get up at half past six and have a small breakfast. I start work at half past eight. We have lunch at twelve. I finish at five and go home by bus. In the evening, I cook or watch a film. I always go to bed before eleven.'] },
+  },
+};

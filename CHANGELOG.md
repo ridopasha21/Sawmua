@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · İngilizce bölümü, pilot (ORK-29)
+
+- Yeni sayfa `ingilizce/`: okuma, dinleme, konuşma ve yazma ayrı ayrı çalışılır ve izlenir. Pre-A1’in altı ünitesi ve seviye sonu değerlendirmesi, A1’in ilk altı ünitesi ve iki gümrük İngilizcesi ünitesi hazır. A1’in kalanı ile A2–C1’in yalnız müfredatı yazıldı; sayfa bunları “hazırlanıyor” gösterir.
+- Seviye tespit testi, 10–20–30 dakikalık plan, aralıklı kelime tekrarı, yanlış defteri, haftalık hedef, yedek ve çevrimdışı kullanım.
+- Dinleme ve telaffuz sesleri hazır kayıttır (Kokoro, Apache 2.0). Mikrofon kaydı yalnız bellekte durur. Telaffuz ve serbest yazma puanlanmaz.
+- Menü bağlantısı ayrı PR’dadır; proje sahibinin onayından önce yayımlanmaz.
+
 ## 02.01.2027 · BTB fotoğrafı ve 36 kodda KKDF (ORK-23, ORK-14)
 
 - BTB görsel düğmesi belirginleşti, telefonda tam genişlikte. Görsel yüklenmezse aynı düğmeyle yeniden denenir; BTB bağlantısından gelince bölüm ağaç beklenmeden açılır.
