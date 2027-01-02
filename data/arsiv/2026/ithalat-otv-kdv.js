@@ -10,6 +10,7 @@
 
 import { KDV_DUZELTME } from '../../kdv-duzeltme-2024-2026.js';
 import { KDV_ARAC_2025, KDV_ESYA } from '../../kdv-duzeltme-esya-2024-2026.js';
+import { KDV_NITELIK } from '../../kdv-duzeltme-nitelik-2024-2026.js';
 import { OTV1_KAPSAM } from '../../otv1-kapsam.js';
 
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/';
@@ -37,7 +38,7 @@ const TIBBI = (ne = 'Tıbbi cihaz') => Object.freeze({ ...secim('“Tıbbi Cihaz
   ['10', ne + ' (yönetmelik kapsamında)'], ['20', 'Tıbbi cihaz değil']), tibbi: true });
 
 export const KDV_SATIRLARI = [
-  ...KDV_ARAC_2025, ...KDV_ESYA, ...KDV_DUZELTME,
+  ...KDV_NITELIK, ...KDV_ARAC_2025, ...KDV_ESYA, ...KDV_DUZELTME,
   // (I) SAYILI LİSTE · A) GIDA MADDELERİ (%1)
   ['0101 0102 0103 0104 0105', '1', '(I) A/1-a'],
   ['0106', secim('(I) A/1-a yalnız tavşan, geyik, dağ keçisi, keklik, devekuşu, bıldırcın, çulluk, yabani ördek ve kaz, sülün ve beç tavuğunu sayar.',

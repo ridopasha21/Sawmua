@@ -15,7 +15,7 @@ test('2024–2026 KDV düzeltmesi: kesin %20 ve koşullu kodlar', () => {
       assert.deepEqual(vatGuidance(k, g).choices.map(x => x.percent), ['10', '20'], k + ' ' + g);
     }
     // Komşu kodlar değişmedi.
-    for (const k of ['550340000019', '590210901000', '420292110000']) assert.equal(oran(k, g), '10', k + ' ' + g);
+    for (const k of ['550340000019', '550390000000']) assert.equal(oran(k, g), '10', k + ' ' + g);
     for (const k of ['410320000000', '410330000000', '760110100000', '810199100000']) assert.equal(oran(k, g), '20', k + ' ' + g);
   }
 });
