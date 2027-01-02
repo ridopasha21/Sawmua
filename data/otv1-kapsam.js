@@ -1,10 +1,10 @@
 // (I) sayılı ÖTV listesinin kapsamı, 2024–2027. Listedeki her satır tam kod ya da alt pozisyondur; aynı pozisyonun listede olmayan kodlarında ÖTV yoktur.
-// Kaynak: GİB (I) sayılı listeler, yürürlük 03.01.2024, 03.07.2024, 31.12.2024, 03.07.2025, 03.07.2026 ve 16.12.2026. Altısında da aynı 103 kod ve
+// Kaynak: GİB (I) sayılı listeler, yürürlük 03.01.2024, 03.07.2024, 31.12.2024, 03.07.2025, 31.12.2025, 03.07.2026 ve 16.12.2026. Yedisinde da aynı 103 kod ve
 // pozisyon yazıyor (02.01.2027'de karşılaştırıldı). Aşağıda “yok” yazan kodlar ya 2018'den beri aynı tanımla cetvelde ve listede değil,
 // ya da önceki kodu da listede olmayan kodlardır. Kayıt: kaynak/2027/otv-i-onek.md
 // Satır biçimi data/ithalat-otv-kdv.js ile aynıdır; oradaki geniş önekten önce gelir.
 const I = 'otv1';
-const MAKTU = Object.freeze({ ozel: 'Bu kodda ÖTV kilogram başına maktu tutardır (I sayılı liste B cetveli). Doğrulanmış tutarı gir.' });
+const MAKTU = Object.freeze({ ozel: 'Bu kodda ÖTV kilogram başına maktu tutardır (I sayılı liste B cetveli). Bu ÖTV gümrükte ödenmez; ithalatta teminat alınır, vergi teslimde doğar (Kanun m.1/1-a, m.16/4). Doğrulanmış tutarı gir.' });
 export const OTV1_KAPSAM = Object.freeze([
   ['270740 270791 270799', 'yok', 'I (B) · 27.07: listede 2707.10, .20, .30, .50, .99.19 ve .99.20 var', I],
   ['270799190000 270799200000', MAKTU, 'I (B) · 2707.99.19 ve 2707.99.20', I],

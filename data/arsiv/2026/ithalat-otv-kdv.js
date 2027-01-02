@@ -247,7 +247,7 @@ export const OTV_SATIRLARI = [
   ['2404', ozel('Isıtılmış tütün ve nikotin ürünlerinin ÖTV durumunu kontrol et ve doğrulanmış tutarı gir.'), 'III (B)', III],
   // (I) SAYILI LİSTE: TL/birim maktu
   ['2707 2709 2710 2711 271220 2713 2715 3826 290110 290220 290230 290260 290919 3811 3814 382499 380120 3819 3403',
-    ozel('Akaryakıt, solvent ve madeni yağlarda ÖTV TL/birim maktu tutardır (I sayılı liste). Doğrulanmış tutarı gir.'), 'I', I],
+    ozel('Akaryakıt, solvent ve madeni yağlarda ÖTV TL/birim maktu tutardır (I sayılı liste). Bu ÖTV gümrükte ödenmez; ithalatta teminat alınır, vergi teslimde doğar (Kanun m.1/1-a, m.16/4). Doğrulanmış tutarı gir.'), 'I', I],
   // (II) SAYILI LİSTE: taşıtlar
   ['8701 8702 8703 8704 8705 8709 8711 8802 890110100011 890110900011 8903',
     ozel('Taşıtlarda ÖTV oranı motor hacmine, gücüne ve matrah dilimine göre değişir; asgari maktu tutar uygulanabilir (II sayılı liste). Özel hesabı kullan veya doğrulanmış tutarı gir.'), 'II', II],

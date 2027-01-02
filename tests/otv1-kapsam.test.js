@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { otvKarari, requiresSpecialExcise, reviewedImportRate } from '../modules/ithalat-otv-kdv.js';
+import { exciseGuidance, otvKarari, requiresSpecialExcise, reviewedImportRate } from '../modules/ithalat-otv-kdv.js';
 import { bosGirdi, kalemHesapla } from '../modules/hesap-motoru.js';
 import { donemBul, donemKodlari } from '../modules/donem.js';
 import { AKARYAKIT, AKARYAKIT_DOGRULANMADI } from '../data/otv-ozel-listeler.js';
@@ -47,4 +47,12 @@ test('(I) liste dışı kodda toplam artık çıkar; listedeki kodda ÖTV hâlâ
     const r = hesap(d, '2026-12-20');
     assert.equal(r.satirlar.find(s => s.key === 'otvTotal').tutar, null, d); assert.equal(r.toplam, null, d);
   }
+});
+
+test('2026: kapsam kararı 16 Aralık sınırına bağlı değil, otomatik tutar bağlı', () => {
+  const otv = tarih => kalemHesapla({ ...bosGirdi(tarih), gtip: '290919900011', kiymet: '100000' }).satirlar.find(s => s.key === 'otvTotal').tutar;
+  for (const t of ['2026-12-15', '2026-12-16']) { assert.equal(otvKarari('290919900011', t).durum, 'yok', t); assert.equal(requiresSpecialExcise('290919900011', t), false, t); }
+  assert.equal(reviewedImportRate('ÖTV', '290919900011', '2026-12-15'), null); assert.equal(otv('2026-12-15'), null);
+  assert.ok(reviewedImportRate('ÖTV', '290919900011', '2026-12-16').notApplicable); assert.equal(otv('2026-12-16'), 0n);
+  for (const d of ['271012450011', '290919900013']) assert.match(exciseGuidance(d, '2026-12-20').message, /gümrükte ödenmez; ithalatta teminat/);
 });
