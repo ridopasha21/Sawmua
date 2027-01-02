@@ -5,11 +5,10 @@ import { KANUN } from './kdv-sanayi-2027.js';
 
 const YOK = 'm.1/1-a, s.1: (I) ve (II) sayılı listelerde yok', ELLE = ' · oran elle değiştirilebilir';
 const SONU = ' · standart ithalat; özel koşullar hariç' + ELLE;
-const BITKI_SONU = ' · standart ithalat; özel koşullar hariç (belgeli ilaç etkin maddesi: (II) 18–20; hayvan yemi: KDV Kanunu m.13/ı)' + ELLE;
+const BITKI_SONU = ' · standart ithalat; özel koşullar hariç (belgeli ilaç etkin maddesi: (II) 18–20; KDV Kanunu m.13/ı’da sayılan yem)' + ELLE;
 const DISI = YOK + SONU, gerekce = ek => YOK + ek + SONU;
 const A1 = '(I) A/1-a, s.4', A4 = '(I) A/4, s.4', A10 = '(I) A/10, s.4', A11 = '(I) A/11, s.4', A18 = '(I) A/18, s.4';
 const B2A = '(I) B/2-a, s.4', B2B = '(I) B/2-b, s.4', B3 = '(I) B/3, s.5', B5 = '(I) B/5, s.5', B7 = '(I) B/7, s.5';
-const YEMSE = ' · hayvan yemi olarak ithalde KDV Kanunu m.13/ı istisnası ayrıca değerlendirilir';
 
 const bir = (kodlar, dayanak) => [kodlar, { oran: '1', dayanak }];
 const on = (kodlar, dayanak) => [kodlar, { oran: '10', dayanak }];
@@ -24,9 +23,9 @@ const hayvan = (kodlar, adlar, etiket) => sorBir(kodlar, A1 + ozelge('29.03.2017
 const sperma = (kodlar, ek) => sorBir(kodlar, B7 + ozelge('10.02.2012', 'B.07.1.GİB.4.06.17.01-130[2011-4-28-48]-196'), 'Suni döllenme için dondurulmuş hayvan sperması %1 KDV kapsamındadır.' + ek, 'Suni döllenme için dondurulmuş sperma');
 const fidan = (kodlar, ek = ozelge('15.07.2011', 'B.07.1.GİB.4.33.15.01-2010-701-35-36')) => sorBir(kodlar, B5 + ek, 'Tarım ve Orman Bakanlığınca sertifikalandırılan tohumluk ve fidan %1 KDV kapsamındadır. GİB, sertifikasız süs bitkisi ve lavanta fidesinde genel oranı uyguladı.', 'Sertifikalı tohumluk veya fidan');
 const tohum = (kodlar, ek = '') => sorBir(kodlar, B5 + ' · ' + A10 + ozelge('17.08.2010', 'B.07.1.GİB.4.34.17.01-KDV 28-301') + ek, 'Tarım ve Orman Bakanlığınca sertifikalandırılan tohumluk %1 KDV kapsamındadır. Sebze ve meyve tohumu dışındaki sertifikasız tohum listede ayrıca sayılmaz.', 'Sertifikalı tohumluk');
-const BITKI = 'Gıda niteliğindeki sebze, meyve ve bitki ile bunların tohum ve çekirdeği %1 KDV kapsamındadır. Sertifikalı tohumluk da (I) B/5’te %1’dir.';
-const bitki = (kodlar, ek = '', not = '') => sorBir(kodlar, A10 + ' · ' + B5 + ek, BITKI + not, 'Gıda niteliğinde ürün veya sertifikalı tohumluk');
-const YAG = 'İnsan gıdası olarak kullanılmaya elverişli yağ ile bunun üretiminde kullanılmaya elverişli ham yağ %1 KDV kapsamındadır. Yem, sabun, kozmetik ve sanayi yağı bu kapsamda değildir.';
+const BITKI = '12. fasılda yalnız A/10’da sayılanlar %1’dir: sebze ve meyveler, bunların tohum, çekirdek ve sporları, nane, şeker kamışı, pamuk tohumu ve çiğiti, yağlı tohum ve meyvelerin un ve kaba unları. Ürünün gıda olarak kullanılabilmesi tek başına yetmez. Sertifikalı tohumluk (I) B/5’te %1’dir.';
+const bitki = (kodlar, ek = '', not = '') => sorBir(kodlar, A10 + ' · ' + B5 + ek, BITKI + not, 'A/10’da sayılan ürün veya sertifikalı tohumluk');
+const YAG = 'İnsan gıdası olarak kullanılmaya elverişli yağ ile bunun üretiminde kullanılmaya elverişli ham yağ %1 KDV kapsamındadır. Ölçü yağın niteliğidir; kullanım beyanı tek başına yetmez. Gıdaya elverişli olmayan yağ bu kapsamda değildir.';
 const yag = (kodlar, ek = '', not = '') => sorBir(kodlar, A11 + ek, YAG + not, 'İnsan gıdasına elverişli yağ veya ham yağı');
 const SINAI = gerekce('; A/11 yalnız insan gıdasına elverişli yağı ve ham yağını sayar, kodun tanımı gıda imalini dışarıda bırakır' + ozelge('02.06.2014', '39044742-010-1534'));
 
@@ -35,6 +34,10 @@ const yem = (kodlar, not, ek = '') => sec(kodlar, GUT + ek, not + ' İstisna dı
 const KUSPE = 'Hayvan yemi olarak kullanılan küspe, kepek, razmol ve benzerlerinin ithali KDV’den istisnadır.';
 const KARMA = 'Hayvanın ağızdan beslenmesi için tam veya tamamlayıcı yem olarak kullanılan fenni karma yemin ithali KDV’den istisnadır. Premiks ve flake 01.02.2026’dan beri istisna dışındadır; GİB 2026’da nişasta, protein ve katkı ürünlerinde de genel oranı uyguladı.';
 const PREMIKS = ozelge('24.07.2026', 'E-84974990-130[KDV5/İ/13-2026/9]-422747');
+
+const soya = (kod, liste, ad) => sec(kod, liste + ' · KDV Kanunu m.13/ı', ad + ' %1 KDV kapsamındadır. Yalnız Kanunda adıyla sayılan tam yağlı soya (fullfat) yem olarak KDV’den istisnadır; her yem kullanımı istisna değildir, ürünün fullfat niteliğini doğrulayın.', ['1', ad + ', m.13/ı fullfat istisnası yoksa']);
+const ISLEM = 'Bu kod malın kendisini değil işlemi gösterir. ', KENDI = ' Başka bir istisna yoksa oran malın kendi GTİP’ine göre belirlenir; KDV’yi o oranla elle girin.';
+const ozelAmac = (kodlar, dayanak, not) => [kodlar, { dayanak, kaynak: KANUN, not: ISLEM + not + KENDI }];
 
 export const KDV_TARIM_SATIR = derle([
   // 01.06 · diğer canlı hayvanlar
@@ -66,20 +69,22 @@ export const KDV_TARIM_SATIR = derle([
   bir('060120100011 060120100012 060210 060220 060290100000 060290200000 060290300000', A4),
   yirmi('0603 0604', gerekce(ozelge('13.01.2012', 'B.07.1.GİB.4.42.16.02-KDV-2-2904-3'))),
   // 12 · yağlı tohum, tohumluk, sanayi ve tıp bitkileri, yem bitkileri
-  bir('1201', B3 + ': soya' + YEMSE),
-  bitki('1202', ozelge('16.04.2014', '39044742-KDV.28-977'), ' Yer fıstığı 14.02.2022’ye kadar (I) 1’de adıyla sayılıyordu; GİB kavrulmamış yer fıstığını o sırada saydı.'),
+  bir('1201', B3 + ': soya'),
+  soya('120190', B3, 'Soya'),
+  bitki('1202', ozelge('16.04.2014', '39044742-KDV.28-977'), ' Yer fıstığı A/10’da adıyla sayılmaz. 14.02.2022’ye kadar (I) 1’de sayılıyordu; GİB’in 2014 görüşü o metne dayanır, bugün %1 için tek başına yetmez.'),
   bitki('1203 1204 120710 120730'),
   bir('1205', B2A + ': kanola (kolza)'),
-  bitki('1206', ozelge('17.08.2010', 'B.07.1.GİB.4.34.17.01-KDV 28-301'), ' Ayçiçeği çekirdeği 14.02.2022’ye kadar (I) 1’de adıyla sayılıyordu.'),
+  bitki('1206', ozelge('17.08.2010', 'B.07.1.GİB.4.34.17.01-KDV 28-301'), ' Ayçiçeği çekirdeği A/10’da adıyla sayılmaz, çerezlik olması da yetmez. 14.02.2022’ye kadar (I) 1’de sayılıyordu; o sıra kaldırıldı.'),
   bir('120721 120729', A10 + ': pamuk tohumu ve çiğiti' + ozelge('18.07.2011', 'B.07.1.GİB.4.33.15.01-2010-701-45-38')),
   bir('120740', B2B + ': susam'),
   bir('120750', A10 + ozelge('08.07.2011', 'B.07.1.GİB.4.35.17.01-35-02-300') + ': “tohumluk olan ve tohumluk olmayan her nevi hardal tohumu”'),
-  bir('120760000000', A10 + ozelge('15.03.2017', '39044742-KDV 28-74446') + ': aspir tohumu' + YEMSE),
+  bir('120760000000', A10 + ozelge('15.03.2017', '39044742-KDV 28-74446') + ': aspir tohumu'),
   bir('120770000000', A10 + ': meyve tohumu (kavun, karpuz)'),
   bir('120791', B2B + ': haşhaş tohumu'),
   bir('120799910000', B2A + ': kendir tohumu'),
   bitki('120799', ozelge('02.09.2015', '39044742-KDV.21-78339') + ozelge('15.12.2014', '39044742-KDV.28-2660'), ' GİB chia ile üzüm çekirdeğini kapsamda, gıda sayılmayan ketencik (kamelina) tohumunu genel oranda saydı.'),
-  bir('1208', A10 + ': yağlı tohum ve meyvelerin un ve kaba unları' + YEMSE),
+  bir('1208', A10 + ': yağlı tohum ve meyvelerin un ve kaba unları'),
+  soya('120810', A10, 'Soya unu ve kaba unu'),
   tohum('1209'),
   bir('120910000000', A10 + ' ve ' + B5 + ozelge('17.08.2010', 'B.07.1.GİB.4.34.17.01-KDV 28-301') + ': şeker pancarı tohumu'),
   bir('120991', A10 + ': sebze tohumları'), bir('120999991000', A10 + ': meyve tohumları'),
@@ -102,7 +107,7 @@ export const KDV_TARIM_SATIR = derle([
   yirmi('1301 1302', YOK + BITKI_SONU),
   sorBir('130190003100 130190003900 130190009100 130190009900', B2A, 'Kitre %1 KDV kapsamındadır.', 'Kitre'),
   bir('130212000000', B2B + ': meyan balı ve meyan hülasası'),
-  sec('130211001000 130219701000', '(II) 18–20, s.13', 'Ruhsatlı beşeri veya veteriner tıbbi ürünün etkin maddesi ya da bunun hammaddesi olduğu ilgili bakanlıkça belgelenen ürün %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.', ['10', 'Ruhsatlı ürünün belgeli etkin maddesi veya hammaddesi'], GENEL),
+  sec('130211001000 130219701000', '(II) 18–20, s.13', 'Sağlık Bakanlığınca ruhsatlandırılan veya ithaline izin verilen beşeri tıbbi ürünün ya da Tarım ve Orman Bakanlığınca ruhsatlandırılan veteriner tıbbi ürününün etkin maddesi ya da bunun hammaddesi olduğu belgelenen ürün %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.', ['10', 'Ruhsatlı veya ithaline izin verilen ürünün belgeli etkin maddesi veya hammaddesi'], GENEL),
   yirmi('130219709990', YOK + ozelge('22.05.2023', 'E-39044742-130[Özelge]-562937') + ': çöven suyu' + BITKI_SONU),
   // 14 · örülmeye elverişli ve diğer bitkisel ürünler
   yirmi('14', DISI),
@@ -130,7 +135,7 @@ export const KDV_TARIM_SATIR = derle([
   // 22 · içecekler
   bir('2201', A18 + ozelge('08.07.2011', 'B.07.4.DEF.0.32.10.00-08-2')),
   on('220210000011 220210000012 220210000013 220291', A18 + ' · m.1/3 ve m.1/1-c: ÖTV’ye tabi (III) A içeceği'),
-  sec('220210000019 220299', A18 + ' · m.1/3', 'ÖTV’ye tabi olan içecekte KDV %10, olmayanda %1’dir. ÖTV, ambalajlanmış veya toptan teslime konu edilen içecekte doğar; şalgam suyu, çeşnili ve aromalı içme sütü, bebek ve devam sütü gibi ürünler ÖTV dışındadır. Bebek ve devam sütünün mama sayılması hâlinde oran (II) 17’de %10’dur.', ['10', 'ÖTV’ye tabi içecek veya mama'], ['1', 'ÖTV dışında kalan içecek']),
+  sec('220210000019 220299', A18 + ' · m.1/3', 'ÖTV’ye tabi olan içecekte KDV %10, olmayanda %1’dir. ÖTV, ambalajlanmış veya toptan teslime konu edilen içecekte doğar; doğal mineralli doğal maden suyu ile üretilmiş tatlandırılmış, aromalandırılmış meyveli gazlı içecek, şalgam suyu, çeşnili ve aromalı içme sütü, bebek ve devam sütü ÖTV dışındadır. Bebek ve devam sütünün mama sayılması hâlinde oran (II) 17’de %10’dur.', ['10', 'ÖTV’ye tabi içecek veya mama'], ['1', 'ÖTV dışında kalan içecek (ör. şalgam suyu, doğal maden suyuyla üretilmiş meyveli gazlı içecek)']),
   yirmi('2203 2204 2205 2206 2207 2208', gerekce('; 22. fasıldan yalnız A/18’de sayılanlar indirimlidir')),
   bir('220430', A18 + '-a: 2204.30 üzüm şırası'),
   yirmi('220900110000 220900190000', gerekce(ozelge('15.07.2011', 'B.07.1.GİB.4.33.15.01-2010-701-60-34') + ': şarap sirkesi')),
@@ -152,8 +157,9 @@ export const KDV_TARIM_SATIR = derle([
   // 24 · tütün
   yirmi('24', DISI),
   // 99 · özel amaçlı istatistik pozisyonları
-  ['99', { dayanak: 'KDV Kanunu m.16/1-b · KDV Genel Uygulama Tebliği II/D-2.1', kaynak: KANUN,
-    not: 'Bu kod malın kendisini değil işlemi gösterir. Gümrük Kanunu m.167 kapsamında muaf veya müstesna eşyanın ithali KDV’den istisnadır (m.167/1’in 3, 5/a, 7 ve 12/a bentleri hariç). İstisna yoksa malın kendi GTİP’indeki oran uygulanır. KDV’yi elle girin.' }],
+  ozelAmac('9905 9919', 'KDV Kanunu m.16/1-b · KDV Genel Uygulama Tebliği II/D-2.1', 'Gümrük Kanunu m.167 kapsamında muaf veya müstesna eşyanın ithali KDV’den istisnadır (m.167/1’in 3, 5/a, 7 ve 12/a bentleri hariç).'),
+  ozelAmac('9930', 'KDV Kanunu m.11/1-a ve m.12 · KDV Genel Uygulama Tebliği II/A-1.1.1', 'Gümrük Kanunu m.167 muafiyeti değildir. Türkiye içinde taşıma hakkı bulunmayan yabancı bayraklı gemi ve uçaklar ile uluslararası taşımacılık yapan yerli gemi ve uçaklara verilen akaryakıt, kumanya, teknik ve diğer malzeme ihracat teslimi sayılır; gümrük çıkış beyannamesiyle belgelenir.'),
+  ozelAmac('9931', 'KDV Kanunu m.1, m.11 ve m.12', 'Gümrük Kanunu m.167 muafiyeti değildir. Açık denizdeki yapıya verilen eşyada teslimin yeri ve gümrük rejimi ayrıca incelenir; istisna kendiliğinden doğmaz.'),
 ]);
 
 export const tarimKdv2027 = d => KDV_TARIM_SATIR.find(([onek]) => d.startsWith(onek))?.[1] ?? null;

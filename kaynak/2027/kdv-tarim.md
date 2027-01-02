@@ -1,11 +1,12 @@
 # İthalatta KDV · gıda ve tarımda kalan kodlar (2027)
 
-Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelinde KDV oranı ya da açıklaması olmayan kod kalmadı.
+Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelindeki 15.838 kodun hepsinde KDV oranı, koşul ya da istisna açıklaması veya “doğrulanmadı” uyarısı vardır; oranı kendiliğinden gelen kod 13.769’dur.
 
 ## Kaynaklar
 
 - [GİB 2007/13033 birleştirilmiş metni](https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf), SHA-256 `8589f10107826271cced2af2ce6ce8c6d938089554fa2edb84cf8e6d56118bcc`: m.1/1-a, m.1/3 (s.1); (I) A ve B (s.4–5); (II) 1 (s.11), 17–19 (s.12–13); dipnot 51, 52, 88, 93.
-- [KDV Genel Uygulama Tebliği, 2026 metni](https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2026%2Fkdv_genteb.pdf), SHA-256 `bdea3737f421203d3814fce7c4b72c617dacd03878d4d8e655cacc9e19d0df68`: II/B-11.3 yem, II/D-2.1 Gümrük Kanunu m.167.
+- [KDV Genel Uygulama Tebliği, 2026 metni](https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2026%2Fkdv_genteb.pdf), SHA-256 `bdea3737f421203d3814fce7c4b72c617dacd03878d4d8e655cacc9e19d0df68`: II/A-1.1.1 gemi ve uçağa verilen malzeme, II/B-11.3 yem, II/D-2.1 Gümrük Kanunu m.167.
+- [GİB ÖTV (III) sayılı liste, 13.12.2026](https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=PAGE/UNIVERSAL/2026/13122026_IIIsayili.pdf), s.1: 22.02’de hariç tutulan içecekler.
 - [3065 sayılı KDV Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.3065.pdf) m.13/ı, m.16/1-b.
 - GİB özelgeleri tabloda. 14.02.2022’den önceki özelgelerde geçen “(II) A” gıda listesi 5189 sayılı Kararla (I) A oldu; o özelgelerin %8’i bugün (I) A’da %1’dir (dipnot 82, 91).
 
@@ -28,8 +29,8 @@ Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelinde KDV or
 |05. fasıl (05.04 dışında)|%20|[22.08.2022](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32131) alabalık yumurtası; [06.04.2015](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32560) tüy unu; [03.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32683) istiridye kabuğu|
 |0601.20.10, 0602.10, 0602.20, 0602.90.10/.20/.30|%1|(I) A/4|
 |06.03, 06.04 kesme çiçek, yaprak|%20|[13.01.2012](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32925)|
-|12.01 soya; 12.05 kolza; 1207.40 susam; 1207.91 haşhaş; 1207.99.91 kendir; 1212.91 şeker pancarı; 1212.92 ve çekirdeği harnup; 1211’de meyan kökü, ıhlamur, adaçayı|%1|(I) B/2, B/3’te adıyla|
-|1207.21/.29 pamuk tohumu, 12.08 unlar, 1211’de nane, 1212.93 şeker kamışı, 1207.70, 1209.91, 1209.99.99.10 sebze ve meyve tohumu, 1212.99.95.00.14 meyve çekirdeği|%1|(I) A/10’da sayılır; [18.07.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/29705) pamuk, [02.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32687) kabak tohumu|
+|1201.10 tohumluk soya; 12.05 kolza; 1207.40 susam; 1207.91 haşhaş; 1207.99.91 kendir; 1212.91 şeker pancarı; 1212.92 ve çekirdeği harnup; 1211’de meyan kökü, ıhlamur, adaçayı|%1|(I) B/2, B/3’te adıyla|
+|1207.21/.29 pamuk tohumu, 12.08 unlar (soya unu hariç), 1211’de nane, 1212.93 şeker kamışı, 1207.70, 1209.91, 1209.99.99.10 sebze ve meyve tohumu, 1212.99.95.00.14 meyve çekirdeği|%1|(I) A/10’da sayılır; [18.07.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/29705) pamuk, [02.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32687) kabak tohumu|
 |1207.50 hardal, 1207.60 aspir, 1209.10 şeker pancarı tohumu, 1211.90.86.00.16 yabani güveyotu|%1|[08.07.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33057) “tohumluk olan ve tohumluk olmayan her nevi hardal tohumunun”; [15.03.2017](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32395) kodun tek malı olan aspir; [17.08.2010](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33145) şeker pancarı tohumu sertifikalı %1 (B/5), sertifikasız A/10; [07.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32680)|
 |1211.30 koka yaprağı, 1212.29 yenmeyen yosun, polen|%20|[03.05.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33103): “‘polen’ sayılmadığından … genel oranda”|
 |1302.12 meyan balı ve hülasası|%1|(I) B/2-b|
@@ -55,8 +56,9 @@ Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelinde KDV or
 |0106.19.90, 0106.33, 0106.39.80|Sayılan hayvanlar (geyik, dağ keçisi, devekuşu, keklik vb.) başka hayvanlarla aynı kodda|
 |0511.10 ve 0511’de sperma bulunabilen üç kod|(I) B/7; [10.02.2012](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32900) dört kodu “(Yalnız hayvan spermleri)” diye sayar|
 |06.01, 06.02’nin kalanı|(I) B/5 sertifika; [15.07.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33009); sertifikasızda genel oran: [15.06.2020](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32233) lavanta fidesi, [03.05.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33104) süs bitkisi. [23.01.2012](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32917) çeltik fidesini sertifikalı olsa da genel oranda sayar|
-|12.02 yer fıstığı, 12.06 ayçiçeği|14.02.2022’ye kadar (I) 1’de adıyla vardı (dipnot 88). O sıra kalktı; A/10 adıyla saymadığı için oran kendiliğinden gelmez. [16.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32661), [17.08.2010](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33145)|
-|12.03, 12.04, 1207.10, 1207.30, 1207.99, 12.10, 12.11, 12.12’nin kalanı|Gıda niteliği. Kapsamda: [chia 02.09.2015](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32532), [üzüm çekirdeği 10.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32670), [hibiskus 31.12.2021](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32152), [yosun 14.02.2025](https://gib.gov.tr/mevzuat/kanun/436/ozelge/38675). Dışında: [ketencik 15.12.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32602), [göl soğanı 22.04.2020](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32241), [haşhaş kellesi kırığı 08.07.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/29753)|
+|1201.90 soya, 1208.10 soya unu ve kaba unu|(I) B/3 ve A/10 ile %1. m.13/ı yalnız “tam yağlı soya (fullfat)”yı adıyla sayar; fullfat niteliği GTİP’ten anlaşılmaz, bu yüzden %1 kendiliğinden gelmez|
+|12.02 yer fıstığı, 12.06 ayçiçeği|14.02.2022’ye kadar (I) 1’de adıyla vardı (dipnot 88). O sıra kalktı; A/10 adıyla saymaz; çerezlik ya da gıda olması %1 için yetmez, oran kendiliğinden gelmez. Özelgeler eski metne dayanır: [16.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32661), [17.08.2010](https://gib.gov.tr/mevzuat/kanun/436/ozelge/33145)|
+|12.03, 12.04, 1207.10, 1207.30, 1207.99, 12.10, 12.11, 12.12’nin kalanı|A/10’da sayılan ürün (sebze, meyve, tohum, çekirdek, spor) ya da B/5 sertifika; yalnız gıda olarak kullanılabilmek yetmez. GİB’in kapsamda gördüğü: [chia 02.09.2015](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32532), [üzüm çekirdeği 10.04.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32670), [hibiskus 31.12.2021](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32152), [yosun 14.02.2025](https://gib.gov.tr/mevzuat/kanun/436/ozelge/38675). Dışında: [ketencik 15.12.2014](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32602), [göl soğanı 22.04.2020](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32241), [haşhaş kellesi kırığı 08.07.2011](https://gib.gov.tr/mevzuat/kanun/436/ozelge/29753)|
 |12.09’un kalanı|(I) B/5 sertifika|
 |12.13, 12.14|m.13/ı yem istisnası: [saman 20.07.2016](https://gib.gov.tr/mevzuat/kanun/436/ozelge/31228), [ot 07.05.2024](https://gib.gov.tr/mevzuat/kanun/436/ozelge/38584). Yem olmayan çeltik kabuğu: [10.08.2016](https://gib.gov.tr/mevzuat/kanun/436/ozelge/32442)|
 |1301.90 zamk ve reçine|Kitre (I) B/2-a|
@@ -69,16 +71,16 @@ Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelinde KDV or
 |2306.90.11, 2306.90.19 zeytin küspesi|(I) A/19 %1, yemse m.13/ı istisna|
 |0201.30.10/.90, 0302.89.31, 0303.89.31, 0304.89.21, 0909.61.00.00.11/.19|Kod 2027’de açıldı ya da tanımı değişti. Bağlı olduğu fasılın bütünü %1 olduğu için yalnız %1 seçeneği sunulur, kendiliğinden gelmez|
 
-99. fasıl (14 kod) işlemi gösterir, malı değil: m.16/1-b ve Gümrük Kanunu m.167 açıklanır, oran sunulmaz.
+99. fasıl (14 kod) işlemi gösterir, malı değil; oran sunulmaz, istisna yoksa malın kendi GTİP’indeki oran geçerlidir. 99.05 ve 99.19’da (10 kod) m.16/1-b ve Gümrük Kanunu m.167 açıklanır. 99.30 (2 kod) m.167 muafiyeti değildir: gemi ve uçağa verilen malzeme m.11/1-a, m.12 ve Tebliğ II/A-1.1.1’e göre ihracat teslimi sayılır, çıkış beyannamesi aranır ([02.01.2018](https://gib.gov.tr/mevzuat/kanun/436/ozelge/29052) ihrakiye). 99.31’de (2 kod) teslim yeri ve rejim ayrıca incelenir.
 
 ## Sayılar
 
-1.993 GTİP’lik bu fasıllarda yeni işlenen 913 kod: 559’unda oran kendiliğinden gelir, 340’ında seçilir, 14’ünde istisna açıklanır. Önceki 1.080 kaydın sonucu değişmedi.
+1.993 GTİP’lik bu fasıllarda yeni işlenen 913 kod: 556’sında oran kendiliğinden gelir, 343’ünde seçilir, 14’ünde istisna açıklanır. Önceki 1.080 kaydın sonucu değişmedi.
 
 ## 2026 kayıtlarıyla fark
 
 - 140 kodda 2026’da seçim var, 2027’de tanım ya da özelge kesin olduğu için oran kendiliğinden gelir (90 %20, 48 %1, 2 %10).
 - 2303.10, 2303.30, 23.07 ve 2309.90.96.90.13 2026’da yem istisnası diye açıklanır, 2027’de %20’dir.
-- 1302’de iki ilaç sanayii kodu, 05. fasılda dokuz kod 2026’da %20 kendiliğinden gelir, 2027’de belge veya kullanım sorulur.
+- 1302’de iki ilaç sanayii kodu, 05. fasılda dokuz kod 2026’da %20 kendiliğinden gelir, 2027’de belge veya kullanım sorulur. 1201.90 ve 1208.10’da (3 kod) %1 seçime sunulur.
 - 2306.90.11/.19 ile 0302.89.31, 0303.89.31 ve 0304.89.21 2026’da %1 kendiliğinden gelir, 2027’de %1 seçime sunulur.
-- 2026 kayıtları bu pakette değişmedi.
+- 2026 kayıtları bu pakette değişmedi. 2303.10, 2303.30, 23.07 (bütün dönemler) ile premiks (yalnız 01.02.2026’dan sonra) tarihli ayrı pakette düzeltilecek.

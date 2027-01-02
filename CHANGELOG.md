@@ -1,9 +1,9 @@
 # Değişiklik geçmişi
 
-## 02.01.2027 · 2027 gıda ve tarımda KDV tamamlandı
+## 02.01.2027 · 2027 gıda ve tarımda KDV
 
-- Gıda ve tarım fasıllarında 2027 KDV'si olmayan 913 kod işlendi: 559'unda oran kendiliğinden gelir, 340'ında eşyanın niteliğine ya da belgesine göre seçilir, 14 özel amaçlı kodda istisna açıklanır.
-- Yağda insan gıdasına elverişlilik, tohumlukta sertifika, yemde KDV Kanunu m.13/ı istisnası sorulur; premiksin 01.02.2026'dan beri istisna dışında olduğu yazılır. 2027 cetvelinde KDV açıklaması olmayan kod kalmadı. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-tarim.md)
+- Gıda ve tarım fasıllarında 2027 KDV'si olmayan 913 kod işlendi: 556'sında oran kendiliğinden gelir, 343'ünde eşyanın niteliğine ya da belgesine göre seçilir, 14 özel amaçlı kodda istisna açıklanır.
+- Yağda insan gıdasına elverişlilik, tohumlukta sertifika, yemde KDV Kanunu m.13/ı istisnası sorulur; premiksin 01.02.2026'dan beri istisna dışında olduğu yazılır. 2027 cetvelindeki 15.838 kodun hepsinde artık oran, açıklama ya da doğrulanmadı uyarısı var; oran 13.769 kodda kendiliğinden gelir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-tarim.md)
 
 ## 02.01.2027 · 2027 mineral, kimya, ilaç ve kozmetikte KDV
 
