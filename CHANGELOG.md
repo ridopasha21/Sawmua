@@ -2,7 +2,7 @@
 
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
-- Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz.
+- Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
 
 ## 02.01.2027 · 2027 KDV: tekne, kitap ve ev tekstili açıklamaları
 

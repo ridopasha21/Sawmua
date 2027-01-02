@@ -112,11 +112,17 @@ test('madde ayırma: işlenemeyen hükümler ve dipnotlar son maddenin metni olm
 });
 
 test('elle işlenen kaldırma kaydı, belge resmî listeden çıkınca da korunur', () => {
-  const r = py(`
+  const durum = (gun, ...idler) => py(`
 import tempfile, shutil
-k = tempfile.mkdtemp() + '/mevzuat'; shutil.copytree('data/mevzuat', k)
-d = json.load(open(k + '/dizin.json')); next(b for b in d['belgeler'] if b['i'] == '9.5.42867')['z'] = '2027-01-02'; json.dump(d, open(k + '/dizin.json', 'w'))
-d = G.yururluk.calistir(k, '2027-01-02'); b = next(b for b in d['belgeler'] if b['i'] == '9.5.42867')
-print(json.dumps([d['yururluk'][b['v']]['kod'], b.get('kl')]))`);
-  assert.deepEqual(r, ['kalkti', 1]);
+k = tempfile.mkdtemp() + '/mevzuat'; shutil.copytree('data/mevzuat', k); idler = ${JSON.stringify(idler)}
+d = json.load(open(k + '/dizin.json'))
+for b in d['belgeler']:
+    if b['i'] in idler: b['z'] = '${gun}'
+json.dump(d, open(k + '/dizin.json', 'w'))
+d = G.yururluk.calistir(k, '${gun}'); s = {b['i']: [d['yururluk'][b['v']]['kod'], b.get('kl')] for b in d['belgeler']}
+print(json.dumps([s[i] for i in idler]))`);
+  // Kaldıran hükmü bulunamayan iki belge kaldırılmış sayılmaz; listeden çıktığı bilgisi ve notu kalır.
+  assert.deepEqual(durum('2027-01-02', '9.5.42867', '9.5.42902', '9.5.46305'), [['kalkti', 1], ['cikti', 1], ['cikti', 1]]);
+  // Kaldırma günü gelmeden kayıt uygulanmaz.
+  assert.deepEqual(durum('2026-12-31', '9.5.42867'), [['cikti', null]]);
 });
