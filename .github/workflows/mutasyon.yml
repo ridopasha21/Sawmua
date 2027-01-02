@@ -7,6 +7,7 @@ on:
     paths:
       - modules/**
       - kemt/**
+      - hesap/**
       - hesaplama.js
       - data/*.js
       - data/arsiv/**/*.js
@@ -41,7 +42,8 @@ jobs:
       - run: npm run test:mutasyon
         env:
           MUTASYON_RAPOR: mutasyon-raporu.json
-          MUTASYON_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          MUTASYON_SHA: ${{ github.sha }} # gerçekten test edilen commit; PR’da birleştirme commit’i
+          MUTASYON_PR_SHA: ${{ github.event.pull_request.head.sha }}
       - name: Raporu sakla
         if: always()
         uses: actions/upload-artifact@v7

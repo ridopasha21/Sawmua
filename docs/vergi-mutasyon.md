@@ -30,11 +30,14 @@ Her iki durumda da komut başarısız olur. İlk sonuç 5 deneme, 5 yakalanan,
 
 ## Otomatik koşu (ORK-26B)
 
-`.github/workflows/mutasyon.yml` komutu üç durumda çalıştırır: vergi modülleri ve
-verisi, ilgili iki test, bu araç ya da workflow değişen PR’da; her pazartesi
+`.github/workflows/mutasyon.yml` komutu üç durumda çalıştırır: vergi modülleri,
+Vergi Masası ve verisi, ilgili iki test, bu araç ya da workflow değişen PR’da; her pazartesi
 08.00’de (TSİ) `main` üzerinde; Actions sayfasından elle. Ek bağımlılık kurmaz.
 
 Sonuç iş özetinde ve `mutasyon-raporu.json` çıktısında (30 gün saklanır) durur:
-`sha`, `basarili`, `testEdilen`, `yakalanan`, `sagKalan`, `gecersiz`, `hata`.
+`sha`, `prSha`, `basarili`, `testEdilen`, `yakalanan`, `sagKalan`, `gecersiz`, `hata`.
+`sha` gerçekten test edilen commit’tir; PR’da bu, GitHub’ın `main` ile birleştirdiği
+commit’tir ve dalın son commit’i ayrıca `prSha` alanında durur. Koşu yarıda kesilirse
+dosyada `basarili: false` kalır.
 Sağ kalan ya da geçersiz deneme, geçmeyen referans test ve çalışmayan test işi
 kırmızı bitirir. GitHub, 60 gün hareketsiz depoda zamanlı koşuyu kendisi durdurur.

@@ -40,10 +40,12 @@ async function check(file, prefix, matches) {
   return 'yakalanan';
 }
 
-// Koşu yarıda kesilse de rapor kırmızı kalır: başlangıç değeri başarısızdır.
-const rapor = { sha: process.env.MUTASYON_SHA || null, basarili: false, hata: null,
+// Koşu yarıda kesilse de dosyada başarısız bir rapor kalır.
+const rapor = { sha: process.env.MUTASYON_SHA || null, prSha: process.env.MUTASYON_PR_SHA || null, basarili: false, hata: null,
   testEdilen: 0, yakalanan: 0, sagKalan: 0, gecersiz: 0, denemeler: [] };
 const ALAN = { yakalanan: 'yakalanan', 'sağ kalan': 'sagKalan', geçersiz: 'gecersiz' };
+const raporYaz = () => process.env.MUTASYON_RAPOR && writeFileSync(process.env.MUTASYON_RAPOR, JSON.stringify(rapor, null, 2) + '\n');
+raporYaz();
 
 try {
   for (const name of ['package.json', 'hesaplama.js', 'modules', 'kemt', 'data',
@@ -78,11 +80,11 @@ try {
 const { testEdilen, yakalanan, sagKalan, gecersiz } = rapor;
 console.log({ 'test edilen': testEdilen, yakalanan, 'sağ kalan': sagKalan, geçersiz: gecersiz });
 if (!rapor.basarili) process.exitCode = 1;
-if (process.env.MUTASYON_RAPOR) writeFileSync(process.env.MUTASYON_RAPOR, JSON.stringify(rapor, null, 2) + '\n');
+raporYaz();
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
   '## Vergi mutasyon testi: ' + (rapor.basarili ? 'geçti' : 'kaldı'), '',
-  '| Test edilen | Yakalanan | Sağ kalan | Geçersiz | SHA |', '| --- | --- | --- | --- | --- |',
-  `| ${testEdilen} / ${cases.length} | ${yakalanan} | ${sagKalan} | ${gecersiz} | ${rapor.sha ?? '-'} |`, '',
+  '| Test edilen | Yakalanan | Sağ kalan | Geçersiz | Test edilen commit | PR commit’i |', '| --- | --- | --- | --- | --- | --- |',
+  `| ${testEdilen} / ${cases.length} | ${yakalanan} | ${sagKalan} | ${gecersiz} | ${rapor.sha ?? '-'} | ${rapor.prSha ?? '-'} |`, '',
   ...rapor.denemeler.map(d => `- ${d.ad}: ${d.sonuc}`),
   ...(rapor.hata ? ['', 'Hata: ' + rapor.hata] : []), '',
 ].join('\n'));
