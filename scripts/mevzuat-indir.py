@@ -27,6 +27,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mevzuat_rg as rg_teblig  # noqa: E402
 import mevzuat_secim as secim  # noqa: E402
 from mevzuat_metni import okunur  # noqa: E402
 
@@ -200,7 +201,7 @@ def genelge(k, atla=()):
         open(f'{k}/sayfa/{ad}.html', 'wb').write(b)
         pdf |= {a for a in re.findall(r'href="([^"]+\.pdf)', b.decode('utf-8', 'replace'), re.I) if '/data/' in a}
 
-    pdf |= {y['pdf'] for y in json.load(open(GGM_YAZI))['yazilar']}
+    pdf |= {y['pdf'] for y in json.load(open(GGM_YAZI))['yazilar']} | {x['u'] for x in rg_teblig.liste()}
 
     def g(u):
         yol = f'{k}/pdf/{dosya_adi(u)}'

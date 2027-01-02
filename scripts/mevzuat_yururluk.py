@@ -12,6 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mevzuat_rg as rg_teblig  # noqa: E402
 import mevzuat_secim as secim  # noqa: E402
 import mevzuat_sozlesme as sozlesme  # noqa: E402
 
@@ -36,9 +37,11 @@ DURUM = {
     'onay': ['ara', 'Onay belgesi', 'Anlaşmayı onaylar ya da uygun bulur. Anlaşmanın yürürlüğe girdiği tarih ayrıca ilan edilir; burada doğrulanmadı.'],
     'belirsiz': ['ara', 'Doğrulanmadı', 'Resmî kaynakta duruyor ama hâlâ uygulandığı doğrulanamadı; dönemi bitmiş olabilir.'],
     'mbsek': ['var', 'Yürürlükte', 'mevzuat.gov.tr’den {e} günü eklendi. Kaldırıldığına dair bir hüküm bulunmadı.'],
+    'rg': ['var', 'Yürürlükte', 'Resmî Gazete’de yayımlandığı günkü metin ({e} günü eklendi). Sonraki değişiklikler işlenmez; ekler Resmî Gazete’dedir.'],
 }
 YAZI = {'yazi-' + y['sayi'].split('-')[-1]: y for y in json.load(open(os.path.join(KLASOR, '../scripts/veri/mevzuat/ggm-yazilar.json')))['yazilar']}   # metninde son gün yazan ya da sürdüğü doğrulanamayan yazılar
 CETVEL = re.compile(r'istatistik pozisyonlarına bölünmüş türk gümrük tarife cetveli$')
+RG_TEBLIG = {rg_teblig.kimlik(x['u']): x['y'] for x in rg_teblig.liste()}   # belge → yürürlük maddesinde okunan gün
 STA_SAYFASI = {'sta-' + x[0]: x[5] for x in sozlesme.ULKE if x[5]}   # anlaşma → Bakanlığın sayfasındaki adı
 # Sitedeki hesapların ve listelerin güncel dayanağı olan kararlar
 TEMEL = {'20.5.3350', '20.5.3351', '20.5.200915481'}
@@ -74,6 +77,9 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
         return y['durum'], None
     if b['t'] in ('genelge', 'yazi'):
         return ('degisiklik' if re.search(r'yürürlükten kald|değişiklik|\btadil|ilave genelge', ad) else 'gnl'), None
+    if b['i'].startswith('rgt-'):   # Resmî Gazete'den alınan asıl metin: yürürlük maddesi okunup rg-teblig.json'a yazılan gün, yalnız kendi yılında
+        bas = RG_TEBLIG.get(b['i'], '')
+        return ('ileri', bas) if bas > bugun else ('rg' if bas[:4] == bugun[:4] else 'belirsiz', None)
     if not MBS.match(b['i']) and b['t'] != 'cbgenelge':
         return 'belirsiz', None
     metin = '\n'.join((x.get('b') or '') + ' ' + (x.get('t') or '') for x in maddeler)

@@ -35,6 +35,7 @@ import mevzuat_madde as madde  # noqa: E402
 import mevzuat_kaldirma as kaldirma  # noqa: E402
 import mevzuat_metni as metni  # noqa: E402
 import mevzuat_rejim as rejim  # noqa: E402
+import mevzuat_rg as rg_teblig  # noqa: E402
 import mevzuat_secim as secim  # noqa: E402
 import mevzuat_sozlesme as sozlesme  # noqa: E402
 import mevzuat_yururluk as yururluk  # noqa: E402
@@ -125,6 +126,13 @@ DURUM_NOTU = re.compile(
 HIZMETE_OZEL = re.compile(r'^\W*h[iİ]zmete\s+özel\b', re.I | re.M)
 HIZMETE_OZEL_TARAMA = {'gnl-2021-21'}
 NO_LISTE = r'((?:\d{4}/\d{1,3})(?:\s*(?:,|ve|ile)\s*(?:\d{4}/\d{1,3}))*)'
+
+
+def rg_tebligleri(kunye, gun):
+    """Resmî Gazete'den alınan tebliğler; mevzuat.gov.tr'ye girmiş olan (aynı seri ve numara) atlanır. kunye: mevzuat.gov.tr belgeleri"""
+    var = {iliski.teblig_anahtari(b['a']) for b in kunye}
+    return [{'i': rg_teblig.kimlik(x['u']), 't': 'teblig', 'n': re.search(r'(\d{4}/\d+)\)$', x['a'])[1], 'a': x['a'], 'k': secim.konu(x['a']), 'g': x['g'], 's': x['s'], 'm': x['m'],
+             'u': x['u'], '_pdf': x['u'], 'ed': gun} for x in rg_teblig.liste() if iliski.teblig_anahtari(x['a']) not in var]
 
 
 def genelge_belgeleri(k):
@@ -271,6 +279,8 @@ def _oku(is_):
         s, kaynak = open(ocr).read(), 2
         if len(re.findall(r'[a-zçğıöşü]{3,}', s)) < 25:
             return i, None, 0
+    if i.startswith('rgt-'):
+        return i, rg_teblig.maddeler(s, next(x for x in rg_teblig.liste() if rg_teblig.kimlik(x['u']) == i).get('tablo')), kaynak
     s = metni.harf_duzelt(s)
     if i == 'soz-cmr':
         s = s[s.index('Karar Sayısı'):s.index('INTERNATIONAL CARRIAGE OF GOODS')]
@@ -327,7 +337,10 @@ def turu_degisenler(eski, belge):
     anahtar = lambda b: (b['i'].split('.', 1)[1], b['a'], b.get('g'))  # noqa: E731
     mevzuat = lambda b: re.match(r'\d+\.\d+\.\d+$', b['i'])  # noqa: E731
     yeni = {anahtar(b): b['i'] for b in belge if mevzuat(b)}
-    return {b['i']: yeni[anahtar(b)] for b in eski['belgeler'] if mevzuat(b) and b['i'] not in var and anahtar(b) in yeni}
+    out = {b['i']: yeni[anahtar(b)] for b in eski['belgeler'] if mevzuat(b) and b['i'] not in var and anahtar(b) in yeni}
+    # Resmî Gazete'den alınmış tebliğ mevzuat.gov.tr'ye girince oradaki kimliği ve metni geçerli olur.
+    seri = {a: b['i'] for b in belge if mevzuat(b) and b.get('t') == 'teblig' and (a := iliski.teblig_anahtari(b['a']))}
+    return out | {b['i']: seri[a] for b in eski['belgeler'] if b['i'].startswith('rgt-') and (a := iliski.teblig_anahtari(b['a'])) in seri}
 
 
 def sirala(eski, belge):
@@ -392,15 +405,19 @@ def main(k, kontrol, tam=None, ekle=False):
     if ekle:
         genelge_il, rg_il, aralik, gun, kontrol = set(), set(), eski['rg'], kontrol, eski['kontrol']
         gelen = mevzuat_belgeleri(k)
-        yeniler = {x['i'] for x in gelen}
         for b in gelen:
             b['ed'] = gun   # belgenin kendi eklenme günü; sonraki eklemeler değiştirmez, tam güncellemede kalkar
-        belge = [b for b in oldugu_gibi(eski) if b['i'] not in yeniler] + gelen
+        tasinan = turu_degisenler(eski, gelen)
+        duran = [b for b in oldugu_gibi(eski) if b['i'] not in {x['i'] for x in gelen} and b['i'] not in tasinan]
+        gelen += [b for b in rg_tebligleri(duran + gelen, gun) if b['i'] not in {x['i'] for x in duran}]
+        yeniler = {x['i'] for x in gelen}
+        belge = duran + gelen
     else:
         gun = kontrol
         genelgeler, genelge_il = genelge_belgeleri(k)
         rg, rg_il, aralik = rg_sozlesmeleri(k)
-        belge = sozlesme.belgeler() + rg + mevzuat_belgeleri(k) + genelgeler + diger_belgeler(k)
+        mbs, ilk = mevzuat_belgeleri(k), {b['i']: b.get('ed') for b in eski['belgeler']}
+        belge = sozlesme.belgeler() + rg + mbs + genelgeler + diger_belgeler(k) + [{**b, 'ed': ilk.get(b['i']) or gun} for b in rg_tebligleri(mbs, gun)]
     tasinan = turu_degisenler(eski, belge)
     for b in eski['belgeler']:
         if b['i'] in tasinan:   # aynı belge: yeni kimliğiyle eski sırasında kalır; metni yeniden okunur
@@ -457,8 +474,9 @@ def main(k, kontrol, tam=None, ekle=False):
     if ekle:   # öbür belgelerin bağları olduğu gibi kalır
         ad = [b['i'] for b in eski['belgeler']]
         il = {x for x in il if x[0] in yeniler} | {(ad[a], t, km, ad[h], hm) for a, t, km, h, hm in eski_il if ad[a] not in yeniler}
+    gunlu = json.load(open(yururluk.KLASOR + '/mevzuat-kaldiran.json'))   # kaldırma günü elle kayıtlı belgede durum o güne göre verilir
     for a, t, _, c, hm in il:
-        if (not ekle or a in yeniler) and t == 'k' and not hm and kimlik[c]['t'] in ('genelge', 'teblig', 'yonetmelik'):
+        if (not ekle or a in yeniler) and t == 'k' and not hm and c not in gunlu and kimlik[c]['t'] in ('genelge', 'teblig', 'yonetmelik'):
             kimlik[c]['y'] = 1
 
     for ad in ('metin', 'ara'):
