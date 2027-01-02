@@ -104,10 +104,11 @@ test('PET cips korunma önlemi 12117 sayılı Kararla 2029’a uzatıldı', asyn
 
 test('KKDF: eşya bazında doğrulanmamış oran başlıkta %6 veya %0 gösterilmez', () => {
   for (const kod of ['2401.10.35.00.00', '2709.00.90.00.00', '3102.10.12.00.00', '8516.32.00.00.19']) {
-    const secilenTarih = kod.startsWith('8516') ? '2027-01-01' : tarih;
+    const secilenTarih = kod.startsWith('8516') ? '2028-01-01' : tarih;
     const s = bul(digerSatirlar(kod, secilenTarih), 'kkdf');
     assert.equal(s.oran, undefined, kod);
-    assert.match(s.metin, /otomatik KKDF oranı doğrulanmadı/);
+    assert.match(s.metin, /^Doğrulanmadı/);
+    assert.doesNotMatch(s.metin, /%[06]/);
     assert.match(s.metin, /2015\/7511/);
     assert.equal(s.kaynak.url, 'https://www.resmigazete.gov.tr/eskiler/2015/04/20150410-21-1.pdf');
   }

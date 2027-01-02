@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { kkdfRozeti } from '../modules/kkdf.js';
@@ -25,9 +26,10 @@ test('KKDF: kapsamdaki motor, değişen kod, kıymetli taş ve doğrulama dış�
   assert.equal(rozet('3102.10.10.00.00'), null);
   assert.equal(rozet('1515.50.91.00.00'), null);
   assert.equal(rozet('8516.32.00.00.99'), null);
-  assert.equal(rozet('8516.32.00.00.19', '2027-01-01'), null);
+  assert.equal(rozet('8516.32.00.00.19', '2028-01-01'), null);
   assert.equal(rozet('8516.32.00.00.19', '2025-12-31'), null);
   assert.equal(kkdfRozeti('8516.32.00.00.19', t, '0'), null);
+  assert.equal(kkdfRozeti('851632000019', '2027-01-02', '1'), null);
 });
 
 test('Sörf, genel vadeli oranı mevcut vergi kaynağından alır; KKDF ayrı vergi sütunu değildir', () => {
@@ -36,5 +38,39 @@ test('Sörf, genel vadeli oranı mevcut vergi kaynağından alır; KKDF ayrı ve
     assert.deepEqual(s.kkdfRozet, rozet(kod));
     assert.deepEqual(Object.keys(s.vergi), ['GV', 'İGV', 'ÖTV', 'KDV']);
     assert.ok(!s.onlem.kkdf && !s.ayrinti.some(x => x.id === 'kkdf'));
+  }
+});
+
+test('KKDF: dönem sınırları ve 2027 istisnaları', () => {
+  for (const gun of ['2026-01-01', '2026-12-31', '2027-01-01', '2027-12-31']) {
+    assert.equal(rozet('851632000019', gun)?.oran, '6');
+  }
+  assert.equal(rozet('851632000019', '2027-02-29'), null);
+  assert.equal(rozet('851762009011', t)?.oran, '6');
+  // Değişen tanım, yeni kod, kaldırılan kod, ek, korelasyon ve işlem istisnası.
+  for (const kod of ['851762009011', '020130100000', '020130000000', '850110910000', '853951000000', '710239000000', '100199000000']) {
+    assert.equal(rozet(kod, '2027-01-02'), null, kod);
+  }
+});
+
+function tanimlar(dizin) {
+  const sonuc = new Map();
+  for (const dosya of readdirSync(dizin)) {
+    const yol = [];
+    for (const [kod, seviye, ad] of JSON.parse(readFileSync(dizin + dosya)).satirlar) {
+      yol.length = seviye;
+      yol.push([kod, ad]);
+      if (kod.length === 12) sonuc.set(kod, JSON.stringify(yol));
+    }
+  }
+  return sonuc;
+}
+
+test('KKDF: 2027 pozitif kapsamı iki cetvelde kodu ve tam tanımı aynı olan 2026 pozitifleriyle sınırlı', () => {
+  const eski = tanimlar('data/arsiv/2026/tarife/agac/');
+  const yeni = tanimlar('data/tarife/agac/');
+  for (const [kod, tanim] of yeni) {
+    const beklenen = eski.get(kod) === tanim ? rozet(kod, '2026-12-31') : null;
+    assert.deepEqual(rozet(kod, '2027-01-02'), beklenen, kod);
   }
 });
