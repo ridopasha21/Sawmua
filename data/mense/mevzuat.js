@@ -58,7 +58,7 @@ export const DUZENLEMELER = [
     M('m.33', 'Kapsam dışı eşya için düzenlenen A.TR işleme konulmaz.'),
     M('m.34', 'Yolcu eşyasında A.TR aranmaz.'), M('m.35', 'Postayla gelen eşyada, serbest dolaşım şartını taşımadığını gösteren sarı etiket yoksa A.TR aranmaz.'),
     M('m.68', 'Gümrük birliğinde serbest dolaşımdaki PEM menşeli eşyanın PEM ülkelerine tercihli menşele ihracı.', 'A.TR ile gelen girdi, menşei tedarikçi beyanıyla gösterilirse çapraz kümülasyonda kullanılabilir.'),
-    M('m.68/A', 'Çapraz kümülasyon yapılabilen ülkeler Bakanlığın internet sitesinde duyurulur; bu bölümde o liste esas alınır (1.1.2026’dan beri).', 'Listede olmayan ülkeyle çapraz kümülasyon kurma. Ukrayna 20.5.2026 tarihli tabloda yoktur.'),
+    M('m.68/A', 'Çapraz kümülasyon yapılabilen ülkeler Bakanlığın internet sitesinde duyurulur; bu bölümde o liste esas alınır (1.1.2026’dan beri).', 'İşlem tarihinde geçerli matrisin bütün ilgili ikili bağlarını kontrol et. Ukrayna, 1.1.2027 itibarıyla matriste yer alır; Türkiye ile Ukrayna arasında 2023 kuralları uygulanır.'),
     M('m.69', 'Bu eşyanın tercihli menşei tedarikçi beyanıyla kanıtlanır.'), M('m.70', 'Tedarikçi beyanının kime, ne zaman verileceği.'),
     M('m.71', 'Uzun dönem tedarikçi beyanı en çok bir yıl geçerlidir.'), M('m.74', 'Tedarikçi beyanının INF 4 bilgi formuyla kontrolü.'),
   ], { tur: 'Bakanlar Kurulu Kararı', rg: '28.9.2006 · 26303 (son değişiklik: 8.1.2026 · 33131)', url: 'https://www.resmigazete.gov.tr/eskiler/2006/09/20060928-2.htm' }),

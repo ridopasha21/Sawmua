@@ -61,7 +61,7 @@ export const TEV_VARIS = {
   tps: [YOK('tps', '2022-07-01', 'tps', 'TPS-OIC Menşe İspat Belgesi', { kabulsuz: 'Gümrükler Genel Müdürlüğünün 11.1.2024 tarihli yazısına göre o dönemde Pakistan ile Malezya belgeyi kabul etmiyordu; Bahreyn, BAE, Katar, Kuveyt, Suudi Arabistan ve Umman da anlaşmanın gereklerini tamamlamamıştı. Yazı bugünkü durumu göstermez.' })],
 };
 
-/** Matristeki ülke kodları: ülke adı (modules/mense.js) → kod. Ukrayna 20.5.2026 matrisinde yoktur. */
+/** Matristeki ülke kodları: ülke adı (modules/mense.js) → kod. Ukrayna, 1.1.2027 itibarıyla matriste yer alır; önceki tarihlerdeki durum ayrıca sınanır. */
 export const MATRIS_KODU = { İsviçre: 'CH', Lihtenştayn: 'CH', İzlanda: 'IS', Norveç: 'NO', 'Faroe Adaları': 'FO', Mısır: 'EG', Fas: 'MA', Filistin: 'PS', Tunus: 'TN', Arnavutluk: 'AL', 'Bosna-Hersek': 'BA',
   Kosova: 'KO', Karadağ: 'ME', 'Kuzey Makedonya': 'MK', Sırbistan: 'RS', Moldova: 'MD', Gürcistan: 'GE', Ukrayna: 'UA' };
 /** PEM m.10/4: AB’nin İstikrar ve Ortaklık Sürecindeki ülkeler ile Moldova ikili tam kümülasyonda tek ülke sayılır. Bakanlığın Mart yazısı (6/e) Arnavutluk’u saymaz,
