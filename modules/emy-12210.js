@@ -50,6 +50,16 @@ function oranlar(veri, kod, grup) {
   return v.every(x => /^\d+(\.\d+)?$/.test(x)) ? v.map(Number) : null;
 }
 
+/** II sayılı listenin o günkü sütunlarından EMY oranı; sütun, dipnot ya da Ocak geçişi doğrulanmıyorsa null. 2018/11799 da kullanır. */
+export function sutunFarki(veri, kod, tarih, gv, grup) {
+  const v = veri?.tarih === tarih && veri.meta?.sha256 === gv.sha256 && !gv.footnotes?.length && oranlar(veri, kod, grup);
+  // Artış geçişinde eski sütunları doğrulamadan Ocak ayında yeni oranı kullanma.
+  if (!v || (grup[0] === 'DÜ' && v[0] !== Number(gv.percent)) || v[0] < (v[1] ?? 0) ||
+      (tarih <= '2027-01-31' && (veri.oncekiYil?.tarih !== '2026-12-31' || oranlar(veri.oncekiYil, kod, grup)?.join() !== v.join()))) return null;
+  const oran = String(Number((v[0] - (v[1] ?? 0)).toFixed(8)));
+  return { oran, metin: v.map(x => '%' + String(x).replace('.', ',')).join(' − ') + ' = %' + oran.replace('.', ',') + ' · ' + gv.authority };
+}
+
 export function emy12210(g, veri) {
   const kod = String(g.gtip).trim().replace(/\./g, ''), k = kapsam12210(kod, g.tarih, g.mense);
   if (!k) return null;
@@ -57,13 +67,6 @@ export function emy12210(g, veri) {
   if (!k.bent || k.eksik) return bekle('Kapsam doğrulanmadı.');
   if (g.atr !== true || g.abGelis === 'hayir') return bekle('AB üzerinden geliş ve A.TR birlikte aranır. Bu karardan tutar eklenmedi.');
   if (g.belgeOnay !== true || g.abGelis !== 'evet') return bekle('Belge ve AB üzerinden geliş teyidi bekleniyor.');
-  const { gv, grup } = k;
-  const v = veri?.tarih === g.tarih && veri.meta?.sha256 === gv.sha256 && !gv.footnotes?.length && oranlar(veri, kod, grup);
-  // Artış geçişinde eski sütunları doğrulamadan Ocak ayında yeni oranı kullanma.
-  if (!v || (grup[0] === 'DÜ' && v[0] !== Number(gv.percent)) || v[0] < (v[1] ?? 0) ||
-      (g.tarih <= '2027-01-31' && (veri.oncekiYil?.tarih !== '2026-12-31' || oranlar(veri.oncekiYil, kod, grup)?.join() !== v.join()))) {
-    return bekle('Tarihli GV sütunları veya dipnotlar doğrulanmadı.');
-  }
-  const oran = String(Number((v[0] - (v[1] ?? 0)).toFixed(8)));
-  return { oran, metin: k.metin + ' ' + v.map(x => '%' + String(x).replace('.', ',')).join(' − ') + ' = %' + oran.replace('.', ',') + ' · ' + gv.authority, url: gv.source };
+  const f = sutunFarki(veri, kod, g.tarih, k.gv, k.grup);
+  return f ? { oran: f.oran, metin: k.metin + ' ' + f.metin, url: k.gv.source } : bekle('Tarihli GV sütunları veya dipnotlar doğrulanmadı.');
 }
