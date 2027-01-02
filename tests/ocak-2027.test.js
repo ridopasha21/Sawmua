@@ -1,3 +1,4 @@
+import { calculateItem } from '../kemt/calculate.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -92,4 +93,22 @@ test('ortak kodlarda ocakta artış geçirilmez, düşüşler işlem tarihinde u
     }
   }
   assert.deepEqual(say, { GV: 3, İGV: 121, yeni: 15 });
+});
+
+test('KEMT: ton başına EMY boşken KDV ve kesin toplam verilmez', () => {
+  const row = { gtip: '0802.11.10.00.00', quantity: '1', unit: 'ton', description: 'Badem' };
+  const hesap = (taxDate, rate, amount, kdv = { rate: '1' }) => calculateItem(row, {
+    taxDate, cif: '100000', useTariff: true, complete: true, standardImport: true,
+    taxes: { gv: { rate }, emy: { amount }, kdv, trt: { amount: '0' }, culture: { amount: '0' }, otvTotal: { amount: '0' } },
+  }, 'İthalat');
+  // CIF 100.000 TL, bir ton, 40 TL/USD. Diğer vergiler sıfır, örnek KDV %1.
+  for (const t of tarihler) {
+    const subat = t === '2027-02-01', gv = subat ? '0' : '15';
+    assert.throws(() => hesap(t, gv), /ton başına EMY/);
+    const eksik = hesap(t, gv, '', { amount: '0' });
+    assert.equal(eksik.complete, false);
+    assert.deepEqual(eksik.missingTariff, ['emy']);
+    assert.equal(hesap(t, gv, subat ? '48400' : '23200').fields.value, subat ? '149884,00' : '139582,00');
+    assert.equal(hesap(t, '0', '0').complete, true);
+  }
 });

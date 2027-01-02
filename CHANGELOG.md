@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · KEMT’te ton başına ek mali yükümlülük
+
+- 8. fasıldaki 11 kodda işlem tarihinde DÜ için ton başına EMY varsa satır açılır. EMY boşken otomatik KDV ve kesin toplam verilmez. Muafiyette 0 girilebilir.
+
 ## 02.01.2027 · 2027 KDV: tekne, kitap ve ev tekstili açıklamaları
 
 - Motorbot, kano ve yelkenli olmayan öbür küçük teknelerde (89.03’te 7 kod) %20 kendiliğinden gelmez; 24 metre tek başına ölçüt olmadığı için istisna koşulu sorulur. Şişme bot ve 24 metreye kadar yelkenlide %20 kalır.
