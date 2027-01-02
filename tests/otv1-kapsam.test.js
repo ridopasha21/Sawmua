@@ -38,7 +38,7 @@ test('(I) liste: geniş önekte yalnız listedeki, eski satıra bağlanan ya da 
 test('(I) liste dışı kodda toplam artık çıkar; listedeki kodda ÖTV hâlâ sorulur', () => {
   const hesap = (gtip, tarih) => kalemHesapla({ ...bosGirdi(tarih), gtip, kiymet: '100000' });
   // Önce: ÖTV tutarı ve toplam boştu. Sonra: ÖTV 0, toplam belli (kuruş).
-  for (const tarih of ['2024-06-03', '2025-06-02', '2026-12-20']) for (const [d, toplam] of [['270900900000', 2000000n], ['271099000000', 2420000n], ['290919900011', 2660000n], ['382499640000', 2780000n]]) {
+  for (const tarih of ['2024-06-03', '2025-06-02', '2026-12-20']) for (const [d, toplam] of [['270900900000', 2000000n], ['271099000000', 2420000n], ['290919900011', 2660000n], ['382499930019', 2780000n]]) {
     const r = hesap(d, tarih);
     assert.equal(r.satirlar.find(s => s.key === 'otvTotal').tutar, 0n, d);
     assert.equal(r.toplam, toplam, tarih + ' ' + d);

@@ -5,10 +5,11 @@
 import { KAYNAKLAR as SIMDI, OTV_SATIRLARI as OTV, OTV_YOK_GEC_FASILLAR, KDV_SATIRLARI as KDV } from './ithalat-otv-kdv.js?v=kulce-kdv';
 import { KDV_DUZELTME } from './kdv-duzeltme-2024-2026.js';
 import { KDV_ARAC_2025, KDV_ESYA } from './kdv-duzeltme-esya-2024-2026.js';
+import { KDV_NITELIK } from './kdv-duzeltme-nitelik-2024-2026.js';
 
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oranlari/';
 export { OTV_YOK_GEC_FASILLAR };
-export const KDV_SATIRLARI = [...KDV_ARAC_2025, ...KDV_ESYA, ...KDV_DUZELTME, ...KDV]; // 2024 dosyası da bu listeyi kullanır
+export const KDV_SATIRLARI = [...KDV_NITELIK, ...KDV_ARAC_2025, ...KDV_ESYA, ...KDV_DUZELTME, ...KDV]; // 2024 dosyası da bu listeyi kullanır
 export const KAYNAKLAR = Object.freeze({
   kdv: SIMDI.kdv,
   otv1: { ad: '4760 sayılı Kanun (I) sayılı liste (GİB, yürürlük 31.12.2024)', url: GIB + 'otv31122024_1sayili.pdf',

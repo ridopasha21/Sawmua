@@ -22,8 +22,8 @@ test('Her eşya ya tam hesaplanır ya da eksik vergisini söyler; onaylanan list
     if (s.tamam) tamam++;
     else { assert.ok(s.eksik.length, x.ad); assert.equal(s.deger, null); assert.throws(() => hazirSatir(x, T, '1', x.kiymet), /eksik vergi/); }
   }
-  // İki cam bardakta GV menşenin DTÖ üyeliğine bağlı (7013). Diş macunu, uyku tulumu, yorgan ve ilaçta KDV 02.01.2027’den beri niteliğe göre seçilir.
-  assert.equal(tamam, 316);
+  // İki cam bardakta GV menşenin DTÖ üyeliğine bağlı (7013). Diş macunu, uyku tulumu, yorgan, ilaç, bavul, çanta, telefon kılıfı, el feneri, deri saat kayışı, ağız suyu ve gıda takviyesinde KDV 02.01.2027’den beri niteliğe göre seçilir.
+  assert.equal(tamam, 304);
   const p = hazirHesap(bul('Parfüm (EDP) 50 ml'), T);
   assert.equal(p.toplam, 308000n); assert.equal(p.deger, 693000n);
   assert.equal(hazirHesap(bul('Malt viski 700 ml, %40'), T).deger, 372458n);

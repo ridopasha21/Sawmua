@@ -84,5 +84,5 @@ test('Denetim tebliği soruları: eşyanın kodu doğru tebliğde var, öteki se
 });
 test('ÖTV soruları: hesap motoru yalnız doğru seçenekte ÖTV bulur', () => {
   const sorular = ARENA.filter(x => x.otv); assert.ok(sorular.length >= 2);
-  for (const x of sorular) assert.deepEqual(x.otv.map(no => { const h = hazirHesap(hazirBul(no), '2026-12-22', '1', '1000'); assert.ok(h.tamam, x.soru); return h.satirlar.some(s => /ÖTV/.test(s.ad) && s.tutar > 0n); }), [true, false, false, false], x.soru);
+  for (const x of sorular) assert.deepEqual(x.otv.map(no => { const h = hazirHesap(hazirBul(no), '2026-12-22', '1', '1000'); assert.ok(h.tamam || !h.eksik.some(e => /ÖTV/.test(e)), x.soru); return h.satirlar.some(s => /ÖTV/.test(s.ad) && s.tutar > 0n); }), [true, false, false, false], x.soru);
 });
