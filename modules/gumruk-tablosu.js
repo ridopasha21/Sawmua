@@ -222,12 +222,15 @@ export function tonEmyVar(gtip, date) {
  * Diğer Ülkeler’den alınan, yüzdesi olmayan ek mali yükümlülük (ton başına ya da adet başına en az tutar): KEMT’te EMY satırı boşken
  * otomatik KDV ve kesin toplam verilmez. Alınmıyorsa kullanıcı 0 yazar. Dönüş: eksik kalemin adı ya da null.
  * Ocak 2027’de eski oranı bilinmeyen yeni kodda yeni dipnot da bekletir; tutar yazılmaz.
+ * Dipnot dışında kararla gelen yükümlülük de (7480, 10436 geçişi; `uyarilar`) bekletir. `ulkeAd` verilirse o kararın kapsam dışı ülkesi beklemez;
+ * yalnız belli menşede doğan yükümlülüğü Vergi Masası menşe seçilince bekletir.
  */
-export function emyBekleyen(gtip, date) {
+export function emyBekleyen(gtip, date, ulkeAd = '') {
   if (tonEmyVar(gtip, date)) return 'ton başına EMY';
   const gv = date ? tabloOrani('GV', gtip, date) ?? temelOran('GV', gtip, date, DONEMLER) : null;
   const not = emyDipnotlari(gv?.footnotes).diger.find(n => /ABD Doları|\$/.test(n.metin));
-  return not ? /\/ton/.test(not.metin) ? 'ton başına EMY' : 'en az tutarlı EMY' : null;
+  return not ? /\/ton/.test(not.metin) ? 'ton başına EMY' : 'en az tutarlı EMY'
+    : date && donemUyarilari(gtip, date, ulkeAd).some(u => u.kodlar && !u.mense) ? 'EMY' : null;
 }
 
 export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
