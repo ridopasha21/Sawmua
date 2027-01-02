@@ -17,3 +17,9 @@ Rozet, eşyanın **genel ve istisnasız vadeli ithalatındaki** pozitif oranı i
 - **8501.10.91.00.00:** 85. fasıl ekinde hariç sayılmıyor, rozet yok.
 - **2709.00 / 3102.10:** 27 ve 31. fasıllar ek kapsamında; 2004/7668 m.2'de petrol/gübre ayrıca düzenleniyor; rozet yok.
 - **8539.51.00.00.00:** eski-yeni kapsam kontrolü otomatik karar dışında; rozet yok. Sıfır oran sonucu çıkarılmaz.
+
+## 2027 kontrolü · 02.01.2027
+
+[12174 sayılı cetvel](https://www.resmigazete.gov.tr/eskiler/2026/12/20261230M1-1.pdf) için ayrı doğrulama aralığı 01.01–31.12.2027. 2026 sonunda pozitif olan kodun iki cetvelde de bulunması ve üst başlıklarıyla birlikte tanımının aynı kalması gerekir. 154 yeni kod ve tanımı değişen 111 ortak kod kapsam dışıdır. `tests/kkdf.test.js` iki tarife ağacından bu koşulu yeniden hesaplar. 2028 için doğrulama yoktur.
+
+4091 ve 6657 ile [10094](https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_CBK%2FUNIVERSAL%2F2025%2F10094_kkdf_ck.pdf), [11205](https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_CBK%2FUNIVERSAL%2F2026%2FCK11205_4684.pdf) ve [12027](https://www.resmigazete.gov.tr/eskiler/2026/11/20261127-14.pdf) sayılı kararlar kredi işlemlerine ilişkindir. 12027 m.1, bankalar ve finansman şirketleri dışındaki Türkiye'de yerleşik kişilerin Asya Altyapı Yatırım Bankasından sağladığı kredilerle sınırlıdır. Genel vadeli ithalat oranını değiştirmez.
