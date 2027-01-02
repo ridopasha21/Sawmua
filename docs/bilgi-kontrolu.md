@@ -54,7 +54,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | `cimer` CİMER | – | |
 | `cbk1` 1 sayılı CBK | – | |
 | `tasra` Taşra Teşkilatı | – | |
-| `6183` 6183 | – | |
+| `6183` 6183 | 02.01.2027 | 27 soru ve iki konu mevzuat.gov.tr metniyle okundu: m.48 (72 ay) ile Tahsilat Tebliği m.23 (36 ay) ayrıldı, teminatta zamanaşımının yeniden başlaması ve m.79 fıkra numarası düzeltildi. |
 | `ikramiye` İkramiye | – | |
 | `3218` 3218 | – | |
 | `tasinir` Taşınır | – | |
