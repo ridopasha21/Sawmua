@@ -190,6 +190,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const k = kodOku(d, { genel: eski?.genel ?? genel, fasil, satir });
   if (eski && !guncel) $('eski-donem').textContent = noktali(d) + ' ' + CETVEL.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.'
     + (eski.eskiSatir ? ' Tanım, 11507 öncesi cetvelin karşılaştırma arşivinden; soldaki tam ağaç 2026 yıl sonuna aittir.' : '');
+  // BTB bağlantısında ağacın çizilmesini beklerken özet görünmesin.
+  if (!gecmis && location.hash === '#btb-kap') gorunenBolum = 'btb-kap';
   $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
@@ -285,6 +287,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     .then(n => { if (n && aktif === d && !document.querySelector('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata')) $('belgeler').after(n); });
   saptirmaHazirla(d, tarih);
   btbHazirla(d, tarih);
+  if (!gecmis && location.hash === '#btb-kap') bolumeGit(location.hash);
   soru.kod(d); karar.kod(d); gerekce.kod(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
@@ -1175,7 +1178,7 @@ const ihracatGenel = () => {
 $('ihracat-genel').addEventListener('toggle', ihracatGenel); ihracatGenel(); // adresten gelindiyse yer-ac.js bölümü bu satırdan önce açmış olabilir
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
-if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}));
+if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => location.hash !== '#btb-kap' && bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}));
 else if (ilk) { $('q').value = agacKod(ilk); ara(); }
 else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });
 if (!ilk || ilk.length < 12) bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)});
