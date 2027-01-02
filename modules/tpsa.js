@@ -4,6 +4,8 @@
 import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 import { KORUNMA_12213, KORUNMA_12212, KORUNMA_8693 } from '../data/korunma-2027.js';
 
+import { YASSI_CELIK_EK1, CELIK_ILK, CELIK_DEGISIKLIK, celikKosulu } from '../data/yassi-celik-2026-17.js';
+
 let soz = null;
 export const tpsaYukle = (url = new URL('../data/gumruk/tpsa.json', import.meta.url)) =>
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
@@ -33,11 +35,21 @@ export function ulkeUyar(r, ulke) {
   return r.menseAdi === ulke.ad;
 }
 
-export function dampingBul(veri, gtip) {
+export function dampingBul(veri, gtip, tarih = '2027-01-30', esya) {
   const d = rakam(gtip);
   if (d.length !== 12) return { kesin: [], olasi: [] };
-  const kesin = veri.damping.filter(r => kapsar(r, d));
-  const olasi = kesin.length ? [] : veri.damping.flatMap(r => olasiKodlar(r, d).map(kod => ({ ...r, kod })));
+  // Bakanlık özetindeki eski kodlar ve Kore soruşturma tarihi yerine karar ve Ek-1.
+  const diger = veri.damping.filter(r => r.teblig !== '2026/17');
+  const kesin = diger.filter(r => kapsar(r, d));
+  if (tarih >= '2026-06-16' && YASSI_CELIK_EK1.includes(d)) {
+    const { muaf, not } = celikKosulu(d, tarih, esya);
+    for (const r of veri.damping) {
+      if (r.teblig !== '2026/17' || !['Çin', 'Güney Kore'].includes(r.menseAdi)) continue;
+      if (!muaf) kesin.push({ ...r, kodlar: YASSI_CELIK_EK1, gtipMetni: noktali(d), aciklama: not,
+        rgTarih: '2026-06-16', rgNo: '33282', bitis: '2031-06-16', firma: true });
+    }
+  }
+  const olasi = kesin.length ? [] : diger.flatMap(r => olasiKodlar(r, d).map(kod => ({ ...r, kod })));
   return { kesin, olasi };
 }
 
@@ -85,7 +97,12 @@ export function dampingSatiri(veri, gtip, tarih, ulke = null) {
       '. Seçilen tarih için güncel durum doğrulanmadı. Bakanlık listesini ve ilgili tebliği kontrol et. '
     : '';
   const listeNotu = 'Bakanlık listesi ' + trTarih(veri.meta.damping.listeTarihi) + ' tarihli; sonraki tebliğler için listeyi kontrol et.';
-  const { kesin, olasi } = dampingBul(veri, gtip);
+  const { kesin, olasi } = dampingBul(veri, gtip, tarih);
+  const celik = kesin.some(r => r.teblig === '2026/17' && ulkeUyar(r, ulke));
+  if (celik) {
+    kaynak.ad = '2026/17 · Yassı çelik · ' + (tarih >= '2026-12-31' ? '31.12.2026 değişikliği' : '16.06.2026');
+    kaynak.url = tarih >= '2026-12-31' ? CELIK_DEGISIKLIK : CELIK_ILK;
+  }
   if (!kesin.length) {
     if (olasi.length) return { durum: 'bilgi', kaynak,
       metin: uyari + 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
@@ -101,10 +118,13 @@ export function dampingSatiri(veri, gtip, tarih, ulke = null) {
     metin: ulke.ad + ' menşei için önlem yok. Bu GTİP’te önlem uygulanan menşeler: ' + tumUlkeler + '. ' + listeNotu };
   const liste = gruplu(uyan).map(g => g.madde + ' (' + g.gtipMetni + '): ' + g.rows.map(r => dampingKalemi(r, tarih)).join(' · ') +
     (g.aciklama.length ? ' · Not: ' + g.aciklama.join(' ') : ''));
+  // 2026/17 Resmî Gazete'den işlendi; listenin eskiliği bu kaydı “doğrulanmadı” yapmaz.
+  if (uyari && celik) return { durum: 'var', kaynak, liste,
+    metin: '2026/17 kaydı 31.12.2026 değişikliğiyle güncel; ürün özelliklerini ve muafiyet şartlarını kontrol et. Diğer kayıtlar: ' + uyari };
   if (uyari) return { durum: 'bilgi', kaynak, liste,
     metin: uyari + (ulke ? ulke.ad + ' menşeiyle eşleşen' : 'GTİP ile eşleşen') + ' eski kayıtlar aşağıdadır.' };
   return { durum: 'var', kaynak, liste,
-    metin: (ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
+    metin: (celik ? '2026/17 için ürün özelliklerini ve muafiyet şartlarını kontrol et. ' : ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
       'Ürün tanımı tebliğin karar maddesindekidir; eşya tanıma uymuyorsa önlem uygulanmaz. ' + listeNotu };
 }
 
@@ -168,7 +188,7 @@ function petSatiri(r, tarih, uyari) {
     kaynaklar.push({ ad: t.no + ' Tebliği m.3–7 · RG ' + trTarih(t.rgTarih), url: t.url });
     liste.push(t.no + ' · ' + trTarih(t.gecerlilik) + ' tarihinden geçerli, yayım ' + trTarih(t.rgTarih) + '.');
     if (tarih < t.rgTarih) liste.push('Seçilen tarihte Tebliğ henüz yayımlanmamıştı. Başvuru imkânını Bakanlıktan teyit et.');
-    liste.push('İthalat İşlemleri üzerinden TPS-0951 ile e-imzalı başvuru. Tahsiste ilk gelen ilk alır. Lisans başına tek ülke veya gümrük bölgesi ve en çok ' + t.lisansTon + ' ton.',
+    liste.push((cips ? 'İthalat Belge İşlemleri' : 'İthalat İşlemleri') + ' üzerinden TPS-0951 ile e-imzalı başvuru. Tahsiste ilk gelen ilk alır. Lisans başına tek ülke veya gümrük bölgesi ve en çok ' + t.lisansTon + ' ton.',
       'Yeni lisans için son lisansın belge tarihinden en az 30 gün geçmeli ve önceki lisans kapsamındaki tüm ithalat işlemleri tamamlanmalı.',
       'Lisans devredilemez. Tescilde aranır. Beyannamenin 44 no.lu kutusuna 23 haneli belge referans numarasını ve tarihini yaz. Eşya lisans süresinde serbest dolaşıma girmeli.');
   } else liste.push('Bu tarihte kontenjan başvuru usulü doğrulanmadı.');

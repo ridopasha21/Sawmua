@@ -49,7 +49,7 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
   const kosullu = liste => oku(veri.kosullu, v => kosulluUyarilar(v, d).filter(u => liste.includes(u.liste)).map(kosulluMetni));
   return {
     gozetim: veri.gozetim && (gozetimBul(veri.gozetim, d, tarih).gecis || gozetimBul(veri.gozetim, d, tarih).ocakGecis) ? null : oku(veri.gozetim, v => gozetimBul(v, d, tarih).kesin.map(k => satir(gozetimSatiri(k), [k.kod, k.kosul, k.haric, k.merkez]))),
-    damping: oku(veri.tpsa, v => dampingBul(v, d).kesin.map(r => satir(kisa(r.madde) + ', ' + menseAdi(r) + ': ' + (r.oran || 'oran tabloda yok') + ' (Tebliğ ' + r.teblig + ')', [r.tur, r.firma, r.gecici, r.abHaric]))),
+    damping: oku(veri.tpsa, v => dampingBul(v, d, tarih).kesin.map(r => satir(kisa(r.madde) + ', ' + menseAdi(r) + ': ' + (r.oran || 'oran tabloda yok') + ' (Tebliğ ' + r.teblig + ')', [r.tur, r.firma, r.gecici, r.abHaric]))),
     korunma: tarih >= '2027-01-01' ? null : oku(veri.tpsa, v => korunmaBul(v, d).kesin.map(r => korunmaMetni(r, tarih))),
     // Tebliğ numarası her yıl değişir; aynı denetim yeni numarayla sürüyorsa haber sayılmaz.
     denetim: oku(veri.ugd, v => ugdBul(v, d, tarih).kesin.map(x => satir(x.teblig.ad + (x.ek.tur === 'yasak' ? ' (ithali yasak ürünler)' : ''), [x.ek.tur, x.kod, x.tanim ?? '', x.ek.kosul ?? '']))),

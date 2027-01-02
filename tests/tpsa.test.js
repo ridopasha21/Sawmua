@@ -134,3 +134,71 @@ test('2027 PET alt kodlarında yalnız karar bilgisi verilir', () => {
   }
   assert.equal(korunmaSatiri(veri, '390761100000', '2028-12-31').liste, undefined);
 });
+
+import { YASSI_CELIK_EK1 } from '../data/yassi-celik-2026-17.js';
+import { TGTC_KODLARI as kodlar27 } from '../data/tgtc-kodlari.js';
+
+const celik = (kod, gun, esya) => dampingBul(veri, kod, gun, esya).kesin.filter(r => r.teblig === '2026/17');
+test('2026/17 iki Ek-1 ve iki cetvelde 98 tam kod, yalnız Çin ve Kore', () => {
+  const yeni = new Set(kodlar27.split('|').flatMap(g => {
+    const [b, s] = g.split(':');
+    return s.split(',').map(x => b + x);
+  }));
+  assert.equal(new Set(YASSI_CELIK_EK1).size, 98);
+  for (const k of YASSI_CELIK_EK1) {
+    assert.ok(cetvel.includes(k) && yeni.has(k), k);
+    for (const gun of ['2026-06-16', '2026-12-30', '2026-12-31', '2027-01-30']) {
+      const rows = celik(k, gun);
+      assert.deepEqual(rows.map(r => [r.menseAdi, r.oran]), [['Çin', '%22,37-%32,40'], ['Güney Kore', '%10,48-%27,00']]);
+      assert.ok(rows.every(r => r.rgTarih === '2026-06-16' && r.firma && !ulkeUyar(r, ulkeBul('Japonya'))));
+    }
+  }
+  for (const k of ['722599000010','722699700011','722699700019','720916909011','720917909011','720918919011','720918999011'])
+    assert.equal(celik(k, '2026-12-31').length, 0);
+  assert.equal(celik('722599000021', '2026-06-15').length, 0);
+});
+
+test('2026/17 Ek m.1 yalnız taşıt imalatı ve koda uygun nitelikle 31 Aralık’ta başlar', () => {
+  const lp = { lp: true }, ileri = { ileriYuksekDayanim: true, mpa: 780 };
+  for (const [k, n] of [['721049009011', lp], ['722550800012', ileri], ['722592000010', lp], ['722592000010', ileri]]) {
+    const e = { ...n, yalnizTasitImali: true };
+    assert.equal(celik(k, '2026-12-30', e).length, 2);
+    assert.equal(celik(k, '2026-12-31', e).length, 0);
+    assert.equal(celik(k, '2026-12-31', n).length, 2);
+    assert.equal(celik(k, '2026-12-31', { yalnizTasitImali: true }).length, 2);
+    assert.match(celik(k, '2026-12-31')[0].aciklama.join(), /YGM/);
+  }
+  for (const [k, n] of [['721049009011', ileri], ['722550800012', lp], ['722592000010', { ...ileri, mpa: 779 }]])
+    assert.equal(celik(k, '2026-12-31', { ...n, yalnizTasitImali: true }).length, 2);
+});
+
+test('2026/17 m.5 belge usulü 30 Ocak’ta değişir, zincirleme muafiyet yok', () => {
+  for (const k of ['722599000029', '722699700029']) {
+    assert.match(celik(k, '2027-01-29')[0].aciklama.join(), /2025\/1/);
+    const not = celik(k, '2027-01-30')[0].aciklama.join();
+    assert.match(not, /YGM/);
+    assert.doesNotMatch(not, /2025\/1/);
+    for (const [boyali, cinkoYuzdesi, sayi] of [[true, 89, 2], [false, 90, 2], [false, 89, 0]])
+      assert.equal(celik(k, '2027-01-30', { boyali, cinkoYuzdesi }).length, sayi);
+  }
+});
+
+test('2026/17 kartta menşeyi süzer ve iki yürürlük tarihini ayırır', () => {
+  for (const ad of ['Çin', 'Güney Kore']) {
+    const satir = gun => dampingSatiri(veri, '721049009011', gun, ulkeBul(ad));
+    assert.doesNotMatch(satir('2026-12-30').liste.join(), /yağlayıcı fosfat/);
+    assert.match(satir('2026-12-31').liste.join(), /yağlayıcı fosfat/);
+    assert.match(satir('2027-01-29').liste.join(), /2025\/1/);
+    assert.doesNotMatch(satir('2027-01-30').liste.join(), /2025\/1/);
+  }
+  const diger = dampingSatiri(veri, '721049009011', '2027-01-30', ulkeBul('Japonya'));
+  assert.doesNotMatch((diger.liste ?? []).join(), /2026\/17/);
+});
+
+test('2026/17: 2027 tarihinde liste uyarısı çelik kaydının güncelliğini gizlemez', () => {
+  const s = dampingSatiri(veri, '721049009011', '2027-01-30', ulkeBul('Çin'));
+  assert.equal(s.durum, 'var');
+  assert.match(s.metin, /^2026\/17 kaydı 31\.12\.2026 değişikliğiyle güncel.*muafiyet şartlarını.*Diğer kayıtlar: Bakanlık listesi 26\.11\.2026/);
+  assert.match(s.kaynak.url, /20261231-22/);
+  assert.equal(dampingSatiri(veri, '902129000000', '2027-01-30', ulkeBul('Güney Kore')).durum, 'bilgi');
+});
