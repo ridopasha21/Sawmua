@@ -30,7 +30,7 @@ test('2017/7: bugünkü kod cetvelde var ve İthalat 2026/17’nin aynı ekinde 
 test('2017/7: liste, yasak ve izin sonucunu belirler', () => {
   const o = g => ihracatOzeti(s(g));
   assert.equal(o('292119990033'), 'yasak, şartlı izin');
-  assert.equal(o('293159900011'), 'yasak, şartlı izin');
+  assert.equal(o('293159900011'), 'yasak, izin olabilir'); // kod karşılığı başka listeden: kesin yazılmaz
   assert.equal(o('293339990039'), 'şartlı yasak, şartlı izin');
   assert.equal(o('293070000000'), 'şartlı yasak, izin');
   assert.equal(o('281219900000'), 'şartlı yasak, şartlı izin');
@@ -40,6 +40,8 @@ test('2017/7: liste, yasak ve izin sonucunu belirler', () => {
 test('2017/7: kodu değişen madde eski kodunu ve dayanağını yazar; yalnız “Diğerleri” yazan satır doğrulanmadı', () => {
   const sarin = bul('293159900011', 'S1');
   assert.equal(sarin.durum, 'listede'); assert.equal(sarin.kodDegisti, true); assert.match(sarin.neden, /2931\.39\.90\.00\.14.*2026\/17 Ek-1/);
+  assert.match(sarin.neden, /teyit et/);
+  for (const [ek, , kod, , , d] of kimyasal) if (d === 'K') assert.match(ihracatOzeti(s(kod)), /^yasak, izin olabilir$/, ek + ' ' + kod);
   assert.equal(bul('292119990033', 'S1').kodDegisti, false);
   assert.match(bul('293335000000', 'S2b').neden, /2933\.39\.99\.00\.17/);
   for (const k of ['293090959049', '293159900019', '293149800019', '293149800029']) assert.equal(bul(k, 'S1').durum, 'dogrulanmadi', k);
@@ -51,4 +53,12 @@ test('2017/7: tebliğde yazmayan aday kod ve başka eşyaya geçen kod kesin yaz
   assert.equal(ihracatOzeti(s(KIMYASAL_BASKA)), 'izin olabilir'); assert.match(bul(KIMYASAL_BASKA, 'S2b').neden, /Norfentanil/);
   assert.deepEqual(s('293090959052'), []); assert.deepEqual(s('292219000015'), []);
   assert.deepEqual(s('292215000000', '2017-08-03'), []); assert.equal(s('292215000000', '2020-09-17')[0].durum, 'dogrulanmadi');
+});
+
+test('2017/7: bugünkü kod karşılığı, karşılığın doğrulandığı günden önceye taşınmaz', () => {
+  for (const [ek, , kod, , , d] of kimyasal) if (d === 'K') {
+    for (const r of s(kod, '2025-12-31')) { assert.equal(r.durum, 'dogrulanmadi', ek + ' ' + kod); assert.ok(!r.kodDegisti); assert.match(r.neden, /seçilen tarihteki karşılığı doğrulanmadı/); }
+    assert.equal(s(kod, '2026-01-01')[0].durum, 'listede', kod);
+  }
+  assert.equal(s('292215000000', '2025-12-31')[0].durum, 'listede');
 });

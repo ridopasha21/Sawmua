@@ -23,6 +23,7 @@ export function ihracatBul(gtip, tarih = '9999-12-31') {
       const esya = kod.map(x => x[1]).filter(Boolean), sartli = r.sartli || kod.every(x => /^yaln[ıi]z|\(yaln[ıi]z/i.test(x[1] ?? ''));
       const yillik = r.kodNotu?.filter(([g]) => g <= tarih).at(-1)?.[1];
       const eskiMetin = r.metin && tarih < r.metin ? 'Madde ' + gun(r.metin) + ' tarihinde değişti; seçilen tarihteki hâli doğrulanmadı.' : r.kodNotu && !yillik ? 'Kodu yazan yıllık tebliğin seçilen tarihteki hâli doğrulanmadı.' : '';
+      if (yeni.length && tarih < r.karsilikBas) return [{ ...r, esya, sartli, durum: 'dogrulanmadi', neden: 'Tebliğdeki kod (' + yeni.map(x => noktali(x[2])).join(', ') + ') değişti; seçilen tarihteki karşılığı doğrulanmadı.' }];
       return [{ ...r, esya, sartli, durum: eskiMetin ? 'dogrulanmadi' : 'listede', kodDegisti: yeni.length > 0, neden: eskiMetin || (yeni.length ? 'Tebliğdeki kod (' + yeni.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde bu maddenin değil. ' + r.karsilikNot : '') || yillik || r.gerekce || 'Tebliğ bu kodu yazıyor: ' + kod.map(x => noktali(x[0])).join(', ') + '.' }];
     }
     const eski = r.eski?.filter(([p]) => uyar(p)) ?? [];
@@ -46,7 +47,7 @@ function doldur(kap, kayitlar, tarih) {
     bolum.append(el('strong', TURLER[tur]), el('p', NE_DEMEK[tur], 'ptr-not'), ul);
     for (const r of grup) {
       const li = el('li'), bas = el('div', '', 'ptr-bas'), kaynak = el('p', '', 'ptr-dayanak'), t = TEBLIGLER[r.teblig]; li.dataset.no = r.no;
-      bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : (r.kodDegisti ? 'Madde listede, kodu değişti' : 'Kod listede') + (r.sartli ? ', şarta bağlı' : ''), 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
+      bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : (r.kodDegisti ? 'Madde listede, kod karşılığı teyit gerekli' : 'Kod listede') + (r.sartli ? ', şarta bağlı' : ''), 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
       li.append(bas);
       if (r.esya.length) li.append(el('p', 'Tebliğdeki eşya: ' + r.esya.join('; ')));
       if (r.kurum) li.append(el('p', 'İzni veren kurum: ' + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
@@ -65,11 +66,11 @@ function doldur(kap, kayitlar, tarih) {
   kap.append(genel, el('p', '“Doğrulanmadı” yazan satırda kodu değil tebliğdeki eşya adını esas al. Kurumların başka ihracat koşulları burada yoktur.', 'ptr-not'), el('p', 'Son kontrol: ' + gun(KONTROL), 'muted'));
 }
 
-/** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan bulunan “olabilir” diye yazılır. */
+/** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan ya da başka listeden bulunan “olabilir” diye yazılır. */
 export function ihracatOzeti(kayitlar) {
   const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim' }, kesin = [], olasi = [];
   for (const tur of Object.keys(TURLER)) {
-    const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede');
+    const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede' && !r.kodDegisti);
     if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);
   }
   return [kesin.join(', '), olasi.length ? olasi.join(', ') + ' olabilir' : ''].filter(Boolean).join(' · ');

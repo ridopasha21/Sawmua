@@ -45,9 +45,9 @@ for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontro
   await page.emulateMedia({ colorScheme: tema }); await page.setViewportSize({ width: en, height: 844 });
   await page.goto('/kart/?gtip=293159900011#tum-bilgiler');
   const p = page.locator('#belge-bolum .ihr-panel');
-  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse yasak, şartlı izin');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse yasak, izin olabilir');
   await p.locator('summary').first().click();
-  await expect(p.locator('[data-no=S1] .ptr-sonuc')).toHaveText('Madde listede, kodu değişti');
+  await expect(p.locator('[data-no=S1] .ptr-sonuc')).toHaveText('Madde listede, kod karşılığı teyit gerekli');
   await expect(p.locator('[data-no=S1]')).toContainText('2931.39.90.00.14');
   await expect(p.locator('[data-no=S1b]')).toContainText('uygunluk belgesi');
   await p.screenshot({ path: bilgi.outputPath('kimyasal.png') });

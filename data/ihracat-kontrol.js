@@ -2,7 +2,7 @@
 // 96/31 malı yalnız adıyla sayar, 2006/7 bir bölümünde kod verir, 2023/4 baştan sona kodludur.
 //   kod  : tebliğin (ya da kodVeren metnin) yazdığı ve bugünkü cetvelde bulunan kod → “Listede”
 //   eski : tebliğin yazdığı ama bugünkü cetvelde olmayan kod, [bugünkü kod, eşya, tebliğdeki kod] → “Doğrulanmadı”
-//   karsilik: kodu değişmiş ama karşılığı resmî bir listede aynı maddeyle yazılı olan kod, [bugünkü kod, eşya, tebliğdeki kod, neden] → “Madde listede, kodu değişti”
+//   karsilik: kodu değişmiş ama karşılığı resmî bir listede aynı maddeyle yazılı olan kod, [bugünkü kod, eşya, tebliğdeki kod, neden] → “Madde listede, kod karşılığı teyit gerekli”; başlıkta “olabilir”. karsilikBas: karşılığın doğrulandığı ilk gün, öncesi “Doğrulanmadı”
 //   aday : tebliğ kod yazmıyor; cetvel metnindeki eşya adına bakılarak bulundu, resmî eşleştirme değildir → “Doğrulanmadı”
 //          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
@@ -42,7 +42,7 @@ const KIM_TANIM = 'Bu kod 2017/7’de yazmıyor. Cetveldeki adı, Ek-2’deki ge
 const KIM_KURUM = 'Ticaret Bakanlığı İhracat Genel Müdürlüğü (tebliğdeki adıyla Ekonomi Bakanlığı)';
 const kimKod = (ek, d) => kimyasal.filter(x => x[0] === ek && x[5] === d).map(([, eski, kod, ad, cas]) => [kod, ad + (cas ? ', CAS ' + cas : ''), eski]);
 const kim = (no, tur, ek, yer, ad, diger) => ({ tur, teblig: '2017/7', yer, no, ad, bas: '2017-08-04', metin: '2020-09-18', ...(tur === 'izin' ? { kurum: KIM_KURUM } : {}),
-  kod: kimKod(ek, '').map(x => x.slice(0, 2)), karsilik: kimKod(ek, 'K'), karsilikNot: 'Aynı madde İthalat 2026/17 Ek-' + ek + '’de bugünkü kodla yazılı.',
+  kod: kimKod(ek, '').map(x => x.slice(0, 2)), karsilik: kimKod(ek, 'K'), karsilikBas: '2026-01-01', karsilikNot: 'Aynı madde İthalat 2026/17 Ek-' + ek + '’de bu kodla yazılı, ama ithalat listesi ihracat tebliğini değiştirmez; kod karşılığını beyandan önce teyit et.',
   eski: kimKod(ek, 'D'), eskiNot: 'Tebliğ bu satırda yalnız “Diğerleri” yazıyor; karşılığı cetveldeki üst başlıktan bulundu.', ...diger });
 
 const OZON_YASAK = {
