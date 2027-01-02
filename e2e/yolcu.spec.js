@@ -30,6 +30,12 @@ test('Yolcu muayenesi: karar ağacı, ticari mahiyet, 235/3, 5607, terk, vergi, 
   await page.click('#islem-form button[type=submit]');
   await expect(page.locator('#islem-sonuc .secenekler')).toContainText('Tek ve maktu vergi');
   await expect(page.locator('#islem-sonuc')).toContainText('6.345,00 TL'); // (40500 − 19350) × %30
+  await page.selectOption('[name=beyanDogru]', '0');
+  await page.click('#islem-form .yolcu-gosterge summary');
+  await page.selectOption('#islem-form [name=satisBelirtisi]', '1');
+  await page.click('#islem-form button[type=submit]');
+  await expect(page.locator('#islem-sonuc .secenekler')).toContainText('Ek inceleme gerekli');
+  await expect(page.locator('#islem-sonuc')).toContainText('ilgili bendin tüm koşullarını');
 
   // Ticari mi
   await page.click('#t-ticari');
