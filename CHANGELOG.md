@@ -7,6 +7,10 @@
 - Silinme sorusunun dayanağı m.133/1 olarak düzeltildi, eksik alt bentler yazıldı.
 - Soru kökleri, şıklar, doğru cevaplar ve hazır ses kayıtları değişmedi.
 
+## 02.01.2027 · Menşe TEV tarih kontrolü (ORK-30)
+
+Veri kontrol sınırından sonra anlaşma tablosuna dayanan TEV sonuçları için teyit istenir. Ukrayna’nın tercihli başlangıç tarihi korunur.
+
 ## 02.01.2027 · Akademi: Gümrük Kanunu m.234–242 (ORK-17)
 
 - Ceza ve itiraz anlatımı ile sekiz soru güncel metinle okundu. Vergi farkı ve noksan kıymet cezasını hesaplatan iki soru rejimi söylemiyordu; dahilde işlemede ceza farkın yarısı olduğundan ikinci bir şık da doğru sayılabilirdi. Sorular artık serbest dolaşıma girişi açıkça yazar.

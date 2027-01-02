@@ -71,6 +71,15 @@ export function tevSonuc(g) {
   const bitir = (durum, baslik, neden, kisa = '') => Object.assign(s, { durum, baslik, neden, kisa });
   if (g.varis === 'İsrail' || g.mense === 'İsrail') return bitir('belirsiz', 'İsrail bu tabloda değerlendirilmez', 'Bakanlığın açıklamasına göre İsrail ile ticaret 2.5.2024’ten beri durdurulmuştur.', 'Ticaret durduruldu');
   const yollar = varisYollari(g.varis);
+  // Belgesiz ihracat kullanıcı beyanı olabilir. Boş ülke kaydı ise yalnız tablonun bilgisidir.
+  const sinirSonrasi = g.tarih > GECERLI;
+  const teyit = () => {
+    s.uyarilar.push(`Veriler ${gun(GECERLI)} tarihine kadar kontrol edildi. Bu tarih mevzuatın yürürlük sonu değildir.`);
+    return bitir('belirsiz', 'Bu tarih için TEV sonucu doğrulanmadı',
+      `${gun(g.tarih)} tarihindeki anlaşmayı, belge koşullarını ve girdi oranını doğrula.` +
+      (s.yol?.yasak === 'pem' ? ' Çapraz kümülasyon için o günkü PEM Matrisini kontrol et.' : ''), 'Tarih için teyit gerekli');
+  };
+  if (!yollar.length && sinirSonrasi) return teyit();
   if (!yollar.length || g.belge === 'yok') {
     s.dayanak = ['kanun:m.194', 'dir:m.33'];
     return bitir('yok', 'TEV doğmaz', yollar.length ? 'TEV, karşı ülkede indirim sağlayan A.TR ya da menşe belgesi düzenlendiği için istenir. Bu ihracatta böyle bir belge yok.' : 'Türkiye’nin bu ülkeye ihracatta indirim sağlayan bir anlaşma kaydı yok; tercihli belge düzenlenmez.', 'Tercihli belge yok');
@@ -79,7 +88,7 @@ export function tevSonuc(g) {
   if (!y) return { eksik: 'İhracatta düzenlenen belgeyi seç.' };
   s.yol = y; s.dayanak = [...y.dayanak]; s.yonetmelik = y.yonetmelik ?? null;
   if (y.bilgi) s.uyarilar.push(y.bilgi);
-  if (g.tarih && g.tarih > GECERLI) s.uyarilar.push(`Kurallar ${gun(GECERLI)} tarihine kadar kontrol edildi. Seçtiğin tarih daha sonra: yeni yönetmelik, yazı ya da PEM Matrisi çıkıp çıkmadığına bak.`);
+  if (sinirSonrasi) return teyit();
 
   // Tarih: ülke yeni kurallara geçmeden önceki ihracat
   if (g.tarih && y.basla && g.tarih < y.basla) return bitir('belirsiz', 'Bu tarih için sonuç verilmiyor', y.geriye && g.tarih >= y.geriye[0] ? y.geriye[1] : y.ilk ? `Bu yol, bu ülke için ${gun(y.basla)} tarihinde uygulanmaya başladı. Daha önceki ihracatta bu anlaşmanın belgesiyle sonuç verilmez; o gün hangi belgenin düzenlendiğine bak.` : `Buradaki kural ${gun(y.basla)} tarihinden beri geçerli. Daha önceki ihracatta o günkü menşe kuralına bak.`, 'Eski tarih');

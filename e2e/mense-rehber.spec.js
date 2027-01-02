@@ -111,3 +111,20 @@ test('Menşe: TEV doğar mı? Ülke, belge ve girdiye göre sonuç gelir, TEV he
   await expect(page.locator('#tev-form')).toBeVisible();
   expect(hatalar).toEqual([]);
 });
+
+test('Menşe: TEV kontrol sınırı aşılınca kesin karar ve hesap bağlantısı kalkar', async ({ page }) => {
+  await page.goto('/mense/#tev');
+  const f = page.locator('#tev-form'), sonuc = page.locator('#tev-sonuc');
+  await f.locator('[name=varis]').selectOption('Almanya');
+  await f.locator('[name=mense]').selectOption('Çin');
+  await f.locator('[name=tarih]').fill('2026-12-31');
+  await expect(sonuc.locator('.sonuc-baslik')).toHaveText('VAR TEV doğar');
+  await f.locator('[name=tarih]').fill('2027-01-01');
+  await expect(sonuc.locator('.sonuc-baslik')).toContainText('DOĞRULANMADI');
+  await expect(sonuc).toContainText('yürürlük sonu değildir');
+  await expect(sonuc.getByText('TEV tutarını hesapla')).toHaveCount(0);
+  await expect(page.locator('#tev-girdiler li')).toHaveCount(0);
+  await f.locator('[name=varis]').selectOption('Ukrayna');
+  await expect(sonuc).toContainText('vergi indirimi 1.1.2027');
+  await expect(sonuc).toContainText('PEM Matrisini kontrol et');
+});
