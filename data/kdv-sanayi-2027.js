@@ -34,7 +34,7 @@ export const KDV_SANAYI_SATIR = derle([
   sor('841869009919', L28, 'Yalnız süt soğutma tankları %10 KDV kapsamındadır.', 'Süt soğutma tankı'),
   sor('841920', L22, 'Tıbbi cihaz yönetmelikleri kapsamındaki sterilizatör %10 KDV kapsamındadır. Laboratuvar veya veterinerlik için olup yönetmelik dışında kalanda genel oran %20 uygulanır.', 'Tıbbi cihaz yönetmelikleri kapsamındaki sterilizatör'),
   sor('842129800011', L22, 'Tıbbi cihaz yönetmelikleri kapsamındaki diyalizör %10 KDV kapsamındadır. Ürünün belgesini doğrulayın.', 'Tıbbi cihaz yönetmelikleri kapsamındaki diyalizör'),
-  tibbi('841410899011 841989989019 842119209000 842240000019 842310900011 842310900019 847982000000 848130990011 848130990019'),
+  tibbi('841410899011 841989989019 842119209000 842240000019 842310900011 842310900019 847982000000 848130990011 848130990019 848180810021'),
   on('842441 842449 842482', L28 + ' · eski kod 8424.81, dipnot 52 (s.23)' + ozelge('14.01.2019', 'E.5526')),
   sor('842820209000 842820809000', L28, 'Yalnız tarımda kullanılmak üzere özel olarak imal edilmiş pnömatik elevatör ve konveyörler %10 KDV kapsamındadır.', 'Tarım için özel imal edilmiş elevatör veya konveyör'),
   on('842890710000', L28),

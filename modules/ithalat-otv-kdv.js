@@ -6,6 +6,7 @@ import { malzemeKdv2027 } from '../data/kdv-malzeme-2027.js';
 import { tasitKdv2027 } from '../data/kdv-tasit-2027.js';
 import { kimyaKdv2027 } from '../data/kdv-kimya-2027.js';
 import { tarimKdv2027 } from '../data/kdv-tarim-2027.js';
+import { KDV_2027_YENI_KOD } from '../data/kdv-yeni-kod-2027.js';
 import { donemBul, donemKodlari } from './donem.js';
 import { DONEMLER } from '../data/donemler.js';
 import { KISMI_2027, KDV_2027_SATIR, OTV3_2027_DUZELTME, OTV4_2027_DUZELTME, TANIM_DEGISEN_2027 } from '../data/2027-kdv-otv-kismi.js';
@@ -45,7 +46,9 @@ const satirKdv2027 = d => tekstilKdv2027(d) ?? deriKdv2027(d) ?? sanayiKdv2027(d
 function kismi2027(kind, d, tarih) {
   if (!/^\d{12}$/.test(d) || !tarihGecerli(tarih) || tarih < KISMI_2027.start || tarih > KISMI_2027.checkedThrough) return null;
   if (kind === 'ÖTV') return otv2027(d, tarih);
-  if (!donemKodlari(donemBul(tarih)).has(d) || !donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d)) return null;
+  if (!donemKodlari(donemBul(tarih)).has(d)) return null;
+  // Yeni ya da tanımı değişen kod, yalnız tek tek karşılaştırılmışsa açılır.
+  if (!KDV_2027_YENI_KOD.has(d) && (!donemKodlari(donemBul('2026-12-31')).has(d) || degisen2027.has(d))) return null;
   if (kind === 'KDV') {
     const gida = gidaKdv2027(d);
     if (gida) return gida.oran ? { durum:'oran', ...gida } : null;
@@ -158,7 +161,7 @@ export function vatGuidance(code, date) {
   const d = digitsOf(code), k = kdvKarari(d, date), L = liste(date), { KAYNAKLAR } = L;
   if (tarihGecerli(date) && date >= KISMI_2027.start && date <= KISMI_2027.checkedThrough && donemKodlari(donemBul(date)).has(d)) {
     const gida = gidaKdv2027(d);
-    if (gida?.message) return { source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · ' + gida.dayanak, message:gida.message };
+    if (gida?.message) return { source:KISMI_2027.kdv, authority:'2007/13033 sayılı Karar · ' + gida.dayanak, message:gida.message, ...(gida.choices ? { choices:gida.choices } : {}) };
     const satir = satirKdv2027(d), authority = '2007/13033 sayılı Karar · ' + satir?.dayanak;
     if (satir?.kaynak) return { source:satir.kaynak, authority:satir.dayanak, message:satir.not };
     if (satir?.not) return { source:KISMI_2027.kdv, authority, message:satir.not + ' GTİP tek başına yeterli değil.', choices:satir.secenekler };

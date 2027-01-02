@@ -11,7 +11,7 @@ const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 // [fasıl, GTİP, %10, %20, koşullu, yeni kod]
 for (const [f, adet, on, yirmi, kosul, yeni] of [
   [50,33,29,0,4,0], [51,83,68,0,15,0], [52,202,202,0,0,0], [53,49,23,0,26,0], [54,231,227,0,4,0],
-  [55,159,156,1,0,2], [56,104,66,0,38,0], [58,87,86,0,1,0], [59,79,22,0,57,0], [60,118,118,0,0,0],
+  [55,159,158,1,0,0], [56,104,66,0,38,0], [58,87,86,0,1,0], [59,79,22,0,57,0], [60,118,118,0,0,0],
 ]) test('2027 tekstil KDV · fasıl ' + f, () => {
   const say = { on:0, yirmi:0, kosul:0, yeni:0 };
   const satirlar = kodlar.filter(d => d.startsWith(f));
@@ -46,7 +46,7 @@ test('özelgeyle genel orana bağlanan kod ve komşuları', () => {
 test('ürün niteliğine bağlı satırlarda oran kendiliğinden gelmez', () => {
   for (const d of ['500200000000','530110000000','530129000000','560122100011','560500009000','540490900000','560749190000','560749900000','590410000000','591190990019']) assert.equal(kdv(d), null, d);
   assert.match(vatGuidance('560500009000', gun).message, /Gerçek metalize.*püskürtülmesiyle/);
-  assert.match(vatGuidance('550410000000', gun).message, /2027’de açıldı/);
+  for (const d of ['550410000000','550490000013']) assert.equal(kdv(d).percent, '10', d);
 });
 test('her önek cetvelde karşılık bulur, dönem dışına taşmaz', () => {
   assert.equal(new Set(KDV_TEKSTIL_SATIR.map(([o]) => o)).size, KDV_TEKSTIL_SATIR.length);

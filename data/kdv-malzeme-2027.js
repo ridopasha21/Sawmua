@@ -50,7 +50,7 @@ export const KDV_MALZEME_SATIR = derle([
   sor('400690004000', '(II) 3, s.12' + S + '5.8.1', 'Sirküler vulkanize edilmiş kauçuktan ipliği %10 KDV kapsamında sayar. Bu kod vulkanize edilmemiş kauçuktandır. İplik niteliğini doğrulayın.', 'Kapsamı doğrulanan kauçuk iplik'),
   kaplama('400811 400819 400829009000', ozelge('29.09.2011', 'KDV. 28-1665')),
   sor('400821900000', '(II) 4, 6-a ve 7, s.12' + ozelge('02.06.2010', 'KDV 28-155') + ozelge('10.11.2010', 'KDV-28-45'), 'Ayakkabı aksamı imalinde kullanılan suni kösele ve mensucat mesnetli levha %10 KDV kapsamındadır. Diğer kauçuk levhada genel oran %20 uygulanır.', 'Ayakkabı için suni kösele veya mensucat mesnetli levha'),
-  tibbi('401410000000 401490000014 401490000019 401519000019 401700009911'),
+  tibbi('392690979026 401410000000 401490000013 401490000014 401490000015 401490000019 401519000019 401700009911'),
   sor('401512', '(II) 22, s.13', 'Bu alt pozisyon tıp, cerrahi, dişçilik ve veterinerlik eldivenlerini kapsar. Tıbbi cihaz yönetmeliği kapsamında olduğu belgelenen eldiven %10 KDV kapsamındadır. Yalnız veterinerlik için olan ve yönetmelik dışında kalan eldivende genel oran %20 uygulanır.', 'Yönetmelik kapsamında olduğu belgelenen tıbbi eldiven'),
   sor('401590000000', L4, 'Mensucat esaslı giyim eşyası %10 KDV kapsamındadır. Yalnız kauçuktan olanda genel oran %20 uygulanır.', 'Mensucat esaslı giyim eşyası'),
   on('401692000000', L14 + ': silgi'),
