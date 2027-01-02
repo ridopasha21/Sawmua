@@ -19,7 +19,7 @@ export const KDV_2027_SATIR = Object.freeze([
   ['6301 6302 6303 6304','10','(II) 5, s.12'],
   ['6401 6402 6403 6404 6405','10','(II) 7, s.12'],
 ]);
-// (IV) sayılı ÖTV listesi 01.01.2027'de açıldı; sonucu null olan dört kod doğrulanmadı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
+// (IV) sayılı ÖTV listesi 01.01.2027'de açıldı; sonucu null olan üç kod doğrulanmadı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
 // SHA-256 değeri data/ithalat-otv-kdv.js içindekiyle aynı, RG 17.12.2026–01.01.2027 arasında (IV) listeyi değiştiren karar yok.
 // Satırlar o dosyadaki (IV) kayıtlarından okunur; listede eski kod yazan eşya 2027 cetvelindeki tanımıyla eşleştirildi.
 // Aşağıdakiler yalnız 2027'de geçerli, daha uzun önekli düzeltmelerdir (2024–2026 kayıtları değişmez). Sonuç null ise kayıt açılmaz.
@@ -52,9 +52,8 @@ export const OTV4_2027_DUZELTME = Object.freeze([
   ['841590009002 841590009009', '6.7', 'IV · 84.15, s.2: eski kod 8415.90.00.90.11; tanımla eşleşti, resmî korelasyon yok'],
   ['851714000012', '20', 'IV · 85.17, s.3: eski kod 8517.12.00.00.12; tanımla eşleşti, resmî korelasyon yok'],
   ['940511500011 940519500011', '20', 'IV · 94.05, s.5: eski kod 9405.10.50.10.11; tanımla eşleşti, resmî korelasyon yok'],
-  // Taklit kürkte istisnanın kapsamı, akıllı saatte eski cep telefonu satırıyla (8517.12.00.00.11) eşleşme doğrulanmadı.
+  // Taklit kürkte istisnanın kapsamı doğrulanmadı.
   ['430400', null, 'IV · 43, s.1'],
-  ['851713000011', null, 'IV · 85.17, s.3'],
   // “(Katı yakıtlı)” ibaresinin koşul mu, açıklama mı olduğu listeden anlaşılmıyor.
   ['841919000011', null, 'IV · 84.19, s.2'],
 ]);

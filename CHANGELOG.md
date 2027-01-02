@@ -10,6 +10,11 @@
 - BTB görsel düğmesi belirginleşti, telefonda tam genişlikte. Görsel yüklenmezse aynı düğmeyle yeniden denenir; BTB bağlantısından gelince bölüm ağaç beklenmeden açılır.
 - 2027’de yalnız ara satırının kodu boşalan 36 GTİP’te (8517.62.00.90, 8518.30.00.90 ve 9503) vadeli ithalat KKDF rozeti geri geldi. Tanımı değişen 75 ortak kod “Doğrulanmadı” kalır.
 
+## 02.01.2027 · ÖTV'si doğrulanmamış üç kod kesinleşti (ORK-03)
+
+- Akıllı saat (8517.13.00.00.11) cep telefonu satırından hesaplanır: 2021 cetveli onu listedeki satırla aynı tanımın altında sayıyor. Piroliz benzini (2707.50.00.00.12) ve bütan (2901.10.00.90.14) 16.12.2026–30.06.2027 için 14,6633 TL/kg: ayrıldıkları bütün satırlar listede ve tutarları aynı. Akıllı saatte hesap 01.01.2026'dan 31.12.2027'ye kadardır.
+- Termosifon, taklit kürk, HVO ve GTL motorin ile 2710.20.11.00.12 “Doğrulanmadı” kaldı. [Kaynak](kaynak/2027/otv-iv.md)
+
 ## 02.01.2027 · Vergi mutasyon testi kendiliğinden çalışır (ORK-26B)
 
 - Beş deneme, vergi hesabına dokunan PR’larda ve her pazartesi 08.00’de GitHub Actions’ta koşar; yakalanmayan bozulma işi kırmızı bitirir. [Ayrıntı](docs/vergi-mutasyon.md)
