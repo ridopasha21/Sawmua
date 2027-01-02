@@ -404,3 +404,19 @@ test.describe('Sörf kısayolları', () => {
     await expect(page.locator('#notlar')).toContainText('Fasıl notları yüklenemedi');
   });
 });
+
+test('Sörf: 2027 KKDF rozeti ara kodu boşalan satırlarda korunur', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-02T09:00:00Z'));
+  await page.goto('/sorf/#851762');
+  for (const [gtip, pozitif] of [
+    ['8517.62.00.90.11', true], ['9503.00.30.00.11', true],
+    ['4015.12.00.00.11', false], ['0201.30.10.00.00', false],
+  ]) {
+    await page.locator('#ara').fill(gtip.replaceAll('.', ''));
+    const satir = page.locator('.sorf-satir').filter({ has: page.getByText(gtip, { exact: true }) });
+    await expect(satir).toBeVisible();
+    const rozet = satir.locator('.sorf-rozet').filter({ hasText: /^KKDF$/ });
+    if (pozitif) await expect(rozet).toHaveAttribute('title', /Genel vadeli ithalatta %6/);
+    else await expect(rozet).toHaveCount(0);
+  }
+});
