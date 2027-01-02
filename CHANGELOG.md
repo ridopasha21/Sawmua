@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Kimyasal silah maddelerinin ihracatı, 2017/7 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, 2017/7'nin 94 kodunda yasağı, izni, uygunluk belgesini, başvuru yerini ve süreyi gösterir.
+- 51 kod aynen duruyor, 39'unun bugünkü karşılığı bulundu, 4'ü “Doğrulanmadı”. Genel tanıma uyabilecek 7 kod da “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2017-7.md)
+
 ## 02.01.2027 · Ticari kalite denetimi, 2027/21 (ORK-11)
 
 - 168 tarım ürünü kodunda GTİP kartı 2027/21'i, ekini, standardını ve TAREKS kurallarını gösterir. 2026 tarihlerinde 2026/21 görünmeye devam eder.

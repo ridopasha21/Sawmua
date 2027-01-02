@@ -11,7 +11,7 @@ const var_ = p => kodlar.some(k => k.startsWith(p)), nolar = (g, t) => ihracatBu
 test('İhracat: yazılan her kod bugünkü cetvelde var, “eski” denen kod gerçekten yok', () => {
   for (const r of KAYITLAR) {
     assert.ok(TEBLIGLER[r.teblig], r.no);
-    for (const p of [...(r.kod ?? []).map(x => x[0]), ...(r.eski ?? []).map(x => x[0]), ...(r.aday ?? []), ...(r.haric ?? [])]) assert.ok(var_(p), r.no + ' ' + p);
+    for (const p of [...(r.kod ?? []).map(x => x[0]), ...(r.eski ?? []).map(x => x[0]), ...(r.karsilik ?? []).map(x => x[0]), ...(r.aday ?? []), ...(r.haric ?? [])]) assert.ok(var_(p), r.no + ' ' + p);
     for (const [, , eski] of r.eski ?? []) assert.ok(!var_(eski), r.no + ' ' + eski);
     assert.ok(r.kod || r.eski || r.aday, r.no);
   }
@@ -19,9 +19,9 @@ test('İhracat: yazılan her kod bugünkü cetvelde var, “eski” denen kod ge
 
 test('İhracat: yürürlükteki her madde ya kartta ya “koda bağlanamayan” listesinde, bir kez', () => {
   const hepsi = [...KAYITLAR.map(r => r.no), ...KODSUZ.map(r => r[0])], aralik = (h, son, cikan = []) => Array.from({ length: son }, (_, j) => j + 1).filter(n => !cikan.includes(n)).map(n => h + n);
-  // O: 2023/4, T: ÜGD 2027/21 (kendi testinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
+  // O: 2023/4, T: ÜGD 2027/21, S: 2017/7 (kendi testlerinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
   const beklenen = [...aralik('Y', 12), ...aralik('İ', 24), ...aralik('K', 73, [25, 35, 36, 37, 38, 49, 50, 51])];
-  assert.deepEqual(hepsi.filter(n => !/^[OT]/.test(n)).sort(), beklenen.sort());
+  assert.deepEqual(hepsi.filter(n => !/^[OST]/.test(n)).sort(), beklenen.sort());
   assert.equal(new Set(hepsi).size, hepsi.length);
 });
 

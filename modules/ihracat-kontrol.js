@@ -18,16 +18,17 @@ export function ihracatBul(gtip, tarih = '9999-12-31') {
   const uyar = p => d.startsWith(p);
   return KAYITLAR.flatMap(r => {
     if ((r.bas && tarih < r.bas) || (r.bit && tarih > r.bit) || r.haric?.some(uyar)) return [];
-    const kod = r.kod?.filter(([p]) => uyar(p)) ?? [];
+    const yeni = r.karsilik?.filter(([p]) => uyar(p)) ?? [], kod = [...(r.kod?.filter(([p]) => uyar(p)) ?? []), ...yeni];
     if (kod.length) {
       const esya = kod.map(x => x[1]).filter(Boolean), sartli = r.sartli || kod.every(x => /^yaln[ıi]z|\(yaln[ıi]z/i.test(x[1] ?? ''));
       const yillik = r.kodNotu?.filter(([g]) => g <= tarih).at(-1)?.[1];
       const eskiMetin = r.metin && tarih < r.metin ? 'Madde ' + gun(r.metin) + ' tarihinde değişti; seçilen tarihteki hâli doğrulanmadı.' : r.kodNotu && !yillik ? 'Kodu yazan yıllık tebliğin seçilen tarihteki hâli doğrulanmadı.' : '';
-      return [{ ...r, esya, sartli, durum: eskiMetin ? 'dogrulanmadi' : 'listede', neden: eskiMetin || yillik || r.gerekce || 'Tebliğ bu kodu yazıyor: ' + kod.map(x => noktali(x[0])).join(', ') + '.' }];
+      return [{ ...r, esya, sartli, durum: eskiMetin ? 'dogrulanmadi' : 'listede', kodDegisti: yeni.length > 0, neden: eskiMetin || (yeni.length ? 'Tebliğdeki kod (' + yeni.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde bu maddenin değil. ' + r.karsilikNot : '') || yillik || r.gerekce || 'Tebliğ bu kodu yazıyor: ' + kod.map(x => noktali(x[0])).join(', ') + '.' }];
     }
     const eski = r.eski?.filter(([p]) => uyar(p)) ?? [];
-    if (eski.length) return [{ ...r, durum: 'dogrulanmadi', esya: [...new Set(eski.map(x => x[1]).filter(Boolean))], neden: 'Tebliğdeki kod (' + eski.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde yok; karşılığı eşya adından bulundu.' }];
-    return r.aday?.some(uyar) ? [{ ...r, durum: 'dogrulanmadi', esya: [], neden: 'Tebliğ kod yazmıyor; bu GTİP eşya adından bulundu.' }] : [];
+    if (eski.length) return [{ ...r, durum: 'dogrulanmadi', esya: [...new Set(eski.map(x => x[1]).filter(Boolean))], neden: 'Tebliğdeki kod (' + eski.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde yok' + (r.eskiNot ? '. ' + r.eskiNot : '; karşılığı eşya adından bulundu.') }];
+    const aday = r.aday?.find(uyar);
+    return aday ? [{ ...r, durum: 'dogrulanmadi', esya: [], neden: r.adayNot?.[aday] ?? 'Tebliğ kod yazmıyor; bu GTİP eşya adından bulundu.' }] : [];
   });
 }
 
@@ -45,7 +46,7 @@ function doldur(kap, kayitlar, tarih) {
     bolum.append(el('strong', TURLER[tur]), el('p', NE_DEMEK[tur], 'ptr-not'), ul);
     for (const r of grup) {
       const li = el('li'), bas = el('div', '', 'ptr-bas'), kaynak = el('p', '', 'ptr-dayanak'), t = TEBLIGLER[r.teblig]; li.dataset.no = r.no;
-      bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : r.sartli ? 'Kod listede, şarta bağlı' : 'Kod listede', 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
+      bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : (r.kodDegisti ? 'Madde listede, kodu değişti' : 'Kod listede') + (r.sartli ? ', şarta bağlı' : ''), 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
       li.append(bas);
       if (r.esya.length) li.append(el('p', 'Tebliğdeki eşya: ' + r.esya.join('; ')));
       if (r.kurum) li.append(el('p', 'İzni veren kurum: ' + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));

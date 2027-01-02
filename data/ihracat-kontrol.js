@@ -1,13 +1,16 @@
-// İhracat yasağı, ihracat izni ve ihracat kaydı: Ticaret Bakanlığının üç ihracat tebliği.
+// İhracat yasağı, ihracat izni ve ihracat kaydı: Ticaret Bakanlığının ihracat tebliğleri.
 // 96/31 malı yalnız adıyla sayar, 2006/7 bir bölümünde kod verir, 2023/4 baştan sona kodludur.
 //   kod  : tebliğin (ya da kodVeren metnin) yazdığı ve bugünkü cetvelde bulunan kod → “Listede”
 //   eski : tebliğin yazdığı ama bugünkü cetvelde olmayan kod, [bugünkü kod, eşya, tebliğdeki kod] → “Doğrulanmadı”
+//   karsilik: kodu değişmiş ama karşılığı resmî bir listede aynı maddeyle yazılı olan kod, [bugünkü kod, eşya, tebliğdeki kod, neden] → “Madde listede, kodu değişti”
 //   aday : tebliğ kod yazmıyor; cetvel metnindeki eşya adına bakılarak bulundu, resmî eşleştirme değildir → “Doğrulanmadı”
+//          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
 //   bit  : maddenin doğrulandığı son gün; sonrasındaki tarihte satır görünmez
 // Her maddenin numarası ya KAYITLAR’da ya KODSUZ’dadır (tests/ihracat-kontrol.test.js). Kurum adları tebliğdeki hâliyledir.
+import { kimyasal, KIMYASAL_ADAY, KIMYASAL_BASKA, KIMYASAL_URL } from './kimyasal-silah-2017-7.js';
 import { KARISIK, LAMPANT, ticariEk, TICARI_URL, YAS_DEGIL, YAS_POZISYON } from './ugd-ticari-2027.js';
 const TB = 'https://ticaret.gov.tr/ihracat/mevzuat/ihracat-rejimi/ihracat-tebligleri';
 export const KONTROL = '2027-01-02';
@@ -15,6 +18,7 @@ export const TEBLIGLER = Object.freeze({
   '96/31': { ad: 'İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31)', url: TB, son: '2021-08-06' },
   '2006/7': { ad: 'İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7)', url: TB, son: '2025-09-11' },
   '2023/4': { ad: 'Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat: 2023/4)', url: TB, son: '2023-04-28' },
+  '2017/7': { ad: 'Kimyasal Silahlar Sözleşmesi Ekinde Yer Alan Kimyasal Maddelerin İhracatına İlişkin Tebliğ (İhracat: 2017/7)', url: KIMYASAL_URL, son: '2020-09-18' },
   // Yıllık tebliğ; kodlar data/ugd-ticari-2027.js’ten gelir. Önceki yılın denetimi “Ürün güvenliği ve denetimi” satırındadır.
   '2027/21': { ad: 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2027/21)', kisa: 'ÜGD 2027/21', url: TICARI_URL, son: '2027-01-01' },
 });
@@ -30,6 +34,16 @@ const t = (no, tur, yer, ad, ek) => ({ tur, teblig: '2027/21', yer, no, ad, bas:
 const y = (no, ad, dayanak, ek) => ({ tur: 'yasak', teblig: '96/31', yer: 'yasak listesi, ' + no + '. madde', no: 'Y' + no, ad, dayanak, ...ek });
 const i = (no, ad, kurum, dayanak, ek) => ({ tur: 'izin', teblig: '96/31', yer: 'ön izin listesi, ' + no + '. madde', no: 'İ' + no, ad, kurum, dayanak, ...ek });
 const k = (no, ad, ek) => ({ tur: 'kayit', teblig: '2006/7', yer: no + '. madde', no: 'K' + no, ad, ...ek });
+
+// 2017/7: her ekin satırları data/kimyasal-silah-2017-7.js’ten gelir.
+const KIM_BELGE = 'Beyannamenin tescilinde ihracat uygunluk belgesi aranır; gümrük belgeyi elektronik görür, ıslak imzalı belge istenmez (m.2/3, 3/4). Firma, Tek Pencere’den İstanbul Maden ve Metaller İhracatçı Birliklerine başvurur; taahhütname (Ek-B) ve alıcının Nihai Kullanım Sertifikası (Ek-C) gerekir (m.3).';
+const KIM_SONRA = ' Taşıma belgesinin (CMR) örneği, fiili ihracattan sonra 20 iş günü içinde Birliğe verilir (m.5).';
+const KIM_TANIM = 'Bu kod 2017/7’de yazmıyor. Cetveldeki adı, Ek-2’deki genel tanıma (fosfora bağlı metil, etil veya propil grubu ya da N,N-dialkil fosforamidik dihalit) uyabilir; bu, sitenin okumasıdır.';
+const KIM_KURUM = 'Ticaret Bakanlığı İhracat Genel Müdürlüğü (tebliğdeki adıyla Ekonomi Bakanlığı)';
+const kimKod = (ek, d) => kimyasal.filter(x => x[0] === ek && x[5] === d).map(([, eski, kod, ad, cas]) => [kod, ad + (cas ? ', CAS ' + cas : ''), eski]);
+const kim = (no, tur, ek, yer, ad, diger) => ({ tur, teblig: '2017/7', yer, no, ad, bas: '2017-08-04', metin: '2020-09-18', ...(tur === 'izin' ? { kurum: KIM_KURUM } : {}),
+  kod: kimKod(ek, '').map(x => x.slice(0, 2)), karsilik: kimKod(ek, 'K'), karsilikNot: 'Aynı madde İthalat 2026/17 Ek-' + ek + '’de bugünkü kodla yazılı.',
+  eski: kimKod(ek, 'D'), eskiNot: 'Tebliğ bu satırda yalnız “Diğerleri” yazıyor; karşılığı cetveldeki üst başlıktan bulundu.', ...diger });
 
 const OZON_YASAK = {
   kod: [
@@ -292,6 +306,16 @@ export const KAYITLAR = Object.freeze([
     not: 'Yasak yalnız tebliğin Ek-A listesinde yer almayan ülkelere ihracatta uygulanır.', ...OZON_TARAF },
   { tur: 'izin', teblig: '2023/4', yer: 'm.4/2–10, Ek-4', no: 'O4h', ad: 'Hidroflorokarbonlar ve hidroflorokarbon içeren karışımlar', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', bas: '2023-05-10',
     not: 'Dökme olarak saf hâlde, kullanılmış, geri dönüştürülmüş veya ıslah edilmiş ihracatta her sevkiyat için ayrıca hidroflorokarbon kontrol belgesi aranır; beyannamenin tescilinde istenir.', ...HFC },
+  // ---------- 2017/7: Kimyasal Silahlar Sözleşmesi ekindeki maddeler ----------
+  kim('S1', 'yasak', 1, 'm.2/1, Ek-1', 'Kimyasal Silahlar Sözleşmesi, 1. liste maddeleri', { not: 'Tek istisna aşağıdaki izindir. Daha önce ithal edilmiş madde hiçbir amaçla ihraç edilemez.' }),
+  kim('S1b', 'izin', 1, 'm.2/1, 2/3, 3, 4/1 ve 5, Ek-1', 'Kimyasal Silahlar Sözleşmesi, 1. liste maddeleri: yalnız araştırma, tıbbi, farmasötik veya koruyucu amaçla, Sözleşmeye taraf ülkelere (Ek-A)', { sartli: true,
+    not: KIM_BELGE + ' Amacı gösteren belgeler de verilir. İzin 90 gün geçerlidir, uzatılmaz (m.4/1).' + KIM_SONRA }),
+  kim('S2', 'yasak', 2, 'm.2/2, Ek-2', 'Kimyasal Silahlar Sözleşmesi, 2. liste maddeleri, Sözleşmeye taraf olmayan ülkelere', { sartli: true, aday: KIMYASAL_ADAY, adayNot: Object.fromEntries(KIMYASAL_ADAY.map(k => [k, KIM_TANIM])),
+    not: 'Yasak yalnız tebliğin Ek-A listesinde yer almayan ülkelere ihracatta uygulanır.' }),
+  kim('S2b', 'izin', 2, 'm.2/3, 3, 4/2 ve 5, Ek-2', 'Kimyasal Silahlar Sözleşmesi, 2. liste maddeleri, Sözleşmeye taraf ülkelere (Ek-A)', { aday: [...KIMYASAL_ADAY, KIMYASAL_BASKA],
+    adayNot: { ...Object.fromEntries(KIMYASAL_ADAY.map(k => [k, KIM_TANIM])), [KIMYASAL_BASKA]: 'Tebliğ bu kodu Quinüklidin-3-ol (CAS 1619-34-7) için yazıyor; bugünkü cetvelde kod Norfentanil’in, Quinüklidin-3-ol 2933.35.00.00.00’da. Tebliğdeki eşya bu değil.' },
+    not: KIM_BELGE + ' İzin 1 yıl geçerlidir, uzatılmaz (m.4/2).' + KIM_SONRA }),
+  kim('S3', 'izin', 3, 'm.2/3, 3, 4/2 ve 5, Ek-3', 'Kimyasal Silahlar Sözleşmesi, 3. liste maddeleri, bütün ülkelere', { not: KIM_BELGE + ' İzin 1 yıl geçerlidir, uzatılmaz (m.4/2).' + KIM_SONRA }),
   // ---------- 2027/21: ihracatta ticari kalite denetimi ----------
   ...[['T1', 'Ek-1/A, B, D ve Ek-2', e => e !== 'Ek-1/C', ''], ['T2', 'Ek-1/C', e => e === 'Ek-1/C', SERTIFIKA]].map(([no, ek, uyar, sertifika]) => t(no, 'denetim', ek + ', m.15 ve 24', 'Ticari kalite denetimine tabi tarım ürünleri', {
     kod: [...new Map(ticariEk.filter(x => uyar(x[0])).flatMap(x => x[3]))], not: TAREKS + sertifika + ' Hariçte işleme, bedelsiz ihracat ve kapsam dışı ürünün özel referansları “Ürün güvenliği ve denetimi” satırındadır.' })),

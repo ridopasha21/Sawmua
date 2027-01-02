@@ -29,7 +29,7 @@ KONULAR = {
     'Damping ve korunma': (['Haksız Rekabet', 'Damping', 'Korunma Önlem', 'Telafi Edici'], 'data/gumruk/tpsa.json, scripts/import-tpsa.py'),
     'Tarife kontenjanı': (['Tarife Kontenjan', 'İthalatta Kota', 'Kontenjanı İdaresi'], 'data/gumruk/kontenjan*.json, data/sanayi-kontenjan.js, scripts/import-kontenjan.py'),
     'Tütün Fonu': (['Tütün Fonu'], 'modules/vergi-onlem.js (TUTUN_FONU)'),
-    'İzne tabi eşya': (['İthaline İlişkin Tebliğ', 'İthalatı Hakkında Tebliğ', 'İthalatta Alınacak İzin', 'Kimyasal Silahlar', 'Çift Kullanımlı'], 'data/gumruk/ithalat-izin.json, scripts/import-ithalat-izin.py'),
+    'İzne tabi eşya': (['İthaline İlişkin Tebliğ', 'İthalatı Hakkında Tebliğ', 'İthalatta Alınacak İzin', 'Kimyasal Silahlar', 'Çift Kullanımlı'], 'data/gumruk/ithalat-izin.json, scripts/import-ithalat-izin.py; ihracatı: data/kimyasal-silah-2017-7.js'),
     'Kullanılmış eşya': (['Kullanılmış', 'Yenileştirilmiş'], 'data/gumruk/kullanilmis.json, scripts/kullanilmis-ocr/'),
     'Yıllık harç ve ceza tutarları': (['Yeniden Değerleme', 'Harçlar Kanunu', 'Vergi Usul Kanunu Genel Tebliği'], 'data/yolcu/esya.js (telefon harcı), modules/tasit.js (CEZA_TABANI)'),
     'Gecikme zammı': (['Gecikme Zammı', 'Tahsilat Genel Tebliği', 'Tahsilat İşlemleri'], 'data/gecikme-zammi.js'),
