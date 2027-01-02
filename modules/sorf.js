@@ -50,7 +50,7 @@ export const SUZGEC_ONLEMLERI = Object.freeze([
 export async function veriYukle(tarih) {
   const al = p => p.catch(() => null);
   const [kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross] = await Promise.all(
-    [kosulluYukle(tarih), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(tarih), gozetimYukle(), izinYukle(), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
+    [kosulluYukle(tarih), tpsaYukle(), ihtisasYukle(), kontenjanYukle(), ugdYukle(), kullanilmisYukle(tarih), gozetimYukle(), izinYukle(tarih), btbIndexYukle(), ebtiYukle(), crossYukle()].map(al));
   return { kosullu, tpsa, ihtisas, kontenjan, ugd, kullanilmis, gozetim, izin, btb, ebti, cross };
 }
 
@@ -116,7 +116,7 @@ export function satirOzeti(gtip, tarih, v) {
     // EMY'de GV kaydı olmadığı için bakılamadı (sıfır sayılmaz).
     const bilgi = OLASI_BILGI.has(s.id) ? 'olasi' : (s.id === 'emy' || s.id === 'btb') ? 'kontrol' : 'yok';
     const durum = kaynakYok ? 'yuklenemedi' : s.donemDisi ? s.donemDisi : s.durum === 'bilgi' ? bilgi : s.durum;
-    onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum, ...(s.etiket ? { etiket: s.etiket } : {}) };
+    onlem[s.id] = s.id === 'emy' ? emyOzeti(s, durum) : { durum, ...(s.etiket ? { etiket: s.etiket } : {}), ...(durum === 'yok' && s.durumYazi ? { durumYazi: s.durumYazi } : {}) };
   }
   if (v.ugd && onlem.denetim && !donemDisi(v.ugd, tarih)) {
     const { kesin } = ugdBul(v.ugd, gtip, tarih);
@@ -198,6 +198,8 @@ function excelOnlem(o, x) {
     if (x.durum === 'yok') return '';
     return [x.etiket, x.metin, ...x.liste, ...x.kaynaklar.map(k => k.authority + ' (' + k.source + '); doğrulama: ' + k.start + ' – ' + k.checkedThrough)].filter(Boolean).join(' | ');
   }
+  // Listede olmamak izin aranmadığı anlamına gelmez; boş hücre yerine açıkça yazılır.
+  if (x.durumYazi) return x.durumYazi.toLocaleLowerCase('tr-TR') + '; genel hükümleri kontrol et';
   return DURUM_YAZI[x.durum] + (x.etiket ? ' (' + x.etiket + ')' : '');
 }
 

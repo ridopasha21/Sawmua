@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""2026 ithalat tebliğleri (izne, uygunluk yazısına veya belirli kurumlara bağlı eşya) → data/gumruk/ithalat-izin.json
+"""İthalat tebliğleri (izne, uygunluk yazısına veya belirli kurumlara bağlı eşya)
+2026 → data/gumruk/ithalat-izin.json, 2027 → data/gumruk/ithalat-izin-2027.json
 
-Kaynak: Mevzuat Bilgi Sistemi (mevzuat.gov.tr) konsolide metinleri, MevzuatTur=9 (indirme 20.12.2026):
-scripts/veri/ithalat-izin/<MevzuatNo>.html; 2026/17'nin ekleri Bakanlığın MBS'ye koyduğu xlsx dosyaları.
+Kaynak: Mevzuat Bilgi Sistemi (mevzuat.gov.tr) konsolide metinleri, MevzuatTur=9 (indirme 20.12.2026 ve 02.01.2027):
+scripts/veri/ithalat-izin/<MevzuatNo>.html, 2027 için 2027/ alt klasörü; …/17'nin ekleri Bakanlığın MBS'ye koyduğu xlsx dosyaları.
 
 Kullanım: python3 scripts/import-ithalat-izin.py --kontrol 2026-12-20
+          python3 scripts/import-ithalat-izin.py --yil 2027 --kontrol 2027-01-02
           python3 scripts/import-ithalat-izin.py --indir   (kaynakları yeniden indirir; tarayıcı User-Agent'ı gerekir)
 
 Kurallar:
@@ -46,7 +48,8 @@ TEBLIGLER = {
     42856: dict(no='2026/10', ad='Banknot ve benzeri kıymetli evraka mahsus kâğıtlar', baslik='BANKNOT VE BENZERİ KIYMETLİ EVRAKA',
                 kurum='Ticaret Bakanlığı İthalat Genel Müdürlüğü (SPK uygunluk yazısı varsa ayrıca aranmaz)',
                 belge='İzin Belgesi (TPS-983) veya SPK Uygunluk Yazısı (m.4)', rejim='Serbest dolaşım, dahilde ve hariçte işleme, geçici ithalat',
-                not_='TCMB ve bankaların ithalatında izin belgesi aranmaz. Banknot kâğıdını yalnız TCMB, çek kâğıdını yalnız bankalar ithal eder (m.7, m.8).'),
+                not_='TCMB ve bankaların yaptığı ithalatta ve SPK Uygunluk Yazısı alınan eşyada izin belgesi aranmaz (m.4/2-3). Payları Borsada işlem görmeyen halka açık şirketlerin sermaye piyasası araçlarının basımında kullanılan kâğıtta SPK Uygunluk Yazısı aranır (m.6). 6362 sayılı Kanun kapsamı dışında kalan ve halka açık ortaklık statüsü olmayan şirketlerin hisse senetleri için filigranlı kâğıt bunun dışındadır: izin belgesi başvurusuna Bakanlık İç Ticaret Genel Müdürlüğünün Uygunluk Yazısı eklenir (m.5/4). Banknot ve benzeri kıymetli evraka mahsus kâğıdı, devlet iç borçlanma senetleri ile özelleştirme idaresinin çıkardığı menkul kıymetlerin basım kâğıdını yalnız TCMB (m.7), çek kâğıdını yalnız bankalar (m.8) ithal eder.',
+                ozel={'4907': dict(kurum='Sermaye Piyasası Kurulu', belge='SPK Uygunluk Yazısı (m.6); bu kodda İzin Belgesi (TPS-983) aranmaz', **{'not': None})}),
     42857: dict(no='2026/11', ad='Patlayıcı maddeler, ateşli silahlar, bıçaklar ve benzeri aletler', baslik='PATLAYICI MADDELER, ATEŞLİ SİLAHLAR, BIÇAKLAR',
                 kurum='İçişleri Bakanlığı Emniyet Genel Müdürlüğü', belge='Uygunluk Yazısı (m.3)',
                 rejim='Serbest dolaşım, transit, antrepo, dahilde ve hariçte işleme, gümrük kontrolü altında işleme ve geçici ithalat',
@@ -80,10 +83,37 @@ GENEL = [
 ]
 
 
-def indir():
-    for n in list(TEBLIGLER) + [g['mevzuatNo'] for g in GENEL]:
+# 2027: 2026 özetinden yalnız farklı olan alanlar yazılır. İki yılın metni 02.01.2027'de satır satır karşılaştırıldı (kaynak/2027/ithalat-izin.md).
+# 2026 MevzuatNo → (2027 MevzuatNo, Resmî Gazete 31.12.2026 3. mükerrer belge sırası)
+NO_2027 = {42844: (47475, 10), 42846: (47477, 11), 42848: (47478, 12), 42849: (47479, 13), 42853: (47483, 16), 42856: (47487, 18),
+           42857: (47488, 19), 42860: (47476, 21), 42861: (47480, 22), 42863: (47486, 24), 42862: (47489, 25),
+           42852: (47482, 15), 42864: (47484, 23)}
+RG_2027 = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-{}.pdf'
+
+
+def yil_2027(t, n):
+    return {**t, 'no': t['no'].replace('2026/', '2027/'), 'rg': RG_2027.format(NO_2027[n][1])}
+
+
+def donem(yil):
+    """(tebliğler, genel, kaynak klasörü, çıktı, KSS no, banknot no, Resmî Gazete, cetvel klasörü, kapsam dışı notu)"""
+    kd = 'GTİP listesi olmayan tebliğler ({0}/1 fuar, {0}/6 GTS, {0}/9 kullanılmış eşya ayrı satırda, {0}/12 çift kullanımlı belge onayı, {0}/18 askıya alma, {0}/19 yetkilendirme) kod satırı üretmez.'.format(yil)
+    if yil == 2026:
+        return TEBLIGLER, GENEL, VERI, CIKTI, 42862, 42856, RG, 'data/arsiv/2026', kd
+    genel = []
+    for g in GENEL:
+        y = {**yil_2027(g, g['mevzuatNo']), 'mevzuatNo': NO_2027[g['mevzuatNo']][0]}
+        if y['no'] == '2027/15':
+            y['metin'] += ' Tebliğin Ek-2 Negatif Listesindeki eşyaya ve Kanun m.63 kapsamındaki yerli malı şartlı makine, ekipman ve yapı malzemesi listelerindeki eşyaya izin belgesi düzenlenmez; özel, istisnai ve teknik zorunluluk hâlleri ayrıdır (m.6).'
+        genel.append(y)
+    return ({NO_2027[n][0]: yil_2027(t, n) for n, t in TEBLIGLER.items()}, genel, VERI / '2027', KOK / 'data' / 'gumruk' / 'ithalat-izin-2027.json',
+            47489, 47487, '31.12.2026/33477 (3. Mük.)', 'data', kd)
+
+
+def indir(tebligler, genel, veri):
+    for n in list(tebligler) + [g['mevzuatNo'] for g in genel]:
         istek = urllib.request.Request(IFRAME.format(n), headers={'User-Agent': UA})
-        (VERI / f'{n}.html').write_bytes(urllib.request.urlopen(istek, timeout=60).read())
+        (veri / f'{n}.html').write_bytes(urllib.request.urlopen(istek, timeout=60).read())
 
 
 def metin(h):
@@ -125,43 +155,48 @@ def tablo_satirlari(h):
     return out
 
 
-def kss_ekleri():
+def kss_ekleri(veri, no):
     import openpyxl
     out = []
     for e in '123':
-        wb = openpyxl.load_workbook(VERI / f'42862-ek{e}.xlsx', data_only=True)
+        wb = openpyxl.load_workbook(veri / f'{no}-ek{e}.xlsx', data_only=True)
         for r in wb.active.iter_rows(values_only=True):
             if r and r[0] and re.match(r'^\d{4}\.\d{2}', str(r[0]).strip()):
                 out.append((e, [re.sub(r'\D', '', str(r[0]))], str(r[1] or '').strip(), None, str(r[2] or '').strip()))
+            elif out and r and not r[0] and not r[1] and re.match(r'^\d+-\d+-\d+$', str(r[2] or '').strip()):
+                # Birleşik satır: aynı kodun ikinci CAS numarası (2922.17, Ek-3)
+                out[-1] = (*out[-1][:4], (out[-1][4] + ' ' + str(r[2]).strip()).strip())
     return out
 
 
-def tgtc_kodlari():
-    js = "import {TGTC_KODLARI} from './data/tgtc-kodlari.js'; import {TGTC_DEGISIKLIK} from './data/tgtc-degisiklik.js';" \
-         "console.log(JSON.stringify({k: TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); }), d: TGTC_DEGISIKLIK.kaldirilan}))"
+def tgtc_kodlari(klasor):
+    js = "import {TGTC_KODLARI} from './KLASOR/tgtc-kodlari.js'; import {TGTC_DEGISIKLIK} from './KLASOR/tgtc-degisiklik.js';".replace('KLASOR', klasor) \
+         + "console.log(JSON.stringify({k: TGTC_KODLARI.split('|').flatMap(g => { const [b, s] = g.split(':'); return s.split(',').map(x => b + x); }), d: TGTC_DEGISIKLIK.kaldirilan}))"
     o = json.loads(subprocess.run(['node', '--input-type=module', '-e', js], cwd=KOK, capture_output=True, text=True, check=True).stdout)
     return o['k'], o['d']
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--yil', type=int, choices=(2026, 2027), default=2026)
     ap.add_argument('--kontrol', default=None)
     ap.add_argument('--indir', action='store_true')
     a = ap.parse_args()
+    TEB, GEN, veri, cikti, kss, banknot, rg, klasor, kapsam_disi = donem(a.yil)
     if a.indir:
-        indir()
-    cetvel, kaldirilan = tgtc_kodlari()
+        indir(TEB, GEN, veri)
+    cetvel, kaldirilan = tgtc_kodlari(klasor)
     tebligler, satirlar, uyari = [], [], []
-    for i, (n, t) in enumerate(TEBLIGLER.items()):
-        h = (VERI / f'{n}.html').read_text(encoding='utf-8', errors='ignore')
+    for i, (n, t) in enumerate(TEB.items()):
+        h = (veri / f'{n}.html').read_text(encoding='utf-8', errors='ignore')
         if t['baslik'] not in metin(h):
             raise SystemExit(f'{n}: başlık bulunamadı ({t["baslik"]})')
         tebligler.append({'no': t['no'], 'ad': t['ad'], 'kurum': t['kurum'], 'belge': t['belge'], 'rejim': t.get('rejim'),
                           'tur': t.get('tur', 'belge'), 'not': t.get('not_'), 'ekler': t.get('ekler'), 'dipnot': t.get('dipnot'),
-                          'url': MEVZUAT.format(n)})
-        if n == 42862:
-            sat = kss_ekleri()
-        elif n == 42856:
+                          'url': MEVZUAT.format(n), **{a: t[a] for a in ('rg', 'ozel') if a in t}})
+        if n == kss:
+            sat = kss_ekleri(veri, kss)
+        elif n == banknot:
             m4 = re.search(r'MADDE 4\s*-\s*\(\s*1\)(.*?)ithalatı Genel Müdürlüğün iznine tabidir', metin(h)).group(1)
             sat = [(None, [re.sub(r'\D', '', k)], 'Banknot ve benzeri kıymetli evraka mahsus kâğıtlar (m.4/1)', None)
                    for k in re.findall(r'\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}', m4)]
@@ -179,21 +214,21 @@ def main():
                     if k in kaldirilan:
                         eski = k  # 11507 sayılı Kararla bölünen kod; modül yeni kodları bu eskiye bağlar
                     else:
-                        uyari.append(f'{t["no"]} {k} 2026 cetvelinde yok')
+                        uyari.append(f'{t["no"]} {k} {a.yil} cetvelinde yok')
                 elif not any(c.startswith(k) for c in cetvel):
                     uyari.append(f'{t["no"]} {k} önekiyle cetvelde kod yok')
                 satirlar.append([k, i, ek, tanim, dip, cas, eski])
-    yil = next(iter(TEBLIGLER.values()))['no'][:4]   # yıllık tebliğler: dönem dışındaki tarihte site kesin sonuç vermez
+    yil = str(a.yil)   # yıllık tebliğler: dönem dışındaki tarihte site kesin sonuç vermez
     out = {
-        'meta': {'donem': {'baslangic': yil + '-01-01', 'bitis': yil + '-12-31'}, 'kaynak': 'İthalat tebliğleri (' + yil + ' serisi), Resmî Gazete ' + RG + '; Mevzuat Bilgi Sistemi konsolide metinleri',
-                 'kontrol': a.kontrol, 'indirme': '2026-12-20',
+        'meta': {'donem': {'baslangic': yil + '-01-01', 'bitis': yil + '-12-31'}, 'kaynak': 'İthalat tebliğleri (' + yil + ' serisi), Resmî Gazete ' + rg + '; Mevzuat Bilgi Sistemi konsolide metinleri',
+                 'kontrol': a.kontrol, 'indirme': '2026-12-20' if a.yil == 2026 else '2027-01-02',
                  'sutunlar': ['gtip', 'teblig', 'ek', 'tanim', 'dipnot', 'cas', 'eski'],
-                 'kapsamDisi': 'GTİP listesi olmayan tebliğler (2026/1 fuar, 2026/6 GTS, 2026/9 kullanılmış eşya ayrı satırda, 2026/12 çift kullanımlı belge onayı, 2026/18 askıya alma, 2026/19 yetkilendirme) kod satırı üretmez.'},
+                 'kapsamDisi': kapsam_disi},
         'tebligler': tebligler,
-        'genel': [{**g, 'url': MEVZUAT.format(g['mevzuatNo'])} for g in GENEL],
+        'genel': [{**g, 'url': MEVZUAT.format(g['mevzuatNo'])} for g in GEN],
         'satirlar': satirlar,
     }
-    CIKTI.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    cikti.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(len(tebligler), 'tebliğ,', len(satirlar), 'satır')
     for u in uyari:
         print('Uyarı:', u)

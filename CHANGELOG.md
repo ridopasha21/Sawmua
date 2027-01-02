@@ -38,6 +38,13 @@
 
 - Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.
 
+## 02.01.2027 · 2027 ithalat izinleri (ORK-07)
+
+- 11 ithalat izin tebliğinin 2027 kod listeleri GTİP kartında, Sörf’te, takip listesinde ve muayene kontrolünde tarihe göre kullanılır. 2026 tarihlerinde 2026 listesi kalır. [Kaynak](kaynak/2027/ithalat-izin.md)
+- Yeni kapsam: 250 gramı geçmeyen insansız hava araçları, 9613.80.00.00.11 ateşleyiciler ve kimyasal silahlar listesinde altı kod.
+- IMEI ayrıntısı yalnız 85.17’de, öteki kodlarda tek cümle görünür. 2922.17’nin ikinci CAS numarası 2026’da da eklendi.
+- Banknot ve kıymetli kâğıtta SPK, İç Ticaret ve TCMB ayrımı iki yılda da yazıldı; 49.07 yalnız SPK yazısını gösterir. Listede olmayan kodda “Yok” yerine “Listede yok” yazar.
+
 ## 02.01.2027 · PET cips ve PET reçine korunma önlemi
 
 - 12117 ve 11509 sayılı Kararların dönem tutarları ve kontenjanları ile 2026/10 ve 2026/11 tebliğlerinin lisans koşulları GTİP kartında, seçilen tarihe göre gösterilir.
