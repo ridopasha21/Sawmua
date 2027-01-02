@@ -9,7 +9,7 @@ import { dampingBul, korunmaBul, korunmaDonemi, tpsaYukle, trTarih } from './tps
 import { ugdBul, ugdYukle } from './urun-guvenligi.js';
 import { izinBul, izinGenel, izinYukle } from './ithalat-izin.js';
 import { ihtisasBul, ihtisasYukle } from './ihtisas.js';
-import { kontenjanBul, sanayiBul, kontenjanYukle, vergiMetni } from './kontenjan.js';
+import { kontenjanBul, sanayiBul, ekKontenjanBul, kontenjanYukle, vergiMetni } from './kontenjan.js';
 import { kullanilmisBul, kullanilmisYukle, donem2027, dogrulanmadi } from './kullanilmis.js';
 import { kosulluUyarilar } from './mense.js';
 import { kosulluYukle } from './vergi-onlem.js';
@@ -55,10 +55,11 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
     denetim: oku(veri.ugd, v => ugdBul(v, d, tarih).kesin.map(x => satir(x.teblig.ad + (x.ek.tur === 'yasak' ? ' (ithali yasak ürünler)' : ''), [x.ek.tur, x.kod, x.tanim ?? '', x.ek.kosul ?? '']))),
     izin: oku(veri.izin, v => [...izinBul(v, d).map(s => satir(s.teblig.ad + ': ' + kisa(s.tanim), [s.kod, s.tanim, s.cas])), ...izinGenel(v, d).map(g => g.ad)]),
     ihtisas: oku(veri.ihtisas, v => ihtisasBul(v, d).map(x => satir(x.ad + (x.kosul ? ' (' + kisa(x.kosul) + ')' : '') + ': ' + x.idareler.length + ' yetkili müdürlük', [...x.idareler].sort()))),
-    // 2027 kontenjan listesi kısmi: eksik kayıtlar kaldırılmış önlem olarak izlenmemeli.
+    // 2027 kontenjan listesi Bakanlık sayfasıyla karşılaştırılmadı: eksik kayıtlar kaldırılmış önlem olarak izlenmemeli.
     kota: tarih >= '2027-01-01' ? null : oku(veri.kontenjan, v => [
       ...kontenjanBul(v, d).map(r => satir(kararUlkesi(r.karar) + ': ' + kisa(r.madde || r.gtipMetni) + ', ' + (r.miktar || 'miktar tabloda yok') + ', ' + kisa(vergiMetni(r)), [r.madde, r.donem, vergiMetni(r)])),
       ...sanayiBul(d, tarih).map(r => satir('Sanayi: ' + kisa(r.tanim) + ', ' + r.miktar + ' ' + r.birim + ', %' + r.oran + ' (' + trTarih(r.karar.baslangic) + ' – ' + trTarih(r.karar.bitis) + ')', [r.tanim, r.dipnot])),
+      ...ekKontenjanBul(d, null, tarih).map(r => satir((r.karar.ulke ? r.karar.ulke + ': ' : '') + r.tanim + ', ' + r.miktar + ' ton, ' + r.vergi + ' (' + r.karar.donem + ')', [r.karar.ad])),
     ]),
     kullanilmis: oku(veri.kullanilmis, v => {
       const x = kullanilmisBul(v, d);
