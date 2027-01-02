@@ -126,6 +126,7 @@ test('resmî metinle bağlanan yeni kodlar: akıllı saat, piroliz benzini ve b�
     }
   }
   assert.equal(fixed(ozelListeHesapla(ozelListeBul('851713000011', '2027-01-04'), { matrah: '1000', adet: '1' }).toplam), '582.00');
+  for (const k of ['270750000012', '290110009014']) for (const [t, acik] of [['2026-12-15', false], ['2026-12-16', true], ['2027-06-30', true], ['2027-07-01', false]]) assert.equal(!ozelListeBul(k, t).yok, acik, k + ' ' + t);
   // Olası eski satırların tutarı farklı olan kodlar kapalı kalır.
   for (const k of ['271019420011', '271019420019', '271019440012', '271020110012']) assert.match(ozelListeBul(k, '2027-01-04').yok, /^Doğrulanmadı/, k);
 });

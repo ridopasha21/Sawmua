@@ -7,7 +7,7 @@
 
 ## 02.01.2027 · ÖTV'si doğrulanmamış üç kod kesinleşti (ORK-03)
 
-- Akıllı saat (8517.13.00.00.11) cep telefonu satırından hesaplanır: 2021 cetveli onu listedeki satırla aynı tanımın altında sayıyor. Piroliz benzini (2707.50.00.00.12) ve bütan (2901.10.00.90.14) 14,6633 TL/kg: ayrıldıkları bütün satırlar listede ve tutarları aynı. 2026 ve 2027 tarihlerinde geçerlidir.
+- Akıllı saat (8517.13.00.00.11) cep telefonu satırından hesaplanır: 2021 cetveli onu listedeki satırla aynı tanımın altında sayıyor. Piroliz benzini (2707.50.00.00.12) ve bütan (2901.10.00.90.14) 16.12.2026–30.06.2027 için 14,6633 TL/kg: ayrıldıkları bütün satırlar listede ve tutarları aynı. Akıllı saatte hesap 01.01.2026'dan 31.12.2027'ye kadardır.
 - Termosifon, taklit kürk, HVO ve GTL motorin ile 2710.20.11.00.12 “Doğrulanmadı” kaldı. [Kaynak](kaynak/2027/otv-iv.md)
 
 ## 02.01.2027 · Vergi mutasyon testi kendiliğinden çalışır (ORK-26B)

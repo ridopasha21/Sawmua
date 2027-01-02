@@ -55,7 +55,13 @@ Kaynak: her yılın resmî cetveli (`data/arsiv/<yıl>/tarife/agac`, 2018–2027
 
 - Listede yazan bütün kodlar ve listenin pozisyon olarak saydığı 27.11, 27.13, 38.11, 3814.00, 38.26, 2712.20.
 - Eski satıra tanımıyla bağlanan 27.10 kodları. Bağ resmî değildir, ekranda “Kod eşleşmesi: Doğrulanmadı” yazar.
-- **02.01.2027'de kesinleşti:** 2707.50.00.00.12 (piroliz benzini, 2025) ve 2901.10.00.90.14 (bütan, 2026), 14,6633 TL/kg. 2024 cetvelinde 2707.50'nin yalnız .11 ve .19 kodları vardı. 2025 cetvelinde 2901.10'un “Diğer amaçlar için kullanılanlar” başlığında yalnız .11, .12, .13 ve .19 kodları vardı. Hepsi listede ve tutarları aynı, bu yüzden hangisinden ayrıldıkları sonucu değiştirmez (Kanun m.1/2).
+- **02.01.2027'de kesinleşti:** 2707.50.00.00.12 (piroliz benzini, 2025) ve 2901.10.00.90.14 (bütan, 2026), 14,6633 TL/kg. 2024 cetvelinde 2707.50'nin yalnız .11 ve .19 kodları vardı. 2025 cetvelinde 2901.10'un “Diğer amaçlar için kullanılanlar” başlığında yalnız .11, .12, .13 ve .19 kodları vardı. Hepsi listede ve tutarları aynı, bu yüzden hangisinden ayrıldıkları sonucu değiştirmez (Kanun m.1/2). Tutar 16.12.2026–30.06.2027 için geçerlidir; öncesine ve sonrasına yazılmaz.
+
+  | Asıl cetvel | Sayfa | PDF SHA-256 |
+  |---|---|---|
+  | [2024, RG 30.12.2023/32415 1. mükerrer](https://www.resmigazete.gov.tr/eskiler/2023/12/20231230M1-1.pdf#page=156) | s.156: 2707.50'de yalnız .11 ve .19 ([kesit](otv-kanit/tgtc-2024-s156-2707.png)) | `312ede158c0f637db5942b27883726017e900175459e05e5207cfaff51c08a8f` |
+  | [2025, RG 30.12.2024/32768 1. mükerrer](https://www.resmigazete.gov.tr/eskiler/2024/12/20241230M1-1.pdf#page=158) | s.158: .12 piroliz benzini açıldı ([kesit](otv-kanit/tgtc-2025-s158-2707.png)); s.184: 2901.10.00.90'da yalnız .11, .12, .13, .19 ([kesit](otv-kanit/tgtc-2025-s184-2901.png)) | `c726fd1f45437396d46e2622514a726df30ffaa8fed9481b8490a76c1ae5b680` |
+
 - **Doğrulanmadı kalanlar:** 2710.19.42 (HVO ve diğer biyolojik bazlı gaz oil), 2710.19.44.00.12 (GTL motorin) ve 2710.20.11.00.12 (damıtık denizcilik yakıtı). Eski grupta “Motorin” 16,0166, diğerleri 12,1331 TL/litre; hangisine girdiklerini söyleyen resmî metin bulunamadı.
 
 ## Hesaba etkisi

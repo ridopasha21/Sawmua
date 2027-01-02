@@ -47,7 +47,9 @@ Arşivdeki 2024 cetvelinde “Numerik Radyo Data sistem sinyallerini alabilen ve
 
 Listedeki satır: 8517.12.00.00.11, “Alıcısı bulunan verici portatif (Cellular) telsiz telefon cihazları”.
 
-[2021 cetveli](https://www.resmigazete.gov.tr/eskiler/2020/12/20201230M1-1.pdf) (RG 30.12.2020/31350 1. mükerrer, s.571; SHA-256 `69f50d1f0b0e2eaea8d7cf542b29fcc958451457643c68c1bc984b811ae67116`) aynı tanımı başlık yapar ve ikiye böler: 8517.12.00.00.01 “Akıllı saatler (8517.62 alt pozisyonundakiler hariç)” ve .09 “Diğerleri”. Yani bu tanımdaki akıllı saat, listedeki satırın eşyasıdır. Aynı tanım 2022'de 8517.14.00.00.01, 2024'ten beri 8517.13.00.00.11'dir. Cetvel değişikliği kapsamı etkilemez (Kanun m.1/2).
+[2021 cetveli](https://www.resmigazete.gov.tr/eskiler/2020/12/20201230M1-1.pdf#page=571) (RG 30.12.2020/31350 1. mükerrer, s.571, [kesit](otv-kanit/tgtc-2021-s571-8517.png); PDF SHA-256 `69f50d1f0b0e2eaea8d7cf542b29fcc958451457643c68c1bc984b811ae67116`) aynı tanımı başlık yapar ve ikiye böler: 8517.12.00.00.01 “Akıllı saatler (8517.62 alt pozisyonundakiler hariç)” ve .09 “Diğerleri”. Yani bu tanımdaki akıllı saat, listedeki satırın eşyasıdır. Aynı tanım 2022'de 8517.14.00.00.01, 2024'ten beri 8517.13.00.00.11'dir. Cetvel değişikliği kapsamı etkilemez (Kanun m.1/2).
+
+Cihaz başına en az vergi 01.01–31.12.2026'da 456 TL, 01.01–31.12.2027'de 582 TL'dir.
 
 Hücresel telefon sayılmayan akıllı saat 8517.62'dedir; bu karar onu kapsamaz.
 
