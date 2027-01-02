@@ -1,6 +1,6 @@
 # İthalatta KDV · 2027’de açılan ya da tanımı değişen 139 kod
 
-Kontrol: 02.01.2027. Yalnız standart ithalat. Sonuç: 129 kodda oran kendiliğinden gelir, 10 kodda seçilir. 2027 cetvelindeki 15.838 kod: 13.891 oran, 1.584 seçim, 363 istisna ya da özel açıklama; oransız “doğrulanmadı” kod kalmadı.
+Kontrol: 02.01.2027. Yalnız standart ithalat. Sonuç: 129 kodda oran kendiliğinden gelir, 10 kodda seçilir. 2027 cetvelindeki 15.838/15.838 kodda standart oran (13.891), koşullu yönlendirme (1.584) veya özel durum açıklaması (363) var; **tüm işlemlerin oranı doğrulanmış değildir.** 16.01/16.02’de böcekten ürünün, 2. ve 3. fasılın yeni kodlarında %1 seçeneği dışındaki eşyanın oranı bilinmiyor; 363 özel durumda oran elle girilir.
 
 ## Kaynaklar
 
