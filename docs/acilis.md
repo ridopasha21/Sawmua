@@ -21,9 +21,9 @@ Karayolu köprüsü ile demiryolu viyadüğü birbirine paralel iki yapıdır. E
 
 - İlk kararı `index.html` verir. Site içinden dönüş, geri düğmesi, sayfa içi hedef ve çevrimdışı bağlantıda film başlamaz. Açılış modülü bir saniyede gelmezse ya da beklerken sayfayla etkileşime geçilirse kapak kalkar.
 - `anasayfa.js` ve `modules/animasyon.js` mevcut anahtarı ve `sawmua-animasyon` tercihini kullanır. Anahtarın kapalı olması veya cihazda hareketin azaltılmış olması filmi yükletmez. Açık bir kullanıcı tercihi cihaz varsayılanından önceliklidir.
-- `anasayfa-yolculuk.js` genişlik/yükseklik oranı 1,22'nin altındayken dikey, diğer durumlarda yatay filmi seçer. Her gösterimde bir dosya istenir. WebGL, Web Worker ve sayfa metnini resme çevirme işlemi gerekmez.
-- Veri tasarrufu, 3G veya daha yavaş bağlantı, bildirilen bellek en çok 2 GB, en çok iki mantıksal işlemci veya VP9 desteği yoksa video istenmez. Kısa logo gösterilir. Bilgi vermeyen tarayıcılarda gerçek oynatma izlenir.
-- Otomatik oynatma engellenirse, medya açılamazsa, ilk kare gecikirse veya ilk 48 kareden itibaren kayıp oranı %40'ı aşarsa kısa logo devreye girer. Başlamış videoda 900 ms süren tamponlama sayfayı açar. Arka plana geçmek de oynatmayı sonlandırır.
+- `anasayfa-yolculuk.js` genişlik/yükseklik oranı 1,22'nin altındayken dikey, diğer durumlarda yatay filmi seçer. Her gösterimde bir dosya istenir (normal VP9 veya hafif H.264). WebGL, Web Worker ve sayfa metnini resme çevirme işlemi gerekmez.
+- Veri tasarrufu açıkken kısa logo gösterilir. Yavaş bağlantı, en çok 2 GB bellek, en çok iki mantıksal işlemci, VP9 desteğinin olmaması veya bellek bilgisini vermeyen dokunmatik tarayıcıda destekleniyorsa daha hafif H.264 sürümü seçilir. Her iki biçim de desteklenmiyorsa kısa logo gösterilir.
+- Otomatik oynatma engellenirse, medya açılamazsa veya medya zamanı 5 saniye boyunca ilerlemezse kısa logo devreye girer. Kısa tamponlamalar ve düşen kareler kendi başlarına filmi kesmez; mutlak oynatıcı sınırı 22 saniyedir. Arka plana geçmek de oynatmayı sonlandırır.
 
 ## Kaynak ve kullanım hakları
 
@@ -33,13 +33,13 @@ Karayolu köprüsü ile demiryolu viyadüğü birbirine paralel iki yapıdır. E
 | Ay | Depodaki `ay.webp`, projenin `scripts/ay-dokusu.py` betiğiyle üretilmiş sentetik krater dokusu. |
 | Gökyüzü, bulut, kent, deniz, asfalt, ray, yörünge, ışık ve kaplamalar | `scripts/acilis/` içinde bu çalışma için yazılmış işlemsel çizimler. Hazır film, fotoğraf, model veya doku paketi kullanılmadı. |
 | Tam yazı logosu ve kare | Mevcut [marka kimliği](../assets/marka/KIMLIK.md) ve `assets/marka/logo-koyu.svg`. Liberation Sans Bold glifleri [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts) kapsamında vektörleştirilmiş. Siteye font eklenmedi. |
-| Yatay ve dikey WebM | Yukarıdaki proje varlıklarından üretilen sessiz VP9 videoları. Müzik veya ses kaydı yok. Yeni bir üçüncü taraf görsel lisansı ya da hizmet aboneliği gerekmiyor. |
+| Yatay ve dikey WebM ve MP4 | Yukarıdaki proje varlıklarından üretilen sessiz VP9 videoları ve bunlardan üretilen sessiz H.264 sürümleri. Müzik veya ses kaydı yok. Yeni bir üçüncü taraf görsel lisansı ya da hizmet aboneliği gerekmiyor. |
 
 Projenin kendi çizimleri ve marka için üçüncü kişilere ek kullanım izni tanımlanmadı. Karşılaştırma videosunun başlıklarında Liberation Sans kullanıldı. Kullanıcının sağladığı kısa video yalnızca hareket ve kompozisyon eşleşmesini incelemek için izlendi. Referanstan hiçbir görüntü veya ses alınmadı. Font veya kodlayıcı uygulama dağıtılmıyor.
 
 ## Yeniden üretim
 
-Normal site yayını için derleme gerekmez. Yalnızca filmi değiştirmek gerektiğinde Linux üzerinde Node.js, C++17 ve OpenMP destekli g++, Inkscape, ImageMagick ve libvpx-vp9 içeren FFmpeg ile depo kökünden çalıştırın. Çalışma dizini boş olmalı. Betik her iki WebM dosyasını da yeniler.
+Normal site yayını için derleme gerekmez. Yalnızca filmi değiştirmek gerektiğinde Linux üzerinde Node.js, C++17 ve OpenMP destekli g++, Inkscape, ImageMagick ve libvpx-vp9 ve libx264 içeren FFmpeg ile depo kökünden çalıştırın. Çalışma dizini boş olmalı. Betik iki WebM ve iki hafif MP4 dosyasını yeniler.
 
 ```sh
 bash scripts/acilis/uret.sh "$(mktemp -d)"
@@ -48,6 +48,10 @@ bash scripts/acilis/uret.sh "$(mktemp -d)"
 1. `modeller.mjs` gövde, teker merkezi, normal ve malzeme verilerini metre ölçeğinde dışarı verir. `gok.cpp` uzak atmosferi hesaplar.
 2. `film.cpp` perspektif izdüşümü, derinlik testi, temas gölgeleri, yüzey yansımaları, teker dönüşü ve ışık saçılmasını işler. Tekrar eden desenler araç üzerinde sabit kalır. Yol, köprü ışıkları ve raylar dünya koordinatlarında sabittir.
 3. `uret.sh` geniş kadrajı 1600 × 900, dikey kadrajı 800 × 1600 pikselde çizer. Lanczos ile küçültüp yerel VP9 dosyalarını üretir. Logo video içine gömülmez. Son karelerde desteklenen tarayıcılarda `requestVideoFrameCallback` ile medya zamanı izlenir. Süre değişirse `anasayfa-yolculuk.js` içindeki `FINAL` ve `e2e/yolculuk.spec.js` içindeki süre kontrolleri de güncellenmelidir.
+
+## Mobil oynatma düzeltmesi (31.12.2026)
+
+Açılış içeriği ve zaman çizelgesi değişmedi. FFprobe ile iki hafif MP4'te 9,5 saniye, 30 kare/sn ve 285 kare doğrulandı: dikey 400 × 800, 777.622 B; yatay 720 × 404, 948.219 B. Masaüstü ve güçlü cihazlarda aynı WebM korunur. Aşağıdaki eski performans ölçümleri #406 sürümünün referansıdır; yeni fiziksel cihaz ölçümü değildir.
 
 ## Performans ve doğrulama
 
@@ -76,7 +80,7 @@ Linux üzerinde Chromium 156.0.8078.79 ve Playwright ile yerel HTTP üzerinden �
 
 Süreler ortanca değerlerdir. Kareler ve bekleme olayları tam oynatmaların toplamıdır. İlk kare için tarayıcının ilk `requestVideoFrameCallback` bildirimi, kare kaybı için `getVideoPlaybackQuality` kullanıldı. Geç düğmesindeki süre, `pointerdown` olayından katmanın işaretçi olaylarını ana sayfaya bıraktığı ana kadar ölçüldü. Görüntünün kaybolması daha sonra tamamlanır.
 
-Bayt değerleri tarayıcının Chrome DevTools Protocol üzerinden bildirdiği HTTP yanıt gövdelerini kapsar. HTTP başlıkları dahil değildir. Animasyonun kapalı olması, hareketin azaltılması, 2 GB bellek, iki mantıksal çekirdek, veri tasarrufu ve 3G sınıfı her profilde birer kez sınandı. Son dört koşul tarayıcıya bildirilen değerlerle taklit edildi. Kısa sürüm yalnızca mevcut logoyu gösterdi.
+Bayt değerleri tarayıcının Chrome DevTools Protocol üzerinden bildirdiği HTTP yanıt gövdelerini kapsar. HTTP başlıkları dahil değildir. Animasyonun kapalı olması, hareketin azaltılması, 2 GB bellek, iki mantıksal çekirdek, veri tasarrufu ve 3G sınıfı her profilde birer kez sınandı. Son dört koşul tarayıcıya bildirilen değerlerle taklit edildi. Bu eski ölçümde kısa sürüm yalnızca mevcut logoyu gösteriyordu; düşük donanım ve yavaş bağlantıda güncel oynatıcı hafif filmi tercih eder.
 
 Tam oynatmada bağlantı sınıfı 4G olarak sabitlendi. Tarayıcıda ek ağ veya işlemci yavaşlatması uygulanmadı. Mobil profil dokunmatik ekranı, ekran ölçülerini ve piksel oranını taklit eder. Bu değerler mobil şebeke performansını veya fiziksel iOS, Android ve eski bilgisayarlardaki oynatma hızını ölçmez.
 
