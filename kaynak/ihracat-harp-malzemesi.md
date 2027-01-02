@@ -22,4 +22,4 @@ Liste ve Karar GTİP yazmaz. Kodlar cetveldeki eşya adından bulundu, hepsi “
 - İthalat 2027/2 m.3, 93.01, 9305.10, 9305.91, 9306.30.10, 9306.30.30 ve 9306.90.10 kodlarını harp silahı ve parçası olarak yazar. Bu, ithalat yönü içindir; ihracat listesine kod vermez.
 - **Satır yok:** yivsiz av tüfeği, havalı silah (Liste a bendi notu), kara barut (c/1). Kodu sivil eşyayla ortak askerî malzeme (hava aracı, dron, radar, motor, optik, kumaş, yazılım) kod kod gösterilmez, “Koda bağlanamayan maddeler”de yazar.
 
-Sınırlar: 30.06.2026'dan önceki tarihte o günün listesi işlenmedi, kart bunu söyler. Karar 11068'in başvuru usulü (m.4/5) için yayımlanmış bir metin doğrulanamadı; ticaret.gov.tr'ye erişilemedi. Çift kullanımlı malzeme (2003/12) ve ithalat yönü burada yoktur.
+Sınırlar: 30.06.2026'dan önceki tarihte o günün listesi işlenmedi, kart bunu söyler ve 2026 listesinin hükümlerini, bağlantısını o tarihte göstermez. Kodun kartta görünmesi kapsamda, görünmemesi kapsam dışında olduğunu göstermez. Karar 11068'in başvuru usulü (m.4/5) için yayımlanmış bir metin doğrulanamadı; ticaret.gov.tr'ye erişilemedi. Çift kullanımlı malzeme (2003/12) ve ithalat yönü burada yoktur.

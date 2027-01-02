@@ -19,7 +19,7 @@ const gun = t => t.split('-').reverse().join('.');
 
 /** Bu GTİP’i ilgilendiren maddeler: [{ …kayıt, durum: 'listede' | 'dogrulanmadi', neden, esya }]; ilgisiz kodda boş dizi. */
 export function ihracatBul(gtip, tarih = '9999-12-31') {
-  return eslesen(gtip, tarih).map(r => { const d = r.donem?.find(([ilk, son]) => tarih >= ilk && tarih <= son); return d ? { ...r, durum: 'dogrulanmadi', neden: d[2] } : r; });
+  return eslesen(gtip, tarih).map(r => { const d = r.donem?.find(([ilk, son]) => tarih >= ilk && tarih <= son); return d ? { ...r, durum: 'dogrulanmadi', neden: d[2], ...d[3] } : r; });
 }
 
 function eslesen(gtip, tarih) {

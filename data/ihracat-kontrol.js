@@ -8,7 +8,7 @@
 //   kod satırının üçüncü öğesi: o satırın dışında tuttuğu kodlar; dördüncü ve beşinci: satırın ilk günü ve listeden çıktığı gün
 //   kodYazmaz: tebliğ kod yazmıyor ama adını andığı eşya cetvelde tek başına bir pozisyon; “Kod listede” yerine “Tebliğ kod yazmıyor” yazılır, gerekce zorunludur
 //   etiket: “Kod listede” yerine yazılacak söz; belirsizGoster: kod listede olsa da aynı koddaki eski ve aday kaydın nedeni “Doğrulanmadı” diye ayrıca yazılır
-//   donem: [ilk gün, son gün, neden] listesi; seçilen tarih bu aralıktaysa sonuç “Doğrulanmadı” olur ve neden yazılır
+//   donem: [ilk gün, son gün, neden, fark] listesi; seçilen tarih bu aralıktaysa sonuç “Doğrulanmadı” olur ve neden yazılır; fark (isteğe bağlı) kaydın o aralıkta değişen alanlarıdır (ör. not, kaynak)
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
@@ -256,7 +256,9 @@ const HFC = {
 // 5201 sayılı Kanun listesi: kodlar data/harp-malzemesi.js’ten gelir. Liste kod yazmadığı için hepsi adaydır.
 const HARP_ADAY = harp.flatMap(x => x[0]);
 const HARP_NOT = Object.fromEntries(harp.flatMap(([kodlar, bent, esya]) => kodlar.map(k => [k, 'MSB listesi kod yazmıyor; bu GTİP eşya adından bulundu. Listedeki eşya (m.1/1-' + bent + '): ' + esya + '.'])));
-const HARP_KAPSAM = ' Bu GTİP’teki eşya sivil de olabilir; kapsamı kod değil, listedeki tanım belirler. Civata, conta, boya gibi genel imalat malzemesi ile sivil kullanıma uygun yazılım ve ticari bilgisayar donanımı liste dışıdır (Liste m.1/1-i-1). Tereddütte MSB’nin kararı esastır (Liste m.1/1-i-5).';
+const HARP_KAPSAM = ' Bu GTİP’teki eşya sivil de olabilir; kapsamı kod değil, listedeki tanım belirler. Civata, conta, boya gibi genel imalat malzemesi ile sivil kullanıma uygun yazılım ve ticari bilgisayar donanımı liste dışıdır (Liste m.1/1-i-1). Tereddütte MSB’nin kararı esastır (Liste m.1/1-i-5). Kodun burada görünmesi eşyanın kapsamda, görünmemesi kapsam dışında olduğunu göstermez.';
+const HARP_IZIN = 'İhracata ve yurt dışına çıkarmaya, Genelkurmay Başkanlığı ve Dışişleri Bakanlığının görüşü alındıktan sonra MSB izin verebilir (5201 sayılı Kanun m.7).', HARP_SUPHE = ' Kitle imha silahlarında kullanılabileceğinden şüphe duyulan malzeme listede olmasa da izne tabi tutulabilir (Kanun m.7).';
+const HARP_SON = '2026-06-29', TEBLIG_ADAY = 'Tebliğ kod yazmıyor; bu GTİP eşya adından bulundu.'; // 2026 listesinden önceki son gün
 const HARP_ESKI = 'Bugünkü MSB listesi 30.06.2026’da yürürlüğe girdi; seçilen tarihteki liste işlenmedi.';
 
 const TOHUM = ['070110', '071290110000', '07131010', '071320000011', '071331000011', '071332000011', '07133310', '071334000011', '071335000011', '071339000011', '071340000011', '071350000011', '071360000011', '071390000013',
@@ -278,8 +280,8 @@ export const KAYITLAR = Object.freeze([
   y(11, 'Zeytin ve incir (tescilli ve Milli Çeşit Listesi’nde yayımlanmış çeşitlerin yurt içinde sertifikalandırılmış olanları hariç), fındık, antep fıstığı, asma (sultani çekirdeksiz) fidanları', REJIM, { aday: ['0602201', '0602202', '060220800019'] }),
   y(12, 'Salep (toz, tablet ve her türlü formda)', REJIM, { kod: [['071490200012'], ['110620900011']], kodNotu: SALEP }),
   // ---------- 96/31, Ek 2: ihracı ön izne bağlı mallar ----------
-  i(1, 'Kontrole tabi tutulacak harp araç ve gereçleri ile silah, mühimmat ve bunlara ait yedek parçalar, askerî patlayıcı maddeler, bunlara ait teknolojiler', MSB, K5201, { aday: HARP_ADAY, adayNot: HARP_NOT, kaynak: MSB_KAYNAK, donem: [['0000-01-01', '2026-06-29', HARP_ESKI]],
-    not: 'İhracata ve yurt dışına çıkarmaya, Genelkurmay Başkanlığı ve Dışişleri Bakanlığının görüşü alındıktan sonra MSB izin verebilir (5201 sayılı Kanun m.7). Kapsamı 30.06.2026’dan beri 2026 Yılı Kontrole Tâbi Malzeme Listesi belirler. Malzemenin askerî mi sivil mi olduğu gümrük beyannamesine yazılır (Liste m.1/1-i-4). Kitle imha silahlarında kullanılabileceğinden şüphe duyulan malzeme listede olmasa da izne tabi tutulabilir (Kanun m.7).' + HARP_KAPSAM }),
+  i(1, 'Kontrole tabi tutulacak harp araç ve gereçleri ile silah, mühimmat ve bunlara ait yedek parçalar, askerî patlayıcı maddeler, bunlara ait teknolojiler', MSB, K5201, { aday: HARP_ADAY, adayNot: HARP_NOT, kaynak: MSB_KAYNAK, donem: [['0000-01-01', HARP_SON, HARP_ESKI, { kaynak: [], not: HARP_IZIN + ' Kapsamı o gün geçerli olan MSB listesi belirler; eşyanın listede olup olmadığını MSB’den teyit et.' + HARP_SUPHE }]],
+    not: HARP_IZIN + ' Kapsamı 30.06.2026’dan beri 2026 Yılı Kontrole Tâbi Malzeme Listesi belirler. Malzemenin askerî mi sivil mi olduğu gümrük beyannamesine yazılır (Liste m.1/1-i-4).' + HARP_SUPHE + HARP_KAPSAM }),
   i(2, 'Afyon ve haşhaş kellesi', SAGLIK, K2313, { aday: ['130211', '121140'] }),
   i(3, 'Uyuşturucu maddeler ile 1961, 1971 ve 1988 tarihli Birleşmiş Milletler sözleşmeleri kapsamındaki mallar (psikotrop maddeler dahil)', SAGLIK, K2313 + ' ve anılan sözleşmeler',
     { aday: ['121130', '130211', '291431', '291524', '291634', '292146', '292214', '292231', '292244', '292423', '292424', '292512', '292630', '293291', '293292', '293293', '293294', '293295', '293333', '293334', '293336', '293337', '293341', '293353', '293355', '293372', '293391', '293491', '293492', '293911', '29394', '29396', '293972'] }),
@@ -297,12 +299,12 @@ export const KAYITLAR = Object.freeze([
   i(15, 'Doğa mantarı (sadece AB üyesi ülkelere yönelik ihracat için)', TARIM, REJIM, { aday: ['070952', '070953', '070954', '070955', '070956', '070959', '071232', '071233', '071234', '071239', '200390'] }),
   i(16, 'Mavi yüzgeçli orkinos (thynus thunnus) (canlı, taze soğutulmuş, dondurulmuş veya işlenmiş)', TARIM, REJIM, { aday: ['030194100000', '030235', '030345', '030487', '1604144'] }),
   i(17, 'Nükleer ve nükleer çift kullanımlı eşya', 'Türkiye Atom Enerjisi Kurumu', 'Tebliğ 2007 tarihli Yönetmeliği anıyor. Bugün Nükleer İhracat ve Nükleer İthalat Kontrolü Yönetmeliği (RG 9.10.2025/33042) m.10 geçerli: izin Nükleer Düzenleme Kurumundan alınır', { aday: ['2844', '8401'] }),
-  i(18, 'Füze Teknolojisi Kontrol Rejimi Ekipman, Yazılım ve Teknoloji Ek’i dahilindeki malzemeler', MSB, K5201, { aday: ['930120', '930690100000'], kaynak: MSB_KAYNAK, not: 'MSB listesi de bu listedeki kalemlerin ihracat iznini MSB’ye bırakır (30.06.2026’dan beri 2026 listesi, m.1/1).' }),
+  i(18, 'Füze Teknolojisi Kontrol Rejimi Ekipman, Yazılım ve Teknoloji Ek’i dahilindeki malzemeler', MSB, K5201, { aday: ['930120', '930690100000'], kaynak: MSB_KAYNAK, donem: [['0000-01-01', HARP_SON, TEBLIG_ADAY, { kaynak: [], not: '' }]], not: 'MSB listesi de bu listedeki kalemlerin ihracat iznini MSB’ye bırakır (30.06.2026’dan beri 2026 listesi, m.1/1).' }),
   i(19, 'Şeker', 'T.C. Şeker Kurumu', '4634 sayılı Şeker Kanunu', { aday: ['1701'] }),
   i(20, 'Orman ağacı tohumları ve diğer yetiştirme materyalleri', CEVRE, '4856 sayılı Kanun ve 5553 sayılı Tohumculuk Kanunu', { aday: ['120999100000', '06029041'] }),
   i(21, '87/12028 karar sayılı Tüzük kapsamına giren patlayıcı maddeler, av malzemesi ve benzerleri (harp silah ve mühimmatı hariç)', 'İçişleri Bakanlığı (Emniyet Genel Müdürlüğü)', '6551 sayılı Kanun, 87/12028 ve 2001/2443 karar sayılı Tüzükler', { aday: ['3601', '3602', '3603', '3604', '930621', '930630900090'] }),
   i(22, 'Zeytin fidanı (tescilli ve Milli Çeşit Listesi’nde yayımlanmış çeşitlerin yurt içinde sertifikalandırılmış olanları)', TARIM, REJIM, { aday: ['0602202', '060220800019'] }),
-  i(23, 'Wassenaar Düzenlemesi Mühimmat Listesi kapsamındaki malzemeler', MSB, K5201, { aday: ['8710', '890610', '9301', '930591', '930630101000', '930630300000', '930690100000'], kaynak: MSB_KAYNAK, not: 'MSB listesi de bu listedeki kalemlerin ihracat iznini MSB’ye bırakır (30.06.2026’dan beri 2026 listesi, m.1/1).' }),
+  i(23, 'Wassenaar Düzenlemesi Mühimmat Listesi kapsamındaki malzemeler', MSB, K5201, { aday: ['8710', '890610', '9301', '930591', '930630101000', '930630300000', '930690100000'], kaynak: MSB_KAYNAK, donem: [['0000-01-01', HARP_SON, TEBLIG_ADAY, { kaynak: [], not: '' }]], not: 'MSB listesi de bu listedeki kalemlerin ihracat iznini MSB’ye bırakır (30.06.2026’dan beri 2026 listesi, m.1/1).' }),
   i(24, 'Yaprak tütün, tütün döküntüleri', 'Tütün ve Alkol Piyasası Düzenleme Kurumu', '4733 sayılı Kanun', { aday: ['2401'] }),
   // ---------- 2006/7: ihracı kayda bağlı mallar ----------
   k(8, 'İşlem görmemiş zeytinyağı ve işlem görmüş dökme veya varilli zeytinyağı', { aday: ['1509'] }),
@@ -424,7 +426,7 @@ export const KAYITLAR = Object.freeze([
   p('P3', 'm.3/1-ç, 4 ve 6', 'Asfalt (petrol bitümeni)', { bas: '2020-02-20', kod: [['271320']], gerekce: 'Karar bu alt pozisyonu yazıyor: 2713.20.' }),
   // ---------- Karar 11068: harp malzemesinin transiti ve transit ticareti ----------
   { tur: 'transit', teblig: '11068', yer: 'm.2–4', no: 'H1', ad: 'MSB’nin Kontrole Tabi Listesindeki harp araç ve gereci, silah, mühimmat, yedek parça, askerî patlayıcı ve teknolojiler', kurum: 'Ticaret Bakanlığı, ilgili kurumların uygun görüşüyle',
-    bas: '2026-03-17', aday: HARP_ADAY, adayNot: HARP_NOT, kaynak: MSB_KAYNAK, donem: [['2026-03-17', '2026-06-29', HARP_ESKI]],
+    bas: '2026-03-17', aday: HARP_ADAY, adayNot: HARP_NOT, kaynak: MSB_KAYNAK, donem: [['2026-03-17', HARP_SON, HARP_ESKI, { kaynak: [] }]],
     not: 'Eşya listede olmasa da üç durumda yazı aranır: işlemi yapan kişi eşyanın askerî amaçla kullanılabileceğinden kuşkulandığını beyan ederse; kurumlardan gelen bilgiyle bu şüphe doğarsa; güvenlik, insan hakları ya da dış ilişkiler yönünden olumsuz bulgu varsa (m.4/4). Listenin kapsamı, dışında kalanlar ve tereddüt için yukarıdaki izin satırına bak.' },
   // ---------- RG 32087: zararlı kimyasallar ----------
   z('Z1', 'yasak', 6, 'Ek-6, m.14', 'İhracatı yasak kimyasallar (kalıcı organik kirleticiler ve cıva)', 'Ek-6’daki kimyasal ihraç edilemez; bildirim ya da uygunluk yazısı bu yasağı kaldırmaz.' + ZARARLI_KAPSAM),
@@ -447,8 +449,8 @@ export const KODSUZ = Object.freeze([
   ['O4k', 'yasak', 'Tebliğdeki eski 3824.79.00.00.00 kodlu karışımlar, Pekin değişikliklerine taraf olmayan ülkelere (İhracat 2023/4 Ek-2). Bugünkü kodu doğrulanmadı.'],
   ['C0', 'belge', 'CITES listelerindeki türlerin, kodu Dış Ticaret 2011/1 eklerinde yazmayan parça ve türevleri (ör. deri, cüzdan, ayakkabı). Tebliğ, listedeki türün kolayca tanınan her parçasını ve türevini kapsar (m.2).'],
   ['B0', 'imei', 'IMEI numarası taşıyan ve kodu GTİP kartında gösterilmeyen her eşya (İhracat 2019/5 m.4). Tebliğ kapsamı kodla değil, IMEI numarasıyla belirler.'],
-  ['H0', 'izin', 'MSB’nin 2026 Yılı Kontrole Tâbi Malzeme Listesinde olup kodu sivil eşyayla ortak olan malzeme: askerî hava aracı, dron, uydu, motor, radar, telsiz, kripto, yazılım, termal ve gece görüş cihazı, nişangâh, balistik plaka ve miğfer, iz azaltıcı kumaş, mühimmat ve namlu üretim tezgâhı, grafen. İHA ve dron için üretilen 30 cc ve üzeri pistonlu motor, 0,60 inç küp üzeri nitrolu motor, toplam 100 N üzeri jet motoru ile belirli akımın üzerindeki hız kontrol (ESC) kartları (sivil İHA’da kullanılacak kart hariç) ve deniz yatağına kablo seren makineler de listededir. Kara ve deniz aracı, silah ve mühimmatın bir bölümü GTİP kartında gösterilir.'],
-  ['H3', 'yasak', 'Kimyasal, biyolojik, radyolojik ve nükleer harp maddeleri ve silahları; uluslararası sözleşmeler gereği ithalatı, ihracatı ve üretimi yasaktır (MSB listesi m.1/1-i-2).'],
-  ['H2', 'transit', 'MSB listesindeki malzeme ile listede olmasa da askerî amaçla kullanılabileceğinden kuşku duyulan her eşya (Karar 11068 m.4/4).'],
+  ['H0', 'izin', 'Kodu sivil eşyayla ortak olan askerî malzeme, yazılım ve teknoloji. Kapsamı 30.06.2026’dan beri MSB’nin 2026 listesi (RG 30.06.2026/33296) belirler; eşya askerî amaçlıysa listeye bakılır, tereddütte MSB’ye sorulur. Önceki tarihler için liste işlenmedi.'],
+  ['H3', 'yasak', 'Kimyasal, biyolojik, radyolojik ve nükleer harp maddeleri ve silahları; uluslararası sözleşmeler gereği ithalatı, ihracatı ve üretimi yasaktır (MSB’nin 30.06.2026 tarihli listesi m.1/1-i-2).'],
+  ['H2', 'transit', '17.03.2026’dan beri: MSB listesindeki malzeme ve listede olmasa da Karar 11068 m.4/4’teki durumlardan birine giren eşya. Bu durumlar: işlemi yapanın askerî kullanım kuşkusunu beyan etmesi, kurum bilgisiyle bu şüphenin doğması, güvenlik, insan hakları ya da dış ilişkiler yönünden olumsuz bulgu.'],
   ['Z0', 'bildirim', 'Zararlı Kimyasallar Yönetmeliği (RG 28.01.2023/32087) Ek-1’in kod yazmadığı maddeler: amino asit karışımı, arsenik bileşikleri, ATCA, cis-zeatin, sikloat, pinolen, bitki özleri, sodyum türevleri, Streptomyces lydicus. “Ve diğerleri” denen bileşikler ve listedeki kimyasalı içeren karışımlar da her kodda gösterilmez.'],
 ]);

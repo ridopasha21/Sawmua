@@ -139,3 +139,15 @@ for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontro
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
   await p.scrollIntoViewIfNeeded(); await p.screenshot({ path: bilgi.outputPath('harp.png') });
 });
+
+test('İhracat kontrolü: harp malzemesinde tarih geriye alınınca 2026 listesinin hükmü ve bağlantısı görünmez', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const p = page.locator('#belge-bolum .ihr-panel'), ac = async t => { await page.goto('/kart/?gtip=930200000000&tarih=' + t + '#tum-bilgiler'); await p.locator('summary').first().click(); };
+  await ac('2026-03-16');
+  await expect(p.locator('[data-no=İ1]')).toContainText('seçilen tarihteki liste işlenmedi'); await expect(p.locator('[data-no=H1]')).toHaveCount(0);
+  await ac('2026-06-29');
+  for (const no of ['İ1', 'H1']) { await expect(p.locator(`[data-no=${no}]`)).toContainText('seçilen tarihteki liste işlenmedi'); await expect(p.locator(`[data-no=${no}]`)).not.toContainText('Liste m.1/1'); }
+  await expect(p.locator('a[href*="20260630-2"]')).toHaveCount(0);
+  await ac('2026-06-30');
+  await expect(p.locator('[data-no=İ1]')).toContainText('Liste m.1/1-i-5'); await expect(p.locator('[data-no=H1] a[href*="20260630-2"]')).toHaveCount(1);
+});
