@@ -138,6 +138,7 @@ test('Ek kararlar: ayçiçeği, TMO hububatı, BAE polietileni ve 2026 mısırı
   assert.deepEqual(ek('151211990000','2027-02-01'),[]); // aspir
   assert.deepEqual(ek('100199000018','2027-01-02'),[[649,'1.500.000','GV ve/veya EMY %0']]);
   assert.deepEqual(ek('100590000019','2026-05-01').map(x=>x[0]),[649,11166]);
+  assert.match(kontenjanSatiri(v,'100590000019',null,'2026-05-01').liste.join(' '),/azami 8\.000 ton.*ikinci bir denetimle doğrulanmadı/);
   assert.deepEqual(ek('100590000019','2027-05-01'),[[649,'1.000.000','GV ve/veya EMY %0']]);
   assert.equal(ek('390110900011','2027-01-02',bae).length,1); assert.equal(ek('390110900011','2027-01-02',cn).length,0);
   assert.equal(ek('390110900011','2028-01-01',bae).length,0); assert.equal(ek('390110900018','2027-01-02',bae).length,0);

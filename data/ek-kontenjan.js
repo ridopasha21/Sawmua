@@ -38,7 +38,7 @@ const S = [
   [7546, ['390120900011'], 'Yüksek yoğunluk polietilen (BAES002)', '80.000', '', '4.000'],
   [11499, ['120600990019'], 'Yağlık ayçiçeği tohumu', '1.250.000', 'GV %0'],
   [11499, ['1512119100'], 'Ham ayçiçeği tohumu yağı', '500.000', 'GV %20', '', 'Karar 1512.11.91.00.00 yazar; kod 2027 cetvelinde .11 ve .19 olarak bölündü. Miktar iki koda ortaktır, ayrı kota değildir; kapsamı ithal lisansından teyit et.'],
-  [11166, ['100590000019'], 'Mısır (diğerleri)', '3.000.000', 'GV %5', '8.000'],
+  [11166, ['100590000019'], 'Mısır (diğerleri)', '3.000.000', 'GV %5', '8.000', 'Azami miktar ikinci bir denetimle doğrulanmadı; tebliğin Ek-1 tablosundan teyit et.'],
 ];
 export const EK_KONTENJAN = Object.freeze(S.map(([no, kodlar, tanim, miktar, vergi, azami, not]) =>
   Object.freeze({ kararNo: no, karar: K[no], kodlar, tanim, miktar, vergi: vergi || K[no].vergi, azami: azami || null, not: not ?? '' })));
