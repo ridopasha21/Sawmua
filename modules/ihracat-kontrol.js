@@ -1,9 +1,10 @@
 // İhracat yasağı, izni, kaydı ve ticari kalite denetimi: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
 import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER, ZARARLI_KAPSAM } from '../data/ihracat-kontrol.js';
 
-const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi', bildirim: 'İhracat bildirimine ve uygunluk yazısına tabi' };
+const TURLER = { yasak: 'İhracatı yasak', tasima: 'Karayolu veya demiryoluyla ihracatı kısıtlı', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi', bildirim: 'İhracat bildirimine ve uygunluk yazısına tabi' };
 const NE_DEMEK = {
   yasak: 'Tanıma uyan eşya ihraç edilemez.',
+  tasima: 'Bu eşyanın Türkiye’den karayolu veya demiryoluyla ihracına, Karardaki istisnalar dışında izin verilmez (2011/2033 m.4/1). Kısıt taşıma biçimine bağlıdır: deniz, hava ve boru hattıyla ihracat bu Kararın kapsamında değildir, öbür izin ve belgeler ayrıca aranır.',
   izin: 'İhracattan önce yazılı kurumdan izin alınır (İhracat Yönetmeliği m.6).',
   kayit: 'Gümrük beyannamesi ihracattan önce İhracatçı Birlikleri Genel Sekreterliğince kayda alınır; kayda alınan beyanname 30 gün içinde gümrüğe sunulur (İhracat Yönetmeliği m.7).',
   denetim: 'İhracattan önce TAREKS üzerinden başvurulur; fiili denetime gerek olup olmadığını risk analizi belirler.',
@@ -70,6 +71,7 @@ function doldur(kap, kayitlar, tarih) {
       li.append(el('p', r.neden, 'ptr-not'), ...(r.belirsiz ?? []).map(x => el('p', 'Doğrulanmadı: ' + x, 'ptr-belirsiz')));
       kaynak.append(Object.assign(el('a', t.kisa ?? 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
       if (t.ek) kaynak.append(' · ', Object.assign(el('a', 'Resmî ek listeler (PDF)'), { href: t.ek, target: '_blank', rel: 'noopener noreferrer' }));
+      for (const [ad, url] of [...(t.kaynak ?? []), ...(r.kaynak ?? [])]) kaynak.append(' · ', Object.assign(el('a', ad), { href: url, target: '_blank', rel: 'noopener noreferrer' }));
       li.append(kaynak); ul.append(li);
     }
     kap.append(bolum);
@@ -84,7 +86,7 @@ function doldur(kap, kayitlar, tarih) {
 
 /** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan ya da başka listeden bulunan “olabilir” diye yazılır. */
 export function ihracatOzeti(kayitlar) {
-  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı', bildirim: 'ihracat bildirimi' }, kesin = [], olasi = [];
+  const ad = { yasak: 'yasak', tasima: 'karayolu ve demiryolu kısıtı', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı', bildirim: 'ihracat bildirimi' }, kesin = [], olasi = [];
   for (const tur of Object.keys(TURLER)) {
     const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede' && !r.kodDegisti);
     if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);

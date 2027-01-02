@@ -110,3 +110,18 @@ for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontro
   await p.screenshot({ path: bilgi.outputPath('zararli-liste.png') });
   expect(await p.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().right <= innerWidth)).toBe(true); expect(hatalar).toEqual([]);
 });
+
+for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontrolü: petrol, LPG ve asfaltta karayolu ve demiryolu kısıtı (${tema}, ${en})`, async ({ page }, bilgi) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message)); page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
+  await page.emulateMedia({ colorScheme: tema }); await page.setViewportSize({ width: en, height: 844 });
+  await page.goto('/kart/?gtip=271019440011#tum-bilgiler');
+  const p = page.locator('#belge-bolum .ihr-panel');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse karayolu ve demiryolu kısıtı');
+  await p.locator('summary').first().click();
+  await expect(p.locator('[data-no=P1] .ptr-sonuc')).toHaveText('Kod EPDK kararında');
+  await expect(p.locator('[data-no=P1]')).toContainText('İzni veren kurum: Ticaret Bakanlığı');
+  await expect(p.locator('[data-no=P1] .ptr-dayanak a')).toHaveCount(4);
+  await expect(p.locator('[data-tur=tasima]')).toContainText('deniz, hava ve boru hattıyla');
+  await p.screenshot({ path: bilgi.outputPath('petrol.png') });
+  expect(await p.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().right <= innerWidth)).toBe(true); expect(hatalar).toEqual([]);
+});
