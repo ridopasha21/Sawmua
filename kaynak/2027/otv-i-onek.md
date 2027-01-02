@@ -55,7 +55,8 @@ Kaynak: her yılın resmî cetveli (`data/arsiv/<yıl>/tarife/agac`, 2018–2027
 
 - Listede yazan bütün kodlar ve listenin pozisyon olarak saydığı 27.11, 27.13, 38.11, 3814.00, 38.26, 2712.20.
 - Eski satıra tanımıyla bağlanan 27.10 kodları. Bağ resmî değildir, ekranda “Kod eşleşmesi: Doğrulanmadı” yazar.
-- Listedeki bir koddan sonradan ayrılan, resmî karşılığı bulunamayan kodlar “Doğrulanmadı” kalır: 2707.50.00.00.12 (piroliz benzini, 2025) ve 2901.10.00.90.14 (bütan, 2026) eklendi; 2710.19.42, 2710.19.44.00.12 ve 2710.20.11.00.12 zaten öyleydi.
+- **02.01.2027'de kesinleşti:** 2707.50.00.00.12 (piroliz benzini, 2025) ve 2901.10.00.90.14 (bütan, 2026), 14,6633 TL/kg. 2024 cetvelinde 2707.50'nin yalnız .11 ve .19 kodları vardı. 2025 cetvelinde 2901.10'un “Diğer amaçlar için kullanılanlar” başlığında yalnız .11, .12, .13 ve .19 kodları vardı. Hepsi listede ve tutarları aynı, bu yüzden hangisinden ayrıldıkları sonucu değiştirmez (Kanun m.1/2).
+- **Doğrulanmadı kalanlar:** 2710.19.42 (HVO ve diğer biyolojik bazlı gaz oil), 2710.19.44.00.12 (GTL motorin) ve 2710.20.11.00.12 (damıtık denizcilik yakıtı). Eski grupta “Motorin” 16,0166, diğerleri 12,1331 TL/litre; hangisine girdiklerini söyleyen resmî metin bulunamadı.
 
 ## Hesaba etkisi
 
@@ -76,4 +77,4 @@ Listedeki kodlarda açıklama, bu ÖTV'nin gümrükte ödenmediğini, ithalatta 
 
 1. Tablodaki “listede olmayan” kodlar, özellikle yakıt olarak kullanılan 2901.10.00.10.11 ve .19.
 2. 2710.19.11–.55 arasındaki işleme tabi kodların listede bulunmadığı.
-3. 2707.50.00.00.12 ve 2901.10.00.90.14'ün doğrulanmadı kalması.
+3. 2707.50.00.00.12 ve 2901.10.00.90.14'ün 14,6633 TL/kg olması.

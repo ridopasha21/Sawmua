@@ -143,11 +143,13 @@ test('4 Ocak 2027: sigarada %40 ve 28,05 TL; karma kodda satır yalnız sigaraya
   await expect(page.locator('#vergiler')).not.toContainText('2.227,9277');
 });
 
-test('(I) liste: listede olmayan kodda ÖTV uygulanmaz, yeni ayrılan kod doğrulanmadı yazar', async ({ page }) => {
+test('(I) liste: listede olmayan kodda ÖTV uygulanmaz, karşılığı kesinleşmeyen kod doğrulanmadı yazar', async ({ page }) => {
   for (const tarih of ['2026-12-20', '2027-01-04']) {
     await page.goto('/kart/?gtip=290919900011&tarih=' + tarih);
     await expect(page.locator('#vergiler')).toContainText('yalnız 2909.19.90.00.13 (MTBE) var');
     await page.goto('/kart/?gtip=290110009014&tarih=' + tarih);
+    await expect(page.locator('#vergiler')).toContainText('14,6633');
+    await page.goto('/kart/?gtip=271019440012&tarih=' + tarih);
     await expect(page.locator('#vergiler')).toContainText('Doğrulanmadı');
   }
 });

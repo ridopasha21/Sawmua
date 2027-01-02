@@ -29,7 +29,7 @@ test('karşılığı kesin olmayan ya da listede olmayan kodda hesap yok, sebep 
   assert.equal(ozelListeBul('851762000000', T), null);
 });
 test('dönem dışında hiçbir tutar verilmez; akaryakıt 30.06.2027’de biter', () => {
-  for (const k of ['271012450011', '851713000011', '271019440012']) assert.ok(ozelListeBul(k, '2027-07-01').yok, k);
+  for (const k of ['271012450011', '270750000012', '271019440012']) assert.ok(ozelListeBul(k, '2027-07-01').yok, k);
   for (const k of ['271012450011', '870323191111']) assert.ok(!ozelListeBul(k, '2027-01-01').yok, k);
   assert.ok(ozelListeBul('870323191111', '2028-01-01').yok);
   assert.ok(ozelListeBul('851713000019', '2028-01-01').yok);
@@ -103,7 +103,6 @@ test('Maviş denetimi: kapsam yalnız listede yazan kodlar; tescil bilinmeden so
   assert.throws(() => hesap('870510000011', { tescil: 'bilinmiyor' }), /Tescil durumu/);
   assert.ok(hesap('870421910000', { tescil: 'hayir' }).uygulanmaz);
   assert.equal(tutar('870510000011', { tescil: 'evet', matrah: '1000000' }), '40000.00');
-  assert.match(ozelListeBul('851713000011', T).yok, /^Doğrulanmadı/);
   assert.match(ozelListeBul('271020110012', T).yok, /^Doğrulanmadı/);
   assert.match(eskiKod(ozelListeBul('851714000019', T)), /\.11, 100 mili.*\.19\..*Doğrulanmadı/);
 });
@@ -116,6 +115,19 @@ test('adı listedeki istisna olan kodda oran seçilemez; ağır taşıt hafif ta
 test('kod bağı doğrulanmamışsa sonuç “ön hesap” diye adlandırılır', () => {
   for (const k of ['271019440011', '271019660011', '271019670012', '851713000019', '851714000019', '870121100000']) assert.match(sonucAdi(ozelListeBul(k, T)), /^Ön hesap.*doğrulanmadı/, k);
   for (const k of ['271012490012', '870323191100', '890110900011']) assert.equal(sonucAdi(ozelListeBul(k, T)), 'Hesaplanan ÖTV', k);
+});
+test('resmî metinle bağlanan yeni kodlar: akıllı saat, piroliz benzini ve bütan kesin hesaplanır', () => {
+  for (const [k, c, sonuc, dayanak] of [['851713000011', { matrah: '8000', adet: '2' }, '6400.00', /8517\.12\.00\.00\.11.*2021 cetveli/],
+    ['270750000012', { miktar: '1000' }, '14663.30', /2707\.50\.00\.00\.19.*2025/], ['290110009014', { miktar: '1000' }, '14663.30', /2901\.10\.00\.90\.19.*2026/]]) {
+    for (const t of ['2026-12-20', '2027-01-04']) {
+      const h = ozelListeBul(k, t);
+      assert.equal(fixed(ozelListeHesapla(h, c).toplam), sonuc, k + ' ' + t);
+      assert.equal(sonucAdi(h), 'Hesaplanan ÖTV'); assert.match(eskiKod(h), dayanak); assert.doesNotMatch(eskiKod(h), /Doğrulanmadı/);
+    }
+  }
+  assert.equal(fixed(ozelListeHesapla(ozelListeBul('851713000011', '2027-01-04'), { matrah: '1000', adet: '1' }).toplam), '582.00');
+  // Olası eski satırların tutarı farklı olan kodlar kapalı kalır.
+  for (const k of ['271019420011', '271019420019', '271019440012', '271020110012']) assert.match(ozelListeBul(k, '2027-01-04').yok, /^Doğrulanmadı/, k);
 });
 test('telefon: dilim, cihaz başına en az 456 TL ve adet', () => {
   const t = (matrah, adet = '1') => tutar('851713000019', { matrah, adet });
