@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · AB üzerinden A.TR ile gelen eşyada 1–29 Ocak ek mali yükümlülüğü
+
+- Vergi Masası, 29 Ocak 2027’ye kadar 2018/11799 sayılı Karar’ın ek mali yükümlülüğünü hesaplar: Endonezya, Hindistan, Vietnam, Sri Lanka, Bangladeş, Kamboçya, Pakistan, Bolivya, Cape Verde, Moğolistan ve Paraguay menşeli eşya. AB üzerinden geliş ve A.TR onaylanmadan tutar yazılmaz.
+- Karar ekindeki 3.749 kod 2027 cetveliyle eşlendi. Eşleşmesi kesinleşmeyen kod, Ukrayna, Etiyopya ve Nepal elle kalır.
+- Menşe seçimine Paraguay eklendi. [Kaynaklar](kaynak/2027/11799.md)
+
 ## 02.01.2027 · 2027 KDV: tekne, kitap ve ev tekstili açıklamaları
 
 - Motorbot, kano ve yelkenli olmayan öbür küçük teknelerde (89.03’te 7 kod) %20 kendiliğinden gelmez; 24 metre tek başına ölçüt olmadığı için istisna koşulu sorulur. Şişme bot ve 24 metreye kadar yelkenlide %20 kalır.
