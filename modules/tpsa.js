@@ -4,6 +4,8 @@
 import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 import { KORUNMA_12213, KORUNMA_12212, KORUNMA_8693 } from '../data/korunma-2027.js';
 
+import { YASSI_CELIK_EK1, CELIK_ILK, CELIK_DEGISIKLIK, celikKosulu } from '../data/yassi-celik-2026-17.js';
+
 let soz = null;
 export const tpsaYukle = (url = new URL('../data/gumruk/tpsa.json', import.meta.url)) =>
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
@@ -33,11 +35,21 @@ export function ulkeUyar(r, ulke) {
   return r.menseAdi === ulke.ad;
 }
 
-export function dampingBul(veri, gtip) {
+export function dampingBul(veri, gtip, tarih = '2027-01-30', esya) {
   const d = rakam(gtip);
   if (d.length !== 12) return { kesin: [], olasi: [] };
-  const kesin = veri.damping.filter(r => kapsar(r, d));
-  const olasi = kesin.length ? [] : veri.damping.flatMap(r => olasiKodlar(r, d).map(kod => ({ ...r, kod })));
+  // Bakanlık özetindeki eski kodlar ve Kore soruşturma tarihi yerine karar ve Ek-1.
+  const diger = veri.damping.filter(r => r.teblig !== '2026/17');
+  const kesin = diger.filter(r => kapsar(r, d));
+  if (tarih >= '2026-06-16' && YASSI_CELIK_EK1.includes(d)) {
+    const { muaf, not } = celikKosulu(d, tarih, esya);
+    for (const r of veri.damping) {
+      if (r.teblig !== '2026/17' || !['Çin', 'Güney Kore'].includes(r.menseAdi)) continue;
+      if (!muaf) kesin.push({ ...r, kodlar: YASSI_CELIK_EK1, gtipMetni: noktali(d), aciklama: not,
+        rgTarih: '2026-06-16', rgNo: '33282', bitis: '2031-06-16', firma: true });
+    }
+  }
+  const olasi = kesin.length ? [] : diger.flatMap(r => olasiKodlar(r, d).map(kod => ({ ...r, kod })));
   return { kesin, olasi };
 }
 
@@ -79,22 +91,40 @@ const gruplu = rows => {
 /** GTİP araştırması ve GTİP kartı satırı: { durum, metin, liste?, kaynak }. */
 export function dampingSatiri(veri, gtip, tarih, ulke = null) {
   const kaynak = { ad: veri.meta.damping.ad, url: veri.meta.damping.url };
+  const listeTarihi = veri.meta.damping.listeTarihi;
+  const uyari = tarih >= '2027-01-01' && listeTarihi < '2027-01-01'
+    ? 'Bakanlık listesi ' + trTarih(listeTarihi) + ' tarihli. Son doğrulama ' + trTarih(veri.meta.kontrol) +
+      '. Seçilen tarih için güncel durum doğrulanmadı. Bakanlık listesini ve ilgili tebliği kontrol et. '
+    : '';
   const listeNotu = 'Bakanlık listesi ' + trTarih(veri.meta.damping.listeTarihi) + ' tarihli; sonraki tebliğler için listeyi kontrol et.';
-  const { kesin, olasi } = dampingBul(veri, gtip);
+  const { kesin, olasi } = dampingBul(veri, gtip, tarih);
+  const celik = kesin.some(r => r.teblig === '2026/17' && ulkeUyar(r, ulke));
+  if (celik) {
+    kaynak.ad = '2026/17 · Yassı çelik · ' + (tarih >= '2026-12-31' ? '31.12.2026 değişikliği' : '16.06.2026');
+    kaynak.url = tarih >= '2026-12-31' ? CELIK_DEGISIKLIK : CELIK_ILK;
+  }
   if (!kesin.length) {
     if (olasi.length) return { durum: 'bilgi', kaynak,
-      metin: 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
+      metin: uyari + 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
         ' var; bu kod 2026 cetvelinde yok. Eşya o ürünse önlem uygulanabilir; yeni koda karşılığını tebliğden kontrol et.' };
+    if (uyari) return { durum: 'bilgi', kaynak, metin: uyari + 'Bu GTİP eski listeyle eşleşmedi.' };
     return { durum: 'yok', kaynak, metin: 'Yürürlükteki damping ve sübvansiyon önlemleri listesinde bu GTİP yok. ' + listeNotu };
   }
   const uyan = kesin.filter(r => ulkeUyar(r, ulke));
   const tumUlkeler = [...new Set(kesin.map(ulkeMetni))].join(', ');
+  if (uyari && !uyan.length) return { durum: 'bilgi', kaynak,
+    metin: uyari + ulke.ad + ' menşei eski kayıtlarla eşleşmedi. Listedeki menşeler: ' + tumUlkeler + '.' };
   if (ulke && !uyan.length) return { durum: 'yok', kaynak,
     metin: ulke.ad + ' menşei için önlem yok. Bu GTİP’te önlem uygulanan menşeler: ' + tumUlkeler + '. ' + listeNotu };
   const liste = gruplu(uyan).map(g => g.madde + ' (' + g.gtipMetni + '): ' + g.rows.map(r => dampingKalemi(r, tarih)).join(' · ') +
     (g.aciklama.length ? ' · Not: ' + g.aciklama.join(' ') : ''));
+  // 2026/17 Resmî Gazete'den işlendi; listenin eskiliği bu kaydı “doğrulanmadı” yapmaz.
+  if (uyari && celik) return { durum: 'var', kaynak, liste,
+    metin: '2026/17 kaydı 31.12.2026 değişikliğiyle güncel; ürün özelliklerini ve muafiyet şartlarını kontrol et. Diğer kayıtlar: ' + uyari };
+  if (uyari) return { durum: 'bilgi', kaynak, liste,
+    metin: uyari + (ulke ? ulke.ad + ' menşeiyle eşleşen' : 'GTİP ile eşleşen') + ' eski kayıtlar aşağıdadır.' };
   return { durum: 'var', kaynak, liste,
-    metin: (ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
+    metin: (celik ? '2026/17 için ürün özelliklerini ve muafiyet şartlarını kontrol et. ' : ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
       'Ürün tanımı tebliğin karar maddesindekidir; eşya tanıma uymuyorsa önlem uygulanmaz. ' + listeNotu };
 }
 
@@ -111,14 +141,16 @@ function eskiKorunmaSatiri(veri, gtip, tarih, ulke = null) {
   let durum = 'bilgi';
   const liste = uyan.map(r => {
     const donem = korunmaDonemi(r, tarih);
-    const teb = r.tebligler.filter(t => /Önlem Karar|Kapanış/.test(t.tur)).map(t => t.no + (t.rgTarih ? ' (RG ' + trTarih(t.rgTarih) + ')' : '')).join(', ');
+    const kontenjan = donem?.geciciKontenjan ?? r.kontenjan;
+    const eskiPet = ['252', '257'].includes(r.dosya);
+    const teb = r.tebligler.filter(t => (!eskiPet || t.rgTarih <= tarih) && /Önlem Karar|Kapanış/.test(t.tur)).map(t => t.no + (t.rgTarih ? ' (RG ' + trTarih(t.rgTarih) + ')' : '')).join(', ');
     let bas;
     if (tarih > r.bitis) bas = 'önlemin bitişi ' + trTarih(r.bitis) + '; bu listede uzatma kaydı yok, resmî sayfadan kontrol et';
     else if (tarih < r.baslangic) bas = 'önlem ' + trTarih(r.baslangic) + '’de başlıyor';
     else if (!donem) bas = 'bu tarih için dönem tutarı tabloda yok';
     else { durum = 'var'; bas = donem.miktar + ' (' + trTarih(donem.bas) + '–' + trTarih(donem.bit) + ' dönemi)'; }
-    return r.madde + ' · ' + (r.tumUlkeler ? 'tüm ülkeler' : r.ulke + ' menşeli') + ': ' + bas + ' · ' + r.asama + ', bitiş ' + trTarih(r.bitis) +
-      (teb ? ' · ' + teb : '') + (r.kontenjan.length ? ' · Kontenjan: ' + r.kontenjan.join('; ') : '');
+    return r.madde + ' · ' + (r.tumUlkeler ? 'tüm ülkeler' : r.ulke + ' menşeli') + ': ' + bas + (eskiPet ? '' : ' · ' + r.asama + ', bitiş ' + trTarih(r.bitis)) +
+      (teb ? ' · ' + teb : '') + (kontenjan.length ? ' · Kontenjan: ' + kontenjan.join('; ') : '');
   });
   return { durum, kaynak, liste,
     metin: 'Ek gümrük vergisi olarak alınır. Muaf tutulan ülkeler ve kontenjan koşulları Kararda yazar. ' + listeNotu };
@@ -134,9 +166,53 @@ function kaynakliKorunmaSatiri(k, donem, uyari='') {
       'Kontenjan: bu dönem toplam '+kontenjan.miktar+' ton, ülke/gümrük bölgesi başına en çok '+kontenjan.ulkeTavan+' ton. '+kontenjan.not,
       'Muafiyet için ek ülke listesini, tahsis ve kullanım şartlarını kontrol et (m.4)']};
 }
+function petSatiri(r, tarih, uyari) {
+  const cips = r.dosya === '252';
+  const no = cips ? '12117' : '11509';
+  const kaynak = { ad: no + ' sayılı Karar m.2–4, 6', url: 'https://www.resmigazete.gov.tr/eskiler/2026/' +
+    (cips ? '12/20261211-6.pdf' : '07/20260711-10.pdf') };
+  const d = korunmaDonemi(r, tarih);
+  if (tarih > r.bitis) return { durum: 'bilgi', kaynak, donemDisi: 'kontrol',
+    metin: no + ' sayılı Kararın son dönemi ' + trTarih(r.bitis) + ' tarihinde bitti. Sonrası doğrulanmadı. ' + uyari };
+  if (!d?.kontenjan) return null;
+  const { toplamTon, ulkeTon } = d.kontenjan;
+  const liste = [
+    r.madde + ' · ' + d.miktar + ' · ' + trTarih(d.bas) + '–' + trTarih(d.bit) + ' (dahil)',
+    'Dönem kontenjanı toplam ' + toplamTon.toLocaleString('tr-TR') + ' ton, ülke veya gümrük bölgesi başına en çok ' +
+      ulkeTon.toLocaleString('tr-TR') + ' ton. Kalan miktar bilinmiyor.',
+    'Muafiyet için Karar ekindeki menşe listesini, tahsisi ve geçerli ithal lisansını kontrol et. Menşe tek başına yeterli değildir.'
+  ];
+  const t = r.tebligler.find(x => x.lisansTon);
+  const kaynaklar = [];
+  if (t && tarih >= t.gecerlilik) {
+    kaynaklar.push({ ad: t.no + ' Tebliği m.3–7 · RG ' + trTarih(t.rgTarih), url: t.url });
+    liste.push(t.no + ' · ' + trTarih(t.gecerlilik) + ' tarihinden geçerli, yayım ' + trTarih(t.rgTarih) + '.');
+    if (tarih < t.rgTarih) liste.push('Seçilen tarihte Tebliğ henüz yayımlanmamıştı. Başvuru imkânını Bakanlıktan teyit et.');
+    liste.push((cips ? 'İthalat Belge İşlemleri' : 'İthalat İşlemleri') + ' üzerinden TPS-0951 ile e-imzalı başvuru. Tahsiste ilk gelen ilk alır. Lisans başına tek ülke veya gümrük bölgesi ve en çok ' + t.lisansTon + ' ton.',
+      'Yeni lisans için son lisansın belge tarihinden en az 30 gün geçmeli ve önceki lisans kapsamındaki tüm ithalat işlemleri tamamlanmalı.',
+      'Lisans devredilemez. Tescilde aranır. Beyannamenin 44 no.lu kutusuna 23 haneli belge referans numarasını ve tarihini yaz. Eşya lisans süresinde serbest dolaşıma girmeli.');
+  } else liste.push('Bu tarihte kontenjan başvuru usulü doğrulanmadı.');
+  return { ad: 'Korunma önlemi (ek mali yükümlülük)', durum: 'var', kaynak, kaynaklar, liste,
+    metin: no + ' sayılı Karar kapsamında ek mali yükümlülük diğer vergilerden ayrı tahsil edilir. ' + uyari };
+}
+
 export function korunmaSatiri(veri, gtip, tarih, ulke = null) {
   const d=rakam(gtip);
   const uyari='2027 korunma önlemleri listesinin tamamı henüz doğrulanmadı; eşleşme yoksa önlem yok anlamına gelmez.';
+  // 12174 cetvelinde iki eski GTİP de ayrıldı. Cetvel değişimi önlem eşleştirmesi değildir.
+  const yeniPet = tarih >= '2027-01-01' && /^39076[19][19]00000$/.test(d);
+  if (tarih && (yeniPet || ['390769000000', '390761000000'].includes(d))) {
+    const eskiKod = d.slice(0, 6) + '000000';
+    const pet = korunmaBul(veri, eskiKod).kesin.find(r => ['252', '257'].includes(r.dosya));
+    const satir = pet && petSatiri(pet, tarih, tarih >= '2027-01-01' ? uyari : '');
+    if (satir && tarih >= '2027-01-01') {
+      const not = yeniPet ? 'Bu GTİP için önlem kapsamı doğrulanmadı.' : 'Seçilen GTİP 2027 cetvelinde kaldırıldı.';
+      return { ...satir, durum: 'bilgi', donemDisi: 'kontrol',
+        liste: satir.liste && [not + ' Aşağıdaki koşullar yalnız Karardaki ' + noktali(eskiKod) + ' için verilmiştir.', ...satir.liste],
+        metin: not + ' ' + satir.metin };
+    }
+    if (satir) return satir;
+  }
   if(tarih&&KORUNMA_8693.kodlar.includes(d)) {
     const donem=korunmaDonemi(KORUNMA_8693,tarih);
     if(donem) return kaynakliKorunmaSatiri(KORUNMA_8693,donem,tarih>='2027-01-01'?uyari:'');

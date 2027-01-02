@@ -24,7 +24,7 @@ export function yuzdeAraligi(oran) {
 
 /** Bir ülkenin damping, telafi edici vergi ve ülkeye özgü korunma önlemi: { satirlar: [metin], aralik } ya da önlem yoksa null. */
 export function ulkeOnlemi(tpsa, gtip, tarih, ulke) {
-  const kayitlar = dampingBul(tpsa, gtip).kesin.filter(r => ulkeUyar(r, ulke));
+  const kayitlar = dampingBul(tpsa, gtip, tarih).kesin.filter(r => ulkeUyar(r, ulke));
   const satirlar = [], tek = kayitlar.length === 1 ? kayitlar[0] : null;
   let aralik = null;
   for (const r of kayitlar) {
@@ -32,6 +32,7 @@ export function ulkeOnlemi(tpsa, gtip, tarih, ulke) {
     const sonraki = Boolean(r.rgTarih && tarih < r.rgTarih), indirimli = (r.aciklama ?? []).some(n => /düşürülerek|askıya/i.test(n));
     const degisken = y && y.enAz !== y.enCok, sart = !degisken ? '' : ARALIK_SARTI.find(x => gtip.startsWith(x.onek) && r.menseAdi === x.mense && x.oran === y.enAz + '|' + y.enCok)?.metin
       ?? 'firmaya ya da ürün özelliğine göre değişir; ayrım Tebliğ ' + r.teblig;
+    if (r.teblig === "2026/17") notlar.push(...r.aciklama);
     if (r.firma) notlar.push('firmaya göre'); else if (sart) notlar.push(sart);
     if (!y) notlar.push('tutara eklenmedi');
     if (r.gecici) notlar.push('geçici önlem, teminat');
@@ -55,7 +56,7 @@ export function ortakOnlemNotlari(tpsa, gtip, tarih) {
   const eski = guncelListeUyarisi(tarih); if (eski) return ['Damping ve korunma: ' + eski];
   const notlar = korunmaBul(tpsa, gtip).kesin.filter(r => r.tumUlkeler).map(r => korunmaMetni(r, tarih) + ' · bütün ülkeler; muaf ülkeler ve kontenjan Kararda yazar.');
   // 2021/44 m.5: korunma önlemi sürerken damping kısmen ya da tamamen askıya alınabilir.
-  if (notlar.length && dampingBul(tpsa, gtip).kesin.length) notlar.push('Korunma önlemi de uygulanıyorsa damping azaltılmış ya da askıya alınmış olabilir; tebliğe bak.');
+  if (notlar.length && dampingBul(tpsa, gtip, tarih).kesin.length) notlar.push('Korunma önlemi de uygulanıyorsa damping azaltılmış ya da askıya alınmış olabilir; tebliğe bak.');
   const d = dampingSatiri(tpsa, gtip, tarih); if (d.durum === 'bilgi') notlar.push('Damping: ' + d.metin);
   return notlar;
 }

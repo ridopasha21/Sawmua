@@ -1,5 +1,18 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Yassı çelik (2026/17)
+
+- Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.
+
+## 02.01.2027 · PET cips ve PET reçine korunma önlemi
+
+- 12117 ve 11509 sayılı Kararların dönem tutarları ve kontenjanları ile 2026/10 ve 2026/11 tebliğlerinin lisans koşulları GTİP kartında, seçilen tarihe göre gösterilir.
+- Bu iki GTİP 2027 cetvelinde bölündü. Yeni kodlarda Karardaki koşullar yazılır, kapsamın doğrulanmadığı belirtilir.
+
+## 02.01.2027 · Damping sorgularında 2027 uyarısı
+
+- 2027 tarihlerinde, Bakanlık listesi 26.11.2026 tarihli olduğu için “önlem yok” denmez; son doğrulama günü ve kontrol uyarısı yazılır. Resmî Gazete’den işlenen 2026/17 bu uyarının dışındadır.
+
 ## 02.01.2027 · A.TR ile gelen otomobilde ek mali yükümlülük uyarısı, 2027
 
 - Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile geldiğinde 9079 sayılı Karar’ın uyarısı 2027 tarihlerinde de çıkar. Vergi Masası tutarı yazmaz, elle girilmesini bekler.
