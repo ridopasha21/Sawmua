@@ -6,6 +6,11 @@
 - İstisna dışındaki yayında “kitap ve benzeri yayın” %10, diğeri %20 diye ayrılır. Dantela, kordela, kordon, işleme ile kaplanmış ve lamine mensucattan uyku tulumu, yorgan ve yastık %10 tarafında yazılır.
 - Sökülecek gemide hurda tanımı, 97.04’te eski damga pulu, LPG’de otogaz açıklandı.
 
+## 02.01.2027 · ÖTV (I) sayılı listede geniş önekler, 2024–2027
+
+- Akaryakıt, kimya ve müstahzar fasıllarında (I) sayılı listede yazmayan 106 kod “özel hesap” görünüyordu; artık “ÖTV uygulanmaz” yazar ve toplam çıkar. Listedeki kodların tutarları değişmedi.
+- Piroliz benzini (2707.50.00.00.12) ve 2026’da ayrılan bütan (2901.10.00.90.14) “Doğrulanmadı” kalır. [Kontrol kaydı](kaynak/2027/otv-i-onek.md)
+
 ## 02.01.2027 · 2024–2026 yem istisnası düzeltmesi
 
 - Mısır gluteni, nişastacılık ve biracılık artıkları (2303.10, 2303.30) ile şarap tortusunda (23.07) KDV artık yem istisnası diye açıklanmaz, genel oran %20 gelir (9 kod, üç yıl).
