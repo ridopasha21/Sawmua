@@ -110,3 +110,13 @@ test('madde ayırma: işlenemeyen hükümler ve dipnotlar son maddenin metni olm
   assert.equal(m[1].t, 'Bakan yürütür.');
   assert.match(m[2].t, /Geçici Madde 1/);
 });
+
+test('elle işlenen kaldırma kaydı, belge resmî listeden çıkınca da korunur', () => {
+  const r = py(`
+import tempfile, shutil
+k = tempfile.mkdtemp() + '/mevzuat'; shutil.copytree('data/mevzuat', k)
+d = json.load(open(k + '/dizin.json')); next(b for b in d['belgeler'] if b['i'] == '9.5.42867')['z'] = '2027-01-02'; json.dump(d, open(k + '/dizin.json', 'w'))
+d = G.yururluk.calistir(k, '2027-01-02'); b = next(b for b in d['belgeler'] if b['i'] == '9.5.42867')
+print(json.dumps([d['yururluk'][b['v']]['kod'], b.get('kl')]))`);
+  assert.deepEqual(r, ['kalkti', 1]);
+});
