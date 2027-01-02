@@ -9,6 +9,6 @@
 - **6 kod “Doğrulanmadı”:** 8517.62.00.10.00, 8517.62.00.90.11, 8517.62.00.90.19, 8526.91.80.00.19, 8528.59.00.00.00, 9032.89.00.00.00. Bunları yalnız geçici m.1 anar: yetkilendirilmiş yükümlü sertifikası ve araç tip onay belgesi olan ihracatçıya 31.12.2019'a kadar muafiyet. 8517.62.00.90.00 bugün ikiye bölünmüştür. Maddedeki 8517.12.00.00.12 bugünkü cetvelde yoktur; telefonlar yukarıdaki satırdadır.
 - İthalattan farkı: ithalat tebliğinde (2027/7 m.4) IMEI beyan edilmemişse gümrük hiçbir eşyada ayrıca araştırma yapmaz; ihracatta cep telefonu bu kuralın dışındadır.
 
-Sınırlar: tablet, modem gibi öbür IMEI'li eşya tebliğde adıyla geçmediği için koda bağlanmadı; “Koda bağlanamayan maddeler”de genel satır vardır. Geçici muafiyetin 12.07–31.12.2019 dönemi kartta ayrıca hesaplanmaz, yalnız bitiş günü yazar.
+Sınırlar: tablet, modem gibi öbür IMEI'li eşya tebliğde adıyla geçmediği için koda bağlanmadı; “Koda bağlanamayan maddeler”de genel satır vardır. 12.07–31.12.2019 tarihlerinde kart muafiyet şartlarını yazar ve “Doğrulanmadı” der; şartların varlığını hesaplamaz. 8517.13 ve 8517.14, 2022 cetveliyle geldiği için 31.12.2021'e kadar “Doğrulanmadı” görünür.
 
 [İhracat satırı](../data/ihracat-kontrol.js).

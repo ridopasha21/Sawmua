@@ -7,6 +7,7 @@
 //          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
 //   kod satırının üçüncü öğesi: o satırın dışında tuttuğu kodlar; dördüncü ve beşinci: satırın ilk günü ve listeden çıktığı gün
 //   kodYazmaz: tebliğ kod yazmıyor ama adını andığı eşya cetvelde tek başına bir pozisyon; “Kod listede” yerine “Tebliğ kod yazmıyor” yazılır, gerekce zorunludur
+//   donem: [ilk gün, son gün, neden] listesi; seçilen tarih bu aralıktaysa sonuç “Doğrulanmadı” olur ve neden yazılır
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
@@ -63,9 +64,12 @@ const citesTur = re => cites.filter(x => re.test(x[2])).map(x => [x[1]]);
 const c = (no, teblig, yer, ad, ek) => ({ tur: 'belge', teblig, yer, no, ad, sartli: true, ...ek });
 
 // 2019/5: kapsam kodla değil, eşyanın IMEI numarası taşımasıyla belirlenir. Yayımdan 20 gün sonra yürürlükte (m.6): 08.07.2019.
-const IMEI_NOT = 'BTK numarayı marka ve modelle tutarlılık, kayıp, çalıntı ve değiştirilmiş IMEI yönünden kontrol eder (m.4/2). Uygun işlem yapmaktan ihracatçı sorumludur. Yazı, başka izin ve belgelerin yerine geçmez (m.5).';
+const IMEI_NOT = 'BTK numarayı marka ve modelle tutarlılık, kayıp, çalıntı ve değiştirilmiş IMEI yönünden kontrol eder; kontrolde GSMA verileri esas alınır, cihaz kayıt yönetmeliğine uygunluğa da bakılır (m.4/2). Uygun işlem yapmaktan ihracatçı sorumludur. Yazı, başka izin ve belgelerin yerine geçmez (m.5).';
 const IMEI_ADAY = ['851762001000', '851762009011', '851762009019', '852691800019', '852859000000', '903289000000'];
-const IMEI_GECICI = 'Tebliğ kapsamı kodla saymıyor; eşyada IMEI numarası varsa yazı aranır. Bu kodu yalnız süresi 31.12.2019’da biten geçici madde, araç üreticisi ihracatçılar için anıyor.';
+const IMEI_MUAF = '12.07.2019–31.12.2019 arasında, hem yetkilendirilmiş yükümlü sertifikası hem araç tip onay belgesi olan ihracatçıya tebliğ uygulanmaz (geçici m.1)';
+const IMEI_GECICI = 'Tebliğ kapsamı kodla saymıyor; eşyada IMEI numarası varsa yazı aranır. Bu kodu yalnız süresi biten muafiyet anıyor: ' + IMEI_MUAF + '.';
+const IMEI_ESKI = 'Bu kod 2022 cetveliyle geldi; seçilen tarihteki kodu ve sonucu doğrulanmadı.';
+const IMEI_IKI = ' Maddedeki kod (8517.62.00.90.00) bugünkü cetvelde ikiye bölündü; eski tarihteki karşılığı doğrulanmadı.';
 const b = (no, yer, ad, ek) => ({ tur: 'imei', teblig: '2019/5', yer, no, ad, kurum: 'Bilgi Teknolojileri ve İletişim Kurumu (BTK)', bas: '2019-07-08', ...ek });
 
 const OZON_YASAK = {
@@ -359,10 +363,12 @@ export const KAYITLAR = Object.freeze([
     not: LAMPANT, gerekce: 'Tebliğ bu hükmü TS/341 satırında yazıyor; lampant yağ için ayrı GTİP vermiyor.' }),
   // ---------- 2019/5: IMEI numarası taşıyan eşya ----------
   b('B1', 'm.4', 'IMEI numarası taşıyan cep telefonu ve diğer hücresel telefonlar', { sartli: true, kodYazmaz: true, kod: [['851713'], ['851714']],
-    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük, cep telefonunda bunu ayrıca araştırabilir; “araştırma yapılmaz” kuralı cep telefonunu kapsamaz (m.4/1).',
+    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük ayrıca araştırma yapmaz; eşya gerçekten cep telefonuysa bu kural uygulanmaz. Kod tek başına eşyanın cep telefonu olduğunu göstermez (ör. akıllı saat) (m.4/1).',
+    donem: [['2019-07-12', '2019-12-31', IMEI_ESKI + ' Ayrıca ' + IMEI_MUAF + '; maddedeki telefon kodu 8517.12.00.00.12’dir.'], ['2019-07-08', '2021-12-31', IMEI_ESKI]],
     gerekce: 'Tebliğ kod yazmıyor, IMEI numarası taşıyan eşyayı kapsıyor ve cep telefonunu adıyla anıyor; kod cetveldeki telefon adından bulundu.' }),
-  b('B2', 'm.4 ve geçici m.1', 'IMEI numarası taşıyan diğer cihazlar', { aday: IMEI_ADAY, adayNot: Object.fromEntries(IMEI_ADAY.map(k => [k, IMEI_GECICI + (/^8517620090/.test(k) ? ' Maddedeki kod (8517.62.00.90.00) bugünkü cetvelde ikiye bölündü.' : '')])),
-    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük, cep telefonu dışındaki eşyada ayrıca araştırma yapmaz; bu, yükümlülüğü kaldırmaz (m.4/1).' }),
+  b('B2', 'm.4 ve geçici m.1', 'IMEI numarası taşıyan diğer cihazlar', { aday: IMEI_ADAY, adayNot: Object.fromEntries(IMEI_ADAY.map(k => [k, IMEI_GECICI + (/^8517620090/.test(k) ? IMEI_IKI : '')])),
+    donem: [['2019-07-12', '2019-12-31', 'Seçilen tarihte muafiyet olabilir: ' + IMEI_MUAF + '. Şart yoksa IMEI numarası taşıyan eşyada yazı aranır. Kodun o tarihteki karşılığı doğrulanmadı.']],
+    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük ayrıca araştırma yapmaz, ama bu yükümlülüğü kaldırmaz; eşya gerçekten cep telefonuysa araştırabilir (m.4/1).' }),
 ]);
 
 /** Yürürlükte olup bir GTİP’e bağlanamayan maddeler: kartta kod kod gösterilmez, panelin altında topluca hatırlatılır. */
