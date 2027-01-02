@@ -6,6 +6,11 @@
 - İstisna dışındaki yayında “kitap ve benzeri yayın” %10, diğeri %20 diye ayrılır. Dantela, kordela, kordon, işleme ile kaplanmış ve lamine mensucattan uyku tulumu, yorgan ve yastık %10 tarafında yazılır.
 - Sökülecek gemide hurda tanımı, 97.04’te eski damga pulu, LPG’de otogaz açıklandı.
 
+## 02.01.2027 · 2024–2026 KDV: belgeye ve niteliğe bağlı kodlar
+
+- İlaç etkin maddesi, tıbbi cihaz, çanta ve mahfaza, ham lif, kaplanmış mensucat, mama ve hurda lastik gibi 644 kodda oran artık kendiliğinden gelmez; belge, içerik ya da kullanım sorulur. Yem ve gübre hammaddesi istisnası açıklanır.
+- 2024 işlemlerinde sargı bezi, tıbbi müstahzar ve ilaç artıklarında (41 kod) elle giriş yerine seçenek ya da oran gelir. Üç yılın bütün kodları 2027 sonucuyla karşılaştırıldı; hukuki nitelik kod kod doğrulanmış sayılmaz. [Kaynaklar](kaynak/2026/kdv-nitelik-2024-2026.md)
+
 ## 02.01.2027 · 2024–2026 KDV: kitap, araç, ilaç ve öteki eşya
 
 - Basılı kitap ve süreli yayında, kıymetli taşta, damga pulu ve değerli kâğıtta, tekerlekli sandalye ve işitme cihazında oran gelmez; istisna ve koşulu açıklanır.

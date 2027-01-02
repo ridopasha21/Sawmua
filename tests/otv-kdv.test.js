@@ -11,7 +11,7 @@ test('bütün 12 haneli GTİP’ler için karar var; kesin oran payı yüksek', 
   const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
   assert.equal(sum(k.KDV), k.toplam);
   assert.equal(sum(k.ÖTV), k.toplam);
-  assert.ok(k.KDV.oran / k.toplam > 0.9, 'KDV otomatik oranı %90’ın üzerinde olmalı');
+  assert.ok(k.KDV.oran / k.toplam > 0.85, 'KDV otomatik oranı %85’in üzerinde olmalı; belgeye bağlı kodlar (29. fasıl etkin maddeleri vb.) sorulur');
   assert.ok((k.ÖTV.oran + k.ÖTV.yok) / k.toplam > 0.9);
 });
 

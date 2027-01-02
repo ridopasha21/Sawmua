@@ -77,7 +77,7 @@ test('KDV: 2007/13033 sayılı Kararla doğrulanan düzeltmeler', async () => {
   assert.equal(kdv('140490009911').oran, '1');                // (I) B/2-b çöven
   assert.equal(kdv('482010900011').oran, '10');               // (II) 14 okul defterleri
   assert.equal(kdv('940141000000').oran, '10');               // (II) 33, eski 9401.40
-  assert.equal(kdv('392690979012').oran, '10');               // (II) 22 prezervatif
+  assert.equal(kdv('392690979012').durum, 'secim');           // (II) 22 prezervatif: tıbbi cihaz belgesi sorulur
   assert.equal(kdv('284443200011').durum, 'secim');           // (II) 22 radyoizotop, eski 2844.40.20
   assert.equal(kdv('991900000011').durum, 'ozel');            // 99. fasıl: KDV m.16, tahmin yok
   assert.equal(kdv('480300100000').oran, '20');               // selüloz vatka listede yok
