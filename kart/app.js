@@ -96,10 +96,11 @@ function izahnameMetni(satirlar) {
   kaynak.append(dis('Resmî Gazete’deki aslı, ' + s.metin + ' (PDF, ' + IZAHNAME.boyut + ')', izahnameSayfaUrl(s.ilk)));
   return [box, kaynak];
 }
+let izahnameHazir = null;
 async function izahnameCiz(d) {
   const kap = $('izahname'), no = d.slice(0, 2);
   if (!IZAHNAME.fasillar.includes(no)) {
-    const p = el('p', 'Fasıl ' + no + ' tarife izahnamesinde yok; izahname 97. fasılda biter. ', 'muted');
+    const p = el('p', 'Tarife izahnamesinde ' + no + '. fasıl için pozisyon açıklaması bulunmuyor. ', 'muted');
     p.append(dis('Resmî Gazete’deki aslı (PDF, ' + IZAHNAME.boyut + ')', IZAHNAME.pdf));
     kap.replaceChildren(p); return;
   }
@@ -292,10 +293,11 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
 
   const bolum = (eski?.genel ?? genel).bolumler.find(b => b.bolum === k.bolum?.no), notlar = [];
   if (bolum?.notlar?.length) notlar.push(notKutusu('Bölüm ' + bolum.bolum + ' notları', bolum.notlar));
+  if (!fas) notlar.push(el('p', 'Fasıl notları yüklenemedi. Sayfayı yenileyip yeniden dene.', 'muted'));
   if (fas?.notlar?.length) notlar.push(...fasilNotGruplari(fas).map(g => notKutusu(g.baslik, g.satirlar)));
   $('notlar').replaceChildren(...(notlar.length ? notlar : [el('p', 'Bu bölüm ve fasıl için not yok.', 'muted')]));
   $('notlar-bolum').hidden = false;
-  izahnameCiz(d);
+  izahnameHazir = izahnameCiz(d);
 
   const li = (...c) => { const l = el('li'); l.append(...c); return l; };
   const taric = taricUrl(d);
@@ -1173,9 +1175,17 @@ const ihracatGenel = () => {
   import('../modules/ihracat-kontrol.js').then(m => $('ihracat-genel-liste').replaceChildren(...m.kodsuzSatirlar()), () => $('ihracat-genel-liste').replaceChildren(el('li', 'Liste yüklenemedi. Bağlantını kontrol edip yeniden aç.')));
 };
 $('ihracat-genel').addEventListener('toggle', ihracatGenel); ihracatGenel(); // adresten gelindiyse yer-ac.js bölümü bu satırdan önce açmış olabilir
+// Notlar ve izahname başka sayfadan doğrudan açılabilir. İzahname sonradan dolup sayfayı uzattığı için yer bir kez daha hizalanır; kişi sayfaya dokunduysa bırakılır.
+function altYereHizala() {
+  const yer = location.hash, d = aktif;
+  if (!d || !['#notlar-bolum', '#izahname-bolum'].includes(yer)) return;
+  const dur = new AbortController();
+  for (const o of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(o, () => dur.abort(), { signal: dur.signal, passive: true });
+  izahnameHazir?.then(() => { if (!dur.signal.aborted && aktif === d && location.hash === yer) dispatchEvent(new CustomEvent('yer-ac', { detail: yer })); dur.abort(); });
+}
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
-if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}));
+if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => { bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}); altYereHizala(); });
 else if (ilk) { $('q').value = agacKod(ilk); ara(); }
 else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });
 if (!ilk || ilk.length < 12) bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)});

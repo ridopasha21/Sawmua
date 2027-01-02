@@ -42,6 +42,8 @@
 .sorf-ayrinti ul{margin:8px 0 0;padding-left:18px}
 .sorf-ayrinti li{margin:4px 0;overflow-wrap:anywhere}
 .sorf-git{font-weight:650}
+.sorf-kisa{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sorf-kisa a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--link);border-radius:10px;color:var(--link);font-weight:650;text-decoration:none}
 .sorf-aciklama{margin-top:16px;font-size:.86rem}
 .sorf-aciklama summary{cursor:pointer;font-weight:650}
 .sayfalama{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}

@@ -369,7 +369,8 @@
 .ozet-gecisler a:focus-visible,.ozet-gecisler a:hover{border-color:#b39055}
 .ozet-not{margin:8px 0 0;font-size:.78rem}
 .arastirma-page .bagimsiz-bolum{margin-top:12px}
-.arastirma-page .kart .bolum-karti,.arastirma-page #ozet,.arastirma-page #kart{scroll-margin-top:14px}
+.arastirma-page .kart .bolum-karti,.arastirma-page #notlar-bolum,.arastirma-page #izahname-bolum,.arastirma-page #ozet,.arastirma-page #kart{scroll-margin-top:14px}
+.arastirma-page #notlar-bolum:focus,.arastirma-page #izahname-bolum:focus{outline:none}
 .arastirma-page [hidden]{display:none!important}
 @media(min-width:960px){
   .arastirma-page .kart-yerlesim{grid-template-columns:235px minmax(0,1fr)}
@@ -390,7 +391,7 @@
   .arastirma-page .kart-arama{grid-template-columns:minmax(0,1fr);margin:0 0 9px;padding:9px}
   .arastirma-page .kart-arama label{font-size:.78rem}
   .arastirma-page .kart-arama input{min-height:40px}
-  .arastirma-page .kart .bolum-karti,.arastirma-page #ozet,.arastirma-page #kart{scroll-margin-top:125px}
+  .arastirma-page .kart .bolum-karti,.arastirma-page #notlar-bolum,.arastirma-page #izahname-bolum,.arastirma-page #ozet,.arastirma-page #kart{scroll-margin-top:125px}
   .arastirma-page .kart-ust{margin-bottom:9px}
   .arastirma-page .kart-moduller{gap:4px}
 }

@@ -29,6 +29,11 @@
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
 
+## 02.01.2027 · Sörf’ten nota, izahnameye ve gerekçeye geçiş (ORK-27)
+
+- Sörf’te her GTİP’in ayrıntısında Notlar, İzahname ve Gerekçe kısayolları var. Seçili kod ve vergiye esas tarih Araştırma’ya taşınır, ilgili bölüm açılır.
+- Araştırma’da fasıl notları yüklenemezse “not yok” yerine yüklenemediği yazılır.
+
 ## 02.01.2027 · Yassı çelik (2026/17)
 
 - Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.
