@@ -132,7 +132,7 @@ def rg_tebligleri(kunye, gun):
     """Resmî Gazete'den alınan tebliğler; mevzuat.gov.tr'ye girmiş olan (aynı seri ve numara) atlanır. kunye: mevzuat.gov.tr belgeleri"""
     var = {iliski.teblig_anahtari(b['a']) for b in kunye}
     return [{'i': rg_teblig.kimlik(x['u']), 't': 'teblig', 'n': re.search(r'(\d{4}/\d+)\)$', x['a'])[1], 'a': x['a'], 'k': secim.konu(x['a']), 'g': x['g'], 's': x['s'], 'm': x['m'],
-             'u': x['u'], '_pdf': x['u'], 'ed': gun} for x in rg_teblig.liste() if iliski.teblig_anahtari(x['a']) not in var]
+             'u': x['u'], '_pdf': x['u'], 'ed': gun, 'yk': x.get('yk')} for x in rg_teblig.liste() if iliski.teblig_anahtari(x['a']) not in var]
 
 
 def genelge_belgeleri(k):

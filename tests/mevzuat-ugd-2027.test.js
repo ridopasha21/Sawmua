@@ -48,6 +48,7 @@ test('durum: yalnız yürürlük günü kayıtlı belge ve yalnız kendi yılın
   assert.deepEqual(dur(b.i, '2026-12-31'), ['ileri', '2027-01-01']);
   assert.deepEqual([dur(b.i, '2027-12-31')[0], dur(b.i, '2028-01-01')[0], dur('rgt-baska', '2027-06-01')[0]], ['rg', 'belirsiz', 'belirsiz']);
   assert.match(kutuphane(d, []).durum(b).dayanak, /^Resmî Gazete’de yayımlandığı günkü metin \(02\.01\.2027 günü eklendi\)/);
+  assert.match(kutuphane(d, []).durum(bul('2027/6')).dayanak, /^13\. madde ile 14\. maddenin 1\. fıkrasının \(ç\) bendi 01\.07\.2027’de yürürlüğe girer \(m\.18\)\. Resmî/);
 });
 
 test('tebliğ mevzuat.gov.tr’ye girince aynı belge oradaki kimliği alır, ikinci kez eklenmez', () => {
