@@ -17,6 +17,8 @@
 
 ## 02.01.2027 · Makinelerin ithalat denetimi (2027/32)
 
+- Ek-2/B 144–148 madde adları düzeltildi. 2026/32 artık yalnız arşiv döneminde gösteriliyor.
+
 - 310 GTİP için ön izin, fiili denetim, belgeler ve geçiş koşulları kartta gösterilir. 2026 arşivi ve diğer tebliğ eşleşmeleri korunur.
 
 ## 02.01.2027 · 2024–2026 KDV: kitap, araç, ilaç ve öteki eşya

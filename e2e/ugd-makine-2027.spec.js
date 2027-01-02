@@ -11,6 +11,7 @@ test('Makine kartı · arşiv, birlikte gösterim ve süre', async ({page}) => {
   ]) {
     await page.goto('/kart/?gtip='+kod+'&tarih='+tarih+'#tum-bilgiler');
     for (const text of aranan) await expect(row).toContainText(text,{timeout:15000});
+    if (tarih.startsWith('2027')) await expect(row).not.toContainText('(2026/32)');
     if (tarih <= '2027-02-28') await expect(row).not.toContainText('Yeni başvurular için süre doldu');
   }
 });

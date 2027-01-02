@@ -50,3 +50,16 @@ test('saptırma karşılaştırması süresi geçmiş ürün güvenliği listesi
   assert.equal(kodProfili('950300100011', sonra, v).ugd, null);
   assert.ok(kodProfili('950300100011', bitis, v).ugd.denetim.length);
 });
+
+test('2027/32 · 309 ortak GTİP’te eski kayıt arşivde kalır', async () => {
+  const { MAKINE_2027 } = await import('../data/ugd-makine-2027.js');
+  let ortak = 0;
+  for (const [kod] of MAKINE_2027) {
+    const liste = tarih => digerSatirlar(kod, tarih, v).find(x => x.id === 'denetim').liste?.join(' ') ?? '';
+    if (liste('2026-12-31').includes('(2026/32)')) ortak++;
+    const yeni = liste('2027-01-01');
+    assert.ok(yeni.includes('(2027/32)'), kod);
+    assert.ok(!yeni.includes('(2026/32)'), kod);
+  }
+  assert.equal(ortak, 309);
+});

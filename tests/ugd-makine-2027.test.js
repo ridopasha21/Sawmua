@@ -47,3 +47,13 @@ test('2027/32 · tarih başvuru ve talep yerine geçmez, diğer tebliğ korunur'
   const kart=ugd2027Satiri('841510100000','2027-01-01');
   for(const no of ['2027/6','2027/32']) assert.ok(kart.kaynaklar.some(k=>k.ad.startsWith(no+' ')));
 });
+
+test('2027/32 · RG M4-51 s.16–17 madde adları',()=>{
+  for (const [kod,kosul] of [
+    ['845819000000', 'Ek-2/B, sıra 144 · Diğerleri'],
+    ['845891200000', 'Ek-2/B, sıra 145 · Tornalama merkezleri (Metal işlemeye mahsus nümerik kontrollü tornalama merkezleri; yatay olanlar hariç)'],
+    ['845891800000', 'Ek-2/B, sıra 146 · Diğerleri'],
+    ['845899000000', 'Ek-2/B, sıra 147 · Diğerleri (Metal işlemeye mahsus diğer torna tezgahları; nümerik kontrollü olanlar hariç)'],
+    ['845910000000', 'Ek-2/B, sıra 148 · Kızaklı işlem üniteleri'],
+  ]) assert.equal(bul(kod).kosul,kosul);
+});
