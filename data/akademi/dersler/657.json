@@ -1329,7 +1329,7 @@
     },
     {
      "m": "127",
-     "p": "İki ayrı saat işler. Kısa saat öğrenmeyle başlar ve soruşturmanın açılması içindir. Uzun saat fiilin işlendiği tarihte başlar ve cezanın verilmesi içindir. Ceza yargı kararıyla iptal edilirse yeni ceza, kararın idareye ulaştığı tarihten itibaren kalan zamanaşımı süresinde verilebilir. Süre dolmuşsa ya da altı aydan az kalmışsa bu iş en geç altı ayda yapılır."
+     "p": "İki ayrı saat işler. Kısa saat öğrenmeyle başlar ve soruşturmanın açılması içindir. Uzun saat fiilin işlendiği tarihte başlar ve cezanın verilmesi içindir. Ceza yargı kararıyla iptal edilirse idare, kararın gerekçesini dikkate alarak yeniden ceza verebilir; vermek zorunda değildir. Bunun için kararın idareye ulaştığı tarihten itibaren kalan zamanaşımı süresi, süre dolmuşsa ya da altı aydan az kalmışsa en geç altı ay vardır."
     },
     {
      "m": "130",

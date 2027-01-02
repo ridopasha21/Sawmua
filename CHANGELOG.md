@@ -5,7 +5,7 @@
 - Disiplin cezaları ve disiplin usulü konuları (anlatım, kartlar, 28 soru) 657 sayılı Kanunun güncel metniyle okundu; cevap anahtarında yanlış çıkmadı.
 - Yargı kararıyla iptal edilen cezanın yeniden verilmesinde sürenin, kararın idareye ulaşmasıyla başladığı yazıldı (m.127). Savunmayı disiplin amirinin istediği, Disiplin Yönetmeliği m.30 ile birlikte açıklandı. İtirazın kabulü, benzer fiiller ve başarı belgesi için kısa notlar eklendi.
 - Silinme sorusunun dayanağı m.133/1 olarak düzeltildi, eksik alt bentler yazıldı.
-- Soru kökleri, şıklar, doğru cevaplar ve hazır ses kayıtları değişmedi.
+- Savunma süresi sorusunun köküne dayandığı madde yazıldı. Soru kimlikleri, şıklar, doğru cevaplar ve hazır ses kayıtları değişmedi.
 
 ## 02.01.2027 · Menşe TEV tarih kontrolü (ORK-30)
 
