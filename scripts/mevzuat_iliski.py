@@ -13,7 +13,7 @@ TEK = r'(?:(?:geçici|ek|mükerrer)\s+)?\d{1,3}(?:/[A-ZÇ]{1,2}(?![a-z]))?(?:[/-
 MADDE = re.compile(r'(' + TEK + r'(?:\s*(?:,|ve|veya|ile|ilâ|ila)\s*' + TEK + r')*)\s*(?:\([^()]{1,12}\)\s*)?(?:madde|md\.)', re.I)
 KISA_MADDE = re.compile(r'^\W{0,3}(?:m\.|md\.)\s?(\d{1,3})')
 NO = re.compile(r'(?<![\d/])(\d{1,4}(?:/\d{1,5})?)\s+(?:sayılı|Sayılı|SAYILI)\s+')
-RG = re.compile(r"(\d{1,2})[./](\d{1,2})[./]((?:19|20)\d\d)\s+(?:tarihli\s+ve|tarih\s+ve|günlü\s+ve|tarihli)\s+(\d{4,5})\s+(?:sayılı|numaralı)\s*(?:\(?\s*(?:\d\.?\s*)?(?:birinci|ikinci|üçüncü)?\s*mükerrer\s*\)?\s*)?Resm[iîı] Gazete", re.I)
+RG = re.compile(r"(\d{1,2})[./](\d{1,2})[./]((?:19|20)\d\d)\s+(?:tarihli\s+ve|tarih\s+ve|günlü\s+ve|tarihli)\s+(\d{4,5})\s+(?:(?:birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı)?\s*mükerrer\s+)?(?:sayılı|numaralı)\s*(?:\(?\s*(?:\d\.?\s*)?(?:birinci|ikinci|üçüncü)?\s*mükerrer\s*\)?\s*)?Resm[iîı] Gazete", re.I)
 DIPNOT = re.compile(r'\[\d+\]|\((?:Değişik|Ek|Mülga|Yeniden düzenleme|Başlığı|Danıştay)[^()]{0,160}\)')
 KALDIR = re.compile(r'yürürlükten\s+kaldırıl(?:mıştır|dı\b|dığı)|mülgadır|yürürlükten\s+kaldırmıştır', re.I)
 KISMI = re.compile(r'(?:madde|fıkra|bend|bent|bölüm|ibare|cümle|liste|satır|ek-?\s?\d)[a-zçğıöşü]*(?:\s+\S+){0,5}$', re.I)
@@ -96,6 +96,9 @@ class Cozucu:
             ad = t[m.end():m.end() + 330]
             s = sozcukler(ad)
             puan = sorted(((len(k & s) / max(1, len(k)), i) for i, k in aday), reverse=True)
+            if len(puan) > 1 and puan[0][0] == puan[1][0] and (n := RG.search(ad)):   # “… (2026/1) ile … (2026/9)”: eşitlikte yalnız kendi adına bakılır
+                s = sozcukler(ad[:n.start()])
+                puan = sorted(((len(k & s) / max(1, len(k)), i) for i, k in aday), reverse=True)
             if puan[0][0] >= .6 and (len(puan) == 1 or puan[0][0] > puan[1][0]):
                 b = re.search(r"(?:Yönetmeli[kğ]|Tebli[ğg]|Karar|Sözleşme|Anlaşma|Protokol|Konvansiyon)[a-zçğıöşü’']*(?:\s*\((?:Seri|Tebliğ|İhracat|İthalat)[^()]*\))?", ad)
                 out.append((m.start(), m.end() + (b.end() if b else 0), puan[0][1]))
@@ -196,6 +199,9 @@ def iliskiler(belge, maddeler, coz):
                     continue
                 elif kal and kal.start() - cb <= 45 and coz.tur.get(h) == belge['t'] and not KISMI.search(c[cb:kal.start()]) \
                         and not re.search(r'madde|Kanun|Karar|Yönetmeli|Tebli|Genelge', c[cb:kal.start()]):
+                    tur = 'k'
+                elif kal and re.match(r'yürürlükten kaldırılan (?:tebliğ|yönetmelik|genelge)', kucuk(x['b'])) and coz.tur.get(h) == belge['t'] \
+                        and not KISMI.search(c[cb:kal.start()]):   # “A Tebliği ile B Tebliği yürürlükten kaldırılmıştır”: ikisi de
                     tur = 'k'
                 elif kaldiran and sira <= 1 and coz.tur.get(h) == belge['t']:
                     tur = 'k'

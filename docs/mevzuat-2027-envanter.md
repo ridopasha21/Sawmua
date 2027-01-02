@@ -1,7 +1,7 @@
 # Mevzuat: 2027 güncellik envanteri (ORK-13)
 
 Kontrol: 02.01.2027. Taranan: 26.12.2026–02.01.2027 Resmî Gazete fihristleri, 30 Aralık mükerreri ve 31 Aralık'ın altı mükerreri (1 Ocak'ta gazete çıkmadı). Yalnız gümrük ve dış ticaretle ilgili olanlar yazıldı.
-Kitaplığın son resmî site güncellemesi 26.12.2026. Aşağıdaki 2027 belgelerinin künyesi ve metni, `scripts/mevzuat-guncelle.py` mevzuat.gov.tr'ye ulaşınca gelir; 12193 dışında hiçbiri bu pakette işlenmedi.
+Kitaplığın son resmî site güncellemesi 26.12.2026. Aşağıdaki 2027 belgelerinin künyesi ve metni, `scripts/mevzuat-guncelle.py` mevzuat.gov.tr'ye ulaşınca gelir; şimdiye dek 12193, müşavirlik ücreti tebliği, İthalat 2027/1–19 ve beş kota tebliği işlendi.
 
 Adres kalıbı: `https://www.resmigazete.gov.tr/eskiler/2026/12/<dosya>`. “Okunmadı”: yürürlük maddesi bu taramada okunmadı, doğrulanmadı.
 
@@ -11,9 +11,9 @@ Adres kalıbı: `https://www.resmigazete.gov.tr/eskiler/2026/12/<dosya>`. “Oku
 | Müşavirlik ücreti | Asgari Ücret Tarifesi Tebliği değişikliği (`20261230-10.htm`): m.5, Ek-1, Ek-2 | 01.01.2027 | m.5 güncel metinle alındı, 2026 hâli “eski hâli”nde; Ek-1 ve Ek-2 (ücret tabloları) Resmî Gazete PDF'ine bağlı | ORK-13, ikinci paket |
 | Tarife cetveli | 12174 (`20261230M1-1.pdf`) | Okunmadı | 2026 cetveli arşivde kalır | #404, #405 |
 | İthalat Rejimi, İGV | 12203, 12204 (`20261231M3-1`, `-2`) | Okunmadı | Değişiklik kararı; asıl kararların metni güncellenecek | ORK-05 |
-| Sanayi ve tarım kontenjanı, EMY | 12205–12210 (`M3-3`…`-8`), kota tebliğleri 2027/1–3 ve Ukrayna (`M3-28`…`-32`) | Kararlar okunmadı; kota 2027/1–3: 01.01.2027 | Yıllık; 2026 belgeleri arşiv | ORK-10, ORK-09 |
+| Sanayi ve tarım kontenjanı, EMY | 12205–12210 (`M3-3`…`-8`), kota tebliğleri 2027/1–3 ve Ukrayna (`M3-28`…`-32`) | Kararlar okunmadı; kota 2027/1–3 ve Ukrayna tebliğleri: 01.01.2027 | Yıllık; 2026 belgeleri arşiv. Beş tebliğin metni kitaplıkta; kararlar henüz değil | ORK-13 (metin), ORK-10, ORK-09 |
 | Kota | Tebliğ 2026/11 (`20261229-6.htm`) | 29.12.2026 (13.12.2026'dan geçerli) | Yeni belge | ORK-10 |
-| İthalat tebliğleri | İthalat 2027/1–19 (`M3-9`…`-27`; metin mevzuat.gov.tr 9.5.47474–47492) | 01.01.2027 | Aynı numaralı 2026 tebliğlerini kaldırıyor; kitaplıkta işlendi | ORK-07 |
+| İthalat tebliğleri | İthalat 2027/1–19 (`M3-9`…`-27`; metin mevzuat.gov.tr 9.5.47474–47492) | 01.01.2027 | Aynı numaralı 2026 tebliğlerini kaldırıyor; kitaplıkta işlendi. 2027 metinleri kitaplıkta | ORK-13 (metin), ORK-07 |
 | Gözetim, yeni | 2027/1–4 (`M4-1`…`-4`) | Yayımı takip eden 30. gün | 2027/4, 2004/15'i kaldırıyor | ORK-08 |
 | Gözetim, değişiklik | 22 tebliğ (`M4-5`…`-26`) | 2006/11, 2023/10, 2026/40: 31.12.2026; ötekiler yayımı takip eden 30. gün | 30 gün dolana kadar eski metin geçerli; erken işlenmemeli | ORK-08 |
 | Gözetim, 31 Aralık asıl sayı | 2020/8 kaldırıldı (`20261231-20.htm`), 2022/1 değişti (`-21.htm`) | 01.01.2027 | Kaldırılan belge arşivde kalır | ORK-08 |

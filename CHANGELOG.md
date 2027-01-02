@@ -10,6 +10,17 @@
 - Vergi Masası, EMY belirlenmeden ÖTV ve KDV tutarı göstermez. Örnek: 01.06.2025’te Çin menşeli altın takıda 7480 sayılı Karar’ın EMY’si boşken 26.000 TL KDV görünüyordu; EMY yazılınca 30.000 TL hesaplanır.
 - KEMT, dipnot dışında kararla gelen EMY’yi de bekler: 7480 (31.01.2026’ya kadar altı kod) ve 22.09–21.11.2025 arasında otomobiller. Alınmıyorsa 0 yazılır. Oran değişmedi.
 
+## 02.01.2027 · Mevzuat: 2027 kota ve tarife kontenjanı tebliğleri (ORK-13)
+
+- Kota 2027/1–3, Ukrayna sanayi ve tarım kontenjanı tebliğleri tablolarıyla eklendi; 2027/18 (askıya alma) metni de geldi.
+- Tablolarda boş hücre “–”, üst satırla ortak hücre “″” yazılır; ortak miktar ayrı miktar gibi görünmez.
+
+## 02.01.2027 · Mevzuat: İthalat 2027/1–19 tebliğleri (ORK-13)
+
+- 19 İthalat tebliği kitaplığa eklendi. Metinler mevzuat.gov.tr'den alındı; her belgede Resmî Gazete'deki asıl metnin bağlantısı var.
+- 2026 tebliğleri, kendilerini kaldıran 2027 tebliğine bağlandı.
+- `mevzuat-kur.py --ekle`: Bakanlık sitesi kapalıyken yalnız verilen belgeleri ekler. GTİP'in yanındaki dipnot numarası artık koda yapışmaz.
+
 ## 02.01.2027 · AB üzerinden A.TR ile gelen eşyada 1–29 Ocak ek mali yükümlülüğü
 
 - Vergi Masası, 29 Ocak 2027’ye kadar 2018/11799 sayılı Karar’ın ek mali yükümlülüğünü hesaplar: Endonezya, Hindistan, Vietnam, Sri Lanka, Bangladeş, Kamboçya, Pakistan, Bolivya, Cape Verde, Moğolistan ve Paraguay menşeli eşya. AB üzerinden geliş ve A.TR onaylanmadan tutar yazılmaz.

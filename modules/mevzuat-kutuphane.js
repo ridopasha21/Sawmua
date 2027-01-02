@@ -196,7 +196,10 @@ export function kutuphane(dizin, iliski) {
   }
 
   /** Yürürlük durumu: {kod, grup, ad, dayanak}. grup: var, yok, ileri, ara (değişiklik metni, onay, doğrulanmadı). */
-  const durum = b => dizin.yururluk?.[b.v];
+  const durum = b => {
+    const d = dizin.yururluk?.[b.v];
+    return b.ed && d?.dayanak.includes('{e}') ? { ...d, dayanak: d.dayanak.replace('{e}', b.ed.split('-').reverse().join('.')) } : d;
+  };
 
   const sozcukler = q => sade(q).match(/[a-z0-9/]{2,}/g) ?? [];
   // Memurun kısaltması ile mevzuatın açık yazımı birlikte aranır.
