@@ -40,6 +40,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 - Akaryakıt, taşıt ve cep telefonu ÖTV'si: `data/otv-ozel-listeler.js`; (I) sayılı liste Ocak, Temmuz ve her yeni Karar'da, taşıt ve telefondaki en az tutarlar her yılbaşında, GİB listesi ve tebliğle.
 - III sayılı liste (alkol, tütün): `data/ucuncu-liste.js`; Ocak ve Temmuz'da GİB'in güncellenen listesiyle.
 - Sanayi kontenjanları: `data/sanayi-kontenjan.js`; yılbaşı ve Temmuz kararlarıyla.
+- Öteki kontenjan kararları (ayçiçeği, TMO hububatı, mısır, BAE sanayi): `data/ek-kontenjan.js`; yeni karar çıkınca ve yılbaşında.
 
 - 2026'nın ilk aylarının GV ve İGV satırları: `data/gumruk-2026-onceki.js`. Konsolide tablodan önceki günlerde farklı olan satırlar, geçerliliğin değiştiği güne göre durur; biçim dosyanın başında. Yöntem: yılbaşı karar ekleri Resmî Gazete'den okunup bugünkü tabloyla karşılaştırılır, yıl içi değişiklikler günlük fihristlerin tamamı taranarak bulunur. Bakanlığın 2026 değişiklik listesi eksiktir (11002, 11485, 11506 ve 11563 sayılı kararlar orada yok).
 
