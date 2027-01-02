@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SANAYI_KONTENJAN } from '../data/sanayi-kontenjan.js';
 import { UKRAYNA_KONTENJAN_2027 } from '../data/ukrayna-kontenjan-2027.js';
-import { sanayiBul, kontenjanSatiri, ukraynaKontenjanBul } from '../modules/kontenjan.js';
+import { sanayiBul, kontenjanSatiri, ukraynaKontenjanBul, ekKontenjanBul } from '../modules/kontenjan.js';
+import { readFileSync } from 'node:fs';
+import { EK_KONTENJAN } from '../data/ek-kontenjan.js';
+import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
 import { onlemOzeti, onlemFarki } from '../modules/takip.js';
 const by=(kod,tarih,no)=>sanayiBul(kod,tarih).filter(r=>r.kararNo===no);
 test('12206 Ek-1: 8 kayıt, tarih ve miktar, GV',()=>{
@@ -39,7 +42,7 @@ test('2027 tamamlanmamış listede “yok” denmez; doğrulanmış yeni satır 
   assert.equal(kontenjanSatiri(v,'851632000019',null,'2026-12-31').durum,'yok');
   assert.equal(kontenjanSatiri(v,'851632000019',null,'2027-01-01').durum,'bilgi');
   assert.equal(kontenjanSatiri(v,'590310909000',null,'2027-01-01').durum,'var');
-  assert.match(kontenjanSatiri(v,'590310909000',null,'2027-01-01').metin,/tam aktarılmadı/);
+  assert.match(kontenjanSatiri(v,'590310909000',null,'2027-01-01').metin,/Resmî Gazete’den 02\.01\.2027/);
 });
 
 
@@ -114,4 +117,43 @@ test('2027/1–3 ve Ukrayna tahsis usulleri birbirine karıştırılmaz',()=>{
  const u=kontenjanSatiri(null,'720890201011',{ad:'Ukrayna',gruplar:[]},'2027-01-01');
  assert.match(u.liste[0],/UKR055.*1\.500 ton/); assert.match(u.metin,/BSGTY.*7 gün.*devredilmez/);
  assert.match(u.kaynaklar[0].url,/M3-31\.pdf/);
+});
+
+
+test('8507.60 bölündü: 10792 kayıtları 15.02.2027 dahil yeni kodlarda da görünür', () => {
+  for (const kod of ['850760100001', '850760100040', '850760900001', '850760900040']) {
+    assert.equal(by(kod, '2027-02-15', 10792).length, 3, kod);
+    assert.equal(by(kod, '2027-02-16', 10792).length, 0, kod);
+    assert.equal(by(kod, '2027-02-16', 12205).length, 3, kod);
+  }
+  assert.equal(by('850760000021', '2026-12-31', 10792).length, 3);
+});
+
+test('Ek kararlar: ayçiçeği, TMO hububatı, BAE polietileni ve 2026 mısırı; tarih, menşe ve miktar', () => {
+  const v={meta:{kaynak:'eski',url:'https://ticaret.gov.tr'},kararlar:[]}, bae={ad:'Birleşik Arap Emirlikleri',gruplar:[]}, cn={ad:'Çin',gruplar:[]};
+  const ek=(k,t,u=null)=>ekKontenjanBul(k,u,t).map(r=>[r.kararNo,r.miktar,r.vergi]);
+  for (const [t,n] of [['2027-01-10',0],['2027-01-11',1],['2027-05-31',1],['2027-06-01',0]]) assert.equal(ek('120600990019',t).length,n,t);
+  assert.deepEqual(ek('120600990011','2027-02-01'),[]); // çerezlik
+  for (const k of ['151211910011','151211910019']) assert.deepEqual(ek(k,'2027-02-01'),[[11499,'500.000','GV %20']]);
+  assert.deepEqual(ek('151211990000','2027-02-01'),[]); // aspir
+  assert.deepEqual(ek('100199000018','2027-01-02'),[[649,'1.500.000','GV ve/veya EMY %0']]);
+  assert.deepEqual(ek('100590000019','2026-05-01').map(x=>x[0]),[649,11166]);
+  assert.deepEqual(ek('100590000019','2027-05-01'),[[649,'1.000.000','GV ve/veya EMY %0']]);
+  assert.equal(ek('390110900011','2027-01-02',bae).length,1); assert.equal(ek('390110900011','2027-01-02',cn).length,0);
+  assert.equal(ek('390110900011','2028-01-01',bae).length,0); assert.equal(ek('390110900018','2027-01-02',bae).length,0);
+  const s=kontenjanSatiri(v,'390120900011',bae,'2027-01-02');
+  assert.equal(s.durum,'var'); assert.match(s.liste[0],/80\.000 ton.*azami 4\.000 ton.*7546/); assert.match(s.kaynak.url,/20230831-4\.pdf$/);
+  assert.equal(kontenjanSatiri(v,'390120900011',cn,'2027-01-02').durum,'bilgi');
+  const tmo=kontenjanSatiri(v,'100390000018',null,'2027-01-02');
+  assert.equal(tmo.durum,'var'); assert.match(tmo.liste[0],/Toprak Mahsulleri Ofisine/);
+});
+
+test('Ek kararların kodları 2027 cetvelinde var; sürekli tarım kararları 2027 tarihinde “var”', () => {
+  const c=TGTC_KODLARI.split('|').flatMap(g=>{const [b,s]=g.split(':');return s.split(',').map(x=>b+x);});
+  for (const r of EK_KONTENJAN) for (const k of r.kodlar) assert.ok(c.some(x=>x.startsWith(k)),k);
+  const veri=JSON.parse(readFileSync(new URL('../data/gumruk/kontenjan.json',import.meta.url)));
+  const s=kontenjanSatiri(veri,'060311000000',null,'2027-01-02');
+  assert.equal(s.durum,'var'); assert.equal(s.donemDisi,undefined);
+  assert.equal(kontenjanSatiri(veri,'060311000000',null,'2028-01-01').donemDisi,'olasi');
+  assert.equal(kontenjanSatiri(veri,'060311000000',{ad:'ABD',gruplar:[]},'2027-01-02').durum,'bilgi');
 });

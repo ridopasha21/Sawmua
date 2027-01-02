@@ -5,7 +5,7 @@
 //  - 10794 (aynı RG): 1.1.2026–31.12.2026, İGV; yalnız girdi olarak kullanan sanayiciler. RG görüntüsünden elle aktarıldı.
 //  - 11487 (RG 1.7.2026, 33297): 1.7.2026–15.2.2027, GV. RG görüntüsünden elle aktarıldı.
 // Dipnot *: vergi yalnız tanımda özellikleri belirtilen ürüne indirilmiştir. (a): yalnız tanımdaki amaç için; nihai kullanım hükümlerine tabidir.
-// 12205–12207 (RG 31.12.2026/33477 3. Mük.) ayrı tarihli kararlar; 12208 Ukrayna kararı ayrı ülke tablosunda, 12209 henüz doğrulanmadı.
+// 12205–12207 (RG 31.12.2026/33477 3. Mük.) ayrı tarihli kararlar; 12208 Ukrayna kararı ayrı ülke tablosunda, 12209 Ukrayna tarım kararı data/ukrayna-tarim-kontenjan-2027.js içinde.
 // Kontenjandan yararlanma Ticaret Bakanlığının ithal lisansına bağlıdır; kontenjan dışında İthalat Rejimi Kararındaki vergi uygulanır.
 const RG = 'https://www.resmigazete.gov.tr/eskiler/';
 const K = {
@@ -47,9 +47,9 @@ const S = [
   [10792, ['8504.31.80'], '*,a', 'Elektrik transformatörü (güç kapasitesi 1 kVA’yı geçmeyen, ferrit nüveli, fiş veya kablosu ve sıvı izolasyonu olmayan); çamaşır ve kurutma makinesi, bulaşık makinesi, fırın, klima, buzdolabı ve termosifonların güç ve kontrol kartlarında kullanılmaya mahsus.', 'Adet', '13.000.000', '0'],
   [10792, ['8504.31.80'], '*,a', 'Elektrik transformatörü (güç kapasitesi 1 kVA’yı geçmeyen, fiş veya kablosu ve sıvı izolasyonu olmayan); TV, görsel çözümler (monitör, akıllı tahta) ve set üstü kutuların imalatında kullanılmaya mahsus.', 'Adet', '10.000.000', '0'],
   [10792, ['8507.50.00'], '*,a', 'Nikel-metal hidrit (NiMh) akümülatör: 150–300 V, uzunluğu 220–500 mm, genişliği 500–1125 mm, yüksekliği 100–235 mm; 87. fasıldaki motorlu taşıtların imaline mahsus.', 'Adet', '185.000', '0'],
-  [10792, ['8507.60.00', '8507.80.00'], '*,a', 'Yeniden şarj edilebilir lityum iyon polimer pil: 1 060 mAh, nominal 7,4 V, 8,4 V (±0,05), 86,4 × 45 × 11 mm; yazarkasaların imaline mahsus.', 'Adet', '100.000', '0'],
-  [10792, ['8507.60.00'], '*,a', 'Lityum-iyon akümülatör: kalınlığı en çok 6 mm, genişliği en çok 100 mm, uzunluğu en çok 150,15 mm, 1.000–10.000 mAh, en çok 150 g; 8517.13.00 ürünlerinin imaline mahsus.', 'Adet', '11.000.000', '0'],
-  [10792, ['8507.60.00'], '*,a', 'Lityum iyonlu akümülatör: 150–300 V, uzunluğu 290–490 mm, genişliği 670–1120 mm, yüksekliği 140–230 mm; 87. fasıldaki motorlu taşıtların imaline mahsus.', 'Adet', '138.000', '0'],
+  [10792, ['8507.60.00', '8507.60.10', '8507.60.90', '8507.80.00'], '*,a', 'Yeniden şarj edilebilir lityum iyon polimer pil: 1 060 mAh, nominal 7,4 V, 8,4 V (±0,05), 86,4 × 45 × 11 mm; yazarkasaların imaline mahsus.', 'Adet', '100.000', '0', { not: 'Karar 8507.60.00 yazar; 2027 cetvelinde bu alt pozisyon 8507.60.10 ve 8507.60.90 olarak bölündü.' }],
+  [10792, ['8507.60.00', '8507.60.10', '8507.60.90'], '*,a', 'Lityum-iyon akümülatör: kalınlığı en çok 6 mm, genişliği en çok 100 mm, uzunluğu en çok 150,15 mm, 1.000–10.000 mAh, en çok 150 g; 8517.13.00 ürünlerinin imaline mahsus.', 'Adet', '11.000.000', '0', { not: 'Karar 8507.60.00 yazar; 2027 cetvelinde bu alt pozisyon 8507.60.10 ve 8507.60.90 olarak bölündü.' }],
+  [10792, ['8507.60.00', '8507.60.10', '8507.60.90'], '*,a', 'Lityum iyonlu akümülatör: 150–300 V, uzunluğu 290–490 mm, genişliği 670–1120 mm, yüksekliği 140–230 mm; 87. fasıldaki motorlu taşıtların imaline mahsus.', 'Adet', '138.000', '0', { not: 'Karar 8507.60.00 yazar; 2027 cetvelinde bu alt pozisyon 8507.60.10 ve 8507.60.90 olarak bölündü.' }],
   [10792, ['8529.90.93.00.00', '8539.51.00.00.00', '9405.41.31.00.00', '9405.42.31.00.00', '9405.49.40.00.00'], '*,a', 'Yalnız LED diyotlu baskılı devre kartı (prizma veya lensli, bağlayıcılı olsun olmasın); 85.28 başlığındaki ürünlerin arka ışık ünitelerinin imaline mahsus.', 'Adet', '40.000.000', '0'],
   [10792, ['9503.00.75'], '*,a', 'Plastik gövdeli, önünde voltaj kontrol potansiyometresi ve renkli kabloları olan kare veya dikdörtgen baskı devre kartı; oyuncak arabaların imaline mahsus.', 'Adet', '5.000.000', '0'],
   [10792, ['9503.00.29', '9503.00.95'], '*,a', 'Plastik gövdeli, hoparlör delikli, yalıtım şeritli, basınçla çalışan ve önceden yüklenmiş sesleri olan ses mekanizması; oyuncak bebeklerin imaline mahsus.', 'Adet', '3.000.000', '0'],

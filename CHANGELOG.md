@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Tarife kontenjanlarında eksik kararlar (ORK-10)
+
+- Ayçiçeği tohumu ve ham ayçiçeği yağı (11499, 11 Ocak–31 Mayıs 2027), Toprak Mahsulleri Ofisinin hububat ve bakliyat kontenjanı (649), Birleşik Arap Emirlikleri menşeli polietilen (7546) ve 2026 mısır kontenjanı (11166) eklendi.
+- 8507.60 alt pozisyonu 2027'de bölündü; 10792 sayılı Kararın lityum iyon pil kontenjanları 15 Şubat 2027'ye kadar yeni kodlarda da gösterilir.
+- Miktarı her yıl yeniden dağıtılan 27 tarım kararı 2027 tarihlerinde “Var” olarak gösterilir. Kaydı olmayan kodda “yok” denmez, kontrol istenir.
+
 ## 02.01.2027 · Yassı çelik (2026/17)
 
 - Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.

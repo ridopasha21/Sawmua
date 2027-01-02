@@ -3,6 +3,7 @@
 import { SANAYI_KONTENJAN, SANAYI_KAYNAK } from '../data/sanayi-kontenjan.js';
 import { UKRAYNA_KONTENJAN_2027, UKRAYNA_KAYNAK, UKRAYNA_UYGULAMA } from '../data/ukrayna-kontenjan-2027.js';
 import { UKRAYNA_TARIM_2027, UKRAYNA_TARIM_KAYNAK, UKRAYNA_TARIM_UYGULAMA } from '../data/ukrayna-tarim-kontenjan-2027.js';
+import { EK_KONTENJAN } from '../data/ek-kontenjan.js';
 import { kodGecerli } from './donem.js';
 
 let soz = null;
@@ -28,6 +29,16 @@ export function sanayiBul(gtip, tarih = null) {
   if (d.length !== 12) return [];
   return SANAYI_KONTENJAN.filter(r => r.kodlar.some(k => d.startsWith(rakam(k))) && (!tarih || (r.karar.baslangic <= tarih && tarih <= r.karar.bitis)));
 }
+/** Tarım ve sanayi listelerinin dışındaki kararlar (data/ek-kontenjan.js). Menşe seçilmediyse ülke kaydı da döner. */
+export function ekKontenjanBul(gtip, ulke = null, tarih = null) {
+  const d = rakam(gtip);
+  if (d.length !== 12) return [];
+  return EK_KONTENJAN.filter(r => r.kodlar.some(k => d.startsWith(k)) && (!ulke || !r.karar.ulke || r.karar.ulke === ulke.ad) &&
+    (!tarih || (r.karar.baslangic <= tarih && tarih <= r.karar.bitis)));
+}
+const ekMetni = r => (r.karar.ulke ? 'Yalnız ' + r.karar.ulke + ' menşeli: ' : '') + r.tanim + ' · ' + r.miktar + ' ton · ' + r.karar.donem + ' · ' + r.vergi +
+  (r.azami ? ' · beyanname başına azami ' + r.azami + ' ton' : '') + ' · ' + r.karar.kosul + ' · ' + r.karar.ad + ' (RG ' + r.karar.rg + ')';
+
 const trT = t => t.split('-').reverse().join('.');
 const DIPNOT = { '*': 'yalnız tanımdaki özellikteki ürün', '*,a': 'yalnız tanımdaki ürün ve amaç; nihai kullanım hükümlerine tabi' };
 const sanayiMetni = r => 'Sanayi: ' + r.tanim + ' · ' + r.miktar + ' ' + r.birim + ' · ' + r.karar.vergi + ' %' + r.oran + ' · ' + trT(r.karar.baslangic) + '–' + trT(r.karar.bitis) +
@@ -90,23 +101,36 @@ function ukraynaTarimMetni(r) {
   return bas+usul+' · Kaynak: 12209 PDF s.'+r.kararSayfa+', uygulama Ek-1 PDF s.'+r.tebligSayfa;
 }
 
-/** 2027'nin tüm tarım/sanayi kontenjanları aktarılmadan, eski veriyle kesin yok sonucu verme. */
+/** Tarım ve sanayi satırına data/ek-kontenjan.js kayıtlarını ekler; kayıt varsa “yok” kalmaz. */
+function ekliSatir(veri, gtip, ulke, tarih) {
+  const satir = oncekiKontenjanSatiri(veri, gtip, ulke, tarih), ek = ekKontenjanBul(gtip, ulke, tarih);
+  if (!ek.length) return satir;
+  const kararlar = [...new Set(ek.map(r => r.karar))], vardi = satir.liste?.length;
+  const baglar = kararlar.flatMap(k => [{ ad: k.ad + ' · RG ' + k.rg, url: k.url }, ...k.ekler]);
+  return { ...satir, durum: 'var', kaynak: vardi ? satir.kaynak : baglar[0], kaynaklar: [...(satir.kaynaklar ?? []), ...(vardi ? baglar : baglar.slice(1))],
+    metin: (vardi ? satir.metin + ' ' : '') + 'Kontenjan vergisi yalnız Karardaki tahsis şartlarını karşılayan işlemde ve miktar içinde uygulanır; dışında İthalat Rejimi Kararındaki vergi alınır.',
+    liste: [...ek.map(ekMetni), ...(satir.liste ?? [])] };
+}
+
+/** 2027 listesi Bakanlığın sanayi sayfasıyla karşılaştırılmadan kesin yok sonucu verme. */
 export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
-  const satir = oncekiKontenjanSatiri(veri, gtip, ulke, tarih);
+  const satir = ekliSatir(veri, gtip, ulke, tarih);
   if (!tarih || tarih < '2027-01-01') return satir;
   const yeni = sanayiBul(gtip, tarih).filter(r => [12205, 12206, 12207].includes(r.kararNo));
-  const uyari = '2027 ve sonraki dönemlerin diğer tarife kontenjanı kararları ve uygulama tebliğleri henüz tam aktarılmadı; seçilen tarihteki resmî kaynaktan kontrol edin.';
+  const uyari = tarih <= '2027-12-31'
+    ? '2027 kararları Resmî Gazete’den 02.01.2027’de kontrol edildi; Bakanlığın kontenjan sayfası o gün açılamadı. Sonraki değişiklikleri ve burada görünmeyen kontenjanları resmî kaynaktan kontrol et.'
+    : '2028 ve sonrası için kontenjan kararları henüz işlenmedi; seçilen tarihteki resmî kaynaktan kontrol et.';
   const tarimBelirsiz=ukraynaTarimBelirsiz(gtip,ulke,tarih);
-  if(tarimBelirsiz) return {...satir,durum:'bilgi',donemDisi:'kontrol',kaynak:UKRAYNA_TARIM_KAYNAK,kaynaklar:[UKRAYNA_TARIM_UYGULAMA],
+  if(tarimBelirsiz) return {...satir,durum:'bilgi',donemDisi:'kontrol',kaynak:UKRAYNA_TARIM_KAYNAK,kaynaklar:[UKRAYNA_TARIM_UYGULAMA,...(satir.kaynaklar??[])],
     metin:tarimBelirsiz+' '+uyari,liste:(satir.liste??[]).map(s=>'Diğer liste kaydı (tarih ve şartları ayrıca kontrol et): '+s)};
   const tarim=ukraynaTarimKontenjanBul(gtip,ulke,tarih);
-  if(tarim.length) return {...satir,durum:ulke?'var':'bilgi',...(ulke?{}:{donemDisi:'olasi'}),kaynak:UKRAYNA_TARIM_KAYNAK,kaynaklar:[UKRAYNA_TARIM_UYGULAMA],
+  if(tarim.length) return {...satir,durum:ulke?'var':'bilgi',...(ulke?{}:{donemDisi:'olasi'}),kaynak:UKRAYNA_TARIM_KAYNAK,kaynaklar:[UKRAYNA_TARIM_UYGULAMA,...(satir.kaynaklar??[])],
     metin:'12209 m.1–5,7: yalnız Ukrayna STA menşeli eşya için geçerli kontenjan içinde GV ve varsa EMY sıfır; dışında normal GV ve varsa EMY uygulanır. Yıllık toplam miktar kalan hak veya her GTİP için ayrı miktar değildir. Tahsis, belge/menşe ve diğer ithalat koşulları ayrıca kontrol edilir.'+(ulke?'':' Ukrayna menşeini seç ve menşe ispatını kontrol et.')+' '+uyari,
     liste:[...tarim.map(ukraynaTarimMetni),...(satir.liste??[]).map(s=>'Diğer liste kaydı (tarih ve şartları ayrıca kontrol et): '+s)]};
   const ukrayna = ukraynaKontenjanBul(gtip, ulke, tarih);
   if (ukrayna.length) {
     const bilgi = '12208 m.1–4,6 ve uygulama tebliği m.4–7: yalnız Ukrayna STA menşeli eşya; beyanname sırasına göre tahsis (BSGTY), tescilde ilgili muafiyet kodunun seçilmesi başvuru sayılır. Azami miktarı aşan kısım için normal GV, kontenjan dışında varsa EMY de uygulanır. Firma tescili takip eden 7 gün içinde aynı kontenjandan yeniden yararlanamaz. Kullanılmayan miktar sonraki döneme devredilmez. Gösterilen yıllık toplam kalan hakkı göstermez; ortak grup miktarı toplanmaz.';
-    return { ...satir, durum: ulke ? 'var' : 'bilgi', ...(ulke ? {} : {donemDisi:'olasi'}), kaynak:UKRAYNA_KAYNAK,kaynaklar:[UKRAYNA_UYGULAMA],
+    return { ...satir, durum: ulke ? 'var' : 'bilgi', ...(ulke ? {} : {donemDisi:'olasi'}), kaynak:UKRAYNA_KAYNAK,kaynaklar:[UKRAYNA_UYGULAMA,...(satir.kaynaklar??[])],
       metin: bilgi + (ulke ? '' : ' Ukrayna menşeini seç ve menşe ispatını kontrol et.') + ' ' + uyari,
       liste:[...ukrayna.map(ukraynaMetni), ...(satir.liste ?? []).map(s=>'Diğer liste kaydı (tarih ve şartları ayrıca kontrol et): '+s)] };
   }
@@ -115,8 +139,10 @@ export function kontenjanSatiri(veri, gtip, ulke = null, tarih = null) {
     const eskiSanayi = sanayiBul(gtip, tarih).filter(r => ![12205, 12206, 12207].includes(r.kararNo));
     const ortusen = eskiSanayi.length ? ' Aynı tarihte eski ve yeni karar eşleşebilir. Miktarlar toplanmaz; her kararın ayrı tahsis, lisans veya beyanname sırası ve tescil şartı kontrol edilir.' : '';
     const kaynak = kararlar.length === 1 ? { ad: kararlar[0].ad + ' · RG ' + kararlar[0].rg, url: kararlar[0].url } : satir.kaynak;
-    return { ...satir, kaynak, kaynaklar: kararlar.map(k=>k.uygulama).filter(Boolean), metin: satir.metin + ortusen + ' ' + uyari };
+    return { ...satir, kaynak, kaynaklar: [...kararlar.map(k=>k.uygulama).filter(Boolean), ...(satir.kaynaklar ?? [])], metin: satir.metin + ortusen + ' ' + uyari };
   }
+  // Tarım kararlarında miktar her takvim yılında ya da her kontenjan döneminde yeniden dağıtılır; öteki kayıtlar tarihe göre süzüldü.
+  if (tarih <= '2027-12-31' && satir.durum === 'var') return { ...satir, metin: satir.metin + ' ' + uyari };
   return { ...satir, durum: 'bilgi', donemDisi: satir.liste?.length ? 'olasi' : 'kontrol',
     metin: uyari + (satir.liste?.length ? ' Önceki kayıtlardaki olası eşleşmeler:' : '') };
 }

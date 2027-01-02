@@ -13,7 +13,7 @@ import { ihtisasBul } from './ihtisas.js';
 import { ugdOzeti } from './urun-guvenligi.js';
 import { donemDisi, guncelListeUyarisi } from './liste-donemi.js';
 import { izinBul } from './ithalat-izin.js';
-import { kontenjanBul, sanayiBul } from './kontenjan.js';
+import { kontenjanBul, sanayiBul, ekKontenjanBul } from './kontenjan.js';
 import { kullanilmisBul } from './kullanilmis.js';
 import { emyDipnotlari, tabloOrani } from './gumruk-tablosu.js';
 export { ihtisasBul, ihtisasYukle } from './ihtisas.js';
@@ -65,7 +65,8 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
 function kontenjanOzeti(veri, d, tarih, ulke) {
   const tarim = [...new Set(kontenjanBul(veri, d, ulke).map(r => r.karar.ulkeler.map(u => u === '@AB' ? 'Avrupa Birliği' : u).join(' / ')))];
   const sanayi = [...new Set(sanayiBul(d, tarih).map(r => r.karar.ad))];
-  return [...tarim.map(u => 'Tarım: ' + u), ...sanayi.map(k => 'Sanayi: ' + k)];
+  const ek = [...new Set(ekKontenjanBul(d, ulke, tarih).map(r => r.karar.ad + (r.karar.ulke ? ', ' + r.karar.ulke : '')))];
+  return [...tarim.map(u => 'Tarım: ' + u), ...sanayi.map(k => 'Sanayi: ' + k), ...ek];
 }
 // Kullanılmış eşya her kodda izne tabidir; fark, kodun Ek-1 listesinde olup olmadığı ve kıymet ile yaş şartıdır.
 function kullanilmisOzeti(x) {
