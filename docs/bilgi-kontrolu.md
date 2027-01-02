@@ -35,7 +35,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 | Ders | Son kontrol | Bulgu |
 | --- | --- | --- |
 | `657` 657 | – | |
-| `4458` 4458 | – | |
+| `4458` 4458 | – | Ders bütün olarak okunmadı. 02.01.2027’de yalnız m.234–242 (anlatım ve sekiz soru) mevzuat.gov.tr metniyle okundu: iki ceza hesabına eksik olan rejim bilgisi eklendi, idari işlemle yasak ile kanun gereği yasak ayrıldı. |
 | `gy` Yönetmelik | – | |
 | `5607` 5607 | – | |
 | `anayasa` Anayasa | – | |

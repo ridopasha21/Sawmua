@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Akademi: Gümrük Kanunu m.234–242 (ORK-17)
+
+- Ceza ve itiraz anlatımı ile sekiz soru güncel metinle okundu. Vergi farkı ve noksan kıymet cezasını hesaplatan iki soru rejimi söylemiyordu; dahilde işlemede ceza farkın yarısı olduğundan ikinci bir şık da doğru sayılabilirdi. Sorular artık serbest dolaşıma girişi açıkça yazar.
+- İthali tebliğ gibi idari işlemle yasaklanan eşya (m.235, dört kat ceza) ile kanun gereği yasak eşya (5607 m.3/7, suç) ayrıldı. Yüzde on indirimin hangi fıkralarda geçerli olduğu yazıldı; “vergi zaten teminatta” gerekçesi Kanunda bulunmadığından çıkarıldı.
+- Soru kimlikleri, şıklar ve doğru cevaplar değişmedi.
+
 ## 02.01.2027 · 2027 KDV’sinde kalan 139 kod (ORK-02)
 
 - 2027’de açılan ya da tanımı değişen 129 kodda KDV oranı kendiliğinden gelir (lityum pil, hibrit otomobil, şarj istasyonu, el aleti uçları, viskoz lifi vb.). 10 kodda oran ürünün niteliğine göre seçilir; 16.01 ve 16.02’de böcekten ürün için oran elle girilir.
