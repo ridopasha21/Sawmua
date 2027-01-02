@@ -42,6 +42,7 @@ function kayit(veri, k, tarih) {
 /**
  * Bir GTİP için gözetim kuralları.
  * kesin: kodu kapsayan yürürlükteki kurallar (her tebliğden en özel satır).
+ * kodGecis: tebliğdeki kodu yeni cetvelde bölünen satırlar (eşik doğrulanmadı).
  * olasi: 2026 cetvelinde artık bulunmayan ama aynı alt pozisyondaki (ilk 6 hane) kodlar; eşleşme tahmin edilmez, yalnız uyarı.
  */
 export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
@@ -73,8 +74,16 @@ export function gozetimBul(veri, gtip, tarih = veri?.meta?.kontrol ?? '') {
   const sira = (a, b) => (b.tb.rg ?? '').localeCompare(a.tb.rg ?? '') || a.kod.localeCompare(b.kod);
   const ocakGecis = Object.entries(veri.tebligler).filter(([,t]) => tarih >= '2027-01-01' && tarih < (t.tabloDegisim?.tarih ?? '') && t.tabloDegisim?.ocakBelirsiz?.includes(d))
     .map(([teblig,t]) => ({ teblig, tarih: t.tabloDegisim.tarih, url: t.tabloDegisim.url }));
-  return { kesin: kesin.sort(sira), olasi: olasi.sort(sira), ...(gecis.length ? { gecis } : {}), ...(ocakGecis.length ? { ocakGecis } : {}) };
+  // Tebliğin yazdığı eski kod yeni cetvelde bölündüyse eşik yeni koda kesin taşınmaz; eski satır uyarıyla gösterilir.
+  const kodGecis = Object.entries(veri.tebligler).flatMap(([teblig, t]) => {
+    const g = t.kodGecisi, eski = g && tarih >= g.tarih && !yeniNo.has(teblig) ? g.kodlar[d] : null;
+    return eski ? [{ teblig, url: t.url, satirlar: veri.kurallar.filter(k => k[1] === teblig && eski.includes(k[0])).map(k => kayit(veri, k, tarih)) }] : [];
+  });
+  return { kesin: kesin.sort(sira), olasi: olasi.sort(sira), ...(gecis.length ? { gecis } : {}), ...(ocakGecis.length ? { ocakGecis } : {}), ...(kodGecis.length ? { kodGecis } : {}) };
 }
+
+// Kod geçişi yüzünden kesin “var/yok” denemeyen sonuç
+export const gozetimBelirsiz = s => Boolean(s.gecis || s.ocakGecis || s.kodGecis);
 
 // Eşik metni: "10 ABD $/kg (brüt ağırlık)"
 export const esikMetni = k => k.deger == null ? '' : sayiTr(k.deger) + ' ABD $/' + (BIRIMLER[k.birim] ?? k.birim ?? '?');

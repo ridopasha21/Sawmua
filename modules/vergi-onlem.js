@@ -19,7 +19,7 @@ import { kullanilmisArandi, kullanilmisPanel } from './kullanilmis-panel.js';
 import { izinYukle, izinSatiri } from './ithalat-izin.js';
 import { donemeGore, guncelListe } from './liste-donemi.js';
 import { btbIndexYukle, btbKod, btbSatiri } from './btb.js';
-import { gozetimYukle, gozetimBul } from './gozetim.js';
+import { gozetimYukle, gozetimBul, gozetimBelirsiz } from './gozetim.js';
 import { gozetimSatirlari } from './gozetim-gorunum.js';
 import { TRT_BANDROL } from '../data/trt-bandrol.js';
 
@@ -250,7 +250,7 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
     const ul = el('ul', '', 'onlem-liste');
     if (bolum === 'onlem' && gozetim) {
       const gz = gzVeri && gozetimBul(gzVeri, gtip, tarih);
-      const durum = gz?.kesin.length ? 'var' : !gz || gz.olasi.length ? 'bilgi' : 'yok';
+      const durum = gz?.kesin.length ? 'var' : !gz || gz.olasi.length || gozetimBelirsiz(gz) ? 'bilgi' : 'yok';
       const li = el('li', '', 'onlem-satir onlem-' + durum);
       const bas = el('p', '', 'onlem-bas'); bas.append(el('strong', 'Gözetim'), el('span', DURUMLAR[durum], 'onlem-durum'));
       li.append(bas, ...(gzVeri ? gozetimSatirlari(gzVeri, gtip, { tarih }) : [el('p', 'Gözetim verisi yüklenemedi.', 'onlem-metin')]));

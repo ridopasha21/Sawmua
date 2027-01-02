@@ -191,12 +191,13 @@ def oku_muafiyet():
 
 
 def tgtc_kodlari():
-    js = (KOK / 'data' / 'tgtc-kodlari.js').read_text(encoding='utf-8')
-    veri = re.search(r'"([^"]+)"', js).group(1)
+    # 2026 cetveli de sayılır: yalnız 2027'de kalkan kod, 2026 tarihli aramada kesin kayıt olarak kalmalı.
     kodlar = set()
-    for grup in veri.split('|'):
-        bas, son = grup.split(':')
-        kodlar.update(bas + x for x in son.split(','))
+    for yol in ('data/tgtc-kodlari.js', 'data/arsiv/2026/tgtc-kodlari.js'):
+        veri = re.search(r'"([^"]+)"', (KOK / yol).read_text(encoding='utf-8')).group(1)
+        for grup in veri.split('|'):
+            bas, son = grup.split(':')
+            kodlar.update(bas + x for x in son.split(','))
     return kodlar
 
 
@@ -399,6 +400,23 @@ def rg33477_ocak(veri):
     return veri
 
 
+def kod_gecisi_2027(veri):
+    # Tebliğ tablosu hâlâ 2026 kodunu yazıyor, kod 2027 cetvelinde (12174) bölündü.
+    # Eşleşme yalnız iki cetvelin tanımlarından çıkarıldı; resmî korelasyon bulunana kadar eşik kesin sayılmaz.
+    for no, kodlar in {
+        '2022/1': {'151211910011': ['151211910000'], '151211910019': ['151211910000']},
+        '2017/9': {'701342000011': ['701342000000'], '701342000019': ['701342000000']},
+        '2024/12': {'842720110011': ['842720110000'], '842720110019': ['842720110000']},
+        # 30.01.2027'de yeni tablo yalnız .19'u yazıyor; .11 için belirsizlik 29.01'e kadar.
+        '2026/37': {'848140100011': ['848140100000']},
+        # Tekil hücrede LFP prizmatik satırı gerilime göre ayrılmıyor.
+        '2026/19': {'850760900022': ['850760000022'], '850760900023': ['850760000023'],
+                    '850760100020': ['850760000022', '850760000023']},
+    }.items():
+        veri['tebligler'][no]['kodGecisi'] = {'tarih': '2027-01-01', 'kodlar': kodlar}
+    return veri
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kontrol', required=True, help='Kaynağın kontrol edildiği gün (YYYY-AA-GG)')
@@ -513,7 +531,7 @@ def main():
         tebligler=cikti_teblig,
         kurallar=kurallar,
     )
-    veri = rg33477_ocak(rg33477(veri))
+    veri = kod_gecisi_2027(rg33477_ocak(rg33477(veri)))
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'{len(veri["tebligler"])} tebliğ, {len(veri["kurallar"])} kural, TGTC dışı {len(set(tgtc_disi))} kod → {CIKTI.relative_to(KOK)} ({CIKTI.stat().st_size} bayt)')
     for u in uyarilar: print('UYARI', u)
