@@ -52,7 +52,9 @@ test('22.02’de ÖTV dışı içecek ile gazoz ayrılır, KDV ve ÖTV seçimler
   for (const d of ['220210000019','220299190000']) {
     const g = vatGuidance(d, gun), o = otvKarari(d, gun);
     for (const metin of [g.message, o.not ?? JSON.stringify(o)]) { assert.match(metin, /[Dd]oğal mineralli doğal maden suyu ile üretilmiş/, d); assert.match(metin, /şalgam suyu/, d); }
-    assert.match(g.choices.find(c => c.percent === '1').label, /şalgam suyu.*maden suyu/, d);
+    assert.match(g.choices.find(c => c.percent === '1').label, /\(II\) 17–18 dışında.*şalgam suyu.*maden suyu/, d);
+    assert.match(g.choices.find(c => c.percent === '10').label, /mama veya belgeli özel tıbbi amaçlı gıda/, d);
+    assert.match(g.message, /ithaline izin verilen özel tıbbi amaçlı gıda \(II\) 18/, d);
   }
   assert.equal(kdv('220210000013').percent, '10'); assert.equal(otvKarari('220210000013', gun).oran, '35');
 });
