@@ -16,8 +16,11 @@ ON_AD = {'E': 'Ek ', 'G': 'Geçici ', 'M': 'Mükerrer '}
 class _Duz(HTMLParser):
     """Paragrafları toplar. Küçük tablo satırı “a | b | c” olur; bütün metni saran düzen tablosu paragraflarına açılır."""
 
-    def __init__(self):
+    def __init__(self, tablo=False):
         super().__init__(convert_charrefs=True)
+        self.tablo = tablo   # boş hücre “–” yazılır, birleşik hücrenin (rowspan) sonraki satırlarına “″” yazılır: sütunlar kaymaz, ortak miktar ayrı miktar sanılmaz
+        self.hucre = []      # açık hücrelerin rowspan değeri
+        self.sarkan = {}     # sütun → kalan satır sayısı
         self.atla = 0
         self.cur = []
         self.p = []          # içinde bulunulan çerçevenin paragrafları
@@ -31,7 +34,23 @@ class _Duz(HTMLParser):
         self.cur = []
 
     def _satir_bitir(self):
-        t = ' | '.join(x for x in self.satir if x)
+        if self.tablo and any(self.satir):
+            sira, gelen, n = [], list(self.satir), 0
+            while gelen or n in self.sarkan:
+                if n in self.sarkan:
+                    sira.append('″')
+                    self.sarkan[n] -= 1
+                    if not self.sarkan[n]:
+                        del self.sarkan[n]
+                else:
+                    metin, satir = gelen.pop(0)
+                    sira.append(metin or '–')
+                    if satir > 1:
+                        self.sarkan[n] = satir - 1
+                n += 1
+            t = '' if not set(sira) - {'–', '″'} else ' | '.join(sira)
+        else:
+            t = ' | '.join(x for x in self.satir if x)
         if t:
             self.p.append(t)
         self.satir = []
@@ -51,14 +70,17 @@ class _Duz(HTMLParser):
         if len(ic) > 3 and sum(map(len, ic)) > 1200:
             self._satir_bitir()
             self.p.extend(ic)
+            if self.hucre:
+                self.hucre.pop()
         else:
-            self.satir.append(' '.join(ic))
+            self.satir.append((' '.join(ic), self.hucre.pop() if self.hucre else 1) if self.tablo else ' '.join(ic))
 
     def handle_starttag(self, tag, attrs):
         if tag in ATLA:
             self.atla += 1
         elif tag in ('td', 'th'):
             self._hucre_ac()
+            self.hucre.append(int(re.sub(r'\D', '', dict(attrs).get('rowspan') or '') or 1))
         elif tag in BLOK:
             self._bitir()
 
@@ -87,8 +109,8 @@ class _Duz(HTMLParser):
 UST_NOT = re.compile(r'\b(\d{4}(?:\.\d\d){4})([1-9])(?!\d)')   # GTİP'e bitişik üst simge dipnot numarası: 2902.30.00.00.00¹ → 2902.30.00.00.00 (1)
 
 
-def paragraflar(sayfa):
-    a = _Duz()
+def paragraflar(sayfa, tablo=False):
+    a = _Duz(tablo)
     a.feed(re.sub(r'<!--.*?-->|<!\[.*?\]>', '', sayfa, flags=re.S))
     a.close()
     a.bitir()

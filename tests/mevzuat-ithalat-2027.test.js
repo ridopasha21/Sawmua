@@ -13,7 +13,6 @@ test('İthalat 2027/1–19 kitaplıkta: künye, durum ve Resmî Gazete bağlant�
     assert.ok(b, '2027/' + n);
     assert.deepEqual([b.g, b.s, b.m, d.yururluk[b.v].grup], ['2026-12-31', '33477', 3, 'var'], b.a);
     assert.equal(b.ek[0][1], `https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-${n + 8}.pdf`);
-    if (n === 18) { assert.ok(!b.x); continue; }   // askıya alma, kota grubundadır: yalnız künyesi tutulur
     const m = metin(b), hepsi = m.map(x => x.t ?? '').join('\n');
     assert.match(hepsi, /1\/1\/2027 tarihinde yürürlüğe girer/, b.a);
     assert.ok(hepsi.includes(`2026/${n})`), b.a + ' kaldırdığı tebliği anar');
@@ -25,7 +24,7 @@ test('2026 tebliğleri kaldırılmış kalır, kaldıran 2027 tebliğine bağlı
   for (let n = 1; n <= 19; n++) {
     const yeni = bul('2027/' + n), eski = d.belgeler.find(b => b.a.includes(`(İthalat: 2026/${n})`));
     assert.equal(kod(eski), 'kalkti', eski.a); assert.ok(K[eski.i], eski.a);
-    if (yeni.x) assert.ok(il.some(x => x[0] === sira.get(yeni.i) && x[1] === 'k' && x[2] === K[eski.i].m && x[3] === sira.get(eski.i)), yeni.a);
+    assert.ok(il.some(x => x[0] === sira.get(yeni.i) && x[1] === 'k' && x[2] === K[eski.i].m && x[3] === sira.get(eski.i)), yeni.a);
   }
 });
 
@@ -33,5 +32,5 @@ test('ayrıca eklenen belgenin günü yazılır, tam kontrol günü değişmez; 
   assert.equal(d.kontrol, '2026-12-26');
   assert.match(d.yururluk[bul('2027/1').v].dayanak, /02\.01\.2027/);
   assert.match(metin(bul('2027/13')).find(x => x.n === '3').t, /2902\.30\.00\.00\.00 \(1\) \| Toluen/);
-  for (let n = 1; n <= 19; n++) { const b = bul('2027/' + n); if (b.x) assert.doesNotMatch(JSON.stringify(metin(b)), /\b\d{4}(\.\d\d){4}\d/, b.a); }
+  for (let n = 1; n <= 19; n++) { const b = bul('2027/' + n); assert.doesNotMatch(JSON.stringify(metin(b)), /\b\d{4}(\.\d\d){4}\d/, b.a); }
 });
