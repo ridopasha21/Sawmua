@@ -71,7 +71,7 @@ test('99. fasılda m.167 muafiyeti ile taşıt ve açık deniz teslimi ayrılır
 test('2027 cetvelinin tamamında oran sayacı', () => {
   const say = { oran:0, secim:0, istisna:0, dogrulanmadi:0 };
   for (const d of kodlar) { const g = vatGuidance(d, gun); say[kdv(d) ? 'oran' : g?.choices ? 'secim' : /doğrulan[ma]*dı|2027’de açıldı/.test(g?.message ?? 'doğrulanmadı') ? 'dogrulanmadi' : 'istisna']++; }
-  assert.deepEqual(say, { oran:13762, secim:1574, istisna:363, dogrulanmadi:139 });
+  assert.deepEqual(say, { oran:13891, secim:1584, istisna:363, dogrulanmadi:0 });
 });
 test('yem istisnası açıklanır, istisna dışında yalnız kesin oran seçilir', () => {
   for (const d of ['121300000000','121410000000','230120000011','230230100011','230400000000','230990510000','230990969011']) { assert.equal(kdv(d), null, d); assert.match(vatGuidance(d, gun).authority, /m\.13\/ı.*II\/B-11\.3/, d); assert.deepEqual(secim(d), ['20'], d); }

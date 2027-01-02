@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 KDV’sinde kalan 139 kod (ORK-02)
+
+- 2027’de açılan ya da tanımı değişen 129 kodda KDV oranı kendiliğinden gelir (lityum pil, hibrit otomobil, şarj istasyonu, el aleti uçları, viskoz lifi vb.). 10 kodda oran ürünün niteliğine göre seçilir; 16.01 ve 16.02’de böcekten ürün için oran elle girilir.
+- 2027 cetvelinde KDV’si “Doğrulanmadı” kalan kod yok: 13.891 oran, 1.584 seçim, 363 istisna ya da özel açıklama. [Kaynak ve kod tablosu](kaynak/2027/kdv-yeni-kodlar.md)
+
 ## 02.01.2027 · BTB fotoğrafı ve 36 kodda KKDF (ORK-23, ORK-14)
 
 - BTB görsel düğmesi belirginleşti, telefonda tam genişlikte. Görsel yüklenmezse aynı düğmeyle yeniden denenir; BTB bağlantısından gelince bölüm ağaç beklenmeden açılır.

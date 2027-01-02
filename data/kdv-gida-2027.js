@@ -17,10 +17,10 @@ export function gidaKdv2027(d) {
     dayanak:dayanak + ' · (II) 17–18, s.12–13',
     message:'İnsan gıdası olarak kullanılan mama veya Sağlık Bakanlığınca ruhsatlandırılan ya da ithaline izin verilen özel tıbbi amaçlı gıda ise KDV %10. Diğer (I) A gıdalarında ÖTV yoksa %1. Ürün niteliğini ve belgelerini doğrulayın.',
   };
-  // 16.01 ve 16.02 başlıklarına böcekler eklendi. Hayvan türü açıkça belirli olmayan satırlar.
-  if (/^(160100(91|99)|16029099|20089999)/.test(d)) return {
-    dayanak, message:'2006/11437 cetvelindeki ürün tanımıyla eşleşme doğrulanmadı. ' +
-      (d.startsWith('16') ? 'Böcek içeren müstahzarlar için eski kapsamı kontrol edin.' : '2027’de ayrılan alt kod için eski kapsamı kontrol edin.'),
+  // 16.01 ve 16.02 başlıklarına böcekler eklendi. Hayvan türü açıkça belirli olmayan satırlarda yalnız kesin oran seçilir.
+  if (/^(160100(91|99)|16029099)/.test(d)) return {
+    dayanak, message:'Et, sakatat veya kandan yapılan ürün %1 KDV kapsamındadır. Böcekten yapılan ürünün listede anılan 2006/11437 sayılı cetveldeki ürün tanımıyla eşleşmesi doğrulanmadı; böcek içeren üründe oranı elle girin.',
+    choices:[{ percent:'1', label:'Et, sakatat veya kandan ürün' }],
   };
   return { oran:'1', dayanak:dayanak + ' · m.1/1-b · standart gıda ithalatı' };
 }

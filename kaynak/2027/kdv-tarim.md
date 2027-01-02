@@ -1,6 +1,6 @@
 # İthalatta KDV · gıda ve tarımda kalan kodlar (2027)
 
-Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelindeki 15.838 kodun hepsinde KDV oranı, koşul ya da istisna açıklaması veya “doğrulanmadı” uyarısı vardır; oranı kendiliğinden gelen kod 13.769’du, 89.03 düzeltmesinden sonra 13.762’dir.
+Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelindeki 15.838 kodun hepsinde KDV oranı, koşul ya da istisna açıklaması veya “doğrulanmadı” uyarısı vardır; oranı kendiliğinden gelen kod 13.769’du, 89.03 düzeltmesinden sonra 13.762, yeni kodlar işlenince 13.891’dir ([kdv-yeni-kodlar.md](kdv-yeni-kodlar.md)).
 
 ## Kaynaklar
 

@@ -8,7 +8,7 @@ const kodlar = [...donemKodlari(donemBul(gun))];
 const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 for (const [f, ornek, adet, otomatik] of [
   [16,'160100100000',142,135], [17,'170490300000',62,61], [18,'180400000000',28,28],
-  [19,'190120001000',85,81], [20,'200110000000',387,279], [21,'210111001000',61,55],
+  [19,'190120001000',85,81], [20,'200110000000',387,281], [21,'210111001000',61,55],
 ]) test('2027 gıda KDV · fasıl ' + f, () => {
   const satirlar = kodlar.filter(d => d.startsWith(f));
   assert.equal(satirlar.length, adet);
@@ -38,7 +38,8 @@ test('A/13-b, m.1/3, eski kod ve ürün koşulları', () => {
   assert.match(kdv('170490300000').authority, /13-b/);
   for (const d of ['160431000000','160432000000']) assert.match(kdv(d).authority, /m.1\/3/);
   for (const d of ['160430100000','160430900000','200899990000']) assert.equal(kdv(d), null);
-  for (const d of ['200899990011','200899990019','160100990021']) assert.match(vatGuidance(d,gun).message,/doğrulanmadı/);
+  for (const d of ['200899990011','200899990019']) assert.equal(kdv(d).percent, '1', d);
+  for (const d of ['160100910011','160100990021','160290990019']) { const g = vatGuidance(d,gun); assert.match(g.message, /Böcekten.*doğrulanmadı.*elle girin/); assert.deepEqual(g.choices.map(c => c.percent), ['1']); assert.equal(kdv(d), null, d); }
   for (const d of ['170290500011','190110001100','210610200011','210690980016']) assert.match(vatGuidance(d,gun).message,/mama/);
   const meyve = kodlar.filter(d => d.startsWith('2009'));
   assert.equal(meyve.length, 102);
