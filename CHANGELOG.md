@@ -63,6 +63,11 @@
 - GTİP kartının “İhraç edilecekse” satırı, Zararlı Kimyasallar Yönetmeliği'nin Ek-1 ve Ek-2'sindeki kodlarda ihracat bildirimini ve uygunluk yazısını, Ek-6'dakilerde ihracat yasağını gösterir; kimyasalın adını ve CAS numarasını yazar. Kod tek başına yetmediği için sonuç “şartlı”dır.
 - Kodu değişen, addan bulunan ve karışım olabilecek 3808 kodlarında “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-zararli-kimyasal.md)
 
+## 02.01.2027 · Petrol, LPG ve asfaltın karayolu ve demiryoluyla ihracatı, 2011/2033 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, ham petrol, akaryakıt, LPG ve asfalt kodlarında karayolu ve demiryoluyla ihracat kısıtını, izin yetkisini ve istisnaları gösterir. Deniz, hava ve boru hattı bu Kararın kapsamında değildir.
+- Akaryakıt kodları EPDK'nin 13070 sayılı kararından alındı. Cetvelde akaryakıt başlığında duran öbür kodlarda “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2011-2033.md)
+
 ## ORK-26 · Vergi motoru denetimi
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
