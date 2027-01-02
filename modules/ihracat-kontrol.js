@@ -1,11 +1,12 @@
-// İhracat yasağı, izni ve kaydı: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
+// İhracat yasağı, izni, kaydı ve ticari kalite denetimi: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
 import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER } from '../data/ihracat-kontrol.js';
 
-const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı' };
+const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi' };
 const NE_DEMEK = {
   yasak: 'Tanıma uyan eşya ihraç edilemez.',
   izin: 'İhracattan önce yazılı kurumdan izin alınır (İhracat Yönetmeliği m.6).',
   kayit: 'Gümrük beyannamesi ihracattan önce İhracatçı Birlikleri Genel Sekreterliğince kayda alınır; kayda alınan beyanname 30 gün içinde gümrüğe sunulur (İhracat Yönetmeliği m.7).',
+  denetim: 'İhracattan önce TAREKS üzerinden başvurulur; fiili denetime gerek olup olmadığını risk analizi belirler.',
 };
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d\d)(\d*)$/, (_, a, b, c) => [a, b, ...(c.match(/\d{1,2}/g) ?? [])].join('.'));
 const gun = t => t.split('-').reverse().join('.');
@@ -16,7 +17,7 @@ export function ihracatBul(gtip, tarih = '9999-12-31') {
   if (d.length !== 12) return [];
   const uyar = p => d.startsWith(p);
   return KAYITLAR.flatMap(r => {
-    if ((r.bas && tarih < r.bas) || r.haric?.some(uyar)) return [];
+    if ((r.bas && tarih < r.bas) || (r.bit && tarih > r.bit) || r.haric?.some(uyar)) return [];
     const kod = r.kod?.filter(([p]) => uyar(p)) ?? [];
     if (kod.length) {
       const esya = kod.map(x => x[1]).filter(Boolean), sartli = r.sartli || kod.every(x => /^yaln[ıi]z|\(yaln[ıi]z/i.test(x[1] ?? ''));
@@ -50,7 +51,7 @@ function doldur(kap, kayitlar, tarih) {
       if (r.kurum) li.append(el('p', 'İzni veren kurum: ' + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
       if (r.not) li.append(el('p', r.not));
       li.append(el('p', r.neden, 'ptr-not'));
-      kaynak.append(Object.assign(el('a', 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
+      kaynak.append(Object.assign(el('a', t.kisa ?? 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
       li.append(kaynak); ul.append(li);
     }
     kap.append(bolum);
@@ -58,14 +59,14 @@ function doldur(kap, kayitlar, tarih) {
   const genel = el('details', '', 'kul-kat'), liste = el('ul', '', 'ptr-sart');
   genel.append(el('summary', 'Koda bağlanamayan maddeler'), liste);
   liste.append(...kodsuzSatirlar());
-  const son = Object.values(TEBLIGLER).map(t => t.son).sort().at(-1);
+  const son = Object.values(TEBLIGLER).filter(t => !t.kisa).map(t => t.son).sort().at(-1); // yıllık tebliğin satırı zaten tarihe bağlı
   if (tarih < son) kap.append(el('p', 'Liste bugünkü hâliyledir; ' + gun(tarih) + ' tarihindeki liste farklı olabilir.', 'ptr-belirsiz'));
   kap.append(genel, el('p', '“Doğrulanmadı” yazan satırda kodu değil tebliğdeki eşya adını esas al. Kurumların başka ihracat koşulları burada yoktur.', 'ptr-not'), el('p', 'Son kontrol: ' + gun(KONTROL), 'muted'));
 }
 
 /** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan bulunan “olabilir” diye yazılır. */
 export function ihracatOzeti(kayitlar) {
-  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt' }, kesin = [], olasi = [];
+  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim' }, kesin = [], olasi = [];
   for (const tur of Object.keys(TURLER)) {
     const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede');
     if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);

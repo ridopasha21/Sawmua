@@ -6,13 +6,17 @@
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
+//   bit  : maddenin doğrulandığı son gün; sonrasındaki tarihte satır görünmez
 // Her maddenin numarası ya KAYITLAR’da ya KODSUZ’dadır (tests/ihracat-kontrol.test.js). Kurum adları tebliğdeki hâliyledir.
+import { ticariEk, TICARI_URL } from './ugd-ticari-2027.js';
 const TB = 'https://ticaret.gov.tr/ihracat/mevzuat/ihracat-rejimi/ihracat-tebligleri';
-export const KONTROL = '2026-12-26';
+export const KONTROL = '2027-01-02';
 export const TEBLIGLER = Object.freeze({
   '96/31': { ad: 'İhracı Yasak ve Ön İzne Bağlı Mallara İlişkin Tebliğ (İhracat: 96/31)', url: TB, son: '2021-08-06' },
   '2006/7': { ad: 'İhracı Kayda Bağlı Mallara İlişkin Tebliğ (İhracat: 2006/7)', url: TB, son: '2025-09-11' },
   '2023/4': { ad: 'Ozon Tabakasını İncelten Maddelerin ve Florlu Sera Gazlarının İhracına İlişkin Tebliğ (İhracat: 2023/4)', url: TB, son: '2023-04-28' },
+  // Yıllık tebliğ; kodlar data/ugd-ticari-2027.js’ten gelir. Önceki yılın denetimi “Ürün güvenliği ve denetimi” satırındadır.
+  '2027/21': { ad: 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2027/21)', kisa: 'ÜGD 2027/21', url: TICARI_URL, son: '2027-01-01' },
 });
 // Kodu 96/31 değil, her yıl yenilenen liste tebliği verir: [yürürlük günü, metin]. İlk günden önceki tarihte kod doğrulanmadı sayılır.
 const YIL = { '2026-01-01': '2026 Yılı İhracat Listesi Hakkında Tebliğ (2025/32, RG 12.12.2025/33105)', '2027-01-01': '2027 Yılı İhracat Listesi Hakkında Tebliğ (2026/32, RG 17.12.2026/33463)' };
@@ -286,6 +290,10 @@ export const KAYITLAR = Object.freeze([
     not: 'Yasak yalnız tebliğin Ek-A listesinde yer almayan ülkelere ihracatta uygulanır.', ...OZON_TARAF },
   { tur: 'izin', teblig: '2023/4', yer: 'm.4/2–10, Ek-4', no: 'O4h', ad: 'Hidroflorokarbonlar ve hidroflorokarbon içeren karışımlar', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', bas: '2023-05-10',
     not: 'Dökme olarak saf hâlde, kullanılmış, geri dönüştürülmüş veya ıslah edilmiş ihracatta her sevkiyat için ayrıca hidroflorokarbon kontrol belgesi aranır; beyannamenin tescilinde istenir.', ...HFC },
+  // ---------- 2027/21: ihracatta ticari kalite denetimi ----------
+  ...[['T1', 'Ek-1/A, B, D ve Ek-2', e => e !== 'Ek-1/C', ''], ['T2', 'Ek-1/C', e => e === 'Ek-1/C', ' Bitki Sağlık Sertifikasının tarihi ve seri numarası da aynı haneye yazılır (m.24/2).']].map(([no, ek, uyar, sertifika]) => (
+    { tur: 'denetim', teblig: '2027/21', yer: ek + ', m.15 ve 24', no, ad: 'Ticari kalite denetimine tabi tarım ürünleri', bas: '2027-01-01', bit: '2027-12-31', kod: [...new Map(ticariEk.filter(x => uyar(x[0])).flatMap(x => x[3]))],
+      not: 'TAREKS referans numarası beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez.' + sertifika + ' Hariçte işleme, bedelsiz ihracat ve kapsam dışı ürünün özel referansları “Ürün güvenliği ve denetimi” satırındadır.' })),
 ]);
 
 /** Yürürlükte olup bir GTİP’e bağlanamayan maddeler: kartta kod kod gösterilmez, panelin altında topluca hatırlatılır. */
