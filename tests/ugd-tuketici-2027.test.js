@@ -24,7 +24,7 @@ test('Ek-1 · 74 tam kod, sıralar, eski ve yeni cetvel, ortak tebliğler', () =
     assert.equal(bul(k,'2028-01-01'),undefined);
   });
   assert.deepEqual(yeni,[14,16,24,30]);
-  assert.deepEqual(ortak,[1,2,7,8,9,10,11,12,17,18,19,20,22,30,31,32,36,49,50,53,57,59,60,61,62,63,70,71]);
+  assert.deepEqual(ortak,[1,2,7,8,9,10,11,12,17,18,19,20,21,22,23,24,30,31,32,36,49,50,53,57,59,60,61,62,63,70,71]);
   assert.equal(ugd2027Satiri('7323.93.00.00.11','2027-01-01').etiket,'2027/9, 2027/10, 2027/12');
   for (const d of ['732393','392690979025','851632000019','000000000000']) assert.equal(bul(d),undefined);
 });
