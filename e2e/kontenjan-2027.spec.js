@@ -36,3 +36,13 @@ test('12206 2027/2 beyannameye bağlı tahsis ve azami miktar',async({page})=>{
  await expect(host).toContainText('ayrı ithal lisansı aranmaz');
  await expect(host.locator('a[href*="20261231M3-29.pdf"]')).toBeVisible();
 });
+
+test('11499 ayçiçeği: 11 Ocak 2027’de başlar, bölünen ham yağ kodunda görünür', async ({page})=>{
+ await page.goto('/kart/?gtip=151211910011&tarih=2027-01-11#onlem-bolum');
+ const host=page.locator('#onlemler');
+ await expect(host).toContainText('500.000 ton');
+ await expect(host).toContainText('11499 sayılı');
+ await expect(host.locator('a[href*="20260704-3.pdf"]')).toBeVisible();
+ await page.locator('#tarih').fill('2027-06-01');
+ await expect(host).not.toContainText('11499 sayılı');
+});
