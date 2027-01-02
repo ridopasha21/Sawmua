@@ -30,4 +30,5 @@ test('2011/2033: tarih sınırları', () => {
   assert.equal(s('271119000011', '2019-02-06')[0].durum, 'dogrulanmadi'); assert.equal(s('271119000011', '2019-02-07')[0].durum, 'listede');
   assert.deepEqual(s('270900900000', '2011-11-10'), []);
   assert.match(s('271019440011')[0].not, /31\.12\.2030.*Irak/); assert.match(s('271320000011')[0].neden, /2713\.20/);
+  for (const k of ['271019440011', '271119000011', '271320000011']) assert.match(s(k)[0].not, /kendiliğinden izin sayılmaz.*ve\/veya taşıyıcı.*ruhsat/);
 });

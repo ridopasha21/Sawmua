@@ -102,7 +102,7 @@ const z = (no, tur, ek, yer, ad, not) => { const a = ZARARLI_ADAY[ek];
 const ZARARLI_KURUM = { kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı' };
 
 // 2011/2033: kısıt eşyaya değil, taşıma biçimine bağlıdır. Kaynak: kaynak/ihracat-2011-2033.md.
-const PETROL_IZIN = 'Ticaret Bakanlığı, gerekli gördüğü hâllerde karayolu veya demiryoluyla ihracata izin vermeye yetkilidir (m.6/2 ve 6/3). İzin sahibinin ve taşıyıcının eşyaya uygun izin, lisans veya yetki belgesi de olmalıdır (m.5/1).';
+const PETROL_IZIN = 'Ticaret Bakanlığı, gerekli gördüğü hâllerde karayolu veya demiryoluyla ihracata izin vermeye yetkilidir (m.6/2 ve 6/3); bu yetki kendiliğinden izin sayılmaz. İzin sahibi ve/veya taşıyıcı, eşyanın türüne uygun, ilgili kurumlardan alınmış izin, ruhsat, lisans ve/veya yetki belgesine sahip olmalıdır (m.5/1).';
 const AKARYAKIT_NOT = 'EPDK’nin 13070 sayılı kararı bu kodu akaryakıt kodları arasında yazmıyor. 5015 sayılı Kanun m.2 akaryakıtı adıyla sayar: benzin türleri, nafta (hammadde ve solvent nafta hariç), gazyağı, jet yakıtı, motorin ve fuel oil türleri, EPDK’nin belirledikleri (biodizel gibi). Eşya bunlardan biriyse kısıt uygulanır.';
 const LPG_NOT = 'Karar LPG için kod yazmıyor. 5307 sayılı Kanun m.2, petrol ve doğal gazdan elde edilip basınç altında sıvılaştırılan “propan, bütan ve izomerleri gibi” hidrokarbonları sayar; bu eşyanın LPG sayılıp sayılmadığını beyandan önce teyit et.';
 const p = (no, yer, ad, ek) => ({ tur: 'tasima', teblig: '2011/2033', yer, no, ad, kurum: 'Ticaret Bakanlığı', bas: '2011-11-11', not: PETROL_IZIN, ...ek });
