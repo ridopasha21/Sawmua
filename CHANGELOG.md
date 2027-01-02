@@ -25,6 +25,13 @@
 - GTİP kartının “İhraç edilecekse” satırı, 2017/7'nin 94 kodunda yasağı, izni, uygunluk belgesini, başvuru yerini ve süreyi gösterir.
 - 51 kod aynen duruyor, 39'unun bugünkü karşılığı ithalat listesinden bulundu (“teyit gerekli” yazar), 4'ü “Doğrulanmadı”. Genel tanıma uyabilecek 7 kod da “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2017-7.md)
 
+## 02.01.2027 · Sınıflandırma, Genel Yorum Kurallarının sırasıyla (ORK-27)
+
+- Araştırma’daki Gerekçe sayfası Kural 1, gerekiyorsa 2–5, sonra Kural 6 sırasını izler. Kural 1 ve 6 artık önceden işaretli gelmez; öbür adayın metni ve notları da okunur, notların tamamı açılabilir.
+- Ne sormalı’da iki seçenek var: Sınıflandırma, vergisi aynı olan kodları da sonuna kadar ayırır; Yalnız vergi farkı eskisi gibi çalışır.
+- İki araç da seçili tarihin cetvelini okur. Notu sitede olmayan yılda “doğrulanmadı” yazar.
+- GTİP Saptırması Avcısı, “Diğerleri” ve set uyarılarında Kural 3’ü ancak Kural 1 (altpozisyonda 6) sonuç vermezse önerir.
+
 ## ORK-26 · Vergi motoru denetimi
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.

@@ -22,6 +22,50 @@ test('Ne sormalı: eşya adından soruya, cevaplardan koda', async ({ page }) =>
   expect(await tasma(page)).toBe(0);
 });
 
+test('Ne sormalı: sınıflandırma vergisi aynı kodları da tek koda kadar ayırır', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/kart/');
+  await page.locator('#q').fill('8501');
+  await page.getByRole('button', { name: 'Ne sormalı: 85.01' }).click();
+  await expect(page.getByRole('button', { name: 'Sınıflandırma', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#soru .soru-notlar summary').click();
+  await expect(page.locator('#soru .soru-notlar')).toContainText('Fasıl 85 notu');
+  for (let i = 0; i < 12 && !(await page.locator('#soru .soru-kodlar').count()); i++) {
+    const once = await page.locator('#soru .soru-yol li').count();
+    await page.locator('#soru .soru-secenek button').first().click();
+    await expect(page.locator('#soru .soru-yol li')).toHaveCount(once + 1);
+  }
+  await expect(page.locator('#soru .soru-kodlar li')).toHaveCount(1);
+  expect(await tasma(page)).toBe(0);
+  await page.getByRole('button', { name: 'Gerekçeyi yaz' }).click();
+  await expect(page.locator('#gerekce-kap')).toBeInViewport();
+  await expect(page.locator('#gerekce')).toContainText('Kural 1 · Pozisyon metni ve notlar');
+  expect(await tasma(page)).toBe(0);
+});
+
+test('Gerekçe: öbür pozisyonun notları gelir, Kural 1 onayı yenilenir; eski tarih kendi cetvelini okur', async ({ page }) => {
+  await page.goto('/kart/?gtip=851632000011#gerekce-kap');
+  const onay = page.locator('.g-kutu', { hasText: 'Kontrol ettim:' }).locator('input');
+  await onay.check();
+  await page.locator('#g-karsi').fill('961511000000'); await page.locator('#g-karsi').blur();
+  await expect(page.locator('.g-poz')).toContainText('96.15');
+  await expect(onay).not.toBeChecked();
+  await expect(page.locator('.g-tumnot summary')).toContainText('Fasıl 96');
+  await onay.check();
+  await page.goto('/kart/?gtip=851632000011&tarih=2026-12-20#gerekce-kap');
+  await expect(page.locator('#gerekce-kagit')).toContainText('2026 Türk Gümrük Tarife Cetveli');
+  await page.goto('/kart/?gtip=851632000011&tarih=2025-06-20#gerekce-kap');
+  await expect(page.locator('#gerekce .degisim').first()).toContainText('doğrulanmadı');
+  await expect(page.locator('#gerekce-kagit')).not.toContainText('2027');
+});
+
+test('Gerekçe: fasıl notu yüklenemezse “not yok” denmez', async ({ page }) => {
+  await page.route('**/tarife/fasil/85.json', r => r.abort());
+  await page.goto('/kart/?gtip=851632000011#gerekce-kap');
+  await expect(page.locator('#gerekce .degisim').first()).toContainText('yüklenemedi');
+  await expect(page.locator('#gerekce')).not.toContainText('Bu bölüm ve fasılda not yok');
+});
+
 test('Kararlarım: saklar, aramada hatırlatır, farklı kodda uyarır, kişi bilgisini almaz', async ({ page }) => {
   await page.goto('/kart/?gtip=851632000011#tum-bilgiler');
   await expect(page.locator('#karar-gtip')).toHaveValue('8516.32.00.00.11');
@@ -54,6 +98,17 @@ test('Gerekçe sayfası: seçilenleri toplar, yalnız kendini yazdırır, karara
   await page.locator('#g-karsi').fill('8516.31.00.00.19');
   await page.locator('#g-neden').fill('Hava üflemez, kurutmaz.');
   await expect(page.locator('#gerekce-kagit')).toContainText('Ayrım “');
+  // Kural 1 ve 6 kullanıcı işaretlemeden sayfaya yazılmaz; 2–4 yalnız gerekince açılır.
+  await expect(page.locator('#gerekce-kagit')).not.toContainText('Kural 1');
+  await expect(page.locator('.g-eksik')).toContainText('Kural 6');
+  await page.locator('.g-kutu', { hasText: 'Kontrol ettim:' }).locator('input').check();
+  await expect(page.locator('.g-kutu', { hasText: 'Kural 3 (a)' })).toHaveCount(0);
+  await page.getByLabel('Birden çok pozisyona girebiliyor').check();
+  await expect(page.locator('.g-kutu', { hasText: 'Kural 3 (a)' })).toHaveCount(1);
+  await page.getByLabel('Tek pozisyona götürüyor').check();
+  await page.locator('.g-kutu', { hasText: 'Karşılaştırdım:' }).locator('input').check();
+  await page.getByLabel('Eşya örneklerde yok').check();
+  await expect(page.locator('#gerekce-kagit')).toContainText('tek başına dışlama nedeni değildir');
   await expect(page.locator('.g-eksik')).toBeHidden();
   await expect(page.locator('#gerekce')).toContainText('ABD CROSS H157778', { timeout: 15000 });
   await page.locator('.g-kutu', { hasText: 'H157778' }).locator('input').check();

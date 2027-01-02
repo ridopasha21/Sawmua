@@ -725,9 +725,9 @@ async function btbCiz() {
 // ---------- Ne sormalı, Kararlarım, Gerekçe sayfası ----------
 const kodaGit = kod => { kartGoster(kod); window.scrollTo({ top: 0 }); };
 const satirBul = async kod => (await cetvel()).find(r => r[0] === kod) ?? null;
-const soru = soruKur($('soru'), { agacYukle, kodaGit, tarih: () => $('tarih').value || bugun });
+const soru = soruKur($('soru'), { kodaGit, gerekceyeGit: async kod => { await kartGoster(kod); if (aktif === kod) bolumeGit('#gerekce-kap'); }, tarih: () => $('tarih').value || bugun });
 const karar = kararKur({ kodaGit, satirBul, bugun });
-const gerekce = gerekceKur_($('gerekce-kap'), $('gerekce'), { agacYukle, fasilYukle, genelYukle, satirBul, kararDegisti: () => karar.yenile() });
+const gerekce = gerekceKur_($('gerekce-kap'), $('gerekce'), { kararDegisti: () => karar.yenile() });
 
 async function saptirmaCiz() {
   const is = saptirmaIcin; if (!is) return;
