@@ -84,6 +84,9 @@ class _Duz(HTMLParser):
         self._satir_bitir()
 
 
+UST_NOT = re.compile(r'\b(\d{4}(?:\.\d\d){4})([1-9])(?!\d)')   # GTİP'e bitişik üst simge dipnot numarası: 2902.30.00.00.00¹ → 2902.30.00.00.00 (1)
+
+
 def paragraflar(sayfa):
     a = _Duz()
     a.feed(re.sub(r'<!--.*?-->|<!\[.*?\]>', '', sayfa, flags=re.S))
@@ -94,7 +97,7 @@ def paragraflar(sayfa):
     for t in a.p:
         m = re.match(r'^(?!(?:EK|GEÇİCİ|MÜKERRER)?\s*MADDE\s)([^“"”|.;]{3,120}?)\s+((?:(?:EK|GEÇİCİ)\s+)?MADDE\s+\d+(?:/[A-Z])?\s*[-–—].*)$', t, re.S)
         out.extend([m[1], m[2]] if m else [t])
-    return out
+    return [UST_NOT.sub(r'\1 (\2)', t) for t in out]
 
 
 DEGISIKLIK_NOTU = re.compile(r'^\((?:Mülga|Değişik|Ek|İptal|Yeniden)\b')

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """mevzuat-indir.py'nin önbelleğinden Mevzuat sayfasının verisini kurar.
 
-  python3 scripts/mevzuat-kur.py <önbellek klasörü> [kontrol günü YYYY-AA-GG]
+  python3 scripts/mevzuat-kur.py <önbellek klasörü> [kontrol günü YYYY-AA-GG] [--ekle]
+  --ekle: yalnız önbellekteki künye ve metinleri ekler; öbür belgelere ve kontrol gününe dokunmaz.
 
 Çıktı (data/mevzuat/):
   dizin.json            bütün belgelerin künyesi, konular, türler, kontrol günü
@@ -46,6 +47,7 @@ CIKTI = os.path.join(BURASI, '..', 'data', 'mevzuat')
 TUR = {1: 'kanun', 4: 'khk', 19: 'cbk', 20: 'karar', 9: 'teblig', 7: 'yonetmelik', 21: 'yonetmelik', 3: 'yonetmelik', 2: 'tuzuk', 22: 'cbgenelge'}
 # mevzuat.gov.tr künyesinde “32369” yazıyor; aynı gün yayımlanan Gümrük Yönetmeliği ve atıf yapan metinler 27369 (mükerrer) diyor.
 SAYI_DUZELT = {'20.5.200915481': '27369 (Mükerrer)'}
+TARIH_DUZELT = {'9.5.47477': '31.12.2026'}   # künyede 31.12.2025 yazıyor; 33477 (3. mükerrer) 31.12.2026 tarihlidir
 KISALTMA = {'ab', 'abd', 'tir', 'cmr', 'adr', 'kdv', 'ötv', 'dir', 'hir', 'tse', 'ce', 'bkk', 'kkdf', 'kkk', 'akçt', 'efta', 'kktc', 'gts', 'tps', 'ygm', 'yys',
             'ncts', 'atr', 'eur.1', 'gdo', 'thc', 'pcb', 'pct', 'trt', 'tarex', 'kkd', 'stk', 'imo', 'ii', 'iii', 'iv', 'vi', 'vii', 'viii', 'ix', 'xi', 'xii'}
 KUCUK_SOZ = {'ve', 'ile', 'veya', 'ya', 'da', 'de', 'için'}
@@ -84,6 +86,9 @@ def baslik(s):
 
 # Ekleri tebliğ metnine girmeyen, Resmî Gazete'de ayrı PDF olan belgeler (elle).
 RG_EKLERI = {'9.5.21333': [['2027 ücret tarifesi (Ek-1 ve Ek-2)', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf']]}   # [görünen ad, adres]
+# İthalat 2027/1–19: Resmî Gazete'de yayımlanan asıl metin (33477, 3. mükerrer); kimlik → PDF sırası.
+RG_EKLERI |= {f'9.5.{i}': [['Resmî Gazete’deki asıl metin (31.12.2026)', f'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-{n}.pdf']]
+              for i, n in {47474: 9, 47475: 10, 47476: 21, 47477: 11, 47478: 12, 47479: 13, 47480: 22, 47481: 14, 47482: 15, 47483: 16, 47484: 23, 47485: 17, 47486: 24, 47487: 18, 47488: 19, 47489: 25, 47490: 20, 47491: 26, 47492: 27}.items()}
 
 
 def mevzuat_belgeleri(k):
@@ -106,7 +111,7 @@ def mevzuat_belgeleri(k):
         r = re.match(r'(\d{2,5})\s*(?:\(?\s*(?:(\d)\.?\s*)?m[üu]kerrer)?', SAYI_DUZELT.get(i, v['sayi'] or ''), re.I)
         s = r[1] if r and int(r[1]) else ''
         muk = int(r[2] or 1) if r and re.search('kerrer', r[0], re.I) else 1 if v['muk'] == 'EVET' else 0
-        out.append({'i': i, 't': 'teblig' if teblig else TUR[v['t']], 'n': n, 'a': baslik(v['ad']), 'k': konu, 'g': iso(v['rg']), 's': s, 'm': muk,
+        out.append({'i': i, 't': 'teblig' if teblig else TUR[v['t']], 'n': n, 'a': baslik(v['ad']), 'k': konu, 'g': iso(TARIH_DUZELT.get(i, v['rg'])), 's': s, 'm': muk,
                     '_kabul': iso(v['kabul']), **({'u': v['u'], '_pdf': v['u']} if 'u' in v else {}), **({'ek': RG_EKLERI[i]} if i in RG_EKLERI else {})})
     return out
 
@@ -372,19 +377,35 @@ def _iliski(a):
     return b['i'], iliski.iliskiler(b, m, coz)
 
 
-def main(k, kontrol, tam=None):
-    """tam: bütün metinler bu gün yeniden indirildiyse o gün."""
+def oldugu_gibi(eski):
+    """Önceki verinin bütün belgeleri, kurulumun iç alanlarıyla."""
+    bos = {'n': '', 'g': None, 's': '', 'm': 0}
+    return [{**{a: v for a, v in b.items() if a not in ('v', 'vt', 'kl')}, **{a: v for a, v in bos.items() if a not in b}, 'k': eski['konular'][b['k']], '_kabul': b.get('c'),
+             '_seri': 'sb' if b['i'].startswith('sbg-') else 'r' if b['i'].endswith('-r') else ''} for b in eski['belgeler']]
+
+
+def main(k, kontrol, tam=None, ekle=False):
+    """tam: bütün metinler bu gün yeniden indirildiyse o gün.
+    ekle: yalnız önbellekteki künyeler eklenir ya da yenilenir; öbür belgelere, bağlarına ve kontrol gününe dokunulmaz (Bakanlık sitesi kapalıyken)."""
     os.makedirs(CIKTI, exist_ok=True)
-    genelgeler, genelge_il = genelge_belgeleri(k)
-    rg, rg_il, aralik = rg_sozlesmeleri(k)
-    belge = sozlesme.belgeler() + rg + mevzuat_belgeleri(k) + genelgeler + diger_belgeler(k)
     eski, eski_il = onceki_veri()
+    if ekle:
+        genelge_il, rg_il, aralik, gun, kontrol = set(), set(), eski['rg'], kontrol, eski['kontrol']
+        gelen = mevzuat_belgeleri(k)
+        yeniler = {x['i'] for x in gelen}
+        belge = [b for b in oldugu_gibi(eski) if b['i'] not in yeniler] + gelen
+    else:
+        gun = kontrol
+        genelgeler, genelge_il = genelge_belgeleri(k)
+        rg, rg_il, aralik = rg_sozlesmeleri(k)
+        belge = sozlesme.belgeler() + rg + mevzuat_belgeleri(k) + genelgeler + diger_belgeler(k)
     tasinan = turu_degisenler(eski, belge)
     for b in eski['belgeler']:
         if b['i'] in tasinan:   # aynı belge: yeni kimliğiyle eski sırasında kalır; metni yeniden okunur
             b['i'] = tasinan[b['i']]
             b.pop('x', None)
-    belge += cikanlar(eski, {b['i'] for b in belge}, json.load(open(k + '/kunye.json')), kontrol)
+    if not ekle:
+        belge += cikanlar(eski, {b['i'] for b in belge}, json.load(open(k + '/kunye.json')), kontrol)
     belge = sirala(eski, belge)
     kimlik = {b['i']: b for b in belge}
     assert len(kimlik) == len(belge), [i for i, n in collections.Counter(b['i'] for b in belge).items() if n > 1]
@@ -410,11 +431,11 @@ def main(k, kontrol, tam=None):
     coz = iliski.Cozucu(belge)
     il = {(kay, t, '', h, '') for kay, t, _, h, _ in genelge_il | rg_il}
     with ProcessPoolExecutor(mp_context=multiprocessing.get_context('fork')) as ex:
-        for i, r in ex.map(_iliski, [(coz, kimlik[i], m) for i, (m, _) in metin.items()], chunksize=24):
+        for i, r in ex.map(_iliski, [(coz, kimlik[i], m) for i, (m, _) in metin.items() if not ekle or i in yeniler], chunksize=24):
             for t, km, h, hm in r:
                 il.add((i, t, km, h, hm))
     # Genelge genelgeyi yalnız listedeki nota ya da metnindeki açık hükme göre kaldırır; kaldırma adlı genelgede geçen öbür numaralar atıftır.
-    kalkan = kaldirma.bagla(belge, {i: '\n'.join(x['t'] for x in m) for i, (m, _) in metin.items()})
+    kalkan = set() if ekle else kaldirma.bagla(belge, {i: '\n'.join(x['t'] for x in m) for i, (m, _) in metin.items()})
     liste = {(a, h) for a, t, _, h, _ in genelge_il if t == 'k'} | {(x[0], x[3]) for x in kalkan}
     il = {(a, 'a' if t == 'k' and kimlik[a]['t'] in ('genelge', 'yazi') and kimlik[h]['t'] == 'genelge' and (a, h) not in liste else t, km, h, hm)
           for a, t, km, h, hm in il} | kalkan
@@ -424,15 +445,18 @@ def main(k, kontrol, tam=None):
         if a in kimlik and a not in metin and (re.match(r'\d', a) or kimlik[a].get('z') or kimlik[a].get('o')):
             il.add((a, t, km, h, hm))
     # Metni alınamayan değişiklik karar ve tebliğleri: adından
-    il |= iliski.addan(belge, coz)
+    il |= {x for x in iliski.addan(belge, coz) if not ekle or x[0] in yeniler}
     # Değişiklik belgesi kendinden sonra çıkan belgeyi değiştirmiş olamaz: aynı adlı eski belge kastedilmiştir (ör. 3350'den önceki İthalat Rejimi Kararı).
     il = {x for x in il if not (x[1] == 'g' and x[0] in kimlik and x[3] in kimlik and (kimlik[x[0]].get('g') or '9') < (kimlik[x[3]].get('g') or ''))}
     # Aynı iki belge arasında ad ya da listeden gelen güçlü ilişki varsa, maddesiz atıf tekrar yazılmaz.
     guclu = {(a, c) for a, t, _, c, _ in il if t != 'a'}
     maddeli = {(a, t, km, c) for a, t, km, c, hm in il if hm}
     il = {x for x in il if x[3] in kimlik and not (x[1] == 'a' and not x[4] and ((x[0], x[3]) in guclu or (x[0], 'a', x[2], x[3]) in maddeli))}
+    if ekle:   # öbür belgelerin bağları olduğu gibi kalır
+        ad = [b['i'] for b in eski['belgeler']]
+        il = {x for x in il if x[0] in yeniler} | {(ad[a], t, km, ad[h], hm) for a, t, km, h, hm in eski_il if ad[a] not in yeniler}
     for a, t, _, c, hm in il:
-        if t == 'k' and not hm and kimlik[c]['t'] in ('genelge', 'teblig', 'yonetmelik'):
+        if (not ekle or a in yeniler) and t == 'k' and not hm and kimlik[c]['t'] in ('genelge', 'teblig', 'yonetmelik'):
             kimlik[c]['y'] = 1
 
     for ad in ('metin', 'ara'):
@@ -465,11 +489,11 @@ def main(k, kontrol, tam=None):
     bilinen = {indir.dosya_adi(u) for b in belge for u in [b.get('u'), *b.get('e', [])] if u}
     diger_pdf = sorted(({n[:-4] for n in os.listdir(k + '/pdf')} | set(eski.get('digerpdf') or ())) - {n[:-4] for n in bilinen})
     sta = yururlukteki_stalar(k) or eski.get('sta')
-    yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
+    yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, **({'ek': gun} if ekle else {}), 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
     rejim.calistir(CIKTI, {b['i']: metin[b['i']][0] for b in belge if b.get('o') and b['i'] in metin})
     is_basligi.calistir(CIKTI)
-    yururluk.calistir(CIKTI)
+    yururluk.calistir(CIKTI, gun)
     madde.calistir(CIKTI)
     print('belge', len(belge), collections.Counter(b['t'] for b in belge))
     print('metin', len(metin), 'ocr', sum(x == 2 for _, x in metin.values()), '| ilişki', len(il), collections.Counter(x[1] for x in il))
@@ -479,5 +503,6 @@ def main(k, kontrol, tam=None):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    _ekle = '--ekle' in sys.argv and not sys.argv.remove('--ekle')
     _gun = sys.argv[2] if len(sys.argv) > 2 else dt.date.today().isoformat()
-    main(os.path.abspath(sys.argv[1]), _gun, _gun)
+    main(os.path.abspath(sys.argv[1]), _gun, None if _ekle else _gun, _ekle)

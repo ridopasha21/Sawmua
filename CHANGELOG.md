@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Mevzuat: İthalat 2027/1–19 tebliğleri (ORK-13)
+
+- 19 İthalat tebliği kitaplığa eklendi. Metinler mevzuat.gov.tr'den alındı; her belgede Resmî Gazete'deki asıl metnin bağlantısı var. 2027/18 (askıya alma) kota grubunda olduğu için yalnız künyesiyle durur.
+- 2026 tebliğleri, kendilerini kaldıran 2027 tebliğine bağlandı.
+- `mevzuat-kur.py --ekle`: Bakanlık sitesi kapalıyken yalnız verilen belgeleri ekler. GTİP'in yanındaki dipnot numarası artık koda yapışmaz.
+
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
 - Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
