@@ -79,20 +79,30 @@ const gruplu = rows => {
 /** GTİP araştırması ve GTİP kartı satırı: { durum, metin, liste?, kaynak }. */
 export function dampingSatiri(veri, gtip, tarih, ulke = null) {
   const kaynak = { ad: veri.meta.damping.ad, url: veri.meta.damping.url };
+  const listeTarihi = veri.meta.damping.listeTarihi;
+  const uyari = tarih >= '2027-01-01' && listeTarihi < '2027-01-01'
+    ? 'Bakanlık listesi ' + trTarih(listeTarihi) + ' tarihli. Son doğrulama ' + trTarih(veri.meta.kontrol) +
+      '. Seçilen tarih için güncel durum doğrulanmadı. Bakanlık listesini ve ilgili tebliği kontrol et. '
+    : '';
   const listeNotu = 'Bakanlık listesi ' + trTarih(veri.meta.damping.listeTarihi) + ' tarihli; sonraki tebliğler için listeyi kontrol et.';
   const { kesin, olasi } = dampingBul(veri, gtip);
   if (!kesin.length) {
     if (olasi.length) return { durum: 'bilgi', kaynak,
-      metin: 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
+      metin: uyari + 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
         ' var; bu kod 2026 cetvelinde yok. Eşya o ürünse önlem uygulanabilir; yeni koda karşılığını tebliğden kontrol et.' };
+    if (uyari) return { durum: 'bilgi', kaynak, metin: uyari + 'Bu GTİP eski listeyle eşleşmedi.' };
     return { durum: 'yok', kaynak, metin: 'Yürürlükteki damping ve sübvansiyon önlemleri listesinde bu GTİP yok. ' + listeNotu };
   }
   const uyan = kesin.filter(r => ulkeUyar(r, ulke));
   const tumUlkeler = [...new Set(kesin.map(ulkeMetni))].join(', ');
+  if (uyari && !uyan.length) return { durum: 'bilgi', kaynak,
+    metin: uyari + ulke.ad + ' menşei eski kayıtlarla eşleşmedi. Listedeki menşeler: ' + tumUlkeler + '.' };
   if (ulke && !uyan.length) return { durum: 'yok', kaynak,
     metin: ulke.ad + ' menşei için önlem yok. Bu GTİP’te önlem uygulanan menşeler: ' + tumUlkeler + '. ' + listeNotu };
   const liste = gruplu(uyan).map(g => g.madde + ' (' + g.gtipMetni + '): ' + g.rows.map(r => dampingKalemi(r, tarih)).join(' · ') +
     (g.aciklama.length ? ' · Not: ' + g.aciklama.join(' ') : ''));
+  if (uyari) return { durum: 'bilgi', kaynak, liste,
+    metin: uyari + (ulke ? ulke.ad + ' menşeiyle eşleşen' : 'GTİP ile eşleşen') + ' eski kayıtlar aşağıdadır.' };
   return { durum: 'var', kaynak, liste,
     metin: (ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
       'Ürün tanımı tebliğin karar maddesindekidir; eşya tanıma uymuyorsa önlem uygulanmaz. ' + listeNotu };
