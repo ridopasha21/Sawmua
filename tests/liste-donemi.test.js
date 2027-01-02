@@ -28,7 +28,7 @@ test('dönem dışında hiçbir yıllık liste kesin “var” ya da “yok” d
       }
       assert.equal(x.durum, 'bilgi', g + ' ' + x.id);
       if (x.id === 'denetim') {
-        assert.match(x.metin, /2027\/1, 2027\/6, 2027\/8, 2027\/9, 2027\/10, 2027\/11, 2027\/12, 2027\/15, 2027\/16, 2027\/17, 2027\/31 ve 2027\/33/);
+        assert.match(x.metin, /2027\/1, 2027\/6, 2027\/8, 2027\/9, 2027\/10, 2027\/11, 2027\/12, 2027\/15, 2027\/16, 2027\/17, 2027\/18, 2027\/31 ve 2027\/33/);
         assert.match(x.metin, /henüz doğrulanmadı/);
         assert.match(x.metin, /Eşleşme bulunmaması denetim olmadığı anlamına gelmez/);
       } else if (x.id === 'izin') assert.match(x.metin, /Diğer 2027 ithalat izin tebliğleri doğrulanmadı/);

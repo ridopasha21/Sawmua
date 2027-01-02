@@ -6,7 +6,7 @@ test('Mevzuat: 2026 tebliğinden 2027 İthalat tebliğinin metnine geçilir', as
   await page.goto('/mevzuat/#belge=9.5.42860');
   await expect(page.locator('.mvz-bas')).toContainText('Yürürlükten kaldırılmış');
   await page.goto('/mevzuat/#belge=9.5.47476');
-  await expect(page.locator('h1')).toContainText('İthalat: 2027/13');
+  await expect(page.locator('.mvz-bas h1')).toContainText('İthalat: 2027/13');
   await expect(page.locator('.mvz-bas')).toContainText('mevzuat.gov.tr’den 02.01.2027 günü eklendi');
   await expect(page.locator('.mvz-eylem').getByRole('link', { name: 'Resmî Gazete’deki asıl metin (31.12.2026)' })).toHaveAttribute('href', /20261231M3-21\.pdf$/);
   await expect(page.locator('[id="m-3"]')).toContainText('2902.30.00.00.00 (1)');
