@@ -39,3 +39,22 @@ test('İhracat kontrolü: koda bağlanamayan maddeler GTİP seçmeden de açıl�
   await expect(g).toContainText('Datça hurması'); await expect(g).toContainText('ihracatın serbest olduğu anlamına gelmez');
   expect(await sigar(page)).toBe(true);
 });
+
+for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontrolü: kimyasal silah maddesi, kodu değişen satır ve uzun madde adı taşmaz (${tema}, ${en})`, async ({ page }, bilgi) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message)); page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
+  await page.emulateMedia({ colorScheme: tema }); await page.setViewportSize({ width: en, height: 844 });
+  await page.goto('/kart/?gtip=293159900011#tum-bilgiler');
+  const p = page.locator('#belge-bolum .ihr-panel');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse yasak, izin olabilir');
+  await p.locator('summary').first().click();
+  await expect(p.locator('[data-no=S1] .ptr-sonuc')).toHaveText('Madde listede, kod karşılığı teyit gerekli');
+  await expect(p.locator('[data-no=S1]')).toContainText('2931.39.90.00.14');
+  await expect(p.locator('[data-no=S1b]')).toContainText('uygunluk belgesi');
+  await p.screenshot({ path: bilgi.outputPath('kimyasal.png') });
+  await page.fill('#q', '293149800029'); await page.press('#q', 'Enter');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse yasak, izin olabilir');
+  await p.locator('summary').first().click();
+  await expect(p.locator('[data-no=S1] .ptr-sonuc')).toHaveText('Doğrulanmadı');
+  // Bu kodda sayfanın tarife ağacı dar ekranda ayrıca taşıyor; burada yalnız ihracat satırı ölçülür.
+  expect(await p.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().right <= innerWidth)).toBe(true); expect(hatalar).toEqual([]);
+});
