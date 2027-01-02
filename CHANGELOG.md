@@ -1,8 +1,10 @@
 # Değişiklik geçmişi
 
-## 02.01.2027 · Hızlı Kargo, Yolcu ve Taşıt cezaları
+## 02.01.2027 · AB üzerinden A.TR ile gelen eşyada 1–29 Ocak ek mali yükümlülüğü
 
-- Belge eksikliği ile gerçeğe aykırı beyan ayrıldı. Ticari yolcu eşyasında beyan farkı için inceleme adımı, kargo örneği ve üç ayı aşan taşıt süresi için tarihli ceza alt sınırı eklendi.
+- Vergi Masası, 29 Ocak 2027’ye kadar 2018/11799 sayılı Karar’ın ek mali yükümlülüğünü hesaplar: Endonezya, Hindistan, Vietnam, Sri Lanka, Bangladeş, Kamboçya, Pakistan, Bolivya, Cape Verde, Moğolistan ve Paraguay menşeli eşya. AB üzerinden geliş ve A.TR onaylanmadan tutar yazılmaz.
+- Karar ekindeki 3.749 kod 2027 cetveliyle eşlendi. Eşleşmesi kesinleşmeyen kod, Ukrayna, Etiyopya ve Nepal elle kalır.
+- Menşe seçimine Paraguay eklendi. [Kaynaklar](kaynak/2027/11799.md)
 
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
@@ -16,6 +18,10 @@
 ## 02.01.2027 · KEMT’te ton başına ek mali yükümlülük
 
 - 8. fasıldaki 11 kodda işlem tarihinde DÜ için ton başına EMY varsa satır açılır. EMY boşken otomatik KDV ve kesin toplam verilmez. Muafiyette 0 girilebilir.
+
+## 02.01.2027 · Hızlı Kargo, Yolcu ve Taşıt cezaları
+
+- Belge eksikliği ile gerçeğe aykırı beyan ayrıldı. Ticari yolcu eşyasında beyan farkı için inceleme adımı, kargo örneği ve üç ayı aşan taşıt süresi için tarihli ceza alt sınırı eklendi.
 
 ## 02.01.2027 · 2027 KDV: tekne, kitap ve ev tekstili açıklamaları
 
