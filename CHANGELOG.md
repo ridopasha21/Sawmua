@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2024–2026 yem istisnası düzeltmesi
+
+- Mısır gluteni, nişastacılık ve biracılık artıkları (2303.10, 2303.30) ile şarap tortusunda (23.07) KDV artık yem istisnası diye açıklanmaz, genel oran %20 gelir (9 kod, üç yıl).
+- 2309.90 yemlerinde premiks ve flakenin 01.02.2026’dan itibaren istisna dışında olduğu yazılır; önceki işlemlere taşınmaz. Zeytin küspesinde (2306.90.11, 2306.90.19) %1 artık kendiliğinden gelmez, yem istisnası yoksa seçilir. [Kaynaklar](kaynak/2026/kdv-yem-2024-2026.md)
+
 ## 02.01.2027 · 2027 gıda ve tarımda KDV
 
 - Gıda ve tarım fasıllarında 2027 KDV'si olmayan 913 kod işlendi: 556'sında oran kendiliğinden gelir, 343'ünde eşyanın niteliğine ya da belgesine göre seçilir, 14 özel amaçlı kodda istisna açıklanır.

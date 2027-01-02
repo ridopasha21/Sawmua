@@ -83,4 +83,4 @@ Kontrol: 02.01.2027. Yalnız standart ithalat. Bu paketle 2027 cetvelindeki 15.8
 - 2303.10, 2303.30, 23.07 ve 2309.90.96.90.13 2026’da yem istisnası diye açıklanır, 2027’de %20’dir.
 - 1302’de iki ilaç sanayii kodu, 05. fasılda dokuz kod 2026’da %20 kendiliğinden gelir, 2027’de belge veya kullanım sorulur. 1201.90 ve 1208.10’da (3 kod) %1 seçime sunulur.
 - 2306.90.11/.19 ile 0302.89.31, 0303.89.31 ve 0304.89.21 2026’da %1 kendiliğinden gelir, 2027’de %1 seçime sunulur.
-- 2026 kayıtları bu pakette değişmedi. 2303.10, 2303.30, 23.07 (bütün dönemler) ile premiks (yalnız 01.02.2026’dan sonra) tarihli ayrı pakette düzeltilecek.
+- 2026 kayıtları bu pakette değişmedi. 2303.10, 2303.30, 23.07, zeytin küspesi ve premiks ayrı pakette düzeltildi: `kaynak/2026/kdv-yem-2024-2026.md`.
