@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { tabloOrani, donemUyarilari } from '../modules/gumruk-tablosu.js';
+import { tabloOrani, donemUyarilari, tonEmyVar } from '../modules/gumruk-tablosu.js';
 import { donemBul, donemKodlari } from '../modules/donem.js';
 import { TON_EMY } from '../data/gumruk-2027-emy.js';
 
@@ -61,6 +61,7 @@ test('maktu EMY, yeni asgari tutar ve III sayılı liste dipnotu tarihlidir', ()
   for (const [k, [, eski, yeni]] of Object.entries(TON_EMY)) {
     const uyari = t => donemUyarilari(k, t)[0].metin;
     assert.equal(tabloOrani('GV', k, tarihler[0]).percent, oncekiGv[k], k);
+    assert.deepEqual(tarihler.map(t => tonEmyVar(k, t)), [!!eski, !!eski, !!eski, true], k);
     for (const t of [tarihler[1], tarihler[2]]) {
       assert.ok(uyari(t).includes('Diğer Ülkeler için GV %' + oncekiGv[k].replace('.', ',') + ';'), k + ' ' + t);
       assert.ok(uyari(t).includes(eski ? eski + ' USD/ton' : 'henüz uygulanmaz'), k);
@@ -110,5 +111,7 @@ test('KEMT: ton başına EMY boşken KDV ve kesin toplam verilmez', () => {
     assert.deepEqual(eksik.missingTariff, ['emy']);
     assert.equal(hesap(t, gv, subat ? '48400' : '23200').fields.value, subat ? '149884,00' : '139582,00');
     assert.equal(hesap(t, '0', '0').complete, true);
+    // BAE belgesi, %1 GV ve 226 USD/ton (2027 dipnot 9).
+    assert.equal(hesap(t, '1', '9040').fields.value, '111140,40');
   }
 });
