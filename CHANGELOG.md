@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2024–2026 yem istisnası düzeltmesi
+
+- Mısır gluteni, nişastacılık ve biracılık artıkları (2303.10, 2303.30) ile şarap tortusunda (23.07) KDV artık yem istisnası diye açıklanmaz, genel oran %20 gelir (9 kod, üç yıl).
+- 2309.90 yemlerinde premiks ve flakenin 01.02.2026’dan itibaren istisna dışında olduğu yazılır; önceki işlemlere taşınmaz. [Kaynaklar](kaynak/2026/kdv-yem-2024-2026.md)
+
 ## 02.01.2027 · 2027 mineral, kimya, ilaç ve kozmetikte KDV
 
 - 25–38. fasıllarda 2.953 GTİP’in 2027 KDV oranı işlendi (2.937’si %20, 14’ü %10, 2’si %1). 538 kodda oran eşyanın niteliğine ya da belgesine göre seçilir, 2 yeni kod doğrulanmadı.

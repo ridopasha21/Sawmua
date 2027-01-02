@@ -21,7 +21,7 @@ test('2024–2026 KDV düzeltmesi: kesin %20 ve koşullu kodlar', () => {
 });
 
 test('2024–2026 hurdada oran kendiliğinden gelmez, istisna açıklanır', () => {
-  const onekler = KDV_DUZELTME.filter(r => r[1].ozel).flatMap(r => r[0].split(' '));
+  const onekler = KDV_DUZELTME.filter(r => r[1].ozel && !r[0].startsWith('23')).flatMap(r => r[0].split(' '));
   for (const g of GUNLER) {
     const kodlar = [...donemKodlari(donemBul(g))].filter(k => !k.startsWith('720450') && onekler.some(p => k.startsWith(p)));
     assert.equal(kodlar.length, 120, g); // 73 metal (72–81, 85.49), 21 cüruf ve metal kalıntısı (26.18–26.20), 26 plastik, kauçuk, kâğıt, cam ve kıymetli metal
@@ -74,5 +74,16 @@ test('26.18 ve 26.19: cürufta Tebliğ, öteki kodlarda imalat döküntüsü hü
     assert.match(vatGuidance('261800000000', g).message, /Metal cürufu “hurda metal” sayılır.*granülasyonla mamul hammaddeye dönüşüp dönüşmediğini doğrulayın\. Granülasyon tek başına istisnayı kaldırmaz/, g);
     for (const k of ['261900970011', '261900970012']) assert.match(vatGuidance(k, g).message, /Metal cürufu “hurda metal” sayılır.*metal atığı niteliğini doğrulayın/, k + ' ' + g);
     for (const k of ['261900200000', '261900950000', '261900970013', '261900970019']) assert.match(vatGuidance(k, g).message, /imalat sırasında çıkan metal kırpıntı, döküntü ve talaşı ve metal cürufunu bu kapsamda sayar\. Tufal ve tozu adıyla anmaz/, k + ' ' + g);
+  }
+});
+
+test('23. fasıl: m.13/ı’da sayılmayan kodda %20, premikste istisnanın bittiği gün açıklanır', () => {
+  for (const g of GUNLER) {
+    const kodlar = [...donemKodlari(donemBul(g))].filter(k => /^(230310|230330|2307)/.test(k));
+    assert.equal(kodlar.length, 9, g);
+    for (const k of kodlar) assert.equal(oran(k, g), '20', k + ' ' + g);
+    for (const k of ['230990969011', '230990969013', '230990969019']) { assert.equal(oran(k, g), null, k + ' ' + g); assert.match(vatGuidance(k, g).message, /01\.02\.2026’dan itibaren.*o tarihte geçerli hükmü doğrulayın/, k + ' ' + g); }
+    for (const k of ['230120000011', '230230100011', '230400000000']) { assert.equal(oran(k, g), null, k + ' ' + g); assert.match(vatGuidance(k, g).message, /m\.13\/ı/, k + ' ' + g); }
+    assert.equal(oran('230690110000', g), '1', g); assert.equal(oran('230910110000', g), '20', g);
   }
 });
