@@ -42,5 +42,6 @@ export const KDV_DUZELTME = Object.freeze([
   // 23. fasıl · yem istisnası (m.13/ı). Kaynak ve karşılaştırma: kaynak/2026/kdv-yem-2024-2026.md.
   ['230310 230330', '20', 'm.1/1-a · KDV Kanunu m.13/ı bu kodu yem istisnasından adıyla çıkarır · GİB özelgesi 29.03.2017, 84412373-130[KDV 13/ı Md.]-30'],
   ['2307', '20', 'm.1/1-a · şarap tortusu ve ham tartar KDV Kanunu m.13/ı’da adıyla sayılmaz'],
+  ['230690110000 230690190000', Object.freeze({ secim: [{ oran: '1', etiket: 'Zeytin küspesi, m.13/ı yem istisnası yoksa' }], not: 'Zeytin küspesi (I) A/19’da %1 KDV kapsamındadır. Hayvan yemi olarak ithal edilen küspe ise KDV’den istisnadır; istisna koşullarını doğrulayın.' }), '(I) A/19, dipnot 51 · KDV Kanunu m.13/ı'],
   ['230990', ozel('Fenni karma yem KDV Kanunu m.13/ı ile istisnadır. Hayvana doğrudan yedirilmeyen premiks ile flake 01.02.2026’dan itibaren karma yem sayılmaz ve istisna dışındadır; bu tarihten sonraki ithalatta genel oran %20 uygulanır. Daha önceki işlemde o tarihte geçerli hükmü doğrulayın. Küspe ve benzeri yemde istisna koşullarını ayrıca kontrol edin.' + ELLE), 'KDV Kanunu m.13/ı · KDV Genel Uygulama Tebliği II/B-11.3; 57 seri no.lu Tebliğ m.1 ve m.9 (RG 31.01.2026, 33154)'],
 ]);

@@ -84,6 +84,17 @@ test('23. fasıl: m.13/ı’da sayılmayan kodda %20, premikste istisnanın bitt
     for (const k of kodlar) assert.equal(oran(k, g), '20', k + ' ' + g);
     for (const k of ['230990969011', '230990969013', '230990969019']) { assert.equal(oran(k, g), null, k + ' ' + g); assert.match(vatGuidance(k, g).message, /01\.02\.2026’dan itibaren.*o tarihte geçerli hükmü doğrulayın/, k + ' ' + g); }
     for (const k of ['230120000011', '230230100011', '230400000000']) { assert.equal(oran(k, g), null, k + ' ' + g); assert.match(vatGuidance(k, g).message, /m\.13\/ı/, k + ' ' + g); }
-    assert.equal(oran('230690110000', g), '1', g); assert.equal(oran('230910110000', g), '20', g);
+    for (const k of ['230690110000', '230690190000']) { const r = vatGuidance(k, g); assert.equal(oran(k, g), null, k + ' ' + g); assert.deepEqual(r.choices.map(c => c.percent), ['1'], k + ' ' + g); assert.match(r.choices[0].label, /yem istisnası yoksa/); assert.match(r.message, /KDV’den istisnadır/); }
+    assert.equal(oran('230910110000', g), '20', g);
+  }
+});
+
+test('premiks ve flake sınırı: 31.01 ve 01.02.2026’da oran kendiliğinden gelmez, öncesi istisna ilan edilmez', () => {
+  for (const g of ['2026-01-31', '2026-02-01']) for (const k of ['230990969011', '230990969013']) {
+    const r = vatGuidance(k, g);
+    assert.equal(oran(k, g), null, k + ' ' + g);
+    assert.equal(r.choices, undefined, k + ' ' + g);
+    assert.match(r.message, /01\.02\.2026’dan itibaren karma yem sayılmaz/, k + ' ' + g);
+    assert.doesNotMatch(r.message, /(önce|kadar)[^.]*istisnadır/, k + ' ' + g);
   }
 });

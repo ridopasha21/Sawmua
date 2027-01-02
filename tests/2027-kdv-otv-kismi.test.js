@@ -24,7 +24,8 @@ test('GİB: doğrulanan 2027 standart KDV ve IV ÖTV oranları', () => {
   }
 });
 test('2027 yeni/değişen kodlarda KDV, özel ÖTV ve doğrulanmayan gruplar boş kalır', () => {
-  for (const kod of ['401512000011','240411000000','240220900018','090961000011','030289310000','999999999999']) {
+  // 24. fasıl KDV'si kaynak/2027/kdv-tarim.md ile işlendi; yeni açılan gıda kodunda oran yalnız seçime sunulur.
+  for (const kod of ['401512000011','381010000013','090961000011','030289310000','999999999999']) {
     assert.equal(oran('KDV',kod),null,kod);
   }
   for (const kod of ['240411000000','851713000000','999999999999']) assert.equal(oran('ÖTV',kod),null,kod);
