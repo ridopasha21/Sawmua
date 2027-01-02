@@ -38,20 +38,17 @@ def sesler(metin, dil):
 
 def uret(fonem, ses, dil, hiz): return np.asarray(k.create(fonem, voice=ses, speed=hiz, lang=dil, is_phonemes=True)[0], dtype=np.float32)
 
-TASIYICI = {}
-def tek_uret(fonem, ses, dil, hiz):
-    """Kokoro tek başına verilen kısa sözün önüne fazladan ses ekliyor. Söz bir taşıyıcı cümlenin sonunda söyletilir, öncesindeki sessizlikten kesilir."""
-    bas = k.tokenizer.phonemize('Please repeat after me', dil) + ':'; n = 240
-    if (ses, hiz) not in TASIYICI: TASIYICI[ses, hiz] = len(uret(bas, ses, dil, hiz)) / n
-    x = uret(bas + ' ' + fonem + ('' if fonem[-1] in '.?!' else '.'), ses, dil, hiz); sessiz = [float(np.sqrt((x[i:i + n] ** 2).mean())) < .006 for i in range(0, len(x) - n, n)]
-    # Sözün içindeki kapanma (meet, teacher) yanlışlıkla seçilmesin: taşıyıcının bittiği yere en yakın sessizlik alınır.
-    L, c = [], 0
-    for i, s in enumerate(sessiz + [False]):
-        if s: c += 1; continue
-        if c >= 3 and i < len(sessiz) - 12: L.append((abs(i - c / 2 - TASIYICI[ses, hiz]), i))
-        c = 0
-    if not L or min(L)[0] > 45: print('  sessizlik bulunamadı:', ses, fonem, flush=True); return uret(fonem + '.', ses, dil, hiz)
-    return x[max(0, (min(L)[1] - 2) * n):]
+# Kokoro tek başına verilen sözün önüne fazladan ses ekliyor. Söz bir taşıyıcı cümlenin sonunda söyletilir ve önündeki en uzun sessizlikten kesilir.
+# bf_emma iki nokta üst üstede durmadığı için İngiliz aksanında tek sözcükleri bf_isabella okur.
+TASIYICI = {'en-gb': ('bf_isabella', 'Listen, and repeat this word...'), 'en-us': ('af_heart', 'Please repeat after me:')}
+def tek_uret(fonem, dil, hiz):
+    ses, cumle = TASIYICI[dil]; x = uret(k.tokenizer.phonemize(cumle, dil).strip() + ' ' + fonem + '.', ses, dil, hiz); n = 240
+    sessiz = [float(np.sqrt((x[i:i + n] ** 2).mean())) < .008 for i in range(0, len(x) - n, n)]; en = yer = c = 0
+    for i, s in enumerate(sessiz[:-14]):
+        c = c + 1 if s else 0
+        if i > 90 and c > en: en, yer = c, i
+    if en < 10: print('  sessizlik kısa:', dil, fonem, en, flush=True)
+    return x[max(0, (yer - 1) * n):]
 
 def kirp(x, hz):
     d = np.flatnonzero(np.abs(x) > .01)
@@ -59,17 +56,17 @@ def kirp(x, hz):
 
 for ad, u in json.loads(pathlib.Path(a.metin).read_text()).items():
     if yalniz and ad not in yalniz: continue
-    iz = hashlib.sha1(json.dumps([a.bit, 3, u, SES, ORTAK, GB, TEK], ensure_ascii=False).encode()).hexdigest()[:10]
+    iz = hashlib.sha1(json.dumps([a.bit, 4, u, SES, ORTAK, GB, TEK], ensure_ascii=False).encode()).hexdigest()[:10]
     if dizin.get(ad, {}).get('iz') == iz and (cikti / f'{ad}.mp3').exists(): continue
     L = []; n = 0; yer = {}; hz = 24000; bos = np.zeros(int(hz * .45), dtype=np.float32)
     def ekle(x):
         global n; L.append(x); n += len(x)
     ekle(bos)
     for kim, metin in u['L']:
-        ses, dil = SES[kim]; kisa = len(metin.split()) == 1 or (len(metin.split()) <= 3 and metin[-1] not in '.?!')
-        depo = arsiv / (hashlib.sha1(f"{sesler(metin, dil)}|{ses}|{u['hiz']}|{kisa}|3".encode()).hexdigest()[:16] + '.npy')
+        ses, dil = SES[kim]; kisa = len(metin.split()) <= 3 and metin[-1] not in '.?!'
+        depo = arsiv / (hashlib.sha1(f"{sesler(metin, dil)}|{ses}|{u['hiz']}|{kisa}|{4 if kisa else 3}".encode()).hexdigest()[:16] + '.npy')
         if depo.exists(): x = np.load(depo)
-        else: x = kirp((tek_uret if kisa else uret)(sesler(metin, dil), ses, dil, u['hiz'] * (.95 if kisa else 1)), hz); np.save(depo, x)
+        else: x = kirp(tek_uret(sesler(metin, dil), dil, u['hiz'] * .95) if kisa else uret(sesler(metin, dil), ses, dil, u['hiz']), hz); np.save(depo, x)
         x = x * min(4., .8 / max(1e-4, float(np.abs(x).max())))
         yer[f'{kim}|{metin}'] = [round(n / hz, 2), round(len(x) / hz, 2)]; ekle(x); ekle(bos)
     x = np.concatenate(L)
