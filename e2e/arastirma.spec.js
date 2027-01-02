@@ -31,12 +31,12 @@ test('Ana sayfa: işe göre giriş, bölümler, hızlı hesap ve kullanım anlat
   const content = page.locator('#workspace');
   await expect(content.getByRole('heading', { level: 2 })).toHaveText(['Bütün bölümler', 'Vergi hesapla', 'Nasıl kullanılır?', 'Gümrükte kimse yalnız değil.', 'Gözüne bir hata mı takıldı?']);
   const foto = content.locator('.dayanisma img'); await foto.scrollIntoViewIfNeeded(); await expect.poll(() => foto.evaluate(i => i.naturalWidth)).toBeGreaterThan(0);
-  await expect(content.locator('.tool-card:visible')).toHaveCount(6);
+  await expect(content.locator('.tool-card:visible')).toHaveCount(7);
   await content.locator('.mua-grup > summary').click();
   await expect(content.locator('.mua-grup a.tool-card:visible')).toHaveCount(10);
   await expect(content.locator('.mod-tuslari a')).toHaveText(['Genel vergi', 'Alkol', 'Sigara ve tütün', 'Altın ve ziynet', 'GK 235/3']);
-  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Mevzuat/, /Akademi/, /Oyunlar/, /Vergi Masası/, /Araştırma/, /Muayene/, /KEMT varakası/, /Tarife Karşılaştırma/, /GTİP sörfü/, /Yolcu muayenesi/, /Yabancı plakalı taşıt/, /Hızlı kargo/, /İhracat ve Özel Gümrük Rejimleri/, /Transit Muayenesi ve NCTS/, /Menşe/, /Gümrük kıymeti/]);
-  await expect(page.locator('.nav-list .nav-link:visible')).toHaveCount(7);
+  await expect(page.locator('.nav-list .nav-link')).toHaveText([/Ana sayfa/, /Mevzuat/, /Akademi/, /İngilizce/, /Oyunlar/, /Vergi Masası/, /Araştırma/, /Muayene/, /KEMT varakası/, /Tarife Karşılaştırma/, /GTİP sörfü/, /Yolcu muayenesi/, /Yabancı plakalı taşıt/, /Hızlı kargo/, /İhracat ve Özel Gümrük Rejimleri/, /Transit Muayenesi ve NCTS/, /Menşe/, /Gümrük kıymeti/]);
+  await expect(page.locator('.nav-list .nav-link:visible')).toHaveCount(8);
   await page.locator('.nav-list').getByRole('link', { name: /Araştırma/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Araştırma' })).toBeVisible();
   await page.setViewportSize({width: 320, height: 720});

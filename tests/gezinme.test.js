@@ -12,6 +12,7 @@ const oku = dosya => {
     .map(([, href, aktif, kod, ad]) => ({ yol: href.replace(kok, '/'), kod, ad: ad.trim(), aktif: Boolean(aktif) }));
 };
 
+// 02.01.2027: İngilizce (ingilizce/) proje sahibinin isteği ve yayın onayıyla Akademi’nin altına eklendi.
 // 24.12.2026: Gümrük kıymeti (kiymet/) proje sahibinin isteğiyle Muayene başlığına eklendi.
 // 24.12.2026: Hızlı kargo (kargo/) proje sahibinin isteğiyle Muayene başlığına eklendi.
 // 24.12.2026: Menşe (mense/) proje sahibinin isteğiyle Muayene başlığına alındı.
@@ -24,11 +25,11 @@ const oku = dosya => {
 // 24.12.2026: Oyunlar en alttan Akademi’nin hemen altına alındı (proje sahibinin isteği).
 // 19.12.2026: menüde beş çalışma yeri var (Araştırma, KEMT, Tarife Karşılaştırma, Yabancı plakalı taşıt, Yolcu muayenesi). Menüden kalkan sayfalar adresinden açılmaya devam eder;
 // yan menüleri aynı listeyi gösterir ama kendileri listede olmadığı için işaretli bağlantı yoktur.
-const MENUDE = ['index.html', 'hesap/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'kargo/index.html', 'sorf/index.html', 'oyunlar/index.html', 'mevzuat/index.html', 'akademi/index.html', 'mense/index.html', 'kiymet/index.html'];
+const MENUDE = ['index.html', 'hesap/index.html', 'kemt/index.html', 'avci/index.html', 'tasit/index.html', 'yolcu/index.html', 'kargo/index.html', 'sorf/index.html', 'oyunlar/index.html', 'mevzuat/index.html', 'akademi/index.html', 'mense/index.html', 'kiymet/index.html', 'ingilizce/index.html'];
 test('yan menüler ana sayfadaki araç listesiyle aynı; menüdeki sayfada yalnız kendisi işaretli', () => {
   const ana = oku('index.html').map(({ yol, kod, ad }) => ({ yol, kod, ad }));
   assert.equal(ana.find(x => x.yol === '/avci/').ad, 'Tarife Karşılaştırma');
-  assert.deepEqual(ana.map(x => x.yol), ['/', '/mevzuat/', '/akademi/', '/oyunlar/', '/hesap/', '/kart/', '/kemt/', '/avci/', '/sorf/', '/yolcu/', '/tasit/', '/kargo/', '/muayene-rehber/?mod=ihracat', '/muayene-rehber/?mod=transit', '/mense/', '/kiymet/']);
+  assert.deepEqual(ana.map(x => x.yol), ['/', '/mevzuat/', '/akademi/', '/ingilizce/', '/oyunlar/', '/hesap/', '/kart/', '/kemt/', '/avci/', '/sorf/', '/yolcu/', '/tasit/', '/kargo/', '/muayene-rehber/?mod=ihracat', '/muayene-rehber/?mod=transit', '/mense/', '/kiymet/']);
   for (const dosya of SAYFALAR) {
     const liste = oku(dosya);
     assert.deepEqual(liste.map(({ yol, kod, ad }) => ({ yol, kod, ad })), ana, dosya);
@@ -47,10 +48,10 @@ test('ana sayfada ve mobil menüde Araştırma, KEMT, Tarife Karşılaştırma, 
     const html = readFileSync(new URL('../' + dosya, import.meta.url), 'utf8');
     const mobil = html.slice(html.indexOf('<nav class="mobile-nav"'));
     assert.match(mobil, /href="\.\.?\/avci\/"(?: aria-current="page")?>Tarife<\/a>/);
-    assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 16), ['', 'hesap/', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/', 'sorf/', 'oyunlar/', 'mevzuat/', 'akademi/'], dosya);
+    assert.deepEqual([...mobil.matchAll(/href="(?:\.\.?\/)([^"]*)"/g)].map(m => m[1]).slice(0, 17), ['', 'hesap/', 'kart/', 'kemt/', 'avci/', 'tasit/', 'yolcu/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/', 'sorf/', 'oyunlar/', 'mevzuat/', 'akademi/', 'ingilizce/'], dosya);
   }
   const ana = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['mevzuat/', 'akademi/', 'oyunlar/', 'hesap/', 'kart/', 'kemt/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/']);
+  assert.deepEqual([...ana.matchAll(/class="panel tool-card" href="\.\/([^"]+)"/g)].map(m => m[1]), ['mevzuat/', 'akademi/', 'ingilizce/', 'oyunlar/', 'hesap/', 'kart/', 'kemt/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/']);
   const mua = ana.slice(ana.indexOf('<details class="mua-grup">'), ana.indexOf('</details>', ana.indexOf('<details class="mua-grup">')));
   assert.deepEqual([...mua.matchAll(/href="\.\/([^"]+)"/g)].map(m => m[1]), ['kemt/', 'avci/', 'sorf/', 'yolcu/', 'tasit/', 'kargo/', 'muayene-rehber/?mod=ihracat', 'muayene-rehber/?mod=transit', 'mense/', 'kiymet/']);
   assert.match(ana, /<form class="hizli-hesap" action="\.\/hesap\/" method="get"/);
