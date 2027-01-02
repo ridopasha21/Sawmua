@@ -147,7 +147,7 @@ function kkdfSatiri(kod, tarih) {
   return {
     ...ortak,
     ...(rozet ? { oran: rozet.oran, metin: rozet.ipucu + ' Genel oran dayanağı: ' + KKDF.dayanak + '.' } : {
-      metin: 'Bu GTİP ve tarih için otomatik KKDF oranı doğrulanmadı. 2011/2304 sayılı Karar m.4’teki genel vadeli ithalat oranı %6 olmakla birlikte 2015/7511 sayılı Kararın ekindeki eşya için oran %0’dır. Ödeme şekli, eşyanın liste kapsamı ve işlem bazlı istisnalar ayrıca kontrol edilir.',
+      metin: 'Doğrulanmadı. Bu GTİP ve tarih için otomatik KKDF oranı verilemez. Ödeme şekli, eşyanın 2015/7511 sayılı Karar eki liste kapsamı ve işlem bazlı istisnalar ayrıca kontrol edilir.',
     }),
     kaynak: rozet
       ? { ad: 'Resmî Gazete 13.10.2011 · 2011/2304 sayılı BKK m.4', url: KKDF.url }

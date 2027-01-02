@@ -100,7 +100,7 @@ let izahnameHazir = null;
 async function izahnameCiz(d) {
   const kap = $('izahname'), no = d.slice(0, 2);
   if (!IZAHNAME.fasillar.includes(no)) {
-    const p = el('p', 'Fasıl ' + no + ' tarife izahnamesinde yok; izahname 97. fasılda biter. ', 'muted');
+    const p = el('p', 'Tarife izahnamesinde ' + no + '. fasıl için pozisyon açıklaması bulunmuyor. ', 'muted');
     p.append(dis('Resmî Gazete’deki aslı (PDF, ' + IZAHNAME.boyut + ')', IZAHNAME.pdf));
     kap.replaceChildren(p); return;
   }

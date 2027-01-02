@@ -57,7 +57,7 @@ test('GTİP kartı: tarife izahnamesi kodla değişir, izahnamede olmayan fasıl
   await izahname.getByText('Genel Yorum Kuralları ve açıklamaları').click();
   await expect(izahname.getByText('KURAL 3(b)', { exact: true })).toBeVisible();
   await page.goto('/kart/?gtip=990500000000');
-  await expect(izahname).toContainText('Fasıl 99 tarife izahnamesinde yok');
+  await expect(izahname).toContainText('99. fasıl için pozisyon açıklaması bulunmuyor');
 });
 
 test('474 kanuni had ayrı gösterilir; tarih değişince değişiklik satırı güncellenir', async ({page}) => {
