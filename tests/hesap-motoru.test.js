@@ -153,3 +153,17 @@ test('4015.12 KDV: aynı matrah için doğrulanmış %10/%20 ayrımı üç tutar
     }
   }
 });
+
+// #367 madde 6. 7480 sayılı Karar (RG 08.08.2023/32273): altı kodda %20 EMY, 31.01.2026’ya kadar.
+test('dipnot dışı EMY (7480) belirlenmeden altın takıda KDV gösterilmez; 0 ve tutar yazılınca hesaplanır', () => {
+  const taki = { tarih: '2025-06-01', gtip: '7113.19.00.00.11', miktar: '10', birim: 'gram', kiymet: '100.000', kdvDusumsuz: true };
+  const s = h(taki);
+  assert.equal(s.tamam, false); assert.deepEqual(s.eksik.map(e => e.key), ['emy', 'kdv']); assert.equal(t(s, 'kdv'), null);
+  assert.match(s.satirlar.find(r => r.key === 'kdv').neden, /önce onu yaz/);
+  // GV 2.500 + İGV 27.500. Önce EMY boşken de 26.000,00 görünüyordu.
+  const sifir = h({ ...taki, elle: { emy: { tutar: '0' } } }), yirmi = h({ ...taki, elle: { emy: { tutar: '20.000' } } });
+  assert.deepEqual([sifir.tamam, t(sifir, 'kdv')], [true, '26.000,00']);
+  assert.deepEqual([yirmi.tamam, t(yirmi, 'kdv')], [true, '30.000,00']);
+  assert.equal(t(h({ ...taki, elle: { kdv: { tutar: '1.234' } } }), 'kdv'), '1.234,00'); // elle yazılan KDV tutarı görünür
+  assert.equal(h({ ...taki, tarih: '2026-02-01' }).tamam, true); // 10804 ile kalktı
+});
