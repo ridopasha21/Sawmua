@@ -110,3 +110,19 @@ test('madde ayırma: işlenemeyen hükümler ve dipnotlar son maddenin metni olm
   assert.equal(m[1].t, 'Bakan yürütür.');
   assert.match(m[2].t, /Geçici Madde 1/);
 });
+
+test('elle işlenen kaldırma kaydı, belge resmî listeden çıkınca da korunur', () => {
+  const durum = (gun, ...idler) => py(`
+import tempfile, shutil
+k = tempfile.mkdtemp() + '/mevzuat'; shutil.copytree('data/mevzuat', k); idler = ${JSON.stringify(idler)}
+d = json.load(open(k + '/dizin.json'))
+for b in d['belgeler']:
+    if b['i'] in idler: b['z'] = '${gun}'
+json.dump(d, open(k + '/dizin.json', 'w'))
+d = G.yururluk.calistir(k, '${gun}'); s = {b['i']: [d['yururluk'][b['v']]['kod'], b.get('kl')] for b in d['belgeler']}
+print(json.dumps([s[i] for i in idler]))`);
+  // Kaldıran hükmü bulunamayan iki belge kaldırılmış sayılmaz; listeden çıktığı bilgisi ve notu kalır.
+  assert.deepEqual(durum('2027-01-02', '9.5.42867', '9.5.42902', '9.5.46305'), [['kalkti', 1], ['cikti', 1], ['cikti', 1]]);
+  // Kaldırma günü gelmeden kayıt uygulanmaz.
+  assert.deepEqual(durum('2026-12-31', '9.5.42867'), [['cikti', null]]);
+});

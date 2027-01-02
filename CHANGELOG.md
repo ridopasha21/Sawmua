@@ -6,6 +6,10 @@
 - Karar ekindeki 3.749 kod 2027 cetveliyle eşlendi. Eşleşmesi kesinleşmeyen kod, Ukrayna, Etiyopya ve Nepal elle kalır.
 - Menşe seçimine Paraguay eklendi. [Kaynaklar](kaynak/2027/11799.md)
 
+## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
+
+- Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
+
 ## 02.01.2027 · KEMT’te dipnotla gelen ek mali yükümlülük
 
 - Bekletme 8. fasıldan öbür kodlara genişledi: sarımsak, muz, çay, nişasta, yer fıstığı ve ayçiçeği gibi ton başına EMY’li kodlar ile 87. fasılda “%25 veya en az … dolar/adet” dipnotlu kodlar. 2024 ve 2025 tarihleri de içinde. EMY boşken otomatik KDV ve kesin toplam verilmez, alınmıyorsa 0 yazılır. Oran ve tutar değişmedi.
@@ -62,6 +66,10 @@
 
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.392 GTİP’in 2027 KDV oranı işlendi (1.378’i %20, 14’ü %10). 165 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
 - Hurda, basılı kitap, külçe altın ve gümüş ile kıymetli taşta (72 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-39-71.md)
+
+## 02.01.2027 · Tekstil ve deri ürünlerinin ithalat denetimi
+
+- 2027/18 Ek-1’deki 303 GTİP için ürün niteliğine bağlı testler, başvuru ve fiili denetim belgeleri ile geçiş koşulları eklendi.
 
 ## 02.01.2027 · Anne ve bebek ürünlerinin ithalat denetimi
 

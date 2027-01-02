@@ -118,8 +118,10 @@ def calistir(klasor=None, bugun=None):
         m = oku(f"{klasor}/metin/{b['i']}.json") if b.get('x') and MBS.match(b['i']) else []
         v, t = belirle(b, d['konular'][b['k']], m, onlem, tpsa['meta']['damping']['listeTarihi'], gozetim, kontenjan, bugun, set(d.get('sta') or ()))
         b.pop('kl', None)
-        if b['i'] in elle and v != 'cikti':   # kaynağı ve geçiş hükmü sayfada gösterilir
-            v, t, b['kl'] = elle[b['i']].get('d', 'kalkti'), None, 1
+        if b['i'] in elle:   # kaynağı ve geçiş hükmü sayfada gösterilir
+            b['kl'], d2 = 1, elle[b['i']].get('d', 'kalkti')
+            if v != 'cikti' or d2 != 'belirsiz':   # kaldıran hüküm listeden çıkmanın önüne geçer; hükmü bulunamayan belgede “listeden çıktı” kalır
+                v, t = d2, None
         b['v'] = kod.index(v)
         b.pop('vt', None)
         if t:
