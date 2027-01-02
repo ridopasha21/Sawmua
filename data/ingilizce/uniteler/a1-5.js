@@ -1,0 +1,70 @@
+export default {
+  id: 'a1-5', aksan: 'gb',
+  kelimeler: [
+    ['price', 'fiyat', 'praɪs', 'The price is on the label.', 'Fiyat etikette yazıyor.', { b: ['full price (indirimsiz fiyat)', 'half price (yarı fiyat)'] }],
+    ['cheap', 'ucuz', 'tʃiːp', 'This shirt is cheap.', 'Bu gömlek ucuz.'],
+    ['expensive', 'pahalı', 'ɪkˈspensɪv', 'It is too expensive.', 'Fazla pahalı.'],
+    ['size', 'beden, boy', 'saɪz', 'What size are you?', 'Kaç beden giyiyorsunuz?', { b: ['shoe size (ayakkabı numarası)'] }],
+    ['shirt', 'gömlek', 'ʃɜːt', 'I need a white shirt.', 'Beyaz bir gömleğe ihtiyacım var.'],
+    ['shoes', 'ayakkabı', 'ʃuːz', 'These shoes are comfortable.', 'Bu ayakkabılar rahat.', { b: ['a pair of shoes (bir çift ayakkabı)'], n: 'Çoğul kullanılır: these shoes.' }],
+    ['trousers', 'pantolon', 'ˈtraʊzəz', 'The trousers are black.', 'Pantolon siyah.', { e: ['pants (Amerika)'], n: 'Her zaman çoğuldur: the trousers are. İngiltere’de “pants” iç çamaşırıdır.' }],
+    ['try on', 'denemek (giysi)', 'ˌtraɪ ˈɒn', 'Can I try this on?', 'Bunu deneyebilir miyim?'],
+    ['cash', 'nakit', 'kæʃ', 'Can I pay in cash?', 'Nakit ödeyebilir miyim?', { b: ['by card (kartla)'] }],
+    ['receipt', 'fiş, makbuz', 'rɪˈsiːt', 'Here is your receipt.', 'Buyurun, fişiniz.', { n: '“p” okunmaz. “Recipe” yemek tarifidir; “invoice” ise faturadır.' }],
+  ],
+  dil: {
+    konu: [
+      { b: 'How much …?', p: 'Fiyat “How much” ile sorulur. Tek şey için is, çoğul için are.', o: [['How much is this shirt?', 'Bu gömlek ne kadar?'], ['How much are these shoes?', 'Bu ayakkabılar ne kadar?'], ['It’s thirty-five pounds.', 'Otuz beş sterlin.']], h: [['How much money is this?', 'How much is this?', 'Fiyat sorarken “money” eklenmez.']] },
+      { b: 'this / these, that / those', p: 'Yakın: this (tek), these (çok). Uzak: that (tek), those (çok). Ardından gelen adın ve fiilin sayısı da uyar.', o: [['these shoes are', 'bu ayakkabılar'], ['those bags are', 'şu çantalar']], h: [['this shoes', 'these shoes', 'Türkçede “bu ayakkabılar” denir; İngilizcede “bu” da çoğullaşır.']] },
+      { b: 'Büyük sayılar ve para', p: '100 a hundred, 250 two hundred and fifty, 1,000 a thousand. Sayıdan sonra hundred ve thousand -s almaz. Para: £35 = thirty-five pounds, €9.50 = nine euros fifty, $20 = twenty dollars. İngilizcede binlik virgülle, kuruş noktayla ayrılır: 1,250.50.', o: [['£120 – a hundred and twenty pounds', '120 sterlin'], ['€1,500 – one thousand five hundred euros', '1.500 avro']], h: [['two hundreds pounds', 'two hundred pounds', 'Sayıyla birlikte hundred çoğul olmaz.']] },
+    ],
+    alis: [
+      { s: 'How much ___ these trousers?', c: ['are', 'is', 'do'], a: 'Trousers çoğuldur: are.' },
+      { s: '___ shoes are too small. (yakında)', c: ['These', 'This', 'That'], a: 'Çoğul ve yakın: these.' },
+      { s: 'İngilizce bir faturada “1,250” kaç demek?', c: ['bin iki yüz elli', 'bir virgül yirmi beş', 'on iki bin beş yüz'], a: 'İngilizcede virgül binlik ayırır; Türkçedeki 1.250.' },
+      { s: '£300 – three ___ pounds', d: ['hundred'], a: 'Hundred, sayıdan sonra -s almaz.' },
+      { s: '“Fiş” hangisi?', c: ['receipt', 'recipe', 'price'], a: 'Receipt /rɪˈsiːt/ fiş; recipe yemek tarifi.' },
+      { s: 'Can I try this ___?', d: ['on'], a: 'Giysi denemek: try on.' },
+    ],
+  },
+  telaffuz: { b: '/ʃ/: shirt, shoes; receipt', p: '/ʃ/ Türkçe “ş”dir, kolaydır; zorluk ünlüdedir. “shirt” sözcüğünde uzun /ɜː/ vardır: dudaklar düz, ağız az açık. “receipt” ri-SİİT diye okunur, p ses vermez. Fiyatlarda yine -teen / -ty ayrımına dikkat: £15 – £50.', cift: [['fifteen', 'fifty', '15 / 50'], ['shirt', 'short', 'gömlek / kısa']] },
+  oku: {
+    b: 'Winter sale at Miller’s', tur: 'Mağaza duyurusu', metin: ['Winter sale at Miller’s! From Thursday 7 January to Sunday 17 January.', 'Shirts: now £18, usually £30. Shoes: half price. Winter coats: now £75, usually £120. Bags and umbrellas are not in the sale.', 'We are open every day from 9.30 to 19.00, and on Thursdays until 21.00. You can pay in cash or by card. Please keep your receipt: you can exchange clothes within 14 days, but only with a receipt. Sorry, you can’t exchange shoes from the sale.'],
+    tr: ['Miller’s’ta kış indirimi! 7 Ocak Perşembe’den 17 Ocak Pazar’a kadar.', 'Gömlek: şimdi 18, normalde 30 sterlin. Ayakkabı: yarı fiyat. Kışlık palto: şimdi 75, normalde 120 sterlin. Çanta ve şemsiye indirimde değil.', 'Her gün 9.30–19.00, perşembeleri 21.00’e kadar açığız. Nakit ya da kartla ödeyebilirsiniz. Lütfen fişinizi saklayın: Giysinizi 14 gün içinde değiştirebilirsiniz, ama yalnız fişle. Özür dileriz, indirimdeki ayakkabıyı değiştiremezsiniz.'],
+    soru: [
+      { t: 'ayrinti', s: 'Normalde 60 sterlin olan ayakkabı indirimde ne kadar?', c: ['30 sterlin', '60 sterlin', '18 sterlin'], a: '“Shoes: half price.” 60’ın yarısı 30.' },
+      { t: 'ayrinti', s: 'Hangisi indirimde değil?', c: ['Çanta', 'Palto', 'Gömlek'], a: '“Bags and umbrellas are not in the sale.”' },
+      { t: 'cikarim', s: 'Aldığın indirimli ayakkabı küçük geldi. Ne yapabilirsin?', c: ['Değiştiremezsin', '14 gün içinde fişle değiştirirsin', 'Perşembe akşamı değiştirirsin'], a: '14 günlük değişim giysi içindir; “you can’t exchange shoes from the sale” ayakkabıyı dışarıda bırakıyor.' },
+      { t: 'ayrinti', s: 'Mağaza perşembe kaçta kapanıyor?', c: ['21.00', '19.00', '17.00'], a: '“On Thursdays until 21.00.”' },
+      { t: 'anlam', s: '“keep your receipt” ne demek?', c: ['fişinizi saklayın', 'fişinizi verin', 'fiş istemeyin'], a: '“Keep” elde tutmak, saklamak demektir.' },
+      { t: 'amac', s: 'Duyurunun asıl amacı ne?', c: ['Müşteri çekmek', 'Yeni eleman aramak', 'Mağazanın kapandığını duyurmak'], a: 'İndirimli fiyatlar, tarih ve saatler müşteriyi çağırıyor.' },
+    ],
+  },
+  dinle: {
+    b: 'In the shoe shop', durum: 'Bir müşteri ayakkabı alıyor.', kisi: { A: ['Satıcı', 'gbk2'], B: ['Müşteri', 'gbe'] },
+    satir: [['A', 'Hello. Can I help you?', 'Merhaba. Yardımcı olabilir miyim?'], ['B', 'Yes, please. How much are these black shoes?', 'Evet, lütfen. Bu siyah ayakkabılar ne kadar?'], ['A', 'They’re fifty pounds. They’re half price today.', 'Elli sterlin. Bugün yarı fiyatına.'], ['B', 'Great. Do you have them in size forty-three?', 'Harika. 43 numarası var mı?'], ['A', 'I’m sorry, we only have forty-two and forty-four.', 'Kusura bakmayın, yalnız 42 ve 44 var.'], ['B', 'Can I try on the forty-four, please?', '44’ü deneyebilir miyim, lütfen?'], ['A', 'Of course. Here you are. How are they?', 'Elbette. Buyurun. Nasıl?'], ['B', 'They’re good. I’ll take them. Can I pay by card?', 'İyi. Alıyorum. Kartla ödeyebilir miyim?'], ['A', 'Yes, you can. And here is your receipt.', 'Evet. Bu da fişiniz.']],
+    soru: [
+      { t: 'ayrinti', s: 'Müşteri kaç sterlin ödüyor?', c: ['50', '25', '15'], a: '“They’re fifty pounds.” Yarı fiyat zaten uygulanmış hâli bu.' },
+      { t: 'cikarim', s: 'Ayakkabının indirimden önceki fiyatı ne?', c: ['100 sterlin', '50 sterlin', '75 sterlin'], a: '50 sterlin yarı fiyatsa tam fiyat 100’dür.' },
+      { t: 'ayrinti', s: 'Hangi numarayı alıyor?', c: ['44', '43', '42'], a: '43 yok; 44’ü deniyor ve “I’ll take them” diyor.' },
+      { t: 'ayrinti', s: 'Nasıl ödüyor?', c: ['Kartla', 'Nakit', 'Sonra ödeyecek'], a: '“Can I pay by card?” – “Yes, you can.”' },
+    ],
+    bosluk: [['How much ___ these black shoes?', 'are'], ['Can I ___ on the forty-four, please?', 'try'], ['And here is your ___.', 'receipt']],
+    dikte: ['How much is this shirt?', 'These shoes are too expensive.'],
+  },
+  konus: {
+    tekrar: ['How much is this?', 'How much are these shoes?', 'Can I try this on?', 'Can I pay by card?'], odak: 'Evet–hayır sorusunda (Can I …?) ses sonda yükselir; How much …? sorusunda alçalır.',
+    rol: { durum: 'Mağazadasın. Beyaz bir gömlek istiyorsun, bedenin medium.', adim: [['Satıcı', 'Hello. Can I help you?'], [null, 'Beyaz gömlek istediğini söyle.', ['Yes, please. I’d like a white shirt.', 'Yes, I need a white shirt, please.']], ['Satıcı', 'Sure. What size are you?'], [null, 'Bedenini söyle, denemek istediğini sor.', ['I’m a medium. Can I try it on?', 'Medium, please. Can I try this on?']], ['Satıcı', 'Of course. Here you are.'], [null, 'Fiyatını sor.', ['How much is it?', 'How much is this shirt?']], ['Satıcı', 'It’s thirty pounds.'], [null, 'Aldığını söyle, kartla ödeyip ödeyemeyeceğini sor.', ['I’ll take it. Can I pay by card?', 'OK, I’ll take it. Can I pay by card, please?']]] },
+    soru: [['What clothes do you wear at work?', 'İşte ne giyersin?', ['I wear black trousers and a white shirt.']], ['What is expensive in your city?', 'Şehrinde ne pahalı?', ['Houses are very expensive in my city.']]],
+    gorsel: { sahne: 'magaza', y: 'Vitrindeki eşyaların fiyatını söyle: This / These … pounds.', model: ['This shirt is eighteen pounds.', 'These shoes are fifty pounds.', 'This bag is thirty-five pounds.'] },
+  },
+  yaz: {
+    sirala: ['How much are these trousers?', 'Can I try this shirt on?'],
+    cumle: [
+      { s: 'Bu ayakkabılar ne kadar?', d: ['How much are these shoes?'], a: 'Çoğul: these + are.' },
+      { s: 'Bu gömlek fazla pahalı.', d: ['This shirt is too expensive.'], a: '“Too” gereğinden fazla; “very” yalnız çok demektir.' },
+      { s: 'Nakit ödeyebilir miyim?', d: ['Can I pay in cash?', 'Can I pay cash?', 'Can I pay with cash?', 'Could I pay in cash?'], a: 'En yaygını “in cash”; kart için “by card”.' },
+    ],
+    gorev: { y: 'Mağazaya soru e-postası yaz: istediğin ürün, rengi ve bedeni, fiyatı, nasıl ödeyebileceğin.', enaz: 35, kalip: ['Hello,', 'I’d like …', 'Do you have … in size …?', 'How much …?'], gerek: [['ürün', /\b(shirt|shoes|trousers|coat|bag|jacket|dress|umbrella|book|phone)\b/i], ['beden ya da renk', /\b(size|small|medium|large|red|blue|black|white|green|brown|grey|gray)\b/i], ['fiyat sorusu', /how much (is|are)/i], ['ödeme', /\b(pay|card|cash)\b/i], ['kapanış', /\b(thank|regards|wishes)\b/i]], kontrol: ['Selamla başladım, teşekkür ve adla bitirdim.', 'Çoğul ürünlerde are / these kullandım.', 'Her soru cümlesi soru işaretiyle bitiyor.'], model: ['Hello, I’d like a pair of brown shoes. Do you have them in size 41? How much are they? Are they in the sale? Can I pay by card in the shop? Thank you for your help. Best wishes, Elif Demir', 'Hello, I need a black winter coat. I’m a large, and I like long coats. How much is the coat on your website? Can I try it on in your shop on Saturday, and can I pay in cash? Thank you, Kerem'] },
+  },
+};

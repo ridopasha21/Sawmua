@@ -1,0 +1,70 @@
+export default {
+  id: 'a1-6', aksan: 'us',
+  kelimeler: [
+    ['near', 'yakın, yakınında', 'nɪə', 'The bank is near the station.', 'Banka istasyonun yakınında.', { n: '“Near to the” değil: near the station.' }],
+    ['next to', 'yanında, bitişiğinde', 'ˈnekst tuː', 'The café is next to the bank.', 'Kafe bankanın yanında.'],
+    ['opposite', 'karşısında', 'ˈɒpəzɪt', 'The hotel is opposite the park.', 'Otel parkın karşısında.', { e: ['across from (Amerika)'] }],
+    ['left', 'sol', 'left', 'Turn left at the bank.', 'Bankadan sola dönün.', { b: ['on the left (solda)'] }],
+    ['right', 'sağ; doğru', 'raɪt', 'The door is on the right.', 'Kapı sağda.', { b: ['on the right (sağda)'], n: 'Aynı sözcük “doğru, haklı” da demektir: You’re right.' }],
+    ['straight', 'düz, dosdoğru', 'streɪt', 'Go straight for two blocks.', 'İki sokak boyunca düz gidin.', { b: ['straight on (İngiltere)', 'straight ahead (Amerika)'] }],
+    ['station', 'istasyon', 'ˈsteɪʃn', 'Is there a station near here?', 'Yakınlarda istasyon var mı?', { b: ['bus station (otogar)', 'train station (tren istasyonu)'] }],
+    ['street', 'sokak, cadde', 'striːt', 'It is on Main Street.', 'Ana Cadde’de.', { n: 'Amerika’da “on … Street”, İngiltere’de çoğunlukla “in … Street”.' }],
+    ['floor', 'kat; zemin', 'flɔː', 'My office is on the third floor.', 'Ofisim üçüncü katta.', { n: 'İngiltere’de “ground floor” giriş katıdır; Amerika’da giriş katı “first floor”dur.' }],
+    ['turn', 'dönmek', 'tɜːn', 'Turn right at the traffic light.', 'Trafik ışığından sağa dönün.'],
+  ],
+  dil: {
+    konu: [
+      { b: 'there is / there are', p: 'Türkçedeki “… var” cümlesi bir yerde bir şey bulunduğunu söylüyorsa “There is / There are” ile kurulur. Sahip olduğun şey için ise “have” kullanılır.', o: [['There is a bank near here.', 'Yakında bir banka var.'], ['There are two hotels on this street.', 'Bu caddede iki otel var.'], ['Is there a pharmacy near here?', 'Yakında eczane var mı?'], ['There isn’t a station.', 'İstasyon yok.']], h: [['Near here a bank has.', 'There is a bank near here.', 'Yer bildiren “var” için has kullanılmaz.'], ['There is two hotels.', 'There are two hotels.', 'Çoğulda are.']] },
+      { b: 'Yer edatları', p: 'in: içinde; on: üstünde, caddede, katta; next to: yanında; between: arasında; opposite: karşısında; behind: arkasında. Edat addan önce gelir ve ardından çoğunlukla “the” alır.', o: [['in the building', 'binanın içinde'], ['between the bank and the café', 'banka ile kafenin arasında'], ['on the second floor', 'ikinci katta']], h: [['the bank next to', 'next to the bank', 'Türkçede “yanında” sonda, İngilizcede baştadır.']] },
+      { b: 'Yol tarifi: yalın fiil', p: 'Yol tarif ederken ve yönerge verirken cümle fiille başlar; özne söylenmez. Olumsuz: Don’t.', o: [['Go straight, then turn left.', 'Düz gidin, sonra sola dönün.'], ['Don’t cross the street here.', 'Buradan karşıya geçmeyin.'], ['Take the elevator to the third floor.', 'Asansörle üçüncü kata çıkın.']], h: [['You go to straight.', 'Go straight.', 'Straight önüne “to” almaz.']] },
+    ],
+    alis: [
+      { s: '___ there a bank near here?', c: ['Is', 'Are', 'Has'], a: 'Tekil ve yer soruyor: Is there …?' },
+      { s: 'There ___ three cafés on this street.', c: ['are', 'is', 'have'], a: 'Üç kafe: there are.' },
+      { s: 'The café is ___ the bank and the hotel.', c: ['between', 'next', 'opposite to'], a: 'İki şeyin arası: between … and ….' },
+      { s: '___ left at the traffic light.', d: ['Turn'], a: 'Yön verirken cümle fiille başlar: Turn left.' },
+      { s: 'My office is ___ the third floor.', c: ['on', 'in', 'at to'], a: 'Katlarla on.' },
+      { s: 'Hangisi “Buradan girmeyin” demek?', c: ['Don’t enter here.', 'Not enter here.', 'You no enter here.'], a: 'Yasaklama: Don’t + yalın fiil.' },
+    ],
+  },
+  telaffuz: { b: 'Soru tonlaması ve r', p: '“Is there a bank near here?” sorusunda ses sonda yükselir; “Where is the bank?” sorusunda alçalır. Amerikan İngilizcesinde “r” her yerde duyulur: near, turn, door. İngiliz İngilizcesinde hece sonundaki “r” okunmaz. İkisi de doğrudur; birini seçip ona yakın kal.', cift: [['right', 'light', 'sağ / ışık'], ['left', 'lift', 'sol / asansör (İngiltere)']] },
+  oku: {
+    b: 'How to find us', tur: 'Otel e-postası', metin: ['Dear Mr Kaya,', 'Thank you for your booking at the Park Hotel. This is how to find us from the train station.', 'Leave the station and turn right on Main Street. Go straight for three blocks. There is a big pharmacy on the corner. Turn left there. The hotel is on the right, opposite the park. It is a white building next to a small café.', 'The front desk is on the second floor. There is an elevator on your left. There isn’t a parking lot at the hotel, but there are two parking lots behind the station.', 'Breakfast is from 6.30 to 10.00. See you on Friday!', 'The Park Hotel'],
+    tr: ['Sayın Bay Kaya,', 'Park Hotel’deki rezervasyonunuz için teşekkürler. Tren istasyonundan bize şöyle ulaşabilirsiniz.', 'İstasyondan çıkın, Main Street’te sağa dönün. Üç sokak düz gidin. Köşede büyük bir eczane var. Oradan sola dönün. Otel sağda, parkın karşısında. Küçük bir kafenin yanındaki beyaz bina.', 'Resepsiyon ikinci katta. Solunuzda asansör var. Otelde otopark yok ama istasyonun arkasında iki otopark var.', 'Kahvaltı 6.30–10.00 arası. Cuma günü görüşürüz!', 'Park Hotel'],
+    soru: [
+      { t: 'amac', s: 'Otel bu e-postayı neden gönderiyor?', c: ['Konuğa yolu tarif etmek için', 'Rezervasyonu iptal etmek için', 'Park ücreti istemek için'], a: '“This is how to find us.”' },
+      { t: 'ayrinti', s: 'Eczanenin köşesinde ne yaparsın?', c: ['Sola dönersin', 'Sağa dönersin', 'Karşıya geçersin'], a: '“There is a big pharmacy on the corner. Turn left there.”' },
+      { t: 'ayrinti', s: 'Otel neyin karşısında?', c: ['Parkın', 'İstasyonun', 'Eczanenin'], a: '“Opposite the park.” Yanında (next to) ise kafe var.' },
+      { t: 'ayrinti', s: 'Arabayla gelen biri nereye park edebilir?', c: ['İstasyonun arkasına', 'Otelin önüne', 'Kafenin yanına'], a: '“There are two parking lots behind the station.”' },
+      { t: 'cikarim', s: 'Konuk ne zaman gelecek?', c: ['Cuma', 'Pazar', 'Yazmıyor'], a: 'Son cümle “See you on Friday!”' },
+      { t: 'anlam', s: '“block” burada ne demek?', c: ['iki sokak arasındaki bina sırası', 'engel', 'apartman dairesi'], a: 'Amerikan İngilizcesinde mesafe “block” ile anlatılır: üç sokak ileride.' },
+    ],
+  },
+  dinle: {
+    b: 'Is there a bank near here?', durum: 'Bir turist sokakta yol soruyor.', kisi: { A: ['Turist', 'use2'], B: ['Kadın', 'usk2'] },
+    satir: [['A', 'Excuse me. Is there a bank near here?', 'Affedersiniz. Yakında banka var mı?'], ['B', 'Yes, there is one on Green Street.', 'Evet, Green Street’te bir tane var.'], ['A', 'How do I get there?', 'Oraya nasıl giderim?'], ['B', 'Go straight and turn left at the traffic light.', 'Düz gidin, trafik ışığından sola dönün.'], ['A', 'Left at the traffic light. OK.', 'Işıktan sola. Tamam.'], ['B', 'The bank is on the right, between the hotel and the post office.', 'Banka sağda, otel ile postanenin arasında.'], ['A', 'Is it far?', 'Uzak mı?'], ['B', 'No, it’s about five minutes. But it closes at four today!', 'Hayır, yaklaşık beş dakika. Ama bugün dörtte kapanıyor!'], ['A', 'Oh, it’s ten to four now. Thank you very much!', 'Ah, şu an dörde on var. Çok teşekkürler!']],
+    soru: [
+      { t: 'ayrinti', s: 'Turist ışıkta ne yapacak?', c: ['Sola dönecek', 'Sağa dönecek', 'Düz gidecek'], a: '“Turn left at the traffic light.” Sonra banka sağ tarafta kalıyor.' },
+      { t: 'ayrinti', s: 'Banka nerede?', c: ['Otel ile postanenin arasında', 'Otelin karşısında', 'Postanenin arkasında'], a: '“Between the hotel and the post office.”' },
+      { t: 'cikarim', s: 'Turist bankaya yetişebilir mi?', c: ['Evet, ama acele etmeli', 'Hayır, kapandı', 'Evet, bol vakti var'], a: 'Saat 15.50, yol beş dakika, kapanış 16.00: yaklaşık beş dakikası kalıyor.' },
+      { t: 'ana', s: 'Konuşmanın konusu ne?', c: ['Bankaya giden yol', 'Otel rezervasyonu', 'Posta gönderme'], a: 'İlk soru banka; cevaplar yol tarifi.' },
+    ],
+    bosluk: [['Is ___ a bank near here?', 'there'], ['Go ___ and turn left at the traffic light.', 'straight'], ['The bank is on the right, ___ the hotel and the post office.', 'between']],
+    dikte: ['Turn left at the bank.', 'There are two hotels near the station.'],
+  },
+  konus: {
+    tekrar: ['Is there a pharmacy near here?', 'Go straight and turn right.', 'It’s next to the bank.', 'It’s on the second floor.'], odak: '“Is there …?” sorusunda sesi sonda yükselt; tarifte her adımdan sonra kısa dur.',
+    rol: { durum: 'Bir yabancı sana eczaneyi soruyor. Eczane: düz git, bankadan sağa dön, kafenin yanında.', adim: [['Yabancı', 'Excuse me. Is there a pharmacy near here?'], [null, 'Evet de, tarife başla: düz git.', ['Yes, there is. Go straight.', 'Yes. Go straight on this street.']], ['Yabancı', 'OK. And then?'], [null, 'Bankadan sağa dönmesini söyle.', ['Turn right at the bank.', 'Then turn right at the bank.']], ['Yabancı', 'Is it on the left or on the right?'], [null, 'Solda, kafenin yanında olduğunu söyle.', ['It’s on the left, next to the café.']], ['Yabancı', 'Thank you very much!'], [null, 'Rica ederim de.', ['You’re welcome.']]] },
+    soru: [['What is there near your home?', 'Evinin yakınında ne var?', ['There is a park and there are two shops near my home.']], ['How do I get from the front door to your office?', 'Giriş kapısından ofisine nasıl gidilir?', ['Take the elevator to the third floor. Turn left. My office is on the right.']]],
+    gorsel: { sahne: 'sehir', y: 'Haritadaki yerleri anlat: ne nerede? En az üç edat kullan.', model: ['The bank is next to the café.', 'The hotel is opposite the park.', 'The pharmacy is between the café and the station.'] },
+  },
+  yaz: {
+    sirala: ['Turn right at the traffic light.', 'Is there a bank near here?', 'The hotel is opposite the park.'],
+    cumle: [
+      { s: 'Yakında iki otel var.', d: ['There are two hotels near here.', 'There are two hotels nearby.'], a: 'Yer bildiren “var”: there are.' },
+      { s: 'Düz gidin, sonra sola dönün.', d: ['Go straight, then turn left.', 'Go straight and then turn left.', 'Go straight on, then turn left.', 'Go straight ahead, then turn left.', 'Go straight on and then turn left.', 'Go straight. Then turn left.'], a: 'Özne yok; cümle fiille başlar.' },
+      { s: 'Ofisim ikinci katta, asansörün yanında.', d: ['My office is on the second floor, next to the elevator.', 'My office is on the second floor, next to the lift.', 'My office is on the second floor next to the elevator.', 'My office is on the second floor next to the lift.'], a: 'Elevator Amerika’da, lift İngiltere’de.' },
+    ],
+    gorev: { y: 'Bir misafirine, istasyondan ya da duraktan iş yerine (ya da uydurma bir adrese) nasıl geleceğini yaz. En az üç adım ve iki yer edatı kullan.', enaz: 40, kalip: ['Leave the station and …', 'Go straight …', 'The building is …'], gerek: [['yön fiilleri', /\b(go|turn|take|leave|walk|cross)\b/i], ['left / right', /\b(left|right)\b/i], ['yer edatı', /\b(next to|opposite|between|behind|near|on the corner|across from)\b/i], ['kat ya da yer', /\b(floor|building|room|street|corner)\b/i]], kontrol: ['Adımlar sırayla; then ya da after that kullandım.', 'Edatlardan sonra the koydum.', 'Gerçek adresimi yazmadım.'], model: ['Hi Anna, this is how to find my office. Leave the bus station and turn left. Go straight for two blocks. There is a bank on the corner. Turn right there. My building is on the left, opposite a small park. Take the elevator to the fourth floor. My office is next to the kitchen. See you at ten! Deniz', 'Hello Mark, from the train station, walk to the big hotel and turn right. Then go straight to the traffic light. There is a café on the right. Our office is behind the café, on the first floor. Please call me at the door. Thank you, Selin'] },
+  },
+};

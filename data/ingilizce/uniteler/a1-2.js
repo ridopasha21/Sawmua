@@ -1,0 +1,70 @@
+export default {
+  id: 'a1-2', aksan: 'us',
+  kelimeler: [
+    ['family', 'aile', 'ˈfæməli', 'My family is small.', 'Ailem küçük.'],
+    ['parents', 'anne ve baba', 'ˈpeərənts', 'My parents have a house in Bursa.', 'Annemle babamın Bursa’da bir evi var.', { n: '“Relatives” akrabalar demektir; “parents” yalnız anne babadır.' }],
+    ['husband', 'koca, eş', 'ˈhʌzbənd', 'Her husband is a doctor.', 'Kocası doktor.'],
+    ['wife', 'karı, eş', 'waɪf', 'His wife is from Izmir.', 'Karısı İzmirli.'],
+    ['son', 'oğul', 'sʌn', 'They have a son.', 'Bir oğulları var.', { n: '“Sun” (güneş) ile aynı okunur.' }],
+    ['daughter', 'kız evlat', 'ˈdɔːtə', 'My daughter is six years old.', 'Kızım altı yaşında.', { n: '“gh” okunmaz.' }],
+    ['brother', 'erkek kardeş', 'ˈbrʌðə', 'I have one brother.', 'Bir erkek kardeşim var.', { n: 'Ağabey için de kullanılır: my older brother.' }],
+    ['sister', 'kız kardeş', 'ˈsɪstə', 'My sister has two children.', 'Kız kardeşimin iki çocuğu var.'],
+    ['child', 'çocuk', 'tʃaɪld', 'The child is at school.', 'Çocuk okulda.', { b: ['children (çocuklar)'], n: 'Çoğulu düzensizdir: children /ˈtʃɪldrən/.' }],
+    ['kitchen', 'mutfak', 'ˈkɪtʃɪn', 'The kitchen is small but nice.', 'Mutfak küçük ama güzel.', { n: '“Chicken” (tavuk) ile karışır.' }],
+  ],
+  dil: {
+    konu: [
+      { b: 'have ve has', p: 'Sahip olduğun şeyi “have” ile söylersin: I, you, we, they have; he, she, it has. Türkçedeki “… var” cümlesi kişiyle başlar: Bir kızım var → I have a daughter.', o: [['I have two sons.', 'İki oğlum var.'], ['She has a big kitchen.', 'Büyük bir mutfağı var.'], ['Do you have children?', 'Çocuğunuz var mı?'], ['I don’t have a car.', 'Arabam yok.']], h: [['She have a son.', 'She has a son.', 'He, she, it ile has.'], ['My a brother has.', 'I have a brother.', 'Cümle kişiyle başlar, fiil ortadadır.']] },
+      { b: 'my, your, his, her, our, their', p: 'Sahiplik sözcüğü, sahibine göre seçilir; sahip olunan şeye göre değil. Bir kadının oğlu “her son”, bir erkeğin kızı “his daughter”dır.', o: [['Selin and her husband', 'Selin ve kocası'], ['Ali and his wife', 'Ali ve karısı'], ['their house', 'onların evi']], h: [['Ali and her wife', 'Ali and his wife', 'Sahip Ali, erkek: his.']] },
+      { b: 'Yaş söyleme', p: 'Yaş “be” ile söylenir, “have” ile değil.', o: [['My son is ten.', 'Oğlum on yaşında.'], ['How old is he?', 'O kaç yaşında?']], h: [['He has ten years.', 'He is ten years old.', 'Yaş: be + sayı (+ years old).']] },
+    ],
+    alis: [
+      { s: 'My brother ___ two children.', c: ['has', 'have', 'is'], a: 'Brother = he → has.' },
+      { s: 'Selin is married. ___ husband is a teacher.', c: ['Her', 'His', 'She'], a: 'Sahip Selin, kadın: her husband.' },
+      { s: 'child – çoğulu: ___', d: ['children'], a: 'Düzensiz çoğul; “childs” yoktur.' },
+      { s: 'My daughter ___ five years old.', c: ['is', 'has', 'have'], a: 'Yaş “be” ile söylenir.' },
+      { s: '___ you have a garden?', c: ['Do', 'Are', 'Have'], a: '“Have” ile soru “Do” ile kurulur.' },
+      { s: 'We ___ have a car. (olumsuz)', d: ['don’t', 'do not'], a: 'Olumsuz: don’t have.' },
+    ],
+  },
+  telaffuz: { b: 'Çoğul -s’nin üç sesi', p: 'Ses titreşimsiz bitiyorsa /s/: books, cups. Titreşimli ya da ünlüyle bitiyorsa /z/: sons, daughters. “s, sh, ch, x” gibi seslerden sonra bir hece daha: /ɪz/: houses, boxes.', cift: [['price', 'prize', 'fiyat / ödül'], ['ice', 'eyes', 'buz / gözler']] },
+  oku: {
+    b: 'An e-mail from Laura', tur: 'E-posta', metin: ['Hi Elif,', 'Thank you for your e-mail. This is a photo of my family. I have a husband, a son and a daughter. My husband is Mark. He is a nurse. Our son, Jack, is twelve and our daughter, Amy, is eight. They are at school now.', 'We have a small house in Boston. It has two bedrooms, a living room and a big kitchen. We don’t have a garden, but there is a park near our house. My parents live in the same street, so Amy is always at their house!', 'What about you? Do you have brothers or sisters?', 'Love, Laura'],
+    tr: ['Selam Elif,', 'E-postan için teşekkürler. Bu, ailemin bir fotoğrafı. Bir kocam, bir oğlum ve bir kızım var. Kocamın adı Mark. Hemşire. Oğlumuz Jack on iki, kızımız Amy sekiz yaşında. Şu an okuldalar.', 'Boston’da küçük bir evimiz var. İki yatak odası, bir oturma odası ve büyük bir mutfağı var. Bahçemiz yok ama evimizin yakınında bir park var. Annemle babam aynı sokakta oturuyor; bu yüzden Amy hep onların evinde!', 'Ya sen? Kardeşlerin var mı?', 'Sevgiler, Laura'],
+    soru: [
+      { t: 'ana', s: 'E-postanın konusu ne?', c: ['Laura’nın ailesi ve evi', 'Laura’nın işi', 'Boston’a bir gezi'], a: 'İlk bölüm aileyi, ikinci bölüm evi anlatıyor.' },
+      { t: 'ayrinti', s: 'Evde ne yok?', c: ['Bahçe', 'Oturma odası', 'Büyük mutfak'], a: '“We don’t have a garden.” Yakında park var ama evde bahçe yok.' },
+      { t: 'ayrinti', s: 'Jack kaç yaşında?', c: ['12', '8', '20'], a: '“Our son, Jack, is twelve.” Sekiz yaşında olan Amy.' },
+      { t: 'cikarim', s: 'Laura’nın annesiyle babasının evi uzakta mı?', c: ['Hayır, aynı sokakta', 'Evet, başka şehirde', 'Evet, parkın öbür ucunda'], a: '“My parents live in the same street.”' },
+      { t: 'anlam', s: '“What about you?” burada ne soruyor?', c: ['Ya sen? (Senin durumun nasıl?)', 'Nerelisin?', 'Ne yapıyorsun?'], a: 'Anlattıktan sonra sözü karşıdakine verir: Ya sen?' },
+      { t: 'amac', s: 'Laura neden sonda soru soruyor?', c: ['Elif’in de ailesini anlatmasını istediği için', 'Elif’i eve davet ettiği için', 'Elif’i tanımadığı için'], a: 'Kendi ailesini anlattı; şimdi sohbeti sürdürüp Elif’in kardeşlerini soruyor.' },
+    ],
+  },
+  dinle: {
+    b: 'A family photo', durum: 'Molada iki iş arkadaşı telefondaki bir aile fotoğrafına bakıyor.', kisi: { A: ['Anna', 'usk'], B: ['David', 'use'] },
+    satir: [['A', 'Is this your family, David?', 'Bu senin ailen mi, David?'], ['B', 'Yes. This is my wife, Kate, and these are our children.', 'Evet. Bu, eşim Kate; bunlar da çocuklarımız.'], ['A', 'They’re lovely. How old are they?', 'Çok tatlılar. Kaç yaşındalar?'], ['B', 'Our son is nine, and our daughter is four.', 'Oğlumuz dokuz, kızımız dört yaşında.'], ['A', 'And who is this man? Is he your brother?', 'Peki bu adam kim? Kardeşin mi?'], ['B', 'No, he’s Kate’s brother, Sam. He has a restaurant.', 'Hayır, Kate’in kardeşi Sam. Bir lokantası var.'], ['A', 'Nice! Do you have any brothers or sisters?', 'Güzel! Senin kardeşin var mı?'], ['B', 'I don’t have a brother, but I have two sisters.', 'Erkek kardeşim yok ama iki kız kardeşim var.']],
+    soru: [
+      { t: 'ayrinti', s: 'David’in kızı kaç yaşında?', c: ['4', '9', '14'], a: '“Our daughter is four.” Dokuz yaşında olan oğlu.' },
+      { t: 'ayrinti', s: 'Sam kim?', c: ['Kate’in erkek kardeşi', 'David’in erkek kardeşi', 'David’in oğlu'], a: '“He’s Kate’s brother.” ’s sahiplik bildirir: Kate’in.' },
+      { t: 'ayrinti', s: 'David’in kaç kız kardeşi var?', c: ['2', '1', 'Hiç yok'], a: '“I have two sisters.”' },
+      { t: 'cikarim', s: 'Sam ne iş yapıyor olabilir?', c: ['Lokanta işletiyor', 'Öğretmenlik yapıyor', 'Çocuk bakıyor'], a: '“He has a restaurant.” Kendi lokantası var.' },
+    ],
+    bosluk: [['These are our ___.', 'children'], ['He ___ a restaurant.', 'has'], ['I ___ have a brother, but I have two sisters.', 'don’t', 'do not']],
+    dikte: ['My sister has two children.', 'Our kitchen is very big.'],
+  },
+  konus: {
+    tekrar: ['I have a son and a daughter.', 'She has two brothers.', 'How old is your daughter?', 'We don’t have a garden.'], odak: '“has” /hæz/ sonunda z titreşir; “brothers” /ˈbrʌðəz/ da z ile biter.',
+    rol: { durum: 'Molada iş arkadaşın ailen hakkında soruyor. İstersen uydurma bir aile anlat.', adim: [['Anna', 'Do you have a big family?'], [null, 'Kaç kardeşin olduğunu söyle.', ['I have one brother and two sisters.', 'No, I have a small family. I have one sister.']], ['Anna', 'Nice! How old is your brother?'], [null, 'Yaşını söyle (be ile).', ['He is thirty.', 'He’s thirty years old.']], ['Anna', 'Do you have a garden at home?'], [null, 'Olmadığını, ama büyük bir mutfağın olduğunu söyle.', ['No, we don’t, but we have a big kitchen.', 'We don’t have a garden, but we have a big kitchen.']]] },
+    soru: [['Tell me about your family.', 'Aileni anlat (30 saniye).', ['My family is small. I have a wife and a son. My son is ten.']], ['How many rooms does your house have?', 'Evinde kaç oda var?', ['It has three rooms and a kitchen.']]],
+    gorsel: { sahne: 'aile', y: 'Aile fotoğrafını anlat: kaç kişi var, kim olabilirler, kaç yaşındalar? Tahminini söyle.', model: ['This is a family.', 'They have a son and a daughter.', 'The son is ten and the daughter is five.'] },
+  },
+  yaz: {
+    sirala: ['My brother has a small house.', 'How old are your children?'],
+    cumle: [
+      { s: 'Bir kızım var. Altı yaşında.', d: ['I have a daughter. She is six.', 'I have a daughter. She’s six.', 'I have a daughter. She is six years old.', 'I have a daughter. She’s six years old.', 'I have one daughter. She is six.', 'I have one daughter. She is six years old.'], a: 'Sahiplik have, yaş be ile.' },
+      { s: 'Onun (erkek) karısı öğretmen.', d: ['His wife is a teacher.'], a: 'Sahip erkek: his. Meslekten önce a.' },
+      { s: 'Bahçemiz yok.', d: ['We don’t have a garden.', 'We do not have a garden.', 'We haven’t got a garden.'], a: '“We haven’t got” İngiltere’de yaygındır, aynı anlama gelir.' },
+    ],
+    gorev: { y: 'Laura’ya cevap yaz: aileni ve evini anlat, bir soru sor. Gerçek bilgileri yazmak zorunda değilsin.', enaz: 35, kalip: ['I have …', 'My … is … years old.', 'Our house has …'], gerek: [['aile', /\b(family|brother|sister|son|daughter|wife|husband|parents|mother|father)\b/i], ['have / has', /\b(have|has)\b/i], ['ev', /\b(house|home|flat|apartment|room|rooms|kitchen|garden)\b/i], ['soru', /\?/]], kontrol: ['Yaşları be ile yazdım.', 'his ve her sahibine göre doğru.', 'Çoğullara -s koydum; children düzensiz.', 'and ve but ile en az iki bağlantı kurdum.'], model: ['Hi Laura, thank you for the photo. I have a small family. My husband is Can and he is a driver. We have a son. He is seven. Our flat has three rooms and a small kitchen. We don’t have a garden, but we have a nice balcony. Do you have a cat or a dog? Love, Elif', 'Hi Laura, I have two sisters, but I don’t have a brother. My sisters are students. My parents have a house in Trabzon. It has a big garden. How old is your house? Best wishes, Kerem'] },
+  },
+};

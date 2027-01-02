@@ -96,6 +96,8 @@ Proje sahibi kendini her zaman kolay ifade edemeyebileceğini söyledi; bu dosya
 
 ## 7. Süren ve bekleyen işler
 
+- [ ] İngilizce (02.01.2027): Sıfırdan C1’e, CEFR’e göre ilerleyen, okuma, dinleme, konuşma ve yazmayı birlikte geliştiren bir bölüm; yanında ayrı gümrük İngilizcesi yolu. Vardiyalı çalışana uygun kısa dersler, 10–20–30 dakikalık plan, aralıklı tekrar, yedek ve çevrimdışı kullanım istendi. Güvenilir ölçüm yoksa telaffuz ya da yazı puanı uydurulmaz; ses kaydı izinsiz gönderilmez; ücretli ya da sunucu isteyen özellik onaysız kullanılmaz; eksik seviye tamamlanmış gösterilmez. Menüde “İngilizce” adıyla durur. Pilot (Pre-A1’in tamamı, A1’in ilk yarısı, iki gümrük ünitesi) 02.01.2027’de onayıyla yayımlandı (#507). A1’in kalanı ve A2–C1, 2027 mevzuat güncellemelerinden sonra.
+
 - [x] Yıllara göre tarife ve korelasyon (`tarife-yil/`) 26.12.2026’da proje sahibinin onayıyla yayımlandı. 2026 ağacı 2027 cetvelinden önce arşive alınacak (`docs/yillik-guncelleme.md`, 0b).
 - [ ] Aynı sayfada zamanaşımı süresi kadar geriye gidilmesi (2018’den bugüne) ve yıldan yıla korelasyon istendi, 26.12.2026. 2018–2025 taslakta; kaynak kontrolü ve yayın onayı bekliyor.
 - [ ] 2027 oranları: resmî kararlar 29–31.12.2026'da bekleniyor ([#112](https://github.com/ridopasha21/Sawmua/issues/112), sıra `docs/yillik-guncelleme.md`).
