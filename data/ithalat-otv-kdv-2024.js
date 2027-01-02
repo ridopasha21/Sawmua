@@ -3,8 +3,9 @@
 // 25.12.2024), IV (19.04.2022). Dört listede de GTİP’ler 2025 listeleriyle aynı; bu dosyadaki nispi oranlar da aynı. 2024’te değişenler maktu
 // tutarlar, tütün ve taşıt satırlarıdır; bunlar zaten otomatik verilmez.
 // KDV: 2007/13033 sayılı Karar 2024’te bir kez değişti (9126 sayılı Karar, RG 14.11.2024/32722, yürürlük 15.11.2024): II sayılı listenin 18. sırası yeniden
-// yazıldı, 22. sırasından ÖTV’ye tabi mallar ile 85.17 çıkarıldı. 18. sıranın önceki metni işlenmediği için ilaç satırları (30.01, 30.03–30.06) 2024’te elle girilir.
+// yazıldı, 22. sırasından ÖTV’ye tabi mallar ile 85.17 çıkarıldı. 18. sıranın önceki metni işlenmediği için 30.01, 30.05 ve 30.06 2024’te elle girilir; 30.03 ve 30.04 ruhsat belgesiyle seçilir (kdv-duzeltme-esya-2024-2026.js).
 import { KAYNAKLAR as Y25, KDV_SATIRLARI as KDV, OTV_SATIRLARI as OTV, OTV_YOK_GEC_FASILLAR } from './ithalat-otv-kdv-2025.js';
+import { KDV_ARAC_2024 } from './kdv-duzeltme-esya-2024-2026.js';
 
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/ozel-tuketim-vergisi-oranlari/';
 export const KONTROL = Object.freeze({ checkedThrough: '2024-12-31', verifiedOn: '2026-12-26' });
@@ -25,7 +26,7 @@ export const KAYNAKLAR = Object.freeze({
 });
 
 const ILAC = Object.freeze({ ozel: 'İlaç ve tıbbi ürünlerin KDV sırası (II sayılı liste, 18) 15.11.2024’te 9126 sayılı Kararla değişti; önceki metin sitede işlenmedi. Oranı işlem tarihindeki listeden kontrol edip elle gir.' });
-export const KDV_SATIRLARI = KDV.map(([kod, sonuc, dayanak]) => /^\(II\) 18/.test(dayanak) ? [kod, ILAC, '(II) 18 · 9126 sayılı CK'] : [kod, sonuc, dayanak]);
+export const KDV_SATIRLARI = [...KDV_ARAC_2024, ...KDV.map(([kod, sonuc, dayanak]) => /^\(II\) 18/.test(dayanak) ? [kod, ILAC, '(II) 18 · 9126 sayılı CK'] : [kod, sonuc, dayanak])];
 
 const TELEFON = Object.freeze({ ozel: 'Cep telefonunda ÖTV oranı ÖTV matrahına göre değişir: 1.500 TL’ye kadar (dahil) %25, 1.500 TL’yi aşıp 3.000 TL’yi aşmayan %40, üzeri %50. Listedeki eski kod (8517.12.00.00.11) ile eşleşmeyi ve cihaz türünü (akıllı saat dahil) kontrol et.' });
 export const OTV_SATIRLARI = OTV.map(([kod, sonuc, dayanak, liste]) => kod === '851713 851714000019' ? [kod, TELEFON, 'IV · 85.17 · 5431 sayılı CK', liste] : [kod, sonuc, dayanak, liste]);

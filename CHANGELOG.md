@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2024–2026 KDV: kitap, araç, ilaç ve öteki eşya
+
+- Basılı kitap ve süreli yayında, kıymetli taşta, damga pulu ve değerli kâğıtta, tekerlekli sandalye ve işitme cihazında oran gelmez; istisna ve koşulu açıklanır.
+- LPG ithalinde KDV %20. Kullanılmış zirai traktöre %1 seçeneği eklendi. İlaçta ruhsat belgesi, 94.04’te eşyanın maddesi sorulur.
+- Demiryolu, hava ve deniz araçlarında istisna belgesi koşulu yazılır. 24 metreye kadar yat, tarak gemisi ve ilaçlama uçağında 2025’ten beri %20 gelir, 2024’te 31.10.2024 sınırı açıklanır. [Kaynaklar](kaynak/2026/kdv-esya-2024-2026.md)
+
 ## 02.01.2027 · 2024–2026 yem istisnası düzeltmesi
 
 - Mısır gluteni, nişastacılık ve biracılık artıkları (2303.10, 2303.30) ile şarap tortusunda (23.07) KDV artık yem istisnası diye açıklanmaz, genel oran %20 gelir (9 kod, üç yıl).
