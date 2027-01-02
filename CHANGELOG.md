@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Mevzuat: 2027 kota ve tarife kontenjanı tebliğleri (ORK-13)
+
+- Kota 2027/1–3, Ukrayna sanayi ve tarım kontenjanı tebliğleri tablolarıyla eklendi; 2027/18 (askıya alma) metni de geldi.
+- Tablolarda boş hücre “–”, üst satırla ortak hücre “″” yazılır; ortak miktar ayrı miktar gibi görünmez.
+
 ## 02.01.2027 · Mevzuat: İthalat 2027/1–19 tebliğleri (ORK-13)
 
 - 19 İthalat tebliği kitaplığa eklendi. Metinler mevzuat.gov.tr'den alındı; her belgede Resmî Gazete'deki asıl metnin bağlantısı var. 2027/18 (askıya alma) kota grubunda olduğu için yalnız künyesiyle durur.

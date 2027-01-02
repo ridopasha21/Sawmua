@@ -86,9 +86,9 @@ def baslik(s):
 
 # Ekleri tebliğ metnine girmeyen, Resmî Gazete'de ayrı PDF olan belgeler (elle).
 RG_EKLERI = {'9.5.21333': [['2027 ücret tarifesi (Ek-1 ve Ek-2)', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-10-1.pdf']]}   # [görünen ad, adres]
-# İthalat 2027/1–19: Resmî Gazete'de yayımlanan asıl metin (33477, 3. mükerrer); kimlik → PDF sırası.
+# İthalat 2027/1–19, kota 2027/1–3 ve Ukrayna kontenjanları: Resmî Gazete'de yayımlanan asıl metin (33477, 3. mükerrer); kimlik → PDF sırası.
 RG_EKLERI |= {f'9.5.{i}': [['Resmî Gazete’deki asıl metin (31.12.2026)', f'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-{n}.pdf']]
-              for i, n in {47474: 9, 47475: 10, 47476: 21, 47477: 11, 47478: 12, 47479: 13, 47480: 22, 47481: 14, 47482: 15, 47483: 16, 47484: 23, 47485: 17, 47486: 24, 47487: 18, 47488: 19, 47489: 25, 47490: 20, 47491: 26, 47492: 27}.items()}
+              for i, n in {47474: 9, 47475: 10, 47476: 21, 47477: 11, 47478: 12, 47479: 13, 47480: 22, 47481: 14, 47482: 15, 47483: 16, 47484: 23, 47485: 17, 47486: 24, 47487: 18, 47488: 19, 47489: 25, 47490: 20, 47491: 26, 47492: 27, 47493: 28, 47494: 29, 47495: 30, 47496: 31, 47497: 32}.items()}
 
 
 def mevzuat_belgeleri(k):
@@ -262,7 +262,7 @@ def rg_sozlesmeleri(k):
 def _oku(is_):
     i, tur, yol, ocr = is_
     if tur == 'html':
-        return i, metni.maddeler(metni.paragraflar(open(yol).read())), 1
+        return i, metni.maddeler(metni.paragraflar(open(yol).read(), i in secim.YILLIK_KOTA)), 1
     s = subprocess.run(['pdftotext', '-layout', yol, '-'], capture_output=True, text=True).stdout
     kaynak = 1
     if tur == 'pdf' and not metni.okunur(s):
@@ -471,7 +471,7 @@ def main(k, kontrol, tam=None, ekle=False):
         govde = ''
         if b['i'] in metin:
             m, x = metin[b['i']]
-        if b['i'] in metin and not b.get('o') and (b['t'] not in ('teblig', 'karar') or b['k'] not in secim.YALNIZ_KUNYE):   # damping, gözetim, kota: yalnız ilişkisi
+        if b['i'] in metin and not b.get('o') and (b['t'] not in ('teblig', 'karar') or b['k'] not in secim.YALNIZ_KUNYE or b['i'] in secim.YILLIK_KOTA):   # damping, gözetim, kota: yalnız ilişkisi
             b['x'] = x
             yaz(f"{CIKTI}/metin/{b['i']}.json", [{a: v for a, v in x.items() if v} for x in m])
             govde = ' '.join(x['b'] + ' ' + x['t'] for x in m)

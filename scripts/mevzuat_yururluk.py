@@ -12,6 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mevzuat_secim as secim  # noqa: E402
 import mevzuat_sozlesme as sozlesme  # noqa: E402
 
 KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
@@ -95,7 +96,7 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
         return ('belirsiz' if (b.get('g') or '') > liste_tarihi else 'listedeyok'), None
     if konu == GOZETIM and b['t'] == 'teblig':
         return ('gozetim' if b.get('n') in gozetim else 'belirsiz'), None
-    guncel = re.search(r'\b' + bugun[:4] + r'/\d', ad)   # yıllık tebliğin bu yılki hâli
+    guncel = secim.YILLIK_KOTA.get(b['i']) == bugun[:4] or re.search(r'\b' + bugun[:4] + r'/\d', ad)   # yıllık tebliğin bu yılki hâli
     if konu == KOTA and b['t'] in ('teblig', 'karar') and not guncel:
         return ('kontenjan' if b['t'] == 'karar' and b.get('s') in kontenjan else 'belirsiz'), None
     return ('mbs' if guncel or b['t'] not in ('teblig', 'karar') or b['i'] in TEMEL else 'mbs2'), None

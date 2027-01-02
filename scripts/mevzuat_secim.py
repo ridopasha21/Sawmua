@@ -71,6 +71,8 @@ ELLE = {
 }
 # Sayısı çok ve kısa ömürlü olan bu belgelerin yalnız künyesi ve resmî bağlantısı verilir (tebliğ ve kararlar).
 YALNIZ_KUNYE = {'Damping, sübvansiyon ve korunma', 'Gözetim', 'Kota ve tarife kontenjanı'}
+# Metni yine de tutulan yıllık tebliğler (elle): kimlik → uygulandığı yıl. 2027: askıya alma 2027/18, kota 2027/1–3, Ukrayna sanayi ve tarım.
+YILLIK_KOTA = {'9.5.47491': '2027', '9.5.47493': '2027', '9.5.47494': '2027', '9.5.47495': '2027', '9.5.47496': '2027', '9.5.47497': '2027'}
 
 
 def konu(ad):
@@ -96,4 +98,4 @@ def secim(kunye):
 
 
 def metni_var(kunye, i, k):
-    return not (k in YALNIZ_KUNYE and kunye[i]['t'] in (9, 20))
+    return i in YILLIK_KOTA or not (k in YALNIZ_KUNYE and kunye[i]['t'] in (9, 20))
