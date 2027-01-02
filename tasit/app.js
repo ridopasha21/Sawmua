@@ -7,7 +7,7 @@ import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { TEBLIG_METNI } from '../data/tasit/teblig-metin.js';
 import { YAZILAR, YAZI_SAYFASI, YAZI_KONTROL } from '../data/tasit/yazilar.js';
 import { DURUMLAR, NE_YAPILIR_KONTROL } from '../data/tasit/ne-yapilir.js';
-import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js?v=denetim-261223';
+import { islemRehberi, yurtdisiGun, sureAsimi, kullanabilirMi, ara, maddeBul, olayAyristir, SONUC_ADI } from '../modules/tasit.js?v=ork16';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -275,10 +275,13 @@ $('#hesapla').onclick = () => {
   };
 };
 $('#asim-hesapla').onclick = () => {
-  const r = sureAsimi($('#a-son').value, $('#a-cikis').value);
+  if (!$('#a-vergi').reportValidity()) return;
+  const r = sureAsimi($('#a-son').value, $('#a-cikis').value, $('#a-vergi').valueAsNumber);
   if (!r) { $('#a-sonuc').innerHTML = '<p class="uyari">İki tarihi de gir.</p>'; return; }
   $('#a-sonuc').innerHTML = !r.asim ? `<div class="sonuc-kutu s-uygun"><strong>${esc(r.metin)}</strong></div>`
     : `<div class="sonuc-kutu s-istisna"><strong>${esc(r.hukum)}</strong><p>${esc(r.metin)}</p>
+      ${r.ham != null ? '<p>Ham hesap (¼): ' + tl(r.ham) + '</p>' : ''}
+      ${r.altSinir != null ? '<p>Alt sınır: ' + tl(r.altSinir) + '</p>' : ''}
       <p>${r.tutar != null ? 'Tutar: <strong>' + tl(r.tutar) + '</strong> · ' : ''}${esc(r.tutarKaynak)}</p>
       <p class="iliski"><span>Dayanak:</span> ${refler(r.dayanak)}</p>
       <p class="muted">Ceza ödenmesi taşıtı serbest dolaşıma sokmaz; ceza tahsil edilince veya teminata bağlanınca taşıtın çıkışına izin verilir.</p></div>`;
@@ -355,7 +358,7 @@ $('#ozet-yazdir').onclick = () => {
   <li><b>Kullanım:</b> Türkiye’de yerleşik kişi yalnız acil durumda ve hak sahibi araçtayken; hak sahibi yurt dışındayken kimse kullanamaz (Karar m.17–18, Tebliğ m.26).</li>
   <li><b>Belgeler:</b> mülkiyet belgesi veya vekâletname (m.23) ve Türkiye’de geçerli sigorta yoksa giriş yok (m.24).</li>
   <li><b>Taşıtsız çıkış:</b> taahhütname veya gözetime teslim; aksi 241/6-e (Tebliğ m.27).</li>
-  <li><b>Süre aşımı:</b> 3 aya kadar GK m.241 (2, 4, 6 kat); 3 ayı aşan m.238/1-b. Tutarlar her yıl değişir.</li></ul>
+  <li><b>Süre aşımı:</b> 3 aya kadar GK m.241 (2, 4, 6 kat); 3 ayı aşınca GK m.238/1-b ve m.238/3 uyarınca vergilerin dörtte biri, en az 241/1 tutarının sekiz katı. Tutarlar her yıl değişir.</li></ul>
   ${sonRehber ? `<h2>Son değerlendirme: ${esc(sonRehber.baslik)}</h2><ul>${sonRehber.adimlar.map(a => `<li>${esc(a.soru)} ${esc(a.cevap)}</li>`).join('')}</ul>` : ''}`;
   document.body.classList.add('ozet-yazdiriliyor');
   const bitir = () => { document.body.classList.remove('ozet-yazdiriliyor'); removeEventListener('afterprint', bitir); };

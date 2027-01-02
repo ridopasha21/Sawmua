@@ -95,6 +95,11 @@ test('Taşıt: 2027 süre aşımı tutarı Seri 219’dan gelir, geçiş yılı 
   await page.click('#asim-hesapla');
   await expect(page.locator('#a-sonuc')).toContainText('7.636 TL');
   await expect(page.locator('#a-sonuc')).toContainText('Seri 219');
+  await page.fill('#a-cikis', '2027-06-02');
+  await page.fill('#a-vergi', '20000');
+  await page.click('#asim-hesapla');
+  await expect(page.locator('#a-sonuc')).toContainText('5.000 TL');
+  await expect(page.locator('#a-sonuc')).toContainText('Tutar: 15.272 TL');
   await page.fill('#a-son', '2026-12-20');
   await page.fill('#a-cikis', '2027-01-05');
   await page.click('#asim-hesapla');

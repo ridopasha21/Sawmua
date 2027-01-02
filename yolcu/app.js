@@ -6,7 +6,7 @@ import { EK9, GRUPLAR, SINIRLAR, TEK_MAKTU, AB } from '../data/yolcu/esya.js';
 import { KATEGORILER, SORULAR } from '../data/yolcu/sss.js';
 import { OLAYLAR, TEST } from '../data/yolcu/olaylar.js';
 import { ek9Degerlendir, yolcuMiktar, hediyelikHesap, ticariMahiyet, islemKarari, ISLEMLER, SENARYOLAR, adliDegerlendirme, ithalatVergileri, ikiKat,
-  tekMaktuOrani, maddeBul, atifParcala, atifKaydi, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js?v=atif-241226';
+  tekMaktuOrani, maddeBul, atifParcala, atifKaydi, ara, terkRehberi, SONUC, yillikTutar } from '../modules/yolcu.js?v=ork16';
 import { kurAlani } from '../modules/kur.js';
 import { atifAcici, resmiMetinKutusu } from '../modules/madde-metni.js';
 import { vergiOzeti } from '../modules/gtip-karti.js';
@@ -257,7 +257,7 @@ $('#g2353').innerHTML = `<div class="panel"><h2>Gümrük Kanunu 235/3</h2><block
     P('Önce yolcunun ne beyan ettiğine bakılır. Yolcu salonunda beyan, hat tercihiyle yapılır.'),
     L('Yeşil hat: Yolcu “Gümrüğe tabi eşyam yoktur” demiş sayılır (Genelge m.1, GY m.178/1). Kontrolde muafiyet dışı eşya çıkarsa beyana aykırılık vardır.',
       'Kırmızı hat, doğru beyan: 235/3 uygulanmaz. Ticari eşya ithalat rejimine girer. Ticari olmayan Ek-9 fazlası için yolcunun talebine göre ithalat ya da ambar işlemi yapılır (GK m.48/2). 430 Avro’yu aşan eşya Karar m.62–63 uyarınca vergilendirilip teslim edilir (Genelge m.2).',
-      'Kırmızı hat, yanlış beyan: Ticari eşyada GK m.235/1 uygulanır (Genelge m.2). Genelge, ticari olmayan eşyanın yanlış beyanını ayrıca düzenlemez; tereddütte amire danış.'))
+      'Kırmızı hat, yanlış beyan: Ticari eşyada GK m.235/1 koşulları incelenir (Genelge m.2). Genelge, ticari olmayan eşyanın yanlış beyanını ayrıca düzenlemez; tereddütte amire danış.'))
   + BOLUM('Yeşil hattan geçmenin hukuki anlamı',
     P('Yolcu, yeşil hattan geçmekle “Gümrüğe tabi eşyam yoktur” demiş sayılır (2014/2 sayılı Genelge m.1). Bu, başka bir tasarruf yoluyla beyandır; hat sisteminin çalışmadığı kapıdan beyansız geçiş de böyledir (GY m.178/1). Muafiyet kapsamındaki eşya için ayrıca beyan gerekmez.'),
     P('Şartlar sağlanıyorsa eşya gümrüğe sunulmuş, beyannamesi tescil edilmiş ve eşya teslim edilmiş kabul edilir (GY m.178/2). Şartlar GY m.175, 176, 177’dedir; yolcunun getirdiği eşyada ilk şart, eşyanın ticari mahiyette olmamasıdır.'),
@@ -290,7 +290,7 @@ $('#g2353').innerHTML = `<div class="panel"><h2>Gümrük Kanunu 235/3</h2><block
     L('GK m.235/3: Yolcunun beyana aykırı, ticari olmayan eşyası içindir. Gümrük vergileri iki kat alınır, eşya teslim edilir.',
       'GK m.235/1-a: Serbest dolaşıma giriş beyanında, eşyanın ithali genel düzenleyici idari işlemle yasaksa gümrüklenmiş değerin dört katı idari para cezası verilir.',
       'GK m.235/1-c: Eşya izne veya belgeye tabi olduğu hâlde değilmiş ya da belge alınmış gibi beyan edilirse gümrüklenmiş değerin iki katı idari para cezası verilir.'),
-    P('Yolcuda 235/1, kırmızı hatta yanlış beyan edilen ticari eşyada ve idari işlemle yasaklanmış eşyada uygulanır (Genelge m.2).'))
+    P('Genelge m.2 uyarınca ticari eşyanın kırmızı hat beyanı incelenir. Beyan farkı veya belge eksikliği tek başına GK m.235/1 cezası doğurmaz.'))
   + BOLUM('235/3 ile 5607 m.6/4 nerede ayrılır?',
     P('İkisinde de eşyanın yolcunun beyanına aykırı çıkması aranır; ayrımı eşyanın niteliği yapar (Genelge m.1).'),
     L('Ticari miktar ve mahiyette değilse GK m.235/3: vergiler iki kat alınır, eşya teslim edilir.', 'Ticari mahiyetteyse veya ithali ya da ihracı yasaksa 5607 m.6/4: kaçakçılık suçlarını düzenleyen 5607 m.3 uygulanır.'),

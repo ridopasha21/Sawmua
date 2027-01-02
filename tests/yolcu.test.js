@@ -31,11 +31,11 @@ test('aynı ticari olmayan fazla eşya: yeşil hatta 235/3, kırmızı hatta amb
   assert.deepEqual(kodlar({ ...ortak, hat: 'yesil' }), ['g2353', 'terkSayilma']);
   assert.deepEqual(kodlar({ ...ortak, hat: 'kirmizi', beyanDogru: true }), ['ithalat', 'ambar', 'terkGonullu']);
 });
-test('aynı ticari eşya: yeşil hatta 5607, kırmızı hatta doğru beyan ithalat, yanlış beyan 235/1', () => {
+test('aynı ticari eşya: yeşil hatta 5607, kırmızı hatta doğru beyan ithalat, yanlış beyan inceleme', () => {
   const t = { kapsam: 'disinda', ticari: 'kuvvetli' };
   assert.deepEqual(kodlar({ ...t, hat: 'yesil' }), ['k5607']);
   assert.deepEqual(kodlar({ ...t, hat: 'kirmizi', beyanDogru: true }), ['ithalat']);
-  assert.deepEqual(kodlar({ ...t, hat: 'kirmizi', beyanDogru: false }), ['g2351']);
+  assert.deepEqual(kodlar({ ...t, hat: 'kirmizi', beyanDogru: false }), ['inceleme']);
   assert.ok(islemKarari({ ...t, hat: 'yesil' }).adli);
   assert.ok(!islemKarari({ ...t, hat: 'kirmizi', beyanDogru: true }).adli);
 });
@@ -226,9 +226,11 @@ test('Yolcu kararı: ticari mahiyet belirlenmediğinde muafiyet veya 5607 sonucu
   }
 });
 
-test('Yolcu kararı: ticari eşyada olağan yanlış beyan idari, aldatma şüphesi incelemeliktir', () => {
+test('Yolcu kararı: ticari eşyada olağan yanlış beyan ve aldatma şüphesi incelemeliktir', () => {
   const g = { hat: 'kirmizi', ticari: 'kuvvetli', kapsam: 'disinda', beyanDogru: false };
-  assert.deepEqual(kodlar(g), ['g2351']);
+  assert.deepEqual(kodlar(g), ['inceleme']);
+  assert.deepEqual(kodlar({ ...g, yasak: 'izin' }), ['inceleme']);
+  assert.deepEqual(kodlar({ ...g, yasak: 'izin', beyanDogru: true }), ['ithalat']);
   assert.deepEqual(kodlar({ ...g, aldatici: true }), ['inceleme']);
 });
 
