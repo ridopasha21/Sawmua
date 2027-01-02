@@ -33,6 +33,11 @@
 - İki araç da seçili tarihin cetvelini okur (2018–2027). Notu ya da vergisi sitede olmayan yılda “doğrulanmadı” yazar.
 - GTİP Saptırması Avcısı, “Diğerleri” ve set uyarılarında Kural 3’ü ancak Kural 1 (altpozisyonda 6) sonuç vermezse önerir.
 
+## 02.01.2027 · İhracatta CITES belgesi, 2011/1 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, Dış Ticaret 2011/1'in altı ekindeki 114 kod satırında CITES belgesini, listedeki türleri, belgeyi veren kurumu ve süreyi gösterir. Yalnız sayılan türler kapsamda olduğu için hep “şartlı” yazar.
+- Yılan balığı (2021/9) ve tıbbi sülük (2021/50) kodlarında yıllık ihracat kotası hatırlatılır. Kota miktarı işlenmedi. [Kaynak](kaynak/cites-2011-1.md)
+
 ## ORK-26 · Vergi motoru denetimi
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
