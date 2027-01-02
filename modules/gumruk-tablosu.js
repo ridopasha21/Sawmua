@@ -4,6 +4,7 @@
 // Bilinmeyen oran sıfır sayılmaz: tabloda olmayan veya sayı olmayan (bileşik/maktu) GV için kayıt dönmez.
 // İGV: 3351 eklerinde yer almayan eşyaya İGV uygulanmaz; bu durum ayrı bir “uygulanmaz” kaydıyla gösterilir
 // (yalnız GTİP'in GV kaydı varsa, yani o tarihin rejiminde geçerli bir kod olduğu bilindiğinde).
+import { EMY_9079_2027 } from '../data/emy-9079.js';
 import { payMetni, tarimPayi } from './tarim-payi.js';
 import { TON_EMY } from '../data/gumruk-2027-emy.js';
 import { ozgulSatir } from './ozgul-gv.js';
@@ -371,7 +372,7 @@ export function donemUyarilari(gtip, date, ulkeAd = '', donemler = DONEMLER) {
         (miktar ? 'EMY ' + miktar + ' USD/ton.' : 'yeni EMY henüz uygulanmaz.') +
         ' Menşe sütununu, GV ve EMY tutarını ayrı doğrula.' }];
   }
-  return ((donem && yilIci(donem)?.uyarilar) ?? []).filter(u => date >= u.bas && date <= u.bit && (!u.mense || !ulkeAd || [u.mense].flat().includes(ulkeAd)) && !u.haric?.includes(ulkeAd) && (!u.kodlar || u.kodlar.some(k => d.startsWith(k))))
+  return ((donem && (date.startsWith('2027-') ? EMY_9079_2027 : yilIci(donem)?.uyarilar)) ?? []).filter(u => date >= u.bas && date <= u.bit && (!u.mense || !ulkeAd || [u.mense].flat().includes(ulkeAd)) && !u.haric?.includes(ulkeAd) && (!u.kodlar || u.kodlar.some(k => d.startsWith(k))))
     .map(u => ({ ...u, menseBos: Boolean(u.mense && !ulkeAd) }));
 }
 /** Uyarının ekrandaki metni; menşe seçilmemişse hangi menşede geçerli olduğu yazılır. */

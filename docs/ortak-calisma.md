@@ -58,7 +58,7 @@ Claude, Maviş ve Codex’in ortak dosyası. Baştan sona okunmaz: **Düzen** b�
 - “DTÖ üyesi olmayan ülkeler” dipnotunda üyeliği resmî kaynaktan doğrulanmayan ülkeler `DTO_BELIRSIZ` listesindedir; oran elle girilir.
 - `guncelListe` (`modules/liste-donemi.js`): yalnız güncel hâli tutulan liste eski yılda “var” ya da “yok” demez. `donemUyarilari`: tabloda oranı olmayan ek mali yükümlülüğü döner.
 - `menseOrani` GV ve EMY’yi rejim çifti olarak seçer (`rejimPaketleri`); iki rejimin oranı karışmaz. `menseKurali` İGV’yi GV’den bağımsız belirler.
-- Ek mali yükümlülük kayıtları: `data/emy-7480.js` (31.01.2026’ya kadar), `data/emy-9079.js` (A.TR’li otomobil, elle).
+- Ek mali yükümlülük kayıtları: `data/emy-7480.js` (31.01.2026’ya kadar), `data/emy-9079.js` (A.TR’li otomobil, elle; 2027 kodları `EMY_9079_2027`).
 - 12153 sayılı Karar (tasfiye edilecek eşyada nispi EMY) oran ya da GTİP listesi yayımlamaz; genel ithalat ve KEMT hesabına girmez.
 - **ÖTV (III):** 2207.20’nin denatüre etil alkol kodları `TAGYIR_ETIL_ALKOL`, listenin dışındadır; ekranda “Doğrulanmadı” yazar, elle giriş açıktır. `ucuncuListeBul`, aynı koddaki bir eşyanın tutarı o tarihte yoksa satırı `tutarYok` ile döner: tür yine seçtirilir, ÖTV alanı dolmaz (2402.90).
 - **KDV 4015.12:** iki kod tıbbi ve veterinerlik eldivenini birlikte kapsar. Oran eşyanın niteliğine göre seçilir (yönetmelik kapsamında %10, dışında %20); seçim yoksa tutar kesinleşmez.

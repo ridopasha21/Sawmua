@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · A.TR ile gelen otomobilde ek mali yükümlülük uyarısı, 2027
+
+- Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile geldiğinde 9079 sayılı Karar’ın uyarısı 2027 tarihlerinde de çıkar. Vergi Masası tutarı yazmaz, elle girilmesini bekler.
+- 2027’de bölünen altı kodun bütün alt kodları kapsanır. [Kaynak](kaynak/2027/9079.md)
+
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
 - Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
