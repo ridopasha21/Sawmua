@@ -3,7 +3,7 @@
 ## 02.01.2027 · A.TR ile gelen otomobilde ek mali yükümlülük uyarısı, 2027
 
 - Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile geldiğinde 9079 sayılı Karar’ın uyarısı 2027 tarihlerinde de çıkar. Vergi Masası tutarı yazmaz, elle girilmesini bekler.
-- 2027’de bölünen altı kodun bütün alt kodları kapsanır. [Kaynak](kaynak/2027/9079.md)
+- 2027’de bölünen altı kodun alt kodlarında uyarı, kapsamın doğrulanmadığını belirtir. [Kaynak](kaynak/2027/9079.md)
 
 ## 02.01.2027 · AB üzerinden A.TR ile gelen eşyada 1–29 Ocak ek mali yükümlülüğü
 

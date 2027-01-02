@@ -20,4 +20,8 @@ export const EMY_9079 = (bas, bit) => [
 const BOLUNEN_2027 = ['870321101000', '870322101000', '870323191100', '870323191200', '870323191300', '870324101000'];
 const ACILIM_2027 = ['870321101011', '870321101019', '870322101011', '870322101019', '870323191111', '870323191119', '870323191211', '870323191219',
   '870323191311', '870323191319', '870324101011', '870324101019'];
-export const EMY_9079_2027 = EMY_9079('2027-01-01', '2027-12-31').map(u => ({ ...u, kodlar: [...OTO.filter(k => !BOLUNEN_2027.includes(k)), ...ACILIM_2027] }));
+export const EMY_9079_2027 = EMY_9079('2027-01-01', '2027-12-31').flatMap(u => [
+  { ...u, kodlar: OTO.filter(k => !BOLUNEN_2027.includes(k)) },
+  { ...u, kodlar: ACILIM_2027, metin: '9079 eski kod eşleşmesi; kapsam doğrulanmadı, resmî cetvel/korelasyon ve A.TR ile kontrol et. Kararın ekinde bu kodun 2027’den önceki hâli var. ' +
+    'Kapsamdaysa ve otomobil bu ülke menşeli olup A.TR ile geliyorsa Diğer Ülkeler sütunundaki gümrük vergisi oranında ek mali yükümlülük alınır. A.TR yoksa bu yükümlülük doğmaz, 0 yaz.' },
+]);
