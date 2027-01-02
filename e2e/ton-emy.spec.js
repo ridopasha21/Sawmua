@@ -35,3 +35,17 @@ test('Vergi Masası ve Araştırma, Kore menşeli bademde Ocak ve Şubat oranlar
     await expect(page.locator('#vergi-haddi')).toContainText('ödenecek vergi tutarına eklenmez');
   }
 });
+
+test('KEMT, dipnotla EMY gelen çayda ve otomobilde boş tutar satırı açar, dipnotsuz kodda açmaz', async ({ page }) => {
+  await page.goto('/kemt/');
+  await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+  const alan = n => page.locator('#row-calc [name="' + n + '"]');
+  await alan('taxDate').fill('2026-12-22');
+  for (const [kod, metin] of [['0902.40.00.00.00', '3.620 $/ton'], ['8703.23.19.11.00', '6.000 ABD Doları/adedin']]) {
+    await alan('gtip').fill(kod);
+    await expect(alan('emy-amount')).toHaveValue('');
+    await expect(page.locator('#calc-tariff-note')).toContainText(metin);
+  }
+  await alan('gtip').fill('0101.21.00.00.00');
+  await expect(alan('emy-amount')).toHaveCount(0);
+});

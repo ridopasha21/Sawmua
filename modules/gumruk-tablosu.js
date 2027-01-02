@@ -218,6 +218,18 @@ export function tonEmyVar(gtip, date) {
   return Boolean(date?.startsWith('2027-') && satir[date <= '2027-01-31' ? 1 : 2]);
 }
 
+/**
+ * Diğer Ülkeler’den alınan, yüzdesi olmayan ek mali yükümlülük (ton başına ya da adet başına en az tutar): KEMT’te EMY satırı boşken
+ * otomatik KDV ve kesin toplam verilmez. Alınmıyorsa kullanıcı 0 yazar. Dönüş: eksik kalemin adı ya da null.
+ * Ocak 2027’de eski oranı bilinmeyen yeni kodda yeni dipnot da bekletir; tutar yazılmaz.
+ */
+export function emyBekleyen(gtip, date) {
+  if (tonEmyVar(gtip, date)) return 'ton başına EMY';
+  const gv = date ? tabloOrani('GV', gtip, date) ?? temelOran('GV', gtip, date, DONEMLER) : null;
+  const not = emyDipnotlari(gv?.footnotes).diger.find(n => /ABD Doları|\$/.test(n.metin));
+  return not ? /\/ton/.test(not.metin) ? 'ton başına EMY' : 'en az tutarlı EMY' : null;
+}
+
 export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
   const yeni = temelOran(kind, gtip, date, donemler);
   if (!yeni || donemler !== DONEMLER || date < '2027-01-01' || date > '2027-12-31') return yeni;

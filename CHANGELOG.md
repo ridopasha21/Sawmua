@@ -4,6 +4,11 @@
 
 - Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
 
+## 02.01.2027 · KEMT’te dipnotla gelen ek mali yükümlülük
+
+- Bekletme 8. fasıldan öbür kodlara genişledi: sarımsak, muz, çay, nişasta, yer fıstığı ve ayçiçeği gibi ton başına EMY’li kodlar ile 87. fasılda “%25 veya en az … dolar/adet” dipnotlu kodlar. 2024 ve 2025 tarihleri de içinde. EMY boşken otomatik KDV ve kesin toplam verilmez, alınmıyorsa 0 yazılır. Oran ve tutar değişmedi.
+- Vergi Masası bu kodlarda EMY girilmeden KDV tutarı göstermez; önce EMY’siz matrahtan hesaplanan tutar görünüyordu.
+
 ## 02.01.2027 · KEMT’te ton başına ek mali yükümlülük
 
 - 8. fasıldaki 11 kodda işlem tarihinde DÜ için ton başına EMY varsa satır açılır. EMY boşken otomatik KDV ve kesin toplam verilmez. Muafiyette 0 girilebilir.
