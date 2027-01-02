@@ -32,6 +32,12 @@
 - 8507.60 alt pozisyonu 2027'de bölündü; 10792 sayılı Kararın lityum iyon pil kontenjanları 15 Şubat 2027'ye kadar yeni kodlarda da gösterilir.
 - Miktarı her yıl yeniden dağıtılan 27 tarım kararı 2027 tarihlerinde de gösterilir. Kullanım dönemi kapalıysa (ör. AB şeftalisi 15.07–31.12) satır “Var” demez, “Dönem dışı” yazar. Kaydı olmayan kodda “yok” denmez, kontrol istenir.
 
+## 02.01.2027 · Akademi: 6183 ve tecil süresi (ORK-17)
+
+- 6183 dersi ve 27 sorusu güncel metinle okundu. “En çok kaç ay tecil edilir?” sorusu iki derste farklı cevap veriyordu: Kanun m.48 4 Haziran 2026’dan beri 72 ay, Tahsilat İşlemleri Tebliği m.23 hâlâ 36 ay yazar. Sorular artık hangi metni sorduğunu söyler.
+- Teminata bağlanan alacakta zamanaşımının, teminatın kalktığı yılı izleyen yılın başında yeniden başladığı eklendi; haciz bildirisinde dayanak m.79/3 oldu. Soru kimlikleri, şıklar ve doğru cevaplar değişmedi.
+- Taksit yetkisi sorusu 5.000.001 TL’yi sorar: tam beş milyonda Tebliğ m.19’un iki bendi çakışıyor. Gümrükte tecil faizinin talep tarihine göre başladığı ve ihtiyati tahakkukun sebepleri eklendi.
+
 ## 02.01.2027 · Vadeli ithalat KKDF rozeti, 2027
 
 - Kodu ve tanımı iki cetvelde aynı kalan eşyada vadeli ithalat KKDF oranı 2027 tarihlerinde de gösterilir. Yeni ve tanımı değişen kodlarda “Doğrulanmadı” yazar.
@@ -74,6 +80,11 @@
 
 - GTİP kartının “İhraç edilecekse” satırı, ham petrol, akaryakıt, LPG ve asfalt kodlarında karayolu ve demiryoluyla ihracat kısıtını, izin yetkisini ve istisnaları gösterir. Deniz, hava ve boru hattı bu Kararın kapsamında değildir.
 - Akaryakıt kodları EPDK'nin 13070 sayılı kararından alındı. Cetvelde akaryakıt başlığında duran öbür kodlarda “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2011-2033.md)
+
+## 02.01.2027 · Harp malzemesinin ihracatı ve transiti, MSB 2026 listesi ve Karar 11068 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, Millî Savunma Bakanlığının 2026 listesindeki eşyaya uyabilecek kodlarda ihracat iznini, listedeki tanımı ve istisnaları gösterir. Tabanca, yivli tüfek, mühimmat, patlayıcı, paraşüt ve gaz maskesi kodları eklendi.
+- Aynı kodlarda 17.03.2026’dan beri transit ve transit ticarette aranan Ticaret Bakanlığı uygunluk yazısı ayrıca yazılır. Liste kod vermediği için hepsi “Doğrulanmadı”dır. [Kaynak](kaynak/ihracat-harp-malzemesi.md)
 
 ## ORK-26 · Vergi motoru denetimi
 
