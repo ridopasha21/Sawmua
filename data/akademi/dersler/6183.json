@@ -72,12 +72,12 @@
       "17"
      ],
      "p": [
-      "İki tedbir ayrı soruna çare olur. Mal kaçacaksa ihtiyati haciz konur; mal tutulur ama henüz satılmaz. Vergi henüz tahakkuk etmemişse ihtiyati tahakkuk yapılır; olağan zamanı beklenmeden tahakkuk ettirilir.",
+      "İki tedbir ayrı soruna çare olur. Mal kaçacaksa ihtiyati haciz konur; mal tutulur ama henüz satılmaz. Vergi henüz tahakkuk etmemişse ve Kanun’da sayılan bir sebep varsa ihtiyati tahakkuk yapılır; olağan zamanı beklenmeden tahakkuk ettirilir.",
       "İhtiyati haciz kanunda sayılan nedenlerden biri varsa, idarenin mahalli en büyük memurunun kararıyla derhâl uygulanır. Belli bir yerleşim yerinin bulunmaması, kaçma ya da mal kaçırma ihtimali, teminat göstermeme, mal bildirimi yapmama bunlardandır.",
       "Borçlu hacizden, yokluğunda yapılmışsa tebliğden itibaren on beş gün içinde itiraz edebilir. Uygun teminat gösterirse haciz kaldırılır."
      ],
      "ornek": "Yükümlünün depodaki malları gece taşıdığı öğrenildi, vade ise iki ay sonra. Mal kaçırma ihtimali olduğu için vade beklenmeden ihtiyati haciz konabilir.",
-     "dikkat": "İhtiyati haciz mala, ihtiyati tahakkuk borca yöneliktir."
+     "dikkat": "İhtiyati haciz mala, ihtiyati tahakkuk borca yöneliktir. İhtiyati tahakkuk her vergi için yapılmaz: m.13’ün 1, 2, 3 ve 5. bentlerindeki sebeplerden biri, m.110’a göre takibat ya da muvazaa delili gerekir."
     },
     {
      "b": "Şirket borcu kimden istenir?",
@@ -117,8 +117,8 @@
      ],
      "p": [
       "Tecil bir af değildir. Borcu vadesinde ödemek, haczin uygulanması ya da malların satılması borçluyu çok zor duruma düşürecekse, idare borcu zamana yayabilir.",
-      "Üç şeyi ara: çok zor durum, yazılı istek ve teminat. Süre en çok yetmiş iki aydır ve faiz alınır. Bu sınır 4 Haziran 2026’ya kadar otuz altı aydı. Kanun belli bir tutara kadar teminat aramaz; tutar değişebildiği için güncel metne bakılır. Haciz yapılmışsa haczedilen mal değeri kadar teminat yerine geçer.",
-      "Gecikme zammı, tecilin yapıldığı güne kadar işler; ondan sonra tecil faizi söz konusudur. Zammın borçluya önceden bildirilmesi gerekmez."
+      "Üç şeyi ara: çok zor durum, yazılı istek ve teminat. Süre en çok yetmiş iki aydır ve faiz alınır. Bu sınır 4 Haziran 2026’ya kadar otuz altı aydı. Kanun belli bir tutara kadar teminat aramaz: m.48/2’deki tutar bir milyon liradır, 11414 sayılı Karar’la (RG 13.06.2026/33279) on milyon lira uygulanır. Tutar değişebilir; ezberleme, güncel metne bak. Haciz yapılmışsa haczedilen mal değeri kadar teminat yerine geçer.",
+      "Gecikme zammı, tecilin yapıldığı güne kadar işler (m.52); ondan sonra tecil faizi söz konusudur. Gümrükte bu gün karar günü değil, yazılı talebin idarenin kaydına girdiği gündür: vadeden sonra istenirse zam talep gününden önce biter, faiz talep günü başlar. Vadesinde ya da daha önce istenirse faiz vadenin ertesi günü başlar (Tahsilat Tebliği m.20 ve 24). Zammın borçluya önceden bildirilmesi gerekmez."
      ],
      "ornek": "Borçlu, sözlü olarak taksit istedi ve ödemeye başladı. Yazılı istek ve idarenin kabulü olmadığı için tecil yoktur; gecikme zammı işlemeye devam eder.",
       "dikkat": "Gümrükteki Tahsilat İşlemleri Tebliği m.23 hâlâ otuz altı ay yazar. Soru Kanun’u mu Tebliğ’i mi soruyor, ona bak."
@@ -144,7 +144,7 @@
     },
     {
      "m": "17",
-     "p": "İhtiyati tahakkuk başka şeydir: henüz tahakkuk etmemiş vergi derhâl tahakkuk ettirilir. Haciz mala, tahakkuk borca yöneliktir."
+     "p": "İhtiyati tahakkuk başka şeydir: maddede sayılan bir sebep varsa henüz tahakkuk etmemiş vergi derhâl tahakkuk ettirilir. Haciz mala, tahakkuk borca yöneliktir."
     },
     {
      "m": "35",

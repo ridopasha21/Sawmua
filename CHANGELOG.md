@@ -19,6 +19,7 @@
 
 - 6183 dersi ve 27 sorusu güncel metinle okundu. “En çok kaç ay tecil edilir?” sorusu iki derste farklı cevap veriyordu: Kanun m.48 4 Haziran 2026’dan beri 72 ay, Tahsilat İşlemleri Tebliği m.23 hâlâ 36 ay yazar. Sorular artık hangi metni sorduğunu söyler.
 - Teminata bağlanan alacakta zamanaşımının, teminatın kalktığı yılı izleyen yılın başında yeniden başladığı eklendi; haciz bildirisinde dayanak m.79/3 oldu. Soru kimlikleri, şıklar ve doğru cevaplar değişmedi.
+- Taksit yetkisi sorusu 5.000.001 TL’yi sorar: tam beş milyonda Tebliğ m.19’un iki bendi çakışıyor. Gümrükte tecil faizinin talep tarihine göre başladığı ve ihtiyati tahakkukun sebepleri eklendi.
 
 ## 02.01.2027 · Vadeli ithalat KKDF rozeti, 2027
 
