@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## ORK-26 · Vergi motoru denetimi
+
+- [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
+
 ## 02.01.2027 · Yassı çelik (2026/17)
 
 - Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.
