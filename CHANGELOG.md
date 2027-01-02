@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · A.TR ile gelen otomobilde ek mali yükümlülük uyarısı, 2027
+
+- Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile geldiğinde 9079 sayılı Karar’ın uyarısı 2027 tarihlerinde de çıkar. Vergi Masası tutarı yazmaz, elle girilmesini bekler.
+- 2027’de bölünen altı kodun alt kodlarında uyarı, kapsamın doğrulanmadığını belirtir. [Kaynak](kaynak/2027/9079.md)
+
 ## 02.01.2027 · Eksik ek mali yükümlülükte KDV bekler
 
 - Vergi Masası, EMY belirlenmeden ÖTV ve KDV tutarı göstermez. Örnek: 01.06.2025’te Çin menşeli altın takıda 7480 sayılı Karar’ın EMY’si boşken 26.000 TL KDV görünüyordu; EMY yazılınca 30.000 TL hesaplanır.
