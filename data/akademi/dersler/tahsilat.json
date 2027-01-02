@@ -545,10 +545,11 @@
       "23"
      ],
      "p": [
-      "Sonradan istenen vergi ve cezalar 6183 sayılı Kanun’a göre taksitlendirilebilir. En uzun süre otuz altı aydır. İdare daha kısa süre verebilir.",
+      "Sonradan istenen vergi ve cezalar 6183 sayılı Kanun’a göre taksitlendirilebilir. Tebliğ’e göre en uzun süre otuz altı aydır; idare daha kısa süre verebilir.",
       "Başvuru gümrük müdürlüğüne yapılır. Tutar beş milyon liradan azsa müdürlük karar verir; beş milyon ve üzerindeyse dosya görüşle bölge müdürlüğüne gider."
      ],
-     "ornek": "Borç 5.000.000 TL ise yetki bölge müdürlüğündedir. 4.999.000 TL olsaydı gümrük müdürlüğü karar verirdi."
+     "ornek": "Borç 5.000.000 TL ise yetki bölge müdürlüğündedir. 4.999.000 TL olsaydı gümrük müdürlüğü karar verirdi.",
+      "dikkat": "6183 m.48’deki üst sınır 4 Haziran 2026’da yetmiş iki aya çıktı. Tebliğ m.23 hâlâ otuz altı ay yazar. Kanun sorulursa 72, Tebliğ sorulursa 36."
     },
     {
      "b": "Çok zor durum nasıl ölçülür?",
@@ -580,7 +581,7 @@
    ],
    "sinav": [
     "Gümrük Kanunu’na göre erteleme, başvurudan itibaren en çok otuz gündür ve teminat ister (m.17).",
-    "6183’e göre tecil ve taksitlendirme en çok otuz altı aydır (m.23).",
+    "Tebliğ’e göre tecil ve taksitlendirme en çok otuz altı aydır (m.23). 6183 m.48’in üst sınırı ise 72 aydır.",
     "Beş milyon liraya kadar olan tutarda gümrük müdürlüğü, bu tutar ve üzerinde bölge müdürlüğü yetkilidir (m.19).",
     "Çok zor durum oranı 1 ve altı ise kabul edilir (m.21).",
     "Taksit aksarsa on beş gün verilir, sonra teminat paraya çevrilir (m.26)."
@@ -605,7 +606,7 @@
      "basliklar": [
       "Konu",
       "Gümrük Kanunu m.198",
-      "6183 m.48"
+      "6183’e göre tecil (Tebliğ m.23)"
      ],
      "satirlar": [
       [
@@ -636,7 +637,7 @@
      "m": "23",
      "f": "4",
      "alinti": "Azami tecil ve taksitlendirme süresi otuz altı aydır",
-     "anlam": "En uzun süre."
+     "anlam": "Tebliğ’deki en uzun süre."
     },
     {
      "m": "17",
@@ -668,7 +669,7 @@
     {
      "id": "tahsilat-tecil-k2",
      "deste": "sure",
-     "on": "6183’e göre en uzun taksit?",
+     "on": "Tahsilat Tebliği’ne göre en uzun taksit?",
      "arka": "36 ay",
      "m": "23"
     },
@@ -746,6 +747,7 @@
    ],
    "tuzak": [
     "Tam beş milyon lirada yetki bölge müdürlüğündedir.",
+    "Tebliğ 36 ay, 6183 m.48 ise 72 ay yazar; hangisinin sorulduğuna bak.",
     "Oranın 1’den büyük olması zor durumu değil, ödeme gücünü gösterir."
    ]
   },
