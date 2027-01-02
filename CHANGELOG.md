@@ -16,6 +16,10 @@
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.392 GTİP’in 2027 KDV oranı işlendi (1.378’i %20, 14’ü %10). 165 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
 - Hurda, basılı kitap, külçe altın ve gümüş ile kıymetli taşta (72 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-39-71.md)
 
+## 02.01.2027 · Tekstil ve deri ürünlerinin ithalat denetimi
+
+- 2027/18 Ek-1’deki 303 GTİP için ürün niteliğine bağlı testler, başvuru ve fiili denetim belgeleri ile geçiş koşulları eklendi.
+
 ## 02.01.2027 · Tıbbi cihazların ithalat denetimi
 
 - Vergi Masası’nda 2027/16 Ek-1’in 71 GTİP’i için ürün koşulları, Ek-2 belgeleri, TAREKS ve geçiş hükümleri gösterilir. [Resmî kaynak](kaynak/2027/ugd-16.md)
