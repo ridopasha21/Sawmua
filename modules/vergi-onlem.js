@@ -16,7 +16,7 @@ import { ugdYukle, ugdSatiri } from './urun-guvenligi.js';
 import { ugd2027Donemi, ugd2027Satiri } from './ugd-2027.js';
 import { kullanilmisYukle, kullanilmisSatiri } from './kullanilmis.js';
 import { kullanilmisArandi, kullanilmisPanel } from './kullanilmis-panel.js';
-import { izinYukle, izinSatiri, izin2027Satiri } from './ithalat-izin.js';
+import { izinYukle, izinSatiri } from './ithalat-izin.js';
 import { donemeGore, guncelListe } from './liste-donemi.js';
 import { btbIndexYukle, btbKod, btbSatiri } from './btb.js';
 import { gozetimYukle, gozetimBul } from './gozetim.js';
@@ -133,7 +133,7 @@ export function digerSatirlar(gtip, tarih, { kosullu = null, tpsa = null, ulke =
     { bolum: 'onlem', id: 'ihtisas', ad: 'İhtisas gümrüğü', ...guncelListe(ihtisasSatiri(d, ihtisas), tarih) },
     { bolum: 'onlem', id: 'denetim', ad: 'Ürün güvenliği ve denetimi', ...(ugd2027Donemi(tarih) ? ugd2027Satiri(d, tarih, ugd ? (ugdSatiri(ugd, d, '2026-12-31').liste ?? []).filter(x => !/\(2026\/(1|6|8|9|10|11|12|14|15|16|17|18|21|31|32|33)\)|\(2026\/3\) · Ek-(?:1|2\/B)\b/.test(x)) : []) : ugd === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.denetim } : donemeGore(ugdSatiri(ugd, d, tarih), ugd, tarih)) },
     { bolum: 'onlem', id: 'kota', ad: 'Tarife kontenjanı ve kota', ...(kontenjan === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kota } : guncelListe(kontenjanSatiri(kontenjan, d, ulke, tarih), tarih)) },
-    { bolum: 'onlem', id: 'izin', ad: 'İthalatı izne tabi eşya', ...(tarih >= '2027-01-01' && tarih <= '2027-12-31' ? izin2027Satiri(izin, d) : izin === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.izin } : donemeGore(izinSatiri(izin, d), izin, tarih)) },
+    { bolum: 'onlem', id: 'izin', ad: 'İthalatı izne tabi eşya', ...(izin === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.izin } : donemeGore(izinSatiri(izin, d), izin, tarih)) },
     { bolum: 'onlem', id: 'kullanilmis', ad: 'Kullanılmış veya yenileştirilmiş eşya', ...(kullanilmis === undefined ? { durum: 'islenmedi', metin: ISLENMEDI, kaynak: RESMI.kullanilmis } : donemeGore(kullanilmisSatiri(kullanilmis, d), kullanilmis, tarih)) },
     ...(btb === undefined ? [] : [{ bolum: 'onlem', id: 'btb', ad: 'Bağlayıcı Tarife Bilgisi', ...btbSatiri(btb, d, tarih, btbKayitlari) }]),
   );
@@ -227,7 +227,7 @@ export async function vergiOnlemCiz(kap, gtip, tarih, { atla = [], gozetim = fal
   try { kontenjan = await kontenjanYukle(); } catch {}
   try { ugd = await ugdYukle(); } catch {}
   try { kullanilmis = await kullanilmisYukle(tarih); } catch {}
-  try { izin = await izinYukle(); } catch {}
+  try { izin = await izinYukle(tarih); } catch {}
   if (gozetim) { try { gzVeri = await gozetimYukle(); } catch {} }
   let btb, btbKayitlari;
   if (bolumler.some(([b]) => b === 'onlem') && !atla.includes('btb')) {

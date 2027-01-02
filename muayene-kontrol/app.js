@@ -54,7 +54,7 @@ async function hesapla() {
     return;
   }
   const veri = g.usul === 'ticari' && g.kapsandi
-    ? await Promise.all([izinYukle(), ugdYukle(), kosulluYukle(g.tarih)].map(p => p.catch(() => null)))
+    ? await Promise.all([izinYukle(g.tarih), ugdYukle(), kosulluYukle(g.tarih)].map(p => p.catch(() => null)))
     : [];
   if (s !== surum) return;
   const satirlar = muayeneKontrolListesi(g, { izin: veri[0], ugd: veri[1], kosullu: veri[2] });

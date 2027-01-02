@@ -13,9 +13,10 @@ const tl = v => (Math.round(v * 100) / 100).toLocaleString('tr-TR');
 const KAYNAK = { gozetim: ['gözetim', gozetimYukle], tpsa: ['damping ve korunma', tpsaYukle], ihtisas: ['ihtisas gümrüğü', ihtisasYukle], ugd: ['ürün güvenliği', ugdYukle], izin: ['ithalat izni', izinYukle] };
 
 export function soruKur(host, { agacYukle, kodaGit, tarih }) {
-  let poz = '', aday = [], arama = '', kok = null, yol = [], no = 0, veriSoz = null, onbellek = new Map();
-  const veriYukle = () => veriSoz ??= Promise.all(Object.entries(KAYNAK).map(async ([k, [ad, f]]) => { try { return [k, await f(), null]; } catch { return [k, null, ad]; } }))
-    .then(l => { const eksik = l.filter(x => x[2]).map(x => x[2]); if (eksik.length) veriSoz = null; return { veri: Object.fromEntries(l.map(([k, v]) => [k, v])), eksik }; });
+  let veriYili = '', poz = '', aday = [], arama = '', kok = null, yol = [], no = 0, veriSoz = null, onbellek = new Map();
+  // İzin listesi yıllıktır: tarih başka yıla geçince listeler yeniden alınır.
+  const veriYukle = () => { const t = tarih(), yil = String(t ?? '').slice(0, 4); if (yil !== veriYili) { veriYili = yil; veriSoz = null; onbellek = new Map(); } return veriSoz ??= Promise.all(Object.entries(KAYNAK).map(async ([k, [ad, f]]) => { try { return [k, await (k === 'izin' ? f(t) : f()), null]; } catch { return [k, null, ad]; } }))
+    .then(l => { const eksik = l.filter(x => x[2]).map(x => x[2]); if (eksik.length) veriSoz = null; return { veri: Object.fromEntries(l.map(([k, v]) => [k, v])), eksik }; }); };
 
   async function ac(p, adaylar = [p], q = '') {
     poz = p; aday = adaylar; arama = q; kok = null; yol = [];

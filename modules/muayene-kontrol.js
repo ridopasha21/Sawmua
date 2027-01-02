@@ -3,7 +3,7 @@ import { DONEMLER } from '../data/donemler.js';
 import { cetvelBul, donemKodlari } from './donem.js';
 import { donemDisi } from './liste-donemi.js';
 import { URL as YOLCU_KAYNAK } from '../data/yolcu/mevzuat.js';
-import { izinBul, izinGenel, KAYNAK as IZIN } from './ithalat-izin.js';
+import { izinBul, izinGenel, izinKaynagi } from './ithalat-izin.js';
 import { ugdBul } from './urun-guvenligi.js';
 import { kosulluUyarilar } from './mense.js';
 import { vergiOzeti } from './gtip-karti.js';
@@ -73,7 +73,7 @@ export function muayeneKontrolListesi(girdi, { izin, ugd, kosullu } = {}) {
   const izinBelgeleri = [...new Map(izinler.map(x => [x.teblig.no, x.teblig])).values()];
   rows.push(satir('izin', 'İthalat izni ve uygunluk belgesi', izinBelgeleri.length || genel.length ? 'kosullu' : 'dogrulanmadi',
     izinBelgeleri.length || genel.length ? adayNotu(izin) : anlik(izin, t, 'GTİP’ten bağımsız izinleri de kontrol et.'),
-    izinBelgeleri.length ? izinBelgeleri.map(x => kaynak('İthalat ' + x.no + ' · ' + x.ad, x.url)) : [IZIN],
+    izinBelgeleri.length ? izinBelgeleri.map(x => kaynak('İthalat ' + x.no + ' · ' + x.ad, x.url)) : [izinKaynagi(izin)],
     [...izinBelgeleri.map(x => 'İthalat ' + x.no + ' · ' + (x.kurum && x.tur !== 'kurum' ? x.kurum + ': ' : '') + x.belge), ...genel.map(x => 'İthalat ' + x.no + ' · ' + x.metin)]));
   const ugr = kapsandi && belgeTarihi(ugd, t) ? ugdBul(ugd, d, t) : { kesin: [], olasi: [] };
   const ugdKayit = [...new Map(ugr.kesin.map(x => [x.teblig.no + ':' + x.ek.ek, x])).values()];

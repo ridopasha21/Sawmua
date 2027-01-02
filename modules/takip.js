@@ -76,7 +76,7 @@ export function onlemOzeti(gtip, tarih, veri = {}) {
 
 /** Listeleri yükler; açılamayan liste null döner, ötekiler etkilenmez. */
 export async function onlemVerisi(tarih) {
-  const yukleyiciler = { gozetim: gozetimYukle, tpsa: tpsaYukle, ugd: ugdYukle, izin: izinYukle, ihtisas: ihtisasYukle, kontenjan: kontenjanYukle, kullanilmis: () => kullanilmisYukle(tarih), kosullu: kosulluYukle };
+  const yukleyiciler = { gozetim: gozetimYukle, tpsa: tpsaYukle, ugd: ugdYukle, izin: () => izinYukle(tarih), ihtisas: ihtisasYukle, kontenjan: kontenjanYukle, kullanilmis: () => kullanilmisYukle(tarih), kosullu: kosulluYukle };
   return Object.fromEntries(await Promise.all(Object.entries(yukleyiciler).map(async ([ad, fn]) => [ad, await fn().catch(() => null)])));
 }
 

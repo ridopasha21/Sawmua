@@ -23,7 +23,7 @@ Veri yenilemeden ya da betik çalıştırmadan önce okunur. Kullanım her dosya
 | `import-ihtisas.py` | İhtisas gümrükleri |
 | `import-kontenjan.py` | Tarım kontenjanları |
 | `import-urun-guvenligi.py` | Ürün güvenliği tebliğleri (2026/35 helal ve 2026/21 ticari kalite dahil) |
-| `import-ithalat-izin.py` | İzne tabi eşya, 2026 ithalat tebliğleri |
+| `import-ithalat-izin.py` | İzne tabi eşya, 2026 ithalat tebliğleri; 2027 için `--yil 2027` |
 | `kullanilmis-ocr/` | Kullanılmış veya yenileştirilmiş eşya (`data/gumruk/kullanilmis.json`) |
 | `import-btb.py` | Bağlayıcı Tarife Bilgisi geçerli kayıtları → `data/btb/`; görseller kopyalanmaz, Bakanlığın adresinden açılır (kopyalamak için proje sahibine ayrıca sorulur) |
 | `tasit-teblig-metin.py` | Taşıt Tebliği Seri No: 1 tam metni |

@@ -42,7 +42,7 @@ const ilk = new URLSearchParams(location.search).get('gtip');
 if (ilk && /^[\d.\s]{4,}$/.test(ilk)) $('gtip').value = noktali(ilk.replace(/\D/g, ''));
 
 async function veriler() {
-  const [i, gz, tp, ih, ug, iz, kt, ku] = await Promise.all([cetvelIndeksi(), ...[gozetimYukle, tpsaYukle, ihtisasYukle, ugdYukle, izinYukle, kontenjanYukle, kullanilmisYukle].map(f => f().catch(() => null))]);
+  const [i, gz, tp, ih, ug, iz, kt, ku] = await Promise.all([cetvelIndeksi(), ...[gozetimYukle, tpsaYukle, ihtisasYukle, ugdYukle, izinYukle, kontenjanYukle, kullanilmisYukle].map(f => (f === izinYukle ? f($('tarih').value || bugun) : f()).catch(() => null))]);
   idx = i; kodlar ??= idx.map(x => x.r[0]).filter(c => /^\d{12}$/.test(c)).sort();
   await emsalKur();
   return { gozetim: gz, tpsa: tp, ihtisas: ih, ugd: ug, izin: iz, kontenjan: kt, kullanilmis: ku };
