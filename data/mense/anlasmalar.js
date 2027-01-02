@@ -1,10 +1,10 @@
 // Menşe: anlaşma ortakları, belgeleri, süreleri ve Türkiye PEM Matrisi.
 // Kaynaklar: her anlaşmanın menşe yönetmeliği (sitenin Mevzuat kitaplığındaki resmî metin), ticaret.gov.tr serbest ticaret anlaşmaları
-// sayfası ve 20.5.2026 tarihli Türkiye PEM Matrisi. Kontrol günü KONTROL. Matris yenilenince SATIRLAR ile MATRIS_TARIHI değişir; eski harf MATRIS_DEGISIM'e değişim günüyle yazılır.
+// sayfası ve 31.12.2026 tarihli Türkiye PEM Matrisi (1.1.2027 itibarıyla). Kontrol günü KONTROL. Matris yenilenince SATIRLAR ile MATRIS_TARIHI değişir; eski harf MATRIS_DEGISIM'e değişim günüyle yazılır.
 
 export const KONTROL = '2026-12-24';
-export const MATRIS_TARIHI = '2026-05-20';
-export const MATRIS_URL = 'https://ticaret.gov.tr/duyurular/turkiye-pem-matrisi-guncellemesi-20-mayis-2026';
+export const MATRIS_TARIHI = '2027-01-01';
+export const MATRIS_URL = 'https://ticaret.gov.tr/dis-iliskiler/avrupa-birligi/pan-avrupa-akdeniz-tercihli-mense-kurallari/pem-turkiye-matrisi/31-aralik-2026-tarihli-duyuru';
 export const STA_URL = 'https://ticaret.gov.tr/dis-iliskiler/serbest-ticaret-anlasmalari/yururlukte-bulunan-stalar';
 
 /** Kural takımları. ay: belgenin geçerliliği; esik: onaylanmış ihracatçı olmadan beyan sınırı; tolerans: listenin izin vermediği menşeli olmayan girdi için yüzde. */
@@ -24,12 +24,12 @@ export const ANLASMALAR = [
   PEM('bosna', 'Bosna-Hersek', ['Bosna-Hersek'], null, 'Kümülasyon ibaresini belgede aramayacağını bildirdi.'),
   PEM('kmakedonya', 'Kuzey Makedonya', ['Kuzey Makedonya'], '1.1.2025', 'Anlaşmanın menşe protokolünü PEM Konvansiyonu’nun yürürlükteki son metnine bağlayan 1/2025 sayılı Ortak Komite Kararı, 12139 sayılı Kararla onaylandı (Resmî Gazete, 24.12.2026). Karar 1.1.2025’ten itibaren uygulanır; yürürlüğe girdiği gün metinde yazmaz, anlaşmanın 34. maddesine bırakılmıştır. Matristeki kural değişmedi: 2023 kuralları.'),
   PEM('karadag', 'Karadağ', ['Karadağ'], null),
-  PEM('kosova', 'Kosova', ['Kosova'], null, 'EFTA ülkeleriyle arasında matriste kural yok; Türkiye, Kosova ve EFTA üçlüsünde çapraz kümülasyon kurulamaz.'),
+  PEM('kosova', 'Kosova', ['Kosova'], null, 'Kosova ile Norveç ve İzlanda arasında 1.9.2026’dan, İsviçre ve Lihtenştayn ile 1.10.2026’dan itibaren 2023 kuralları uygulanır.'),
   PEM('sirbistan', 'Sırbistan', ['Sırbistan'], '13.2.2026'),
   PEM('arnavutluk', 'Arnavutluk', ['Arnavutluk'], '5.5.2026', 'Yeni kurallara 5.5.2026’da geçti.'),
   PEM('moldova', 'Moldova', ['Moldova'], '20.2.2026'),
   PEM('gurcistan', 'Gürcistan', ['Gürcistan'], null),
-  { ...PEM('ukrayna', 'Ukrayna', ['Ukrayna'], '1.10.2026', 'Anlaşma 1.10.2026’da yürürlüğe girdi ama gümrük vergisi indirimleri 1.1.2027’den itibaren uygulanır (Bakanlığın 6.10.2026 tarihli anlaşma sayfası). PEM Yönetmeliği kapsamına 31.10.2026’da alındı (m.2/1-m). Bakanlığın yayımladığı son matriste (20.5.2026) Ukrayna yok: yeni tablo yayımlanana kadar çapraz kümülasyonu var sayma.'), indirimBasla: '2027-01-01' },
+  { ...PEM('ukrayna', 'Ukrayna', ['Ukrayna'], '1.10.2026', 'Anlaşma 1.10.2026’da yürürlüğe girdi ama gümrük vergisi indirimleri 1.1.2027’den itibaren uygulanır (Bakanlığın 6.10.2026 tarihli anlaşma sayfası). PEM Yönetmeliği kapsamına 31.10.2026’da alındı (m.2/1-m). Türkiye ile Ukrayna arasında 1.1.2027’den itibaren 2023 kuralları uygulanır. Çapraz kümülasyon için diğer ülkeler arasındaki bağları da kontrol et.'), indirimBasla: '2027-01-01' },
   PEM('faroe', 'Faroe Adaları', ['Faroe Adaları'], null),
   PEM('fas', 'Fas', ['Fas'], null, 'Matriste T/R görünür: 2023 kuralları.'),
   PEM('filistin', 'Filistin', ['Filistin'], null),
@@ -59,40 +59,40 @@ export const ANLASMALAR = [
 export const TUR_ADI = { GB: 'Gümrük birliği', STA: 'Serbest ticaret anlaşması', TTA: 'Tercihli ticaret anlaşması', 'Çok taraflı': 'Çok taraflı tercihli sistem', 'Tek taraflı': 'Tek taraflı indirim' };
 export const anlasmaBul = id => ANLASMALAR.find(a => a.id === id) ?? null;
 
-// ---------- Türkiye PEM Matrisi, Tablo I (20.5.2026) ----------
+// ---------- Türkiye PEM Matrisi, Tablo I (1.1.2027) ----------
 // C: 2012 kuralları · R: 2023 kuralları · T: 2023 kurallarına dayanan geçiş protokolü (R ile aynı kurallar) · B: iki takım birlikte · . : anlaşma ya da kural yok
 export const MATRIS_ULKE = [['EU', 'AB (tarım ve AKÇT)'], ['CH', 'İsviçre, Lihtenştayn'], ['IS', 'İzlanda'], ['NO', 'Norveç'], ['FO', 'Faroe Adaları'], ['EG', 'Mısır'], ['MA', 'Fas'], ['PS', 'Filistin'], ['TN', 'Tunus'], ['TR', 'Türkiye'],
-  ['AL', 'Arnavutluk'], ['BA', 'Bosna-Hersek'], ['KO', 'Kosova'], ['ME', 'Karadağ'], ['MK', 'Kuzey Makedonya'], ['RS', 'Sırbistan'], ['MD', 'Moldova'], ['GE', 'Gürcistan']];
+  ['AL', 'Arnavutluk'], ['BA', 'Bosna-Hersek'], ['KO', 'Kosova'], ['ME', 'Karadağ'], ['MK', 'Kuzey Makedonya'], ['RS', 'Sırbistan'], ['MD', 'Moldova'], ['GE', 'Gürcistan'], ['UA', 'Ukrayna']];
 const SATIRLAR = {
-  EU: '-RRRRTTTRRRRRRRRRR', CH: 'R-RRCCCCRRRR.RRRRR', IS: 'RR-RCCCCRRRR.RRRRR', NO: 'RRR-RCCCRRRR.RRRRR', FO: 'RCCR-....R........', EG: 'TCCC.-C.CB.....C..',
-  MA: 'TCCC.C-.CT........', PS: 'TCCC...-.R........', TN: 'RRRR.CC.-C........', TR: 'RRRRRBTRC-RRRRRRRR', AL: 'RRRR.....R-RRRRRR.', BA: 'RRRR.....RR-RRRRR.',
-  KO: 'R........RRR-RRRR.', ME: 'RRRR.....RRRR-RRR.', MK: 'RRRR.....RRRRR-RR.', RS: 'RRRR.C...RRRRRR-R.', MD: 'RRRR.....RRRRRRR-.', GE: 'RRRR.....R.......-',
+  EU: '-RRRRTTRRRRRRRRRRRR', CH: 'R-RRRCCCRRRRRRRRRRC', IS: 'RR-RCCCCRRRRRRRRRRC', NO: 'RRR-RCCCRRRRRRRRRRC', FO: 'RRCR-....R.........', EG: 'TCCC.-C.CB.....C...',
+  MA: 'TCCC.C-.CT.........', PS: 'RCCC...-.R.........', TN: 'RRRR.CC.-C.........', TR: 'RRRRRBTRC-RRRRRRRRR', AL: 'RRRR.....R-RRRRRR..', BA: 'RRRR.....RR-RRRRR..',
+  KO: 'RRRR.....RRR-RRRR..', ME: 'RRRR.....RRRR-RRR..', MK: 'RRRR.....RRRRR-RR.R', RS: 'RRRR.C...RRRRRR-R..', MD: 'RRRR.....RRRRRRR-.R', GE: 'RRRR.....R.......-C', UA: 'RCCC.....R....R.RC-',
 };
 /**
- * İşlem tarihine göre matris. Bakanlığın 1.1.2026 (31.12.2025), 24.2.2026, 6.3.2026 ve 20.5.2026 tabloları karşılaştırıldı; aralarında değişen ikililer bunlardır:
+ * İşlem tarihine göre matris. Bakanlığın 1.1.2026 (31.12.2025), 24.2.2026, 6.3.2026, 20.5.2026 ve 1.1.2027 tabloları karşılaştırıldı; aralarında değişen ikililer bunlardır:
  * [ülke, ülke, yeni kuralın uygulanmaya başladığı gün, o günden önceki harf]. Gün, Tablo II’den; Arnavutluk’ta Bakanlığın 20.5.2026 duyurusundan
  * (Tablo II oraya geriye dönük geçerlilik günü olan 1.1.2025’i yazar, uygulama 5.5.2026’da başladı).
  * MATRIS_ILK’ten önceki işlem için tablo kaydı yoktur; sonuç “doğrulanmadı” olur.
  */
 export const MATRIS_ILK = '2026-01-01';
-export const MATRIS_DEGISIM = [['TR', 'RS', '2026-02-13', 'C'], ['TR', 'MD', '2026-02-20', 'C'], ['TR', 'EG', '2026-02-26', 'C'], ['TN', 'CH', '2026-03-01', 'C'], ['TN', 'IS', '2026-03-01', 'C'], ['TN', 'NO', '2026-03-01', 'C'], ['TR', 'AL', '2026-05-05', 'C']];
+export const MATRIS_DEGISIM = [['TR', 'RS', '2026-02-13', 'C'], ['TR', 'MD', '2026-02-20', 'C'], ['TR', 'EG', '2026-02-26', 'C'], ['TN', 'CH', '2026-03-01', 'C'], ['TN', 'IS', '2026-03-01', 'C'], ['TN', 'NO', '2026-03-01', 'C'], ['TR', 'AL', '2026-05-05', 'C'],
+  ['FO', 'CH', '2026-06-01', 'C'], ['EU', 'PS', '2026-07-28', 'T'], ['KO', 'IS', '2026-09-01', null], ['KO', 'NO', '2026-09-01', null], ['KO', 'CH', '2026-10-01', null],
+  ['TR', 'UA', '2027-01-01', null]];
 /**
  * Bakanlık tablosunun tek başına kesin sonuç vermediği hücreler. diger: öbür resmî tablodaki harf; sonuç iki harfte farklı çıkıyorsa “doğrulanmadı” yazılır.
  * Türkiye için Bakanlığın duyurduğu tablo esastır (PEM m.10/13); AB ve EFTA tablosu bir hücrenin eskidiğini gösterir, Türkiye için sonucu tek başına belirlemez.
  * bas dahil, bit hariç. Bakanlık yeni tablo yayımlayınca SATIRLAR ile birlikte bu liste de yenilenir.
  */
-const YENI = (ad, gun, eski) => `${ad} arasında Bakanlığın 20.5.2026 tarihli tablosu ${eski}; Avrupa Komisyonunun 2026 duyuruları ve EFTA’nın 1.10.2026 tablosu ise ${gun} gününden beri yeni kuralı gösteriyor. Bakanlık tablosu yenilenmediği için Türkiye’deki uygulama teyit edilemedi.`;
 export const MATRIS_BELIRSIZ = [
   { cift: ['EG', 'RS'], bit: '2026-02-24', diger: null, not: 'O gün geçerli matrisin iki tablosu Mısır ile Sırbistan için farklı: ilk tablo boş, ikinci tablo eski kuralın 1.9.2025’te başladığını yazıyor. AB Resmî Gazetesi’ndeki tablo da (C/2025/6212) aynı günü gösterir, ama Türkiye için tek başına yeterli sayılmadı.' },
-  { cift: ['FO', 'CH'], bas: '2026-06-01', diger: 'R', not: YENI('Faroe Adaları ile İsviçre ve Lihtenştayn', '1.6.2026', 'eski kuralı yazıyor') },
-  { cift: ['KO', 'NO'], bas: '2026-09-01', diger: 'R', not: YENI('Kosova ile Norveç', '1.9.2026', 'kural göstermiyor') },
-  { cift: ['KO', 'IS'], bas: '2026-09-01', diger: 'R', not: YENI('Kosova ile İzlanda', '1.9.2026', 'kural göstermiyor') },
-  { cift: ['KO', 'CH'], bas: '2026-10-01', diger: 'R', not: YENI('Kosova ile İsviçre ve Lihtenştayn', '1.10.2026', 'kural göstermiyor') },
 ];
 /** Hücrenin belirsizlik kaydı; tarih verilmezse bugünkü durum (bit’i olmayan kayıtlar). */
 export const matrisBelirsiz = (a, b, tarih = null) => MATRIS_BELIRSIZ.find(({ cift, bas, bit }) => cift.includes(a) && cift.includes(b) && a !== b && (tarih ? (!bas || tarih >= bas) && (!bit || tarih < bit) : !bit)) ?? null;
 /** tarih verilmezse son matris okunur. */
-export const matrisHarf = (a, b, tarih = null) => { const e = tarih && MATRIS_DEGISIM.find(([x, y, gun]) => ((x === a && y === b) || (x === b && y === a)) && tarih < gun); if (e) return e[3]; const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
+export const matrisHarf = (a, b, tarih = null) => {
+  // Ukrayna önceki Türkiye tablolarında yok. Üçüncü ülkelerin eski ikili tarihlerini geriye uygulama.
+  if ((a === 'UA' || b === 'UA') && tarih && tarih < '2027-01-01') return null;
+  const e = tarih && MATRIS_DEGISIM.find(([x, y, gun]) => ((x === a && y === b) || (x === b && y === a)) && tarih < gun); if (e) return e[3]; const j = MATRIS_ULKE.findIndex(([k]) => k === b); const h = SATIRLAR[a]?.[j]; return !h || h === '.' ? null : h; };
 /** İki ülke arasında uygulanan kural takımları: ['2012'], ['2023'], ikisi ya da []. */
 const TAKIM = { C: ['2012'], R: ['2023'], T: ['2023'], B: ['2012', '2023'] };
 export const matrisKural = (a, b, tarih = null) => TAKIM[matrisHarf(a, b, tarih)] ?? [];

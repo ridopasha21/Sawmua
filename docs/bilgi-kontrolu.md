@@ -34,7 +34,7 @@ Sitedeki bilgiler her çarşamba ve pazar akşamı kısım kısım yeniden okunu
 
 | Ders | Son kontrol | Bulgu |
 | --- | --- | --- |
-| `657` 657 | – | |
+| `657` 657 | – | Ders bütün olarak okunmadı. 02.01.2027’de yalnız `disiplin` ve `usul` konuları (m.122, 125–145; anlatım, kartlar, 28 soru) mevzuat.gov.tr metniyle okundu: yanlış cevap yok; bir fıkra numarası, iptal sonrası sürenin başlangıcı ve savunmayı kimin istediği düzeltildi. |
 | `4458` 4458 | – | Ders bütün olarak okunmadı. 02.01.2027’de yalnız m.234–242 (anlatım ve sekiz soru) mevzuat.gov.tr metniyle okundu: iki ceza hesabına eksik olan rejim bilgisi eklendi, idari işlemle yasak ile kanun gereği yasak ayrıldı. |
 | `gy` Yönetmelik | – | |
 | `5607` 5607 | – | |

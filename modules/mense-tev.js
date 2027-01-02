@@ -37,7 +37,8 @@ export const tamKumulSorulur = (yol, tekstil) => fasilSorulur(yol) && tekstil ==
  */
 export function kumulKurulur(mense, varis, yasak, tarih = null) {
   const a = kod(mense), v = kod(varis);
-  if (!a || !v) return (a || mense === 'Ukrayna') && (v || varis === 'Ukrayna') ? 'matriste-yok' : false;
+  if (!a || !v) return false;
+  if ((a === 'UA' || v === 'UA') && tarih && tarih < TEV_VARIS.ukrayna[0].basla) return 'matriste-yok';
   if (a === v) return true;
   if (tarih && tarih < MATRIS_ILK) return 'eski-matris';
   const r = caprazKontrol({ girdiler: [a], uretici: 'TR', varis: v, tarih });
@@ -237,7 +238,7 @@ function tamKumulMetni(varis) {
 }
 
 // ---------- Tablolar ----------
-const GRUPLAR = ['Avrupa Birliği', ...Object.keys(MATRIS_KODU), 'Ukrayna', 'Birleşik Krallık', 'Güney Kore', 'Singapur', 'Malezya', 'Şili', 'Morityus', 'Venezuela', 'Birleşik Arap Emirlikleri', 'Katar', 'Maldivler'];
+const GRUPLAR = ['Avrupa Birliği', ...Object.keys(MATRIS_KODU), 'Birleşik Krallık', 'Güney Kore', 'Singapur', 'Malezya', 'Şili', 'Morityus', 'Venezuela', 'Birleşik Arap Emirlikleri', 'Katar', 'Maldivler'];
 /** Seçilen varış, belge ve ürün için girdi menşeine göre sonuç; aynı sonucu verenler tek satırda toplanır. */
 export function girdiTablosu(g) {
   const satir = new Map();

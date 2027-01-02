@@ -78,7 +78,7 @@ test('çapraz kümülasyon: matris bakışık, zincirde aynı kural aranır', ()
   const fas = caprazKontrol({ girdiler: ['MA'], uretici: 'TR', varis: 'CH' });
   assert.deepEqual([fas.kurallar, fas.gecirgenlik], [[], null]);
   assert.deepEqual(caprazKontrol({ girdiler: ['EG'], uretici: 'TR', varis: 'TN' }).kurallar, ['2012']);
-  assert.equal(caprazKontrol({ girdiler: ['KO'], uretici: 'TR', varis: 'CH' }).kopuk.length, 1);
+  assert.equal(caprazKontrol({ girdiler: ['KO'], uretici: 'TR', varis: 'CH' }).kurallar.includes('2023'), true);
   assert.equal(caprazKontrol({ girdiler: ['CH'], uretici: 'MA', varis: 'EU', fasil: '72' }).gecirgenlik, 'olabilir');
   assert.equal(caprazKontrol({ girdiler: ['CH'], uretici: 'MA', varis: 'EU', fasil: '20' }).gecirgenlik, 'yok');
   assert.ok(caprazKontrol({ girdiler: [''], uretici: 'TR', varis: 'CH' }).eksik);

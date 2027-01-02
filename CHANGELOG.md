@@ -1,9 +1,20 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Türkiye PEM Matrisi (ORK-30B)
+
+[31 Aralık duyurusundaki](https://ticaret.gov.tr/dis-iliskiler/avrupa-birligi/pan-avrupa-akdeniz-tercihli-mense-kurallari/pem-turkiye-matrisi/31-aralik-2026-tarihli-duyuru) 1 Ocak 2027 matrisi işlendi. Ukrayna eklendi. Kosova ve Faroe bağlarında Tablo II başlangıçları esas alındı. TEV kontrol sınırı değişmedi.
+
 ## 02.01.2027 · Gözetimde bölünen kodlar (ORK-08)
 
 - 31.12.2026 tarihli 26 gözetim tebliğinin 246 satırı Resmî Gazete’den ikinci kez okundu; kod, eşik ve birimde fark çıkmadı. 2020/8’in kaldırılması ve 2022/1’in yeni satırları da uyuştu.
 - Kodu 2027 cetvelinde bölünen ama tebliği değişmeyen satırlarda (lityum akü, arazi forklifti, ısıya dayanıklı cam, ham ayçiçeği yağı) yeni kod “kayıt yok” diyordu. Artık eski kodun eşiği “Doğrulanmadı” uyarısıyla görünür; Sörf “olası” der, Takip ve tarife saptırması bu kodları gözetimsiz saymaz. [Kaynak](kaynak/2027/gozetim.md)
+
+## 02.01.2027 · Akademi: 657 disiplin konuları (ORK-17)
+
+- Disiplin cezaları ve disiplin usulü konuları (anlatım, kartlar, 28 soru) 657 sayılı Kanunun güncel metniyle okundu; cevap anahtarında yanlış çıkmadı.
+- Yargı kararıyla iptal edilen cezanın yeniden verilmesinde sürenin, kararın idareye ulaşmasıyla başladığı yazıldı (m.127). Savunmayı disiplin amirinin istediği, Disiplin Yönetmeliği m.30 ile birlikte açıklandı. İtirazın kabulü, benzer fiiller ve başarı belgesi için kısa notlar eklendi.
+- Silinme sorusunun dayanağı m.133/1 olarak düzeltildi, eksik alt bentler yazıldı.
+- Savunma süresi sorusunun köküne dayandığı madde yazıldı. Soru kimlikleri, şıklar, doğru cevaplar ve hazır ses kayıtları değişmedi.
 
 ## 02.01.2027 · Menşe TEV tarih kontrolü (ORK-30)
 

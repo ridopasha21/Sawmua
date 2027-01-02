@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { GIRDI_BELGE, DURUM_ADI, VARISLAR, fasilSorulur, girdiTablosu, kapsamSorulur, kumulKurulur, kumulSorulur, tamKumulBag, tamKumulSorulur, tamSartSorulur, tevSonuc as tevSonucHam, varisTablosu, varisYollari } from '../modules/mense-tev.js';
 import { ULKE_ADLARI, atifParcala, maddeBul } from '../modules/mense-rehber.js';
-import { ANLASMALAR, MATRIS_BELIRSIZ, MATRIS_DEGISIM, MATRIS_ILK, MATRIS_TARIHI, MATRIS_ULKE, anlasmaBul, digerKural, matrisBelirsiz, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
+import { ANLASMALAR, MATRIS_BELIRSIZ, MATRIS_DEGISIM, MATRIS_ILK, MATRIS_TARIHI, MATRIS_ULKE, anlasmaBul, matrisBelirsiz, matrisHarf, matrisKural } from '../data/mense/anlasmalar.js';
 import { MATRIS_KODU, TAM_GENIS, TEK_ULKE, TEV_VARIS, YASAK } from '../data/mense/tev.js';
 import { DUZENLEMELER } from '../data/mense/mevzuat.js';
 
@@ -62,9 +62,9 @@ test('PEM: 50-63 dışında YOK, 50-63’te üçüncü ülke girdisi VAR; fasıl
   assert.equal(d({ varis: 'Karadağ', belge: 'eur1', mense: 'Bosna-Hersek', tekstil: true, girdiBelge: 'yok' }), 'var');
 });
 
-test('kümülasyon matristen gelir: Gürcistan-Karadağ ve Kosova-EFTA kurulmaz, Ukrayna bilinmez', () => {
+test('kümülasyon matristen gelir: Gürcistan-Karadağ ve Ağustos 2026’da Kosova-EFTA kurulmaz, Ukrayna 2026 tablosunda yok', () => {
   assert.equal(kumulKurulur('Norveç', 'İsviçre', 'pem'), true); assert.equal(kumulKurulur('Kosova', 'Norveç', 'pem', '2026-08-31'), false); assert.equal(kumulKurulur('Gürcistan', 'Karadağ', 'pem'), false);
-  assert.equal(kumulKurulur('Ukrayna', 'Norveç', 'pem'), 'matriste-yok'); assert.equal(kumulKurulur('Mısır', 'Tunus', 'pem2012'), true); assert.equal(kumulKurulur('Almanya', 'Tunus', 'pem2012'), false); assert.equal(kumulKurulur('Çin', 'Norveç', 'pem'), false);
+  assert.equal(kumulKurulur('Ukrayna', 'Norveç', 'pem', '2026-12-31'), 'matriste-yok'); assert.equal(kumulKurulur('Mısır', 'Tunus', 'pem2012'), true); assert.equal(kumulKurulur('Almanya', 'Tunus', 'pem2012'), false); assert.equal(kumulKurulur('Çin', 'Norveç', 'pem'), false);
   assert.match(tevSonuc({ varis: 'Norveç', belge: 'eur1', mense: 'Ukrayna', tekstil: true }).kosullar.join(' '), /Matrisinde yok/);
 });
 
@@ -172,7 +172,7 @@ test('1.1.2026 matrisi: 31.12.2025 tarihli Tablo I ile kayıt aynı; tek fark ç
   // Bakanlığın PDF’inden okunan satırlar (sütunlar MATRIS_ULKE sırasında). T ile R aynı kural takımıdır.
   const TABLO = { EU: '-RRRRTTTTRRRRRRRRR', CH: 'R-RRCCCCCRRR.RRRRR', IS: 'RR-RCCCCCRRR.RRRRR', NO: 'RRR-RCCCCRRR.RRRRR', FO: 'RCCR-....R........', EG: 'TCCC.-C.CC........', MA: 'TCCC.C-.CT........', PS: 'TCCC...-.R........', TN: 'TCCC.CC.-C........', TR: 'RRRRRCTRC-CRRRRCCR',
     AL: 'RRRR.....C-RRRRRR.', BA: 'RRRR.....RR-RRRRR.', KO: 'R........RRR-RRRR.', ME: 'RRRR.....RRRR-RRR.', MK: 'RRRR.....RRRRR-RR.', RS: 'RRRR.....CRRRRR-R.' };
-  const kod = MATRIS_ULKE.map(([k]) => k), takim = { C: '2012', R: '2023', T: '2023', '.': '' }, fark = [];
+  const kod = MATRIS_ULKE.map(([k]) => k).filter(k => k !== 'UA'), takim = { C: '2012', R: '2023', T: '2023', '.': '' }, fark = [];
   for (const [a, satir] of Object.entries(TABLO)) { assert.equal(satir.length, kod.length, a); [...satir].forEach((h, i) => { if (h !== '-' && takim[h] !== matrisKural(a, kod[i], MATRIS_ILK).join()) fark.push(a + kod[i]); }); }
   assert.deepEqual(fark, ['EGRS', 'RSEG']);
   assert.equal(Boolean(matrisBelirsiz('RS', 'EG', '2026-02-23')), true); assert.equal(matrisBelirsiz('EG', 'RS', '2026-02-24'), null); assert.equal(matrisBelirsiz('EG', 'TR', MATRIS_ILK), null); assert.equal(matrisBelirsiz('EG', 'RS'), null);
@@ -182,37 +182,38 @@ test('1.1.2026 matrisi: 31.12.2025 tarihli Tablo I ile kayıt aynı; tek fark ç
   assert.equal(d({ ...g, kumul: true }), 'belirsiz'); assert.match(tevSonuc({ ...g, kumul: true }).neden, /iki tablosu[^]*idareden doğrula/); assert.equal(d({ ...g, kumul: false }), 'yok'); assert.equal(d({ ...g, kumul: true, girdiBelge: 'yok' }), 'var');
 });
 
-test('Mayıs matrisinden sonra başka resmî tabloda değişen bağlar: ne kesin VAR ne kesin YOK; bir gün önce Mayıs matrisi', () => {
-  // Avrupa Komisyonunun Haziran ve Ağustos 2026 duyuruları ile EFTA’nın 1.10.2026 tablosu; Bakanlık tablosu 20.5.2026’da kaldı (PEM m.10/13)
+test('Tablo II ile teyit edilen Faroe ve Kosova bağları kendi günlerinde açılır', () => {
   const DEGISEN = [['Faroe Adaları', 'İsviçre', '2026-06-01'], ['Faroe Adaları', 'Lihtenştayn', '2026-06-01'], ['Kosova', 'Norveç', '2026-09-01'], ['Kosova', 'İzlanda', '2026-09-01'], ['Kosova', 'İsviçre', '2026-10-01'], ['Kosova', 'Lihtenştayn', '2026-10-01']];
   const once = iso => new Date(Date.parse(iso) - 864e5).toISOString().slice(0, 10), g = { belge: 'eur1', tekstil: true };
   for (const [a, efta, gun] of DEGISEN) {
-    // Tedarikçi beyanı a’dan, varış EFTA (m.10/5): menşe şartı ne olursa olsun kesin sonuç yok
     const beyan = { ...g, varis: efta, mense: 'Pakistan', girdiBelge: 'yok', beyanUlke: a };
-    for (const tarih of [gun, '2026-12-26']) {
-      assert.equal(tamKumulBag(a, efta, tarih).durum, 'belirsiz', a + efta); assert.equal(tamSartSorulur(a, efta, tarih), false);
-      for (const tamSart of [null, true]) assert.equal(d({ ...beyan, tamSart, tarih }), 'belirsiz', a + efta + tarih);
-    }
-    assert.equal(d({ ...beyan, tamSart: true, tarih: once(gun) }), 'var', a + efta); assert.match(tevSonuc({ ...beyan, tarih: gun }).neden, /20\.5\.2026[^]*teyit edilemedi/);
-    // Menşeli girdiyle çapraz kümülasyon, iki yönde
+    assert.equal(tamKumulBag(a, efta, gun).durum, true);
+    assert.equal(tamSartSorulur(a, efta, gun), true);
+    assert.equal(d({ ...beyan, tamSart: true, tarih: once(gun) }), 'var');
+    assert.equal(d({ ...beyan, tamSart: true, tarih: gun }), 'yok');
+    assert.equal(d({ ...beyan, tamSart: null, tarih: gun }), 'sart');
     for (const [mense, varis] of [[a, efta], [efta, a]]) {
       const c = { ...g, mense, varis, girdiBelge: 'sifir' };
-      assert.equal(d({ ...c, tarih: gun }), 'belirsiz', mense + varis); assert.equal(d({ ...c, tarih: '2026-12-26' }), 'belirsiz'); assert.equal(d({ ...c, tarih: once(gun) }), 'sifir', mense + varis);
-      assert.equal(d({ ...c, tarih: gun, girdiBelge: 'yok' }), 'var', 'belgesiz girdi matrise bağlı değil');
+      assert.equal(d({ ...c, tarih: once(gun) }), 'sifir');
+      assert.equal(d({ ...c, tarih: gun }), 'yok');
+      assert.equal(d({ ...c, tarih: gun, girdiBelge: 'yok' }), 'var');
     }
   }
   // Değişmeyen komşu bağlar olduğu gibi kalır
   assert.equal(tamKumulBag('Faroe Adaları', 'İzlanda', '2026-12-26').durum, false); assert.equal(tamKumulBag('Faroe Adaları', 'Norveç', '2026-12-26').durum, true); assert.equal(kumulKurulur('Kosova', 'Sırbistan', 'pem', '2026-12-26'), true); assert.equal(tamKumulBag('Bosna-Hersek', 'İsviçre', '2026-12-26').durum, true);
 });
 
-test('son resmî tablolarla karşılaştırma: Mayıs matrisinden ayrılan her hücre belirsiz sayılır', () => {
-  // EFTA’nın 1.10.2026 tablosundan okunan satırlar (sütunlar MATRIS_ULKE sırasında; Avrupa Komisyonunun Ağustos 2026 tablosu aynı). Yeni tabloda bu satırlar ve MATRIS_BELIRSIZ birlikte yenilenir.
-  const TABLO = { EU: '-RRRRTTRRRRRRRRRRR', CH: 'R-RRRCCCRRRRRRRRRR', IS: 'RR-RCCCCRRRRRRRRRR', NO: 'RRR-RCCCRRRRRRRRRR', FO: 'RRCR-....R........', EG: 'TCCC.-C.CB.....C..', MA: 'TCCC.C-.CT........', PS: 'RCCC...-.R........', TN: 'RRRR.CC.-C........', TR: 'RRRRRBTRC-RRRRRRRR',
-    AL: 'RRRR.....R-RRRRRR.', BA: 'RRRR.....RR-RRRRR.', KO: 'RRRR.....RRR-RRRR.', ME: 'RRRR.....RRRR-RRR.', MK: 'RRRR.....RRRRR-RR.', MD: 'RRRR.....RRRRRRR-.', GE: 'RRRR.....R.......-' };
-  const kod = MATRIS_ULKE.map(([k]) => k), takim = { C: '2012', R: '2023', T: '2023', B: '2012,2023', '.': '' }, fark = new Set();
-  for (const [a, satir] of Object.entries(TABLO)) [...satir].forEach((h, i) => { if (h === '-') return; const b = kod[i]; assert.equal(digerKural(a, b).join(), takim[h], a + b); if (takim[h] !== matrisKural(a, b).join()) fark.add([a, b].sort().join('')); });
-  assert.deepEqual([...fark].sort(), ['CHFO', 'CHKO', 'ISKO', 'KONO']); assert.deepEqual([...fark].sort(), MATRIS_BELIRSIZ.filter(x => !x.bit).map(x => [...x.cift].sort().join('')).sort());
-  assert.equal(MATRIS_TARIHI, '2026-05-20', 'Bakanlık yeni tablo yayımladıysa MATRIS_BELIRSIZ kayıtlarını gözden geçir');
+test('1 Ocak 2027 Türkiye PEM Matrisi, Tablo I ve II: Ukrayna ve Türkiye satırları', () => {
+  assert.equal(MATRIS_TARIHI, '2027-01-01');
+  const satir = a => MATRIS_ULKE.map(([b]) => matrisHarf(a, b) ?? '.').join('');
+  assert.equal(satir('UA'), 'RCCC.....R....R.RC-');
+  assert.equal(satir('TR'), 'RRRRRBTRC-RRRRRRRRR');
+  assert.deepEqual(MATRIS_BELIRSIZ.filter(x => !x.bit), []);
+  for (const [k] of MATRIS_ULKE) assert.equal(matrisHarf('UA', k, '2026-12-31'), null);
+  assert.equal(kumulKurulur('Ukrayna', 'Kuzey Makedonya', 'pem', MATRIS_TARIHI), true);
+  assert.equal(kumulKurulur('Ukrayna', 'Norveç', 'pem', MATRIS_TARIHI), false);
+  assert.equal(kumulKurulur('Ukrayna', 'Tunus', 'pem2012', MATRIS_TARIHI), false);
+  assert.equal(kumulKurulur('Mısır', 'Tunus', 'pem2012', MATRIS_TARIHI), true);
 });
 
 test('geçirgenlik: Tunus’tan 2012 belgesiyle gelen girdi PEM m.58 şartlarına bağlı', () => {
@@ -327,5 +328,5 @@ test('TEV kontrol sınırı hukuki bitiş değildir, tabloya dayanan karar teyit
   assert.equal(ua.yol.basla, tarih);
   assert.equal(ua.durum, 'belirsiz');
   assert.match(ua.uyarilar.join(' '), /vergi indirimi 1\.1\.2027/);
-  assert.equal(kumulKurulur('Norveç', 'Ukrayna', 'pem', tarih), 'matriste-yok');
+  assert.equal(kumulKurulur('Norveç', 'Ukrayna', 'pem', tarih), false);
 });
