@@ -20,15 +20,16 @@ test('dönem dışında hiçbir yıllık liste kesin “var” ya da “yok” d
     const s = digerSatirlar(g, sonra, v).filter(x => IDLER.includes(x.id));
     assert.equal(s.length, 5);
     for (const x of s) {
-      if (x.id === 'denetim' && ['8516.32.00.00.11','9503.00.10.00.11'].includes(g)) {
+      const teblig = {'8516.32.00.00.11':'2027/9', '9503.00.10.00.11':'2027/10', '8433.52.00.00.12':'2027/32'}[g];
+      if (x.id === 'denetim' && teblig) {
         assert.equal(x.durum, 'var');
-        assert.equal(x.etiket, g.startsWith('95') ? '2027/10' : '2027/9');
+        assert.equal(x.etiket, teblig);
         assert.match(x.metin, /kapsam doğrulanmadı/);
         continue;
       }
       assert.equal(x.durum, 'bilgi', g + ' ' + x.id);
       if (x.id === 'denetim') {
-        assert.match(x.metin, /2027\/1, 2027\/6, 2027\/8, 2027\/9, 2027\/10, 2027\/11, 2027\/12, 2027\/15, 2027\/16, 2027\/31 ve 2027\/33/);
+        assert.match(x.metin, /2027\/1, 2027\/6, 2027\/8, 2027\/9, 2027\/10, 2027\/11, 2027\/12, 2027\/15, 2027\/16, 2027\/31, 2027\/32 ve 2027\/33/);
         assert.match(x.metin, /henüz doğrulanmadı/);
         assert.match(x.metin, /Eşleşme bulunmaması denetim olmadığı anlamına gelmez/);
       } else if (x.id === 'izin') assert.match(x.metin, /Diğer 2027 ithalat izin tebliğleri doğrulanmadı/);
