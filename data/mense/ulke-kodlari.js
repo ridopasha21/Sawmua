@@ -113,6 +113,7 @@ export const ULKE_KODLARI = Object.freeze([
   ["Orta Afrika Cumhuriyeti","306"],
   ["Özbekistan","081"],
   ["Pakistan","662"],
+  ["Paraguay","520"],
   ["Polonya","060"],
   ["Portekiz","010"],
   ["Romanya","066"],

@@ -12,7 +12,7 @@ export const kalintiMi = metin => /^diğer/.test(sade(metin));
 const bosluksuz = s => sade(s.replace(/^(Diğerleri) \(\d\) .+$/, '$1').replace(/\s\(\d\)\s*$/, '')
   .replace(/(\d\d)\.\s+(?=\d\d)/g, '$1.').replace(/(\d\d)\.(\d\d)\.(?=\d\d)/g, '$1$2.'))
   .normalize('NFD').replace(/\p{M}/gu, '').replace(/[ıl]+/g, 'l').replace(/(?<!\d)[.,]|[.,](?!\d)|[\s'’"“”:;-]/g, '');
-const imza = yol => yol.map(bosluksuz).join('›');
+export const imza = yol => yol.map(bosluksuz).join('›');
 
 /** Ağaç satırlarından 12 haneli kodlar: kod → [pozisyon metni, …, kendi metni]. satirlar: [[kod, tire, tanım], …] */
 export function kodYollari(satirlar) {
