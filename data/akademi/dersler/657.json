@@ -891,7 +891,7 @@
     },
     {
      "m": "125",
-     "p": "Resmî eşya üç yerde geçer. Özel işte kullanmak ve kaybetmek kınama (B-e, B-f), özel menfaat sağlamak için kullanmak aylıktan kesmedir (C-c). Araya “menfaat” girince basamak yükselir."
+     "p": "Resmî eşyada üç fiili ayır. Özel işte kullanmak ve kaybetmek kınama (B-e, B-f), özel menfaat sağlamak için kullanmak aylıktan kesmedir (C-c). Araya “menfaat” girince basamak yükselir."
     },
     {
      "m": "125",
@@ -900,6 +900,14 @@
     {
      "m": "125",
      "p": "Yükselebileceği kadronun son kademesinde bulunan memurun kademesi durdurulamayacağı için brüt aylığının dörtte biri ile yarısı kesilir, tekerrüründe görevine son verilir."
+    },
+    {
+     "m": "125",
+     "p": "Maddede sayılmayan bir fiil, nitelik ve ağırlığı bakımından sayılanlara benziyorsa aynı türden ceza verilir. Liste bu yönüyle kapalı değildir."
+    },
+    {
+     "m": "122",
+     "p": "Ödül de bu konunun sorularında geçer. Başarı belgesini merkezde bağlı veya ilgili bakan, illerde vali, ilçelerde kaymakam verebilir. Üç başarı belgesi alana üstün başarı belgesi verilir."
     }
    ],
    "uzman": [
@@ -1321,7 +1329,11 @@
     },
     {
      "m": "127",
-     "p": "İki ayrı saat işler. Kısa saat öğrenmeyle başlar ve soruşturmanın açılması içindir. Uzun saat fiilin işlendiği tarihte başlar ve cezanın verilmesi içindir. Yargı iptalinden sonra kalan süre altı aydan azsa en geç altı ay içinde yeniden işlem kurulabilir."
+     "p": "İki ayrı saat işler. Kısa saat öğrenmeyle başlar ve soruşturmanın açılması içindir. Uzun saat fiilin işlendiği tarihte başlar ve cezanın verilmesi içindir. Ceza yargı kararıyla iptal edilirse idare, kararın gerekçesini dikkate alarak yeniden ceza verebilir; vermek zorunda değildir. Bunun için kararın idareye ulaştığı tarihten itibaren kalan zamanaşımı süresi, süre dolmuşsa ya da altı aydan az kalmışsa en geç altı ay vardır."
+    },
+    {
+     "m": "130",
+     "p": "Kanun, savunma süresini soruşturmayı yapanın veya yetkili disiplin kurulunun verdiğini söyler. Devlet Memurları Disiplin Yönetmeliği m.30’a göre savunmayı disiplin amiri ister; muhakkik isteyemez (m.29). İki metinde de süre yedi günden az olamaz."
     },
     {
      "m": "131",
@@ -1329,7 +1341,7 @@
     },
     {
      "m": "135",
-     "p": "Uyarma, kınama ve aylıktan kesmeye itiraz disiplin kuruluna, kademe durdurmaya itiraz yüksek disiplin kuruluna yapılır. Süresinde itiraz edilmeyen ceza kesinleşir. İdari yargı yolu açıktır."
+     "p": "Uyarma, kınama ve aylıktan kesmeye itiraz disiplin kuruluna, kademe durdurmaya itiraz yüksek disiplin kuruluna yapılır. Süresinde itiraz edilmeyen ceza kesinleşir. İtiraz kabul edilirse disiplin amiri cezayı hafifletebilir veya tamamen kaldırabilir. İdari yargı yolu açıktır."
     }
    ],
    "uzman": [
@@ -1387,7 +1399,7 @@
       ],
       [
        "Süre",
-       "Dosyada 5 veya 10 yıl",
+       "Silinmesi 5 veya 10 yıl sonra istenebilir; çıkarma silinmez",
        "Disiplin soruşturmasında en çok 3 ay"
       ]
      ]
