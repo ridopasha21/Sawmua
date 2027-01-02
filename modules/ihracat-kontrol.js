@@ -7,7 +7,7 @@ const NE_DEMEK = {
   izin: 'İhracattan önce yazılı kurumdan izin alınır (İhracat Yönetmeliği m.6).',
   kayit: 'Gümrük beyannamesi ihracattan önce İhracatçı Birlikleri Genel Sekreterliğince kayda alınır; kayda alınan beyanname 30 gün içinde gümrüğe sunulur (İhracat Yönetmeliği m.7).',
   denetim: 'İhracattan önce TAREKS üzerinden başvurulur; fiili denetime gerek olup olmadığını risk analizi belirler.',
-  belge: 'Listedeki türün canlısı, ölüsü, parçası ve türevi için CITES belgesi alınır; gümrük idaresi belgeyi beyannamenin tescilinde arar (Dış Ticaret 2011/1 m.2, 3).',
+  belge: 'Listedeki türün canlısı, ölüsü, kolayca tanınabilir parçası ve türevi için CITES belgesi alınır; gümrük idaresi belgeyi beyannamenin tescilinde arar (Dış Ticaret 2011/1 m.2, 3). Bu uyarı ihracata izin verildiği anlamına gelmez; Ek I türlerinin ticaretine yalnız istisnai durumlarda izin verilir (CITES Yönetmeliği m.5).',
 };
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d\d)(\d*)$/, (_, a, b, c) => [a, b, ...(c.match(/\d{1,2}/g) ?? [])].join('.'));
 const gun = t => t.split('-').reverse().join('.');
@@ -19,7 +19,7 @@ export function ihracatBul(gtip, tarih = '9999-12-31') {
   const uyar = p => d.startsWith(p);
   return KAYITLAR.flatMap(r => {
     if ((r.bas && tarih < r.bas) || (r.bit && tarih > r.bit) || r.haric?.some(uyar)) return [];
-    const yeni = r.karsilik?.filter(([p]) => uyar(p)) ?? [], kod = [...(r.kod?.filter(([p, , h]) => uyar(p) && !h?.some(uyar)) ?? []), ...yeni];
+    const yeni = r.karsilik?.filter(([p]) => uyar(p)) ?? [], kod = [...(r.kod?.filter(([p, , h, ilk, son]) => uyar(p) && !h?.some(uyar) && !(ilk && tarih < ilk) && !(son && tarih >= son)) ?? []), ...yeni];
     if (kod.length) {
       const esya = kod.map(x => x[1]).filter(Boolean), sartli = r.sartli || kod.every(x => /^yaln[ıi]z|\(yaln[ıi]z/i.test(x[1] ?? ''));
       const yillik = r.kodNotu?.filter(([g]) => g <= tarih).at(-1)?.[1];
@@ -56,6 +56,7 @@ function doldur(kap, kayitlar, tarih) {
       if (r.not) li.append(el('p', r.not));
       li.append(el('p', r.neden, 'ptr-not'));
       kaynak.append(Object.assign(el('a', t.kisa ?? 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
+      if (t.ek) kaynak.append(' · ', Object.assign(el('a', 'Resmî ek listeler (PDF)'), { href: t.ek, target: '_blank', rel: 'noopener noreferrer' }));
       li.append(kaynak); ul.append(li);
     }
     kap.append(bolum);

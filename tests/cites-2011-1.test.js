@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { cites } from '../data/cites-2011-1.js';
+import { cites, citesTarihli } from '../data/cites-2011-1.js';
 import { ihracatBul, ihracatOzeti } from '../modules/ihracat-kontrol.js';
 
 const agac = new URL('../data/tarife/agac/', import.meta.url);
@@ -17,7 +17,7 @@ test('2011/1: altı ekin satır sayısı; her kod ve hariç kod bugünkü cetvel
 test('2011/1: sonuç hep şarta bağlıdır; A ve B listesi kendi kurumunu yazar', () => {
   for (const g of ['030192100000', '440795990000', '010620000011', '430180000000'].map(k => kodlar.find(x => x.startsWith(k.slice(0, 6))))) assert.match(ihracatOzeti(s(g)), /^şartlı CITES belgesi$/, g);
   assert.match(bul('430180000000', 'C1').kurum, /Balıkçılık/); assert.equal(bul('430180000000', 'C2'), undefined);
-  const ahsap = bul('440795990000', 'C2'); assert.match(ahsap.kurum, /Orman Genel/); assert.equal(ahsap.esya.length, 3);
+  const ahsap = bul('440795990000', 'C2'); assert.match(ahsap.kurum, /Orman Genel/); assert.equal(ahsap.esya.length, 4);
 });
 
 test('2011/1: “hariç” yazan satır o kodda görünmez', () => {
@@ -38,4 +38,21 @@ test('Yılan balığı ve tıbbi sülük kotası yalnız 2011/1’deki kodların
 test('2011/1: ekler 01.09.2023’te değişti; önceki tarih doğrulanmadı, tebliğden önce satır yok', () => {
   assert.equal(bul('030192100000', 'C1', '2023-08-31').durum, 'dogrulanmadi'); assert.equal(bul('030192100000', 'C1', '2023-09-01').durum, 'listede');
   assert.equal(bul('030192100000', 'C3', '2025-03-17').durum, 'dogrulanmadi'); assert.deepEqual(s('030192100000', '2011-02-26'), []);
+});
+
+test('2021/9 01.01.2021’den geçerli: ilk metnin döneminde uyarı görünür ama doğrulanmadı', () => {
+  assert.equal(bul('030192100000', 'C3', '2020-12-31'), undefined);
+  for (const t of ['2021-01-01', '2021-03-26', '2021-03-27']) assert.equal(bul('030192100000', 'C3', t).durum, 'dogrulanmadi', t);
+  assert.equal(bul('030192100000', 'C3', '2025-03-18').durum, 'listede');
+});
+
+test('2011/1: ertelenen ve silinen türler yalnız kendi tarihinde yazılır', () => {
+  const metin = (g, no, t) => bul(g, no, t).esya.join('|'), sik = kodlar.find(k => k.startsWith('030811')), canli = kodlar.find(k => k.startsWith('0602') && !k.startsWith('06029041'));
+  assert.match(metin('440795990000', 'C2', '2024-11-24'), /III-B, 25\.11\.2024 tarihine kadar: Dipteryx panamensis/); assert.doesNotMatch(metin('440795990000', 'C2', '2024-11-24'), /Dipteryx spp/);
+  assert.match(metin('440795990000', 'C2', '2024-11-25'), /II-B, 25\.11\.2024 tarihinden itibaren: Dipteryx spp/); assert.doesNotMatch(metin('440795990000', 'C2', '2024-11-25'), /panamensis/);
+  assert.doesNotMatch(metin(sik, 'C1', '2024-05-24'), /Thelenota/); assert.match(metin(sik, 'C1', '2024-05-25'), /Thelenota/);
+  assert.doesNotMatch(metin('030199850018', 'C1', '2023-11-24'), /Carcharhinidae/); assert.match(metin('030199850018', 'C1', '2023-11-25'), /Carcharhinidae/);
+  assert.match(metin(canli, 'C1', '2024-11-24'), /panamensis/); assert.match(metin(canli, 'C1', '2024-11-25'), /Tabebuia/);
+  for (const [, , tur] of cites) assert.doesNotMatch(tur, /Dipteryx|Thelenota/);
+  for (const [l, k] of citesTarihli) assert.ok(cites.some(x => x[0] === l && x[1] === k), l + k);
 });
