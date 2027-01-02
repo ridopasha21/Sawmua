@@ -14,7 +14,7 @@ test('Araştırma menşe seçeneklerinin tamamında benzersiz, başında sıfır
 
 test('Araştırma menşe araması kodu, ülke adını ve resmî karşılığını bulur', () => {
   for (const [q, ad] of [['4','Almanya'], ['004','Almanya'], ['almanya','Almanya'], ['cin','Çin'], ['720','Çin'],
-    ['Amerika Birlesik Devletleri','ABD'], ['400','ABD'], ['cek cumhuriyeti','Çekya'], ['diger ulkeler','']]) {
+    ['Amerika Birlesik Devletleri','ABD'], ['400','ABD'], ['520','Paraguay'], ['cek cumhuriyeti','Çekya'], ['diger ulkeler','']]) {
     assert.equal(menseAra(q)[0]?.ad, ad, q);
   }
   assert.deepEqual(menseAra('000000'), []);

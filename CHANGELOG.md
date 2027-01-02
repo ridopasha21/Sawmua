@@ -5,6 +5,12 @@
 - Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile geldiğinde 9079 sayılı Karar’ın uyarısı 2027 tarihlerinde de çıkar. Vergi Masası tutarı yazmaz, elle girilmesini bekler.
 - 2027’de bölünen altı kodun bütün alt kodları kapsanır. [Kaynak](kaynak/2027/9079.md)
 
+## 02.01.2027 · AB üzerinden A.TR ile gelen eşyada 1–29 Ocak ek mali yükümlülüğü
+
+- Vergi Masası, 29 Ocak 2027’ye kadar 2018/11799 sayılı Karar’ın ek mali yükümlülüğünü hesaplar: Endonezya, Hindistan, Vietnam, Sri Lanka, Bangladeş, Kamboçya, Pakistan, Bolivya, Cape Verde, Moğolistan ve Paraguay menşeli eşya. AB üzerinden geliş ve A.TR onaylanmadan tutar yazılmaz.
+- Karar ekindeki 3.749 kod 2027 cetveliyle eşlendi. Eşleşmesi kesinleşmeyen kod, Ukrayna, Etiyopya ve Nepal elle kalır.
+- Menşe seçimine Paraguay eklendi. [Kaynaklar](kaynak/2027/11799.md)
+
 ## 02.01.2027 · Mevzuat güncellemesi: kaldırma kaydı korunur
 
 - Kaldıran hükmü elle işlenen belge (`data/mevzuat-kaldiran.json`) resmî listeden çıkınca “Yürürlükten kaldırılmış” kalır; geçiş hükmü kaybolmaz. Kaldıran hükmü bulunamayan iki belge (2026/19, 2026/35) kaldırılmış sayılmaz; “Güncel listeden çıkmış” durumu ve notu kalır.
@@ -28,6 +34,12 @@
 
 - İlaç etkin maddesi, tıbbi cihaz, çanta ve mahfaza, ham lif, kaplanmış mensucat, mama ve hurda lastik gibi 644 kodda oran artık kendiliğinden gelmez; belge, içerik ya da kullanım sorulur. Yem ve gübre hammaddesi istisnası açıklanır.
 - 2024 işlemlerinde sargı bezi, tıbbi müstahzar ve ilaç artıklarında (41 kod) elle giriş yerine seçenek ya da oran gelir. Üç yılın bütün kodları 2027 sonucuyla karşılaştırıldı; hukuki nitelik kod kod doğrulanmış sayılmaz. [Kaynaklar](kaynak/2026/kdv-nitelik-2024-2026.md)
+
+## 02.01.2027 · Makinelerin ithalat denetimi (2027/32)
+
+- Ek-2/B 144–148 madde adları düzeltildi. 2026/32 artık yalnız arşiv döneminde gösteriliyor.
+
+- 310 GTİP için ön izin, fiili denetim, belgeler ve geçiş koşulları kartta gösterilir. 2026 arşivi ve diğer tebliğ eşleşmeleri korunur.
 
 ## 02.01.2027 · 2024–2026 KDV: kitap, araç, ilaç ve öteki eşya
 
