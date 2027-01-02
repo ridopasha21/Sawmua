@@ -1,9 +1,8 @@
 # Değişiklik geçmişi
 
-## 02.01.2027 · Kimyasal silah maddelerinin ihracatı, 2017/7 (ORK-11)
+## 02.01.2027 · Vergi mutasyon testi kendiliğinden çalışır (ORK-26B)
 
-- GTİP kartının “İhraç edilecekse” satırı, 2017/7'nin 94 kodunda yasağı, izni, uygunluk belgesini, başvuru yerini ve süreyi gösterir.
-- 51 kod aynen duruyor, 39'unun bugünkü karşılığı ithalat listesinden bulundu (“teyit gerekli” yazar), 4'ü “Doğrulanmadı”. Genel tanıma uyabilecek 7 kod da “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2017-7.md)
+- Beş deneme, vergi hesabına dokunan PR’larda ve her pazartesi 08.00’de GitHub Actions’ta koşar; yakalanmayan bozulma işi kırmızı bitirir. [Ayrıntı](docs/vergi-mutasyon.md)
 
 ## 02.01.2027 · Tarife kontenjanlarında eksik kararlar (ORK-10)
 
@@ -20,6 +19,11 @@
 - 168 tarım ürünü kodunda GTİP kartı 2027/21'i, ekini, standardını ve TAREKS kurallarını gösterir. 2026 tarihlerinde 2026/21 görünmeye devam eder.
 - “İhraç edilecekse” satırına “denetim” eklendi: TAREKS numarası ve yaş meyve sebzede Bitki Sağlık Sertifikası bilgisi beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez. [Kaynak](kaynak/2027/ugd-21.md)
 - Karışık ambalajlı yaş sebze ve meyve ile ham (lampant) zeytinyağı hükümleri yalnız şarta bağlı uyarıdır.
+
+## 02.01.2027 · Kimyasal silah maddelerinin ihracatı, 2017/7 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, 2017/7'nin 94 kodunda yasağı, izni, uygunluk belgesini, başvuru yerini ve süreyi gösterir.
+- 51 kod aynen duruyor, 39'unun bugünkü karşılığı ithalat listesinden bulundu (“teyit gerekli” yazar), 4'ü “Doğrulanmadı”. Genel tanıma uyabilecek 7 kod da “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2017-7.md)
 
 ## ORK-26 · Vergi motoru denetimi
 
