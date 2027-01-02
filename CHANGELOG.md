@@ -6,11 +6,19 @@
 - 8507.60 alt pozisyonu 2027'de bölündü; 10792 sayılı Kararın lityum iyon pil kontenjanları 15 Şubat 2027'ye kadar yeni kodlarda da gösterilir.
 - Miktarı her yıl yeniden dağıtılan 27 tarım kararı 2027 tarihlerinde de gösterilir. Kullanım dönemi kapalıysa (ör. AB şeftalisi 15.07–31.12) satır “Var” demez, “Dönem dışı” yazar. Kaydı olmayan kodda “yok” denmez, kontrol istenir.
 
+## 02.01.2027 · Vadeli ithalat KKDF rozeti, 2027
+
+- Kodu ve tanımı iki cetvelde aynı kalan eşyada vadeli ithalat KKDF oranı 2027 tarihlerinde de gösterilir. Yeni ve tanımı değişen kodlarda “Doğrulanmadı” yazar.
+
 ## 02.01.2027 · Ticari kalite denetimi, 2027/21 (ORK-11)
 
 - 168 tarım ürünü kodunda GTİP kartı 2027/21'i, ekini, standardını ve TAREKS kurallarını gösterir. 2026 tarihlerinde 2026/21 görünmeye devam eder.
 - “İhraç edilecekse” satırına “denetim” eklendi: TAREKS numarası ve yaş meyve sebzede Bitki Sağlık Sertifikası bilgisi beyannamenin 44. hanesine yazılmazsa ihracata izin verilmez. [Kaynak](kaynak/2027/ugd-21.md)
 - Karışık ambalajlı yaş sebze ve meyve ile ham (lampant) zeytinyağı hükümleri yalnız şarta bağlı uyarıdır.
+
+## ORK-26 · Vergi motoru denetimi
+
+- [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
 
 ## 02.01.2027 · Yassı çelik (2026/17)
 
