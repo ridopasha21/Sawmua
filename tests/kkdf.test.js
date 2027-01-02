@@ -46,9 +46,13 @@ test('KKDF: dönem sınırları ve 2027 istisnaları', () => {
     assert.equal(rozet('851632000019', gun)?.oran, '6');
   }
   assert.equal(rozet('851632000019', '2027-02-29'), null);
-  assert.equal(rozet('851762009011', t)?.oran, '6');
+  for (const kod of ['851762009011', '851830009019', '950300300011']) {
+    assert.equal(rozet(kod, t)?.oran, '6');
+    assert.equal(rozet(kod, '2027-01-02')?.oran, '6');
+  }
+  assert.equal(rozet('401512000011', t)?.oran, '6');
   // Değişen tanım, yeni kod, kaldırılan kod, ek, korelasyon ve işlem istisnası.
-  for (const kod of ['851762009011', '020130100000', '020130000000', '850110910000', '853951000000', '710239000000', '100199000000']) {
+  for (const kod of ['401512000011', '961511000000', '020130100000', '020130000000', '850110910000', '853951000000', '710239000000', '100199000000']) {
     assert.equal(rozet(kod, '2027-01-02'), null, kod);
   }
 });
@@ -60,7 +64,15 @@ function tanimlar(dizin) {
     for (const [kod, seviye, ad] of JSON.parse(readFileSync(dizin + dosya)).satirlar) {
       yol.length = seviye;
       yol.push([kod, ad]);
-      if (kod.length === 12) sonuc.set(kod, JSON.stringify(yol));
+      if (kod.length !== 12) continue;
+      // Sadece denetlenen gruplarda, doğrudan üst satırdaki eksik 10 haneyi
+      // tamamla. Farklı bir kodu, başlığı veya eşya tanımını değiştirme.
+      const tamYol = yol.slice();
+      const ust = yol.at(-2);
+      if (/^(8517620090|8518300090|950300)/.test(kod) && ust?.[0] === '') {
+        tamYol[seviye - 1] = [kod.slice(0, 10), ust[1]];
+      }
+      sonuc.set(kod, JSON.stringify(tamYol));
     }
   }
   return sonuc;
