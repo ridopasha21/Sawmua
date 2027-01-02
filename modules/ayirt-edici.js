@@ -1,6 +1,6 @@
 // Ayırt edici sorular: elde kod yokken “eşyaya ne sormalıyım?” sorusunun cevabı.
-// Pozisyonun altındaki ayrımlar resmî cetvelin ağacından (data/tarife/agac) gelir; yalnız vergiyi, belgeyi veya önlemi
-// değiştiren ayrımlar sorulur. Soru cümlesi cetvel metninden güvenle çıkmıyorsa uydurulmaz, cetvelin kendi metni sorulur.
+// Pozisyonun altındaki ayrımlar resmî cetvelin ağacından (data/tarife/agac) gelir; sınıflandırmada her ayrım,
+// vergi karşılaştırmasında yalnız vergiyi, belgeyi veya önlemi değiştiren ayrım sorulur. Soru cümlesi cetvel metninden güvenle çıkmıyorsa uydurulmaz, cetvelin kendi metni sorulur.
 import { vergiOzeti, TURLER } from './gtip-karti.js';
 import { kodProfili } from './saptirma.js';
 import { izinBul } from './ithalat-izin.js';
@@ -94,13 +94,14 @@ const ozet = (dugum, sonuc) => {
 };
 /**
  * Sıradaki soru. sonuc: kod → kodSonucu. Altındaki bütün kodların sonucu aynıysa soru sorulmaz ({ bitti: true }).
+ * hepsi: sınıflandırma modu. Vergi eşitliği teknik ayrımı kaldırmaz; soru tek koda kadar sürer (GYK 6).
  * tekBasina: cevap sonucu doğrudan değiştiriyor mu, yoksa yalnız sonraki soruya mı götürüyor.
  */
-export function sonrakiSoru(dugum, sonuc) {
+export function sonrakiSoru(dugum, sonuc, { hepsi = false } = {}) {
   let d = dugum;
   while (d.cocuk.length === 1 && d.kod.length !== 12) d = d.cocuk[0];
   const o = ozet(d, sonuc);
-  if (o.sonuclar <= 1 || !d.cocuk.length) return { bitti: true, ...o };
+  if ((hepsi ? o.kodlar.length : o.sonuclar) <= 1 || !d.cocuk.length) return { bitti: true, ...o };
   const secenekler = d.cocuk.map(c => ozet(c, sonuc)).filter(x => x.kodlar.length);
   const yalnizBelge = o.vergiSonuclari <= 1;
   return { bitti: false, ...o, ...soruCumlesi(secenekler.map(x => x.dugum.metin)), secenekler, yalnizBelge,

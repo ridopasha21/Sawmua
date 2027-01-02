@@ -35,7 +35,7 @@ test('İhracat kontrolü: koda bağlanamayan maddeler GTİP seçmeden de açıl�
   await page.goto('/kart/#ihracat-genel');
   const g = page.locator('#ihracat-genel');
   await expect(g).toHaveAttribute('open', '');
-  await expect(g.locator('li')).toHaveCount(11);
+  await expect(g.locator('li')).toHaveCount(12);
   await expect(g).toContainText('Datça hurması'); await expect(g).toContainText('ihracatın serbest olduğu anlamına gelmez');
   expect(await sigar(page)).toBe(true);
 });
@@ -75,4 +75,18 @@ for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontro
   await expect(p.locator('[data-no=C2]')).toContainText('Swietenia macrophylla');
   await p.locator('[data-no=C2]').screenshot({ path: bilgi.outputPath('cites.png') });
   expect(await sigar(page)).toBe(true); expect(hatalar).toEqual([]);
+});
+
+for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontrolü: IMEI ve BTK uygunluk yazısı (${tema}, ${en})`, async ({ page }, bilgi) => {
+  const hatalar = []; page.on('pageerror', e => hatalar.push(e.message)); page.on('console', m => { if (m.type() === 'error') hatalar.push(m.text()); });
+  await page.emulateMedia({ colorScheme: tema }); await page.setViewportSize({ width: en, height: 844 });
+  await page.goto('/kart/?gtip=851713000019#tum-bilgiler');
+  const p = page.locator('#belge-bolum .ihr-panel');
+  await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse şartlı BTK uygunluk yazısı');
+  await p.locator('summary').first().click();
+  await expect(p.locator('[data-no=B1] .ptr-sonuc')).toHaveText('Tebliğ kod yazmıyor, şarta bağlı');
+  await expect(p.locator('[data-no=B1]')).toContainText('Yazıyı veren: Bilgi Teknolojileri');
+  await expect(p.locator('[data-tur=imei]')).toContainText('Tek Pencere');
+  await p.screenshot({ path: bilgi.outputPath('imei.png') });
+  expect(await p.evaluate(e => e.scrollWidth <= e.clientWidth && e.getBoundingClientRect().right <= innerWidth)).toBe(true); expect(hatalar).toEqual([]);
 });

@@ -35,10 +35,23 @@
 - GTİP kartının “İhraç edilecekse” satırı, 2017/7'nin 94 kodunda yasağı, izni, uygunluk belgesini, başvuru yerini ve süreyi gösterir.
 - 51 kod aynen duruyor, 39'unun bugünkü karşılığı ithalat listesinden bulundu (“teyit gerekli” yazar), 4'ü “Doğrulanmadı”. Genel tanıma uyabilecek 7 kod da “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2017-7.md)
 
+## 02.01.2027 · Sınıflandırma, Genel Yorum Kurallarının sırasıyla (ORK-27)
+
+- Araştırma’daki Gerekçe sayfası Kural 1, gerekiyorsa 2–5, sonra Kural 6 sırasını izler. Kural 1 ve 6 artık önceden işaretli gelmez; öbür adayın metni ve notları da okunur, notların tamamı açılabilir.
+- Ne sormalı’da iki seçenek var: Sınıflandırma, vergisi aynı olan kodları da sonuna kadar ayırır; Yalnız vergi farkı eskisi gibi çalışır.
+- Kurallar sırayla açılır; eşya ya da aday kod değişince önceki teyitler silinir. Eksik kalan ve doğrulanmayan her şey yazdırılan, kopyalanan ve Kararlarım’a eklenen gerekçede de yazar.
+- İki araç da seçili tarihin cetvelini okur (2018–2027). Notu ya da vergisi sitede olmayan yılda “doğrulanmadı” yazar.
+- GTİP Saptırması Avcısı, “Diğerleri” ve set uyarılarında Kural 3’ü ancak Kural 1 (altpozisyonda 6) sonuç vermezse önerir.
+
 ## 02.01.2027 · İhracatta CITES belgesi, 2011/1 (ORK-11)
 
 - GTİP kartının “İhraç edilecekse” satırı, Dış Ticaret 2011/1'in altı ekindeki 114 kod satırında CITES belgesini, listedeki türleri, belgeyi veren kurumu ve süreyi gösterir. Yalnız sayılan türler kapsamda olduğu için hep “şartlı” yazar.
 - Yılan balığı (2021/9) ve tıbbi sülük (2021/50) kodlarında yıllık ihracat kotası hatırlatılır. Kota miktarı işlenmedi. [Kaynak](kaynak/cites-2011-1.md)
+
+## 02.01.2027 · IMEI'li cihazların ihracatı, 2019/5 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, cep telefonu ve hücresel telefon kodlarında BTK uygunluk yazısını, başvuru yerini ve IMEI beyanını gösterir. Tebliğ kod yazmadığı için sonuç “şartlı”dır.
+- Tebliğin geçici maddesinde geçen altı kodda (akıllı saat, hücresel ağ cihazı, araç cihazları gibi) “Doğrulanmadı” yazar; eşyada IMEI varsa yazı aranır. [Kaynak](kaynak/ihracat-2019-5.md)
 
 ## ORK-26 · Vergi motoru denetimi
 

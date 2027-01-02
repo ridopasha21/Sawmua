@@ -195,13 +195,13 @@ export function analiz(girdi, kaynak) {
   if (bilgiVar && ayni) {
     const kendi = Math.max(0, ...(beyanKanit?.btb ?? []).filter(x => x.belge.kaynak.gtip === d).map(x => x.skor)), oteki = beyanKanit?.btb.find(x => x.belge.kaynak.gtip === ayni.kod);
     if (oteki && oteki.skor >= ESIK.benzerBtb && oteki.skor >= kendi * 1.5) sonuc.sinyaller.push({ tur: 'altkod', agirlik: 1, kod: ayni.kod, metin: 'Çok benzer tanımlı eşya ' + oteki.belge.kaynak.no + ' numaralı BTB’de aynı pozisyonun başka kodunda (' + noktali(ayni.kod) + ') sınıflandırılmış.' });
-    else if (digerleriMi(beyanSatir[1]) && ayni.ozelUyum) sonuc.sinyaller.push({ tur: 'digerleri', agirlik: 0.5, kod: ayni.kod, metin: '“Diğerleri” beyan edilmiş; aynı pozisyonda eşya bilgisine daha özel uyan ' + noktali(ayni.kod) + ' (' + ayni.tanim + ') var. GYK 3(a): en özel tanım tercih edilir.' });
+    else if (digerleriMi(beyanSatir[1]) && ayni.ozelUyum) sonuc.sinyaller.push({ tur: 'digerleri', agirlik: 0.5, kod: ayni.kod, metin: '“Diğerleri” beyan edilmiş; aynı pozisyonda eşya bilgisine daha özel uyan ' + noktali(ayni.kod) + ' (' + ayni.tanim + ') var. Önce pozisyon metni ve ilgili notlar (GYK 1), sonra aynı düzeydeki altpozisyonların metinleri ve notları (GYK 6) karşılaştırılır. GYK 3(a) yalnız eşya bunların birden çoğuna girebiliyorsa uygulanır.' });
   }
   const mkelime = fold(metin).split(' '), yolF = fold(beyanYol.metin), kisaMetin = kokler.length <= 12, gecer = l => l.some(w => mkelime.includes(w));
   const parcaMetin = gecer(PARCA), parcaKod = /aksam|parça/.test(yolF);
   if (bilgiVar && kisaMetin && parcaMetin && !parcaKod) sonuc.sinyaller.push({ tur: 'parca', agirlik: 0.5, metin: 'Eşya bilgisi parça veya aksam olduğunu düşündürüyor; beyan edilen kod komple eşya tanımında.' });
   if (bilgiVar && kisaMetin && !parcaMetin && parcaKod && gecer(KOMPLE)) sonuc.sinyaller.push({ tur: 'parca', agirlik: 1, metin: 'Eşya bilgisi komple eşya düşündürüyor; beyan edilen kod aksam ve parça tanımında.' });
-  if (kisaMetin && gecer(SET)) sonuc.sinyaller.push({ tur: 'set', agirlik: 0.5, metin: 'Set veya takım olabilir: GYK 3(b) uyarınca esas karakteri veren eşyaya göre sınıflandırılır.' });
+  if (kisaMetin && gecer(SET)) sonuc.sinyaller.push({ tur: 'set', agirlik: 0.5, metin: 'Set veya takım olabilir. Pozisyon metni ve notlar (GYK 1) tek pozisyona götürmüyor, GYK 3(a) da sonuç vermiyorsa esas niteliği veren eşyaya bakılır (GYK 3(b)).' });
   // Malzeme yalnız malzeme alanından ya da kısa eşya adından okunur; uzun açıklamada geçen her malzeme eşyanın kendisini anlatmaz.
   const beyanMalzeme = MALZEME.find(m => m.fasil.includes(fasil)), mMetin = girdi.malzeme || (kisaMetin ? metin : '');
   const metinMalzeme = MALZEME.filter(m => m.kelime.some(w => fold(mMetin).split(' ').some(x => x === w || (w.length >= 4 && x.startsWith(w)))));
@@ -244,7 +244,7 @@ export function analiz(girdi, kaynak) {
   sonuc.beyan.ayirici = beyanOzelSatirlar.map(r => r[2]);
   if (beyanOzelSatirlar.length) k.push('Beyan edilen kod şu tanımı gerektirir: “' + sonuc.beyan.ayirici.join(' › ') + '”. Eşya bu basamakların her birini karşılıyor mu?');
   if (sonuc.sinyaller.some(s => s.tur === 'parca')) k.push('Parça mı komple mi: eşyanın tek başına işlev görüp görmediğine, hangi cihaza ait olduğuna bak. Makina ve cihaz parçalarında Bölüm XVI not 2 ve ilgili fasıl notu uygulanır.');
-  if (sonuc.sinyaller.some(s => s.tur === 'set')) k.push('Set içeriğini tek tek say; esas karakteri veren eşyayı (kıymet, ağırlık, kullanım) belirle (GYK 3(b)). Perakende satışa hazır set mi bak.');
+  if (sonuc.sinyaller.some(s => s.tur === 'set')) k.push('Set içeriğini tek tek say. GYK 1 ve 3(a) sonuç vermiyorsa esas niteliği veren eşyayı (kıymet, ağırlık, kullanım) belirle (GYK 3(b)). Perakende satışa hazır set mi bak.');
   if (sonuc.sinyaller.some(s => s.tur === 'malzeme') || MALZEME.some(m => m.fasil.includes(fasil))) k.push('Malzeme: etiket ve katalogdaki bileşim beyanını kontrol et; şüphede numune alıp laboratuvar analizi iste.');
   const p0 = sonuc.beyan.profil, varAma = f => sonuc.alternatifler.some(a => f(a.profil)) && !f(p0);
   if (sonuc.alternatifler.some(a => a.profil?.gozetim?.length) || p0?.gozetim?.length) k.push('Gözetim: alternatif kodlarda gözetim varsa birim kıymeti ve gözetim belgesini kontrol et.');

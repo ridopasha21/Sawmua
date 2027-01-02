@@ -88,6 +88,7 @@ Claude, Maviş ve Codex’in ortak dosyası. Baştan sona okunmaz: **Düzen** b�
 ## Araştırma ve Sörf
 
 - Solda yalnız tarife ağacı, sağda vergi satırları ya da seçili kodun konu sekmeleri durur. Arama alanı 1–12 haneli önekle süzer. Özet, var olan liste durumlarını kısaltır; yeni hukuki yorum ya da oran üretmez.
+- Ne sormalı ve Gerekçe, seçili tarihin cetvelini `modules/cetvel-donemi.js` ile okur; eksik yıl başka yıldan doldurulmaz. Kural 1 ve 6, kullanıcı işaretlemeden sayfaya yazılmaz.
 - Eski bölüm kimlikleri (`#btb-kap`, `#guncel-bolum` gibi) ve aramadan açılan rehberler çalışır kalır.
 
 ## Menşe
