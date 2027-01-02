@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Vergi mutasyon testi kendiliğinden çalışır (ORK-26B)
+
+- Beş deneme, vergi hesabına dokunan PR’larda ve her pazartesi 08.00’de GitHub Actions’ta koşar; yakalanmayan bozulma işi kırmızı bitirir. [Ayrıntı](docs/vergi-mutasyon.md)
+
 ## 02.01.2027 · Vadeli ithalat KKDF rozeti, 2027
 
 - Kodu ve tanımı iki cetvelde aynı kalan eşyada vadeli ithalat KKDF oranı 2027 tarihlerinde de gösterilir. Yeni ve tanımı değişen kodlarda “Doğrulanmadı” yazar.

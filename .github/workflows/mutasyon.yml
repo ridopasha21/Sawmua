@@ -1,0 +1,52 @@
+name: Vergi mutasyon testi
+
+# Vergi testlerinin kasıtlı hesap hatalarını yakaladığını ölçer (docs/vergi-mutasyon.md).
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - modules/**
+      - kemt/**
+      - hesaplama.js
+      - data/*.js
+      - data/arsiv/**/*.js
+      - data/mense/**
+      - data/yolcu/**
+      - tests/hesap-motoru.test.js
+      - tests/mense-belgesi.test.js
+      - scripts/vergi-mutasyon.mjs
+      - package.json
+      - .github/workflows/mutasyon.yml
+  schedule:
+    - cron: '0 5 * * 1' # pazartesi 08.00 TSİ
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutasyon-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  mutasyon:
+    name: Vergi mutasyonu
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run test:mutasyon
+        env:
+          MUTASYON_RAPOR: mutasyon-raporu.json
+          MUTASYON_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Raporu sakla
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutasyon-raporu
+          path: mutasyon-raporu.json
+          if-no-files-found: error
+          retention-days: 30

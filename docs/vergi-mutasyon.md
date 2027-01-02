@@ -27,3 +27,14 @@ Yalnız beklenen karşılaştırma farkı yakalanan sayılır. Test geçerse mut
 sağ kalır. Eşleşmeyen hedef, yükleme, sözdizimi veya başka hata geçersizdir.
 Her iki durumda da komut başarısız olur. İlk sonuç 5 deneme, 5 yakalanan,
 0 sağ kalan, 0 geçersiz. Bu sayılar yalnız bu beş değişikliği kapsar.
+
+## Otomatik koşu (ORK-26B)
+
+`.github/workflows/mutasyon.yml` komutu üç durumda çalıştırır: vergi modülleri ve
+verisi, ilgili iki test, bu araç ya da workflow değişen PR’da; her pazartesi
+08.00’de (TSİ) `main` üzerinde; Actions sayfasından elle. Ek bağımlılık kurmaz.
+
+Sonuç iş özetinde ve `mutasyon-raporu.json` çıktısında (30 gün saklanır) durur:
+`sha`, `basarili`, `testEdilen`, `yakalanan`, `sagKalan`, `gecersiz`, `hata`.
+Sağ kalan ya da geçersiz deneme, geçmeyen referans test ve çalışmayan test işi
+kırmızı bitirir. GitHub, 60 gün hareketsiz depoda zamanlı koşuyu kendisi durdurur.
