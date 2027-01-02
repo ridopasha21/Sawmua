@@ -43,13 +43,32 @@ test('kesin oranlar: LPG ithali %20, aşı ve kan %10, komşu kodlar değişmez'
   }
 });
 
-test('m.13/a kapsamı dışındaki araç: 2025’ten beri %20, 2024’te 31.10.2024 sınırı yazılır', () => {
+test('m.13/a kapsamı dışındaki araç: 2025’ten beri %20, 2024’te iki dönemin metni ayrı yazılır', () => {
   const kodlar = g => baslayan(g, ...KDV_ARAC_2025.flatMap(r => r[0].split(' ')));
-  assert.equal(kodlar('2025-06-30').length, 20);
-  for (const g of ['2025-01-02', '2026-12-31']) for (const k of kodlar(g)) assert.equal(oran(k, g), '20', k + ' ' + g);
-  for (const g of ['2024-01-02', '2024-10-30', '2024-12-31']) for (const k of kodlar(g)) {
+  assert.equal(kodlar('2025-06-30').length, 13);
+  for (const g of ['2025-01-02', '2026-12-31']) {
+    for (const k of kodlar(g)) assert.equal(oran(k, g), '20', k + ' ' + g);
+    // Motorbot ve kanoda 24 metre tek başına yetmez: koşul sorulur.
+    for (const k of ['890331000000', '890332100000', '890393100000', '890399100011', '890323100000']) {
+      assert.equal(oran(k, g), null, k + ' ' + g);
+      assert.match(vatGuidance(k, g).message, /Boy tek başına yetmez/, k + ' ' + g);
+      assert.doesNotMatch(vatGuidance(k, g).message, /önceki işlemde/, k + ' ' + g);
+    }
+  }
+  for (const g of ['2024-01-02', '2024-10-30', '2024-10-31', '2024-12-31']) for (const k of baslayan(g, '8802', '8901', '8903', '8905', '8907')) {
     assert.equal(oran(k, g), null, k + ' ' + g);
-    assert.match(vatGuidance(k, g).message, /31\.10\.2024/, k + ' ' + g);
+    assert.deepEqual(secenek(k, g), ['20'], k + ' ' + g);
+    assert.match(vatGuidance(k, g).message, /önceki işlemde gemi, yat, kotra.*sürat motoru, yelkenli tekne, motorlu paraşüt ve balon kapsam dışıdır\. 31\.10\.2024’ten itibaren: /, k + ' ' + g);
+  }
+});
+
+test('açıklamalar: kitapta %10 ihtimali, kaplamalı mensucat, hurda gemi ölçütü, eski damga pulu, otogaz', () => {
+  for (const g of GUNLER) {
+    for (const k of baslayan(g, '4901', '4903', '4904')) assert.match(vatGuidance(k, g).message, /\(II\) 14 gereği %10, değilse %20.*poşetle satılanlarda genel oran %20/, k + ' ' + g);
+    assert.match(vatGuidance('940430000000', g).message, /dantela, kordela, kordon.*kaplanmış veya lamine mensucat da buna girer/, g);
+    assert.match(vatGuidance('890800001000', g).message, /tek başına istisna sağlamaz.*söküm sonrası çıkan parçalar/, g);
+    assert.match(vatGuidance('970400000000', g).message, /kullanılmış veya koleksiyonluk damga pulu kendiliğinden istisna sayılmaz/, g);
+    assert.match(kdvKarari('271119000011', g).dayanak, /otogaz dışı LPG teslimini/, g);
   }
 });
 
