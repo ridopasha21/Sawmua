@@ -99,6 +99,7 @@ for (const [tema, en] of [['light', 390], ['dark', 1280]]) test(`İhracat kontro
   await expect(p.locator('summary').first()).toHaveText('İhraç edilecekse şartlı yasak, şartlı ihracat bildirimi');
   await p.locator('summary').first().click();
   await expect(p.locator('[data-no=Z1]')).toContainText('Aldrin (CAS 309-00-2)');
+  await expect(p.locator('[data-no=Z1] .ptr-sonuc')).toHaveText('Ek’teki kod, eşya kapsamı teyit edilmeli');
   await expect(p.locator('[data-no=Z2]')).toContainText('Yazıyı veren: Çevre');
   await expect(p.locator('[data-tur=bildirim]')).toContainText('35 gün');
   await p.screenshot({ path: bilgi.outputPath('zararli.png') });

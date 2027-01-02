@@ -7,6 +7,7 @@
 //          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
 //   kod satırının üçüncü öğesi: o satırın dışında tuttuğu kodlar; dördüncü ve beşinci: satırın ilk günü ve listeden çıktığı gün
 //   kodYazmaz: tebliğ kod yazmıyor ama adını andığı eşya cetvelde tek başına bir pozisyon; “Kod listede” yerine “Tebliğ kod yazmıyor” yazılır, gerekce zorunludur
+//   etiket: “Kod listede” yerine yazılacak söz; belirsizGoster: kod listede olsa da aynı koddaki eski ve aday kaydın nedeni “Doğrulanmadı” diye ayrıca yazılır
 //   donem: [ilk gün, son gün, neden] listesi; seçilen tarih bu aralıktaysa sonuç “Doğrulanmadı” olur ve neden yazılır
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
@@ -75,7 +76,7 @@ const IMEI_IKI = ' Maddedeki kod (8517.62.00.90.00) bugünkü cetvelde ikiye bö
 const b = (no, yer, ad, ek) => ({ tur: 'imei', teblig: '2019/5', yer, no, ad, kurum: 'Bilgi Teknolojileri ve İletişim Kurumu (BTK)', bas: '2019-07-08', ...ek });
 
 // RG 32087: kodlar data/zararli-kimyasal.js’ten gelir. Her kodda yalnız adı yazan kimyasal kapsamdadır, bu yüzden hepsi şartlıdır. Yayımdan 6 ay sonra yürürlükte (m.25): 28.07.2023.
-export const ZARARLI_KAPSAM = ' Kod değil, kimyasalın adı ve CAS numarası belirler; listedeki kimyasalı içeren karışım da kapsama girebilir. Atık, radyoaktif madde, kimyasal silah maddesi, beşerî ve veteriner tıbbi ürün, gıda ve gıda katkısı, yem, uyuşturucu, psikotrop madde ve GDO kapsam dışıdır (m.2/2). Araştırma veya analiz için, bir ihracatçıdan bir ülkeye yılda 10 kg’ı aşmayan ihracat da kapsam dışıdır, ama e-ÖBK’dan yine bildirilir (m.2/3).';
+export const ZARARLI_KAPSAM = ' Kod değil, kimyasalın adı ve CAS numarası belirler; listedeki kimyasalı içeren karışım da kapsama girebilir. Yönetmelik m.2/2’deki eşyayı (atık, radyoaktif madde, kimyasal silah maddesi, beşerî ve veteriner tıbbi ürün, gıda ve gıda katkısı, yem, uyuşturucu, psikotrop madde, GDO) kapsamaz. Araştırma veya analiz amaçlı ihracat için m.2/3, miktarın insan sağlığını ve çevreyi etkilemesinin beklenmemesini ve bir ihracatçıdan bir ülkeye takvim yılında 10 kg’ı aşmamasını birlikte arar; bu ihracat da e-ÖBK’dan bildirilir. Bu hâllerin varlığını site belirlemez, Bakanlıktan teyit et; öbür mevzuat ayrıca uygulanır, uygunluktan ihracatçı sorumludur.';
 const zararliAd = ([, ad, cas]) => { const n = cas.split(' ').filter(x => x && x !== '+'); return ad + (n.length ? ' (CAS ' + n.slice(0, 4).join(', ') + (n.length > 4 || cas.endsWith('+') ? ' ve diğerleri' : '') + ')' : ''); };
 const zararliKod = ek => {
   const satir = zararli.filter(x => x[0] === ek), eski = zararliEski.filter(x => x[0] === ek), yok = new Set(eski.map(x => x[1]));
@@ -92,9 +93,10 @@ const ZARARLI_ADAY = { // cetvelin adıyla andığı ama ekin bu kodla yazmadı�
 };
 const ZARARLI_KARISIM = 'Ek-1 bu kodu yazmıyor. Ek-1 veya Ek-2’deki bir kimyasalı içeren ve etiketleme kurallarına tabi karışım da bildirime tabidir (m.8/1); ürünün etken maddesini listeyle karşılaştır.';
 const z = (no, tur, ek, yer, ad, not) => { const a = ZARARLI_ADAY[ek];
-  return { tur, teblig: '32087', yer, no, ad, sartli: true, bas: '2023-07-28', not, ...zararliKod(String(ek)), eskiNot: 'Bugünkü kod cetveldeki eşya adından bulundu; beyandan önce teyit et.',
-    aday: [...Object.keys(a), ...(ek === 1 ? ['3808'] : [])], adayNot: { ...Object.fromEntries(Object.entries(a).map(([k, m]) => [k, m + ' Ek-' + ek + '’de sayılıyor, ama bu kodla değil; kod cetveldeki eşya adından bulundu.'])), '3808': ZARARLI_KARISIM },
-    gerekce: 'Yönetmeliğin Ek-' + ek + ' listesi bu kodu yazıyor; kodun içinde yalnız adı geçen kimyasallar kapsamdadır.' }; };
+  return { tur, teblig: '32087', yer, no, ad, sartli: true, bas: '2023-07-28', not, ...zararliKod(String(ek)), eskiNot: 'Bugünkü kod cetveldeki eşya adından bulundu, resmî eşleştirme yoktur; beyandan önce teyit et.',
+    aday: [...Object.keys(a), ...(ek === 1 ? ['3808'] : [])], adayNot: { ...Object.fromEntries(Object.entries(a).map(([k, m]) => [k, m + ' Ek-' + ek + '’de sayılıyor, ama bu kodla değil; kod cetveldeki eşya adından bulundu, resmî eşleştirme yoktur.'])), '3808': ZARARLI_KARISIM },
+    gerekce: 'Yönetmeliğin Ek-' + ek + ' listesi bu kodu ya da önekini (CN, HS veya GTİP) yazıyor; 12 haneli resmî eşleştirme yoktur. Yalnız adı geçen kimyasallar kapsamdadır, eşyanın kapsamı teyit edilmeli.',
+    etiket: 'Ek’teki kod, eşya kapsamı teyit edilmeli', belirsizGoster: true }; };
 const ZARARLI_KURUM = { kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı' };
 
 const OZON_YASAK = {
@@ -395,9 +397,9 @@ export const KAYITLAR = Object.freeze([
     donem: [['2019-07-12', '2019-12-31', 'Seçilen tarihte muafiyet olabilir: ' + IMEI_MUAF + '. Şart yoksa IMEI numarası taşıyan eşyada yazı aranır. Kodun o tarihteki karşılığı doğrulanmadı.']],
     not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük ayrıca araştırma yapmaz, ama bu yükümlülüğü kaldırmaz; eşya gerçekten cep telefonuysa araştırabilir (m.4/1).' }),
   // ---------- RG 32087: zararlı kimyasallar ----------
-  z('Z1', 'yasak', 6, 'Ek-6, m.14', 'İhracatı yasak kimyasallar (kalıcı organik kirleticiler ve cıva)', 'Ek-6’daki kimyasal ihraç edilemez.' + ZARARLI_KAPSAM),
+  z('Z1', 'yasak', 6, 'Ek-6, m.14', 'İhracatı yasak kimyasallar (kalıcı organik kirleticiler ve cıva)', 'Ek-6’daki kimyasal ihraç edilemez; bildirim ya da uygunluk yazısı bu yasağı kaldırmaz.' + ZARARLI_KAPSAM),
   { ...z('Z2', 'bildirim', 2, 'Ek-2, m.8, 13 ve 17', 'Ön bildirimli kabul usulüne tabi kimyasallar',
-    'Bildirime ek olarak alıcı ülkenin ithalat kararına bakılır: ülke izin vermiyorsa ya da kararı yoksa, m.13/5’teki hâller dışında ihraç edilemez (m.13/4, 5). Aynı kimyasal Ek-6’da da varsa yasak geçerlidir (m.14).'), ...ZARARLI_KURUM },
+    'Bildirime ek olarak alıcı ülkenin ithalat kararı ya da açık kabulü aranır. Ülke izin vermiyorsa, kararını iletmemişse veya açık kabul yoksa ihraç edilemez (m.13/4); m.13/5’teki izin hâlleri bu hükmü saklı tutar. Site ülke kararını bilmez; gümrük, m.13/4, 5 ve 10’da Bakanlığın uygunluk yazısını esas alır (m.17/1). Ek-6’daki yasak ayrıdır ve önce gelir (m.14).'), ...ZARARLI_KURUM },
   { ...z('Z3', 'bildirim', 1, 'Ek-1, m.8 ve 17', 'İhracat bildirimine tabi kimyasallar'), ...ZARARLI_KURUM },
 ]);
 

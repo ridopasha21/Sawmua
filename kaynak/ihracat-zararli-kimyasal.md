@@ -16,6 +16,7 @@ Ekler:
 | Ek-2, m.8, 13, 17 | 50 | `Z2`, bildirim ve ön bildirimli kabul |
 | Ek-1, m.8, 17 | 294 | `Z3`, bildirim |
 
+- Ekin kod sütunu CN, HS ve GTİP karışıktır, çoğu 6–8 hanelidir. 12 haneli resmî eşleştirme bulunmadı; kart “Ek’teki kod, eşya kapsamı teyit edilmeli” der. Aynı kodda eski ya da aday kayıt da varsa ayrıca “Doğrulanmadı” satırı yazılır.
 - Kod kimyasalı tek başına göstermez; bu yüzden sonuç hep “şartlı”dır, kimyasalın adı ve CAS numarası yazılır.
 - **Kodu bugünkü cetvelde olmayanlar “Doğrulanmadı”:** 2842.90.80, 2909.30.38, 2915.90.70, 2917.39.95, 2929.90.00, 2930.90.98, 2931.00.00, 2931.39.90, 3824.90. Bugünkü kod cetveldeki addan bulundu (`zararliEski`). 2930.90.98'deki 32 Ek-1 maddesi yalnız “Diğerleri” satırına (2930.90.95.90.68) bağlandı; tetradifon ayrıca sülfonlara.
 - **Ekte bu kodla yazmayan ama cetvelin adıyla andığı eşya “Doğrulanmadı”:** kadmiyum, kurşun ve arsenik bileşikleri; karbofuran (2932.96), PFOS tuzları (2904.35), lindan karışımları (3824.85), kısa zincirli klorlu parafin karışımları (3824.89), tris-aziridinil-fosfinoksit.

@@ -41,3 +41,17 @@ test('Zararlı kimyasal: yürürlükten önce ve ilgisiz kodda satır yok', () =
   assert.deepEqual(s('290382000000', '2023-07-27'), []); assert.equal(s('290382000000', '2023-07-28').length, 2);
   for (const k of ['610910000000', '851713000019', '290110000000']) assert.deepEqual(s(k), [], k);
 });
+
+test('Zararlı kimyasal: kod listede olsa da eski ve aday kaydın belirsizliği görünür; izin sonucu yazılmaz', () => {
+  const kod = (ek, no) => { const on = zararli.filter(x => x[0] === ek).flatMap(x => x[3].split(' ')); return kodlar.filter(g => on.some(k => g.startsWith(k)) && bul(g, no)?.durum === 'listede'); };
+  let ikili = 0;
+  for (const [ek, no] of [['1', 'Z3'], ['2', 'Z2'], ['6', 'Z1']]) for (const g of kod(ek, no)) {
+    const r = bul(g, no), eski = zararliEski.some(x => x[0] === ek && g.startsWith(x[3])), aday = r.aday.some(k => g.startsWith(k));
+    assert.equal(r.belirsiz.length, +eski + +aday, g + ' ' + no); if (eski || aday) ikili++;
+  }
+  assert.equal(ikili, 13); // döngü boş dönmesin: bugünkü veride 13 kod hem listede hem belirsiz
+  assert.match(bul('380859000000', 'Z3')?.belirsiz?.[0] ?? bul('380859000000', 'Z3').neden, /karışım da bildirime tabidir/);
+  assert.match(bul('284290701500', 'Z3').neden, /2842\.90\.80/);
+  assert.match(bul('290382000000', 'Z1').not, /etkilemesinin beklenmemesini.*Bakanlıktan teyit et/);
+  assert.match(bul('290382000000', 'Z2').not, /m\.13\/4\).*saklı tutar.*uygunluk yazısını esas alır/);
+});
