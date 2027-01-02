@@ -109,3 +109,21 @@ test('Malezya: Excel sayısal sıfır artıkları her iki yılda 0, maktu hücre
     assert.equal(gv(t, k, 'Malezya').GV.oran, '0', t + ' ' + k);
   }
 });
+
+test('I sayılı liste, badem: maktu DÜ ile belgeli yüzde sütunları karışmaz', () => {
+  const d = '080211100000';
+  for (const [ad, aralik, subatOrani] of [
+    ['Güney Kore', '15', '43.2'], ['Malezya', '15', '43.2'],
+    ['Bosna-Hersek', '0', '0'], ['Birleşik Arap Emirlikleri', '1', '1'],
+  ]) {
+    assert.deepEqual(gunler.map(t => gv(t, d, ad, 'ikili').GV.oran), [aralik, aralik, aralik, subatOrani], ad);
+    assert.equal(gv(subat, d, ad, '').GV.oran, null);
+  }
+  for (const ad of ['Almanya', 'Birleşik Krallık', 'Çin']) {
+    assert.equal(gv(eski, d, ad).GV.oran, '15');
+    for (const t of [ilk, son, subat]) {
+      const alanlar = eksik(t, d, ad);
+      assert.ok(alanlar.includes('gv') && alanlar.includes('emy'), ad + ' ' + t);
+    }
+  }
+});

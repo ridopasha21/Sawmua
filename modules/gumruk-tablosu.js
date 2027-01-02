@@ -207,6 +207,17 @@ const tonTutar = kayit => {
   const m = /birlikte ([\d.]+) (?:\$|ABD Doları)\/ton/.exec(metin ?? '');
   return m ? Number(m[1].replaceAll('.', '')) : null;
 };
+// KEMT’te yalnız DÜ sütunu kullanılır. Ülke istisnalarında kullanıcı 0 girebilir.
+export function tonEmyVar(gtip, date) {
+  const d = digits(gtip), satir = TON_EMY[d];
+  if (!satir) return false;
+  if (date?.startsWith('2026-')) {
+    const gv = temelOran('GV', d, date, DONEMLER);
+    return Boolean(gv && tonTutar(gv));
+  }
+  return Boolean(date?.startsWith('2027-') && satir[date <= '2027-01-31' ? 1 : 2]);
+}
+
 export function tabloOrani(kind, gtip, date, donemler = DONEMLER) {
   const yeni = temelOran(kind, gtip, date, donemler);
   if (!yeni || donemler !== DONEMLER || date < '2027-01-01' || date > '2027-12-31') return yeni;
