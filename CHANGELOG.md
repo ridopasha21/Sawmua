@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Sörf’ten nota, izahnameye ve gerekçeye geçiş (ORK-27)
+
+- Sörf’te her GTİP’in ayrıntısında Notlar, İzahname ve Gerekçe kısayolları var. Seçili kod ve vergiye esas tarih Araştırma’ya taşınır, ilgili bölüm açılır.
+- Araştırma’da fasıl notları yüklenemezse “not yok” yerine yüklenemediği yazılır.
+
 ## 02.01.2027 · Ticari kalite denetimi, 2027/21 (ORK-11)
 
 - 168 tarım ürünü kodunda GTİP kartı 2027/21'i, ekini, standardını ve TAREKS kurallarını gösterir. 2026 tarihlerinde 2026/21 görünmeye devam eder.

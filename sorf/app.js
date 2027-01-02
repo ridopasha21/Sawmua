@@ -30,7 +30,7 @@ function arastirmaHedefi(a) {
   if (masaustu.matches) a.target = '_blank';
   else a.removeAttribute('target');
 }
-const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('.sidebar a[href="../kart/"], .mobile-nav a[href="../kart/"], .sorf-git').forEach(arastirmaHedefi);
+const arastirmaHedefleriniGuncelle = () => document.querySelectorAll('.sidebar a[href="../kart/"], .mobile-nav a[href="../kart/"], .sorf-git, .sorf-kisa a').forEach(arastirmaHedefi);
 arastirmaHedefleriniGuncelle();
 masaustu.addEventListener('change', arastirmaHedefleriniGuncelle);
 
@@ -231,11 +231,20 @@ function satirCiz(r) {
   return d;
 }
 
+// Kod ve satırın hesaplandığı gün Araştırma'ya taşınır; yer verilirse o bölüm açılır.
+const arastirmaAdresi = (gtip, yer = '') => '../kart/?' + new URLSearchParams({ gtip, tarih }) + yer;
+const KISAYOLLAR = [['Notlar', '#notlar-bolum'], ['İzahname', '#izahname-bolum'], ['Gerekçe', '#gerekce-kap']];
+function kisayollar(gtip) {
+  const n = el('nav', '', 'sorf-kisa'); n.setAttribute('aria-label', noktali(gtip) + ' için Araştırma kısayolları');
+  for (const [ad, yer] of KISAYOLLAR) { const a = Object.assign(el('a', ad), { href: arastirmaAdresi(gtip, yer) }); arastirmaHedefi(a); n.append(a); }
+  return n;
+}
+
 function ayrinti(r, vergiDayanakKayitlari) {
   const k = el('div', '', 'sorf-ayrinti');
-  const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: '../kart/?gtip=' + r.gtip });
+  const a = Object.assign(el('a', 'Araştırma’da aç: bütün vergiler, önlemler ve kaynaklar', 'sorf-git'), { href: arastirmaAdresi(r.gtip) });
   arastirmaHedefi(a);
-  k.append(a);
+  k.append(a, kisayollar(r.gtip));
   const otvHesap = hizliOtvPanel(r.ozet.vergi.ÖTV.ozelSatirlar, r.ozet.vergi.ÖTV.ithalNotu) ?? ozelListePanel(r.ozet.vergi.ÖTV.ozelListe);
   if (otvHesap) k.append(otvHesap);
   const tanit = el('div'); k.append(tanit); // Görsel tanıtım kartı: yalnız hazır anlatımı olan kodda.

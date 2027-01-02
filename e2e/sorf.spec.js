@@ -17,7 +17,7 @@ test('GTİP Sörfü: fasıl gezme, önlem süzgeci, ayrıntı ve Excel', async (
   await expect(satir.locator('.sorf-rozet', { hasText: 'Damping' })).toBeVisible();
   await expect(satir.locator('.sorf-rozet', { hasText: '474 vergi haddi:' })).toBeVisible();
   await satir.locator('summary').click();
-  await expect(satir.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=961380000011');
+  await expect(satir.locator('.sorf-git')).toHaveAttribute('href', `../kart/?gtip=961380000011&tarih=${BUGUN}`);
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#excel')]);
   expect(dl.suggestedFilename()).toBe(`gtip-sorfu-fasil-96-${BUGUN}.xlsx`);
   const [baslik, ...satirlar] = await xlsxOku(await readFile(await dl.path()));
@@ -53,7 +53,7 @@ test('Sörf: cetvel çizgileri eşya adında, GTİP ve bağlantı değişmez', a
   await expect(saat.locator('.sorf-tanim')).toHaveText('- - - Akıllı saatler (8517.62 alt pozisyonundakiler hariç)');
   await expect(saat.locator('.sorf-kod')).toHaveText('8517.13.00.00.11');
   await saat.locator('summary').click();
-  await expect(saat.locator('.sorf-git')).toHaveAttribute('href', '../kart/?gtip=851713000011');
+  await expect(saat.locator('.sorf-git')).toHaveAttribute('href', `../kart/?gtip=851713000011&tarih=${BUGUN}`);
 });
 
 for (const ekran of [
@@ -98,7 +98,7 @@ test('Sörf: masaüstünde Araştırma yeni sekmede, arama ve kart açık kalır
   await expect(page.locator('.sidebar a[href="../kart/"]')).toHaveAttribute('target', '_blank');
   const asilAdres = page.url();
   const [yeni] = await Promise.all([page.waitForEvent('popup'), baglanti.click()]);
-  await expect(yeni).toHaveURL(/\/kart\/\?gtip=850110910000$/);
+  await expect(yeni).toHaveURL(/\/kart\/\?gtip=850110910000&tarih=2026-12-22$/);
   await expect(page).toHaveURL(asilAdres);
   await expect(page.locator('#ara')).toHaveValue('850110910000');
   await expect(satir).toHaveAttribute('open', '');
@@ -114,7 +114,7 @@ test.describe('Sörf dokunmatik mobil', () => {
     await expect(baglanti).not.toHaveAttribute('target');
     await expect(page.locator('.mobile-nav a[href="../kart/"]')).not.toHaveAttribute('target');
     await baglanti.tap();
-    await expect(page).toHaveURL(/\/kart\/\?gtip=850110910000$/);
+    await expect(page).toHaveURL(/\/kart\/\?gtip=850110910000&tarih=2026-12-22$/);
     expect(page.context().pages()).toEqual([page]);
   });
 });
@@ -361,4 +361,46 @@ test('Sörf: süzgeç uygulanırken açılan satır liste yenilenince açık kal
   await expect(page.locator('.sorf-satir[data-eski]')).toHaveCount(0);
   await expect(satır).toHaveAttribute('open', '');
   await expect(satır).toContainText('Veri doğrulama aralığı');
+});
+
+test.describe('Sörf kısayolları', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const ac = async page => {
+    await page.goto('/sorf/#851713000011');
+    const satir = page.locator('.sorf-satir').filter({ has: page.getByText('8517.13.00.00.11', { exact: true }) });
+    await satir.locator('summary').first().tap();
+    return satir.locator('.sorf-kisa');
+  };
+  for (const [ad, yer, icerik] of [['Notlar', '#notlar-bolum', 'Fasıl 85 notları'], ['İzahname', '#izahname-bolum', '85.17'], ['Gerekçe', '#gerekce-kap', 'Neden bu kod?']]) {
+    test(ad + ': kod ve tarih taşınır, doğru bölüm açılır', async ({ page }) => {
+      const hatalar = []; page.on('pageerror', e => hatalar.push(e.message));
+      const kisa = await ac(page);
+      await expect(kisa.locator('a')).toHaveText(['Notlar', 'İzahname', 'Gerekçe']);
+      await kisa.getByRole('link', { name: ad, exact: true }).tap();
+      await expect(page).toHaveURL(new RegExp('/kart/\\?gtip=851713000011&tarih=' + BUGUN + yer + '$'));
+      await expect(page.locator(yer)).toContainText(icerik, { timeout: 20000 });
+      await expect(page.locator(yer)).toBeInViewport();
+      await expect(page.locator(yer).locator('h2,h3').first()).toBeInViewport();
+      await expect(page.locator('#tarih')).toHaveValue(BUGUN);
+      await expect(page.locator('#vergi-bolum')).toBeHidden();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      expect(hatalar).toEqual([]);
+    });
+  }
+
+  test('Sörf açıkken gün değişirse satırın günü taşınır', async ({ page }) => {
+    const kisa = await ac(page);
+    await page.clock.setFixedTime(new Date('2026-12-23T09:00:00+03:00'));
+    await kisa.getByRole('link', { name: 'Notlar' }).tap();
+    await expect(page.locator('#notlar-bolum')).toContainText('Fasıl 85 notları', { timeout: 20000 });
+    await expect(page.locator('#tarih')).toHaveValue(BUGUN);
+  });
+
+  // 2026 tarihinde notlar arşivden gelir; güncel cetvelin dosyası için 2027 tarihi yazılır.
+  test('Notlar ya da izahname yüklenemezse bu yazılır, “not yok” denmez', async ({ page }) => {
+    await page.route(/\/data\/tarife\/(fasil|izahname)\/85\.json/, r => r.fulfill({ status: 404, body: '' }));
+    await page.goto('/kart/?gtip=851713000011&tarih=2027-01-05#izahname-bolum');
+    await expect(page.locator('#izahname')).toContainText('İzahname yüklenemedi', { timeout: 20000 });
+    await expect(page.locator('#notlar')).toContainText('Fasıl notları yüklenemedi');
+  });
 });
