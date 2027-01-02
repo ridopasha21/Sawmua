@@ -75,8 +75,8 @@ export const KDV_TASIT_SATIR = derle([
   yirmi('940191 940199 940391 940399', gerekce(ozelge('18.04.2017', '50426076-130[28-2017/20-1342]-14138') + ': mobilya aksam ve parçası')),
   on('940131 940139 940141 940149 940152 940153 940159 940161 940169 940171 940179 940180 940210000019 940310 940320 940330 940340 940350 940360 940370 940382 940383 940389 940410 940421 940429', L33),
   tibbi('940210000011 940210000021 940290'),
-  sor('940430000000', L5 + S + '5.8.3' + ozelge('24.06.2010', 'B.07.1.GİB.4.42.16.02-KDV-2/144-15'), TEKSTIL('uyku tulumu'), 'Mensucat (kaplamalı ve lamine dahil), vatka veya keçeden mamul uyku tulumu'),
-  sor('940440 940490', L5 + S + '5.8.3' + ozelge('12.07.2012', 'B.07.1.GİB.4.38.15.01-KDV-20-966-103') + ozelge('19.09.2018', '39044742-130[Özelge]-E.837436'), TEKSTIL('yorgan, yatak örtüsü, yastık, minder ve puf'), 'Mensucat (kaplamalı ve lamine dahil), vatka veya keçeden mamul ev tekstili'),
+  sor('940430000000', L5 + S + '5.8.3' + ozelge('24.06.2010', 'B.07.1.GİB.4.42.16.02-KDV-2/144-15'), TEKSTIL('uyku tulumu'), 'Mensucat (kaplamalı ve lamine dahil), vatka, keçe, dantela, kordela, kordon veya işlemeden mamul uyku tulumu'),
+  sor('940440 940490', L5 + S + '5.8.3' + ozelge('12.07.2012', 'B.07.1.GİB.4.38.15.01-KDV-20-966-103') + ozelge('19.09.2018', '39044742-130[Özelge]-E.837436'), TEKSTIL('yorgan, yatak örtüsü, yastık, minder ve puf'), 'Mensucat (kaplamalı ve lamine dahil), vatka, keçe, dantela, kordela, kordon veya işlemeden mamul ev tekstili'),
   tibbi('940541390000 940542390000 940549900000'),
   // 95 · oyuncak, spor
   yirmi('95', DISI), tibbi('950691'),

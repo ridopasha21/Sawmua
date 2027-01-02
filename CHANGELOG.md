@@ -6,6 +6,12 @@
 - İstisna dışındaki yayında “kitap ve benzeri yayın” %10, diğeri %20 diye ayrılır. Dantela, kordela, kordon, işleme ile kaplanmış ve lamine mensucattan uyku tulumu, yorgan ve yastık %10 tarafında yazılır.
 - Sökülecek gemide hurda tanımı, 97.04’te eski damga pulu, LPG’de otogaz açıklandı.
 
+## 02.01.2027 · 2024–2026 KDV: kitap, araç, ilaç ve öteki eşya
+
+- Basılı kitap ve süreli yayında, kıymetli taşta, damga pulu ve değerli kâğıtta, tekerlekli sandalye ve işitme cihazında oran gelmez; istisna ve koşulu açıklanır.
+- LPG ithalinde KDV %20. Kullanılmış zirai traktöre %1 seçeneği eklendi. İlaçta ruhsat belgesi, 94.04’te eşyanın maddesi sorulur.
+- Demiryolu, hava ve deniz araçlarında istisna belgesi koşulu yazılır. Şişme bot, yelkenli tekne, tarak gemisi ve ilaçlama uçağında 2025’ten beri %20 gelir; 2024’te 31.10.2024’ten önceki ve sonraki koşul ayrı yazılır. [Kaynaklar](kaynak/2026/kdv-esya-2024-2026.md)
+
 ## 02.01.2027 · ÖTV (I) sayılı listede geniş önekler, 2024–2027
 
 - Akaryakıt, kimya ve müstahzar fasıllarında (I) sayılı listede yazmayan 106 kod “özel hesap” görünüyordu; artık “ÖTV uygulanmaz” yazar ve toplam çıkar. Listedeki kodların tutarları değişmedi.
