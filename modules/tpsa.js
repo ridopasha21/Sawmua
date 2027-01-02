@@ -4,6 +4,8 @@
 import { TGTC_KODLARI } from '../data/arsiv/2026/tgtc-kodlari.js';
 import { KORUNMA_12213, KORUNMA_12212, KORUNMA_8693 } from '../data/korunma-2027.js';
 
+import { YASSI_CELIK_EK1, CELIK_ILK, CELIK_DEGISIKLIK, celikKosulu } from '../data/yassi-celik-2026-17.js';
+
 let soz = null;
 export const tpsaYukle = (url = new URL('../data/gumruk/tpsa.json', import.meta.url)) =>
   soz ??= fetch(url).then(r => { if (!r.ok) throw new Error(); return r.json(); }).catch(e => { soz = null; throw e; });
@@ -33,11 +35,21 @@ export function ulkeUyar(r, ulke) {
   return r.menseAdi === ulke.ad;
 }
 
-export function dampingBul(veri, gtip) {
+export function dampingBul(veri, gtip, tarih = '2027-01-30', esya) {
   const d = rakam(gtip);
   if (d.length !== 12) return { kesin: [], olasi: [] };
-  const kesin = veri.damping.filter(r => kapsar(r, d));
-  const olasi = kesin.length ? [] : veri.damping.flatMap(r => olasiKodlar(r, d).map(kod => ({ ...r, kod })));
+  // Bakanlık özetindeki eski kodlar ve Kore soruşturma tarihi yerine karar ve Ek-1.
+  const diger = veri.damping.filter(r => r.teblig !== '2026/17');
+  const kesin = diger.filter(r => kapsar(r, d));
+  if (tarih >= '2026-06-16' && YASSI_CELIK_EK1.includes(d)) {
+    const { muaf, not } = celikKosulu(d, tarih, esya);
+    for (const r of veri.damping) {
+      if (r.teblig !== '2026/17' || !['Çin', 'Güney Kore'].includes(r.menseAdi)) continue;
+      if (!muaf) kesin.push({ ...r, kodlar: YASSI_CELIK_EK1, gtipMetni: noktali(d), aciklama: not,
+        rgTarih: '2026-06-16', rgNo: '33282', bitis: '2031-06-16', firma: true });
+    }
+  }
+  const olasi = kesin.length ? [] : diger.flatMap(r => olasiKodlar(r, d).map(kod => ({ ...r, kod })));
   return { kesin, olasi };
 }
 
@@ -80,7 +92,12 @@ const gruplu = rows => {
 export function dampingSatiri(veri, gtip, tarih, ulke = null) {
   const kaynak = { ad: veri.meta.damping.ad, url: veri.meta.damping.url };
   const listeNotu = 'Bakanlık listesi ' + trTarih(veri.meta.damping.listeTarihi) + ' tarihli; sonraki tebliğler için listeyi kontrol et.';
-  const { kesin, olasi } = dampingBul(veri, gtip);
+  const { kesin, olasi } = dampingBul(veri, gtip, tarih);
+  const celik = kesin.some(r => r.teblig === '2026/17' && ulkeUyar(r, ulke));
+  if (celik) {
+    kaynak.ad = '2026/17 · Yassı çelik · ' + (tarih >= '2026-12-31' ? '31.12.2026 değişikliği' : '16.06.2026');
+    kaynak.url = tarih >= '2026-12-31' ? CELIK_DEGISIKLIK : CELIK_ILK;
+  }
   if (!kesin.length) {
     if (olasi.length) return { durum: 'bilgi', kaynak,
       metin: 'Listede bu alt pozisyondan ' + [...new Set(olasi.map(r => noktali(r.kod) + ' (' + r.madde + ', ' + ulkeMetni(r) + ')'))].join(', ') +
@@ -94,7 +111,7 @@ export function dampingSatiri(veri, gtip, tarih, ulke = null) {
   const liste = gruplu(uyan).map(g => g.madde + ' (' + g.gtipMetni + '): ' + g.rows.map(r => dampingKalemi(r, tarih)).join(' · ') +
     (g.aciklama.length ? ' · Not: ' + g.aciklama.join(' ') : ''));
   return { durum: 'var', kaynak, liste,
-    metin: (ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
+    metin: (celik ? '2026/17 için ürün özelliklerini ve muafiyet şartlarını kontrol et. ' : ulke ? ulke.ad + ' menşeli eşyada önlem var. ' : 'Önlem menşe ülkeye, firmaya ve ürüne göre uygulanır; menşe seçilirse yalnız o ülke gösterilir. ') +
       'Ürün tanımı tebliğin karar maddesindekidir; eşya tanıma uymuyorsa önlem uygulanmaz. ' + listeNotu };
 }
 

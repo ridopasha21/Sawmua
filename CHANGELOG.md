@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Yassı çelik (2026/17)
+
+- Çin ve Güney Kore için 98 tam GTİP, 31 Aralık’taki taşıt imalatı muafiyeti ve 30 Ocak’taki belge usulü ayrı tarihlerle gösterilir.
+
 ## 02.01.2027 · A.TR ile gelen otomobilde ek mali yükümlülük uyarısı, 2027
 
 - Meksika, Güney Afrika, Japonya, Kanada ve Vietnam menşeli otomobil A.TR ile geldiğinde 9079 sayılı Karar’ın uyarısı 2027 tarihlerinde de çıkar. Vergi Masası tutarı yazmaz, elle girilmesini bekler.

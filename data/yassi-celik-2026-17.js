@@ -31,3 +31,34 @@ export const YASSI_CELIK_EK1 = `
 722699300011 722699300019
 722699700021 722699700029
 `.trim().split(/\s+/);
+
+// 16.06.2026 RG 33282 m.4 ve Ek-1 de aynı 98 kodu içerir.
+// https://www.resmigazete.gov.tr/eskiler/2026/06/20260616-5-1.pdf
+export const CELIK_ILK = 'https://www.resmigazete.gov.tr/eskiler/2026/06/20260616-5.htm';
+export const CELIK_DEGISIKLIK = 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-22.htm';
+const lp = 'yüzey işleme sonrası LP (yağlayıcı fosfat) çelik';
+const ileri = '780 MPa ve üzeri ileri yüksek dayanımlı çelik';
+const nitelik = { '721049009011': lp, '722550800012': ileri, '722592000010': lp + ' ve/veya ' + ileri };
+
+// https://www.resmigazete.gov.tr/eskiler/2024/10/20241010-5.htm
+const usul = 'Seri No 18 m.5 uyarınca muayene ve belgelerle kapsam belirlenemezse gümrük gerekli gördüğünde YGM raporu isteyebilir.';
+
+export function celikKosulu(kod, tarih, esya = {}) {
+  const yeni = tarih >= '2026-12-31' && nitelik[kod];
+  const levha = kod.startsWith('722599');
+  const cinko = ['722599000029', '722699700029'].includes(kod);
+  const tasit = esya.yalnizTasitImali === true;
+  const uygun = yeni && ((kod !== '722550800012' && esya.lp === true) ||
+    (kod !== '721049009011' && esya.ileriYuksekDayanim === true && esya.mpa >= 780));
+  const muaf = esya.posMac === true || (tasit && (esya.genislikMm > 1620 || !!uygun)) ||
+    (levha && esya.levhaHaddehanesiSaci === true) ||
+    (cinko && esya.boyali === false && Number.isFinite(esya.cinkoYuzdesi) && esya.cinkoYuzdesi >= 0 && esya.cinkoYuzdesi < 90);
+  const haric = ['POS-MAC', 'yalnız motorlu kara taşıtı/binek otomobil imalinde kullanılan 1.620 mm’den geniş ürünler'];
+  if (levha) haric.push('levha haddehanesinde haddelenmiş levha sac');
+  if (cinko) haric.push('kaplamasında %90’dan az çinko bulunan boyanmamış ürünler');
+  const not = ['Kapsam dışı ürünler: ' + haric.join(', ') + '.',
+    'Bu istisnalarda ' + (tarih >= '2027-01-30' ? usul :
+      '2025/1 Üretici/İhracatçı Belgesi, genişlik istisnasında ayrıca ilgili üretimi gösteren geçerli Sanayi Sicil Belgesi aranır.')];
+  if (yeni) not.push('31.12.2026’dan itibaren ayrıca yalnız motorlu kara taşıtı/binek otomobil imalinde kullanılan ' + yeni + ' muaftır. Bu özel durumda ' + usul);
+  return { muaf, not };
+}
