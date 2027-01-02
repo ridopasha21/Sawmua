@@ -19,9 +19,9 @@ test('İhracat: yazılan her kod bugünkü cetvelde var, “eski” denen kod ge
 
 test('İhracat: yürürlükteki her madde ya kartta ya “koda bağlanamayan” listesinde, bir kez', () => {
   const hepsi = [...KAYITLAR.map(r => r.no), ...KODSUZ.map(r => r[0])], aralik = (h, son, cikan = []) => Array.from({ length: son }, (_, j) => j + 1).filter(n => !cikan.includes(n)).map(n => h + n);
-  // 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
+  // O: 2023/4, T: ÜGD 2027/21 (kendi testinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
   const beklenen = [...aralik('Y', 12), ...aralik('İ', 24), ...aralik('K', 73, [25, 35, 36, 37, 38, 49, 50, 51])];
-  assert.deepEqual(hepsi.filter(n => !n.startsWith('O')).sort(), beklenen.sort());
+  assert.deepEqual(hepsi.filter(n => !/^[OT]/.test(n)).sort(), beklenen.sort());
   assert.equal(new Set(hepsi).size, hepsi.length);
 });
 
