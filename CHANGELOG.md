@@ -58,6 +58,11 @@
 - GTİP kartının “İhraç edilecekse” satırı, cep telefonu ve hücresel telefon kodlarında BTK uygunluk yazısını, başvuru yerini ve IMEI beyanını gösterir. Tebliğ kod yazmadığı için sonuç “şartlı”dır.
 - Tebliğin geçici maddesinde geçen altı kodda (akıllı saat, hücresel ağ cihazı, araç cihazları gibi) “Doğrulanmadı” yazar; eşyada IMEI varsa yazı aranır. [Kaynak](kaynak/ihracat-2019-5.md)
 
+## 02.01.2027 · Zararlı kimyasalların ihracatı, RG 32087 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, Zararlı Kimyasallar Yönetmeliği'nin Ek-1 ve Ek-2'sindeki kodlarda ihracat bildirimini ve uygunluk yazısını, Ek-6'dakilerde ihracat yasağını gösterir; kimyasalın adını ve CAS numarasını yazar. Kod tek başına yetmediği için sonuç “şartlı”dır.
+- Kodu değişen, addan bulunan ve karışım olabilecek 3808 kodlarında “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-zararli-kimyasal.md)
+
 ## ORK-26 · Vergi motoru denetimi
 
 - [Beş mutasyon](docs/vergi-mutasyon.md) geçici kopyada mevcut hesap testleriyle sınanır.
