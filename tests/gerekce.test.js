@@ -41,7 +41,7 @@ test('GYK sırası: her kural öncekinin sonucuna bağlıdır, 1 ve 6 kendiliği
   assert.deepEqual(akisKurallari(BOS_AKIS), []); assert.equal(kararKurali(BOS_AKIS), '');
   assert.equal(akisEksik(BOS_AKIS, { gtip: '851632000011' }).length, 4);
   assert.deepEqual(akisEksik(akis(N, ['sonuc', 'tek'], ...SON), { gtip: '851632000011' }), []);
-  assert.deepEqual(akisEksik(akis(N, ['sonuc', 'tek']), { gtip: '990500000000', izahnameVar: false, altVar: false }), []);
+  assert.deepEqual(akisEksik(akis(N, ['sonuc', 'tek']), { gtip: '990500000000', izahname: 'disi', altVar: false }), []);
   // 3 (c), 3 (a) ve 3 (b) “sonuç vermedi” denmeden karar kuralı olamaz.
   assert.equal(kararKurali(akis(N, ['sonuc', 'cok'], ['k3c', true])), '');
   const c = akis(N, ['sonuc', 'cok'], ['k3a', 'hayir'], ['k3b', 'hayir'], ['k3c', true], ...SON);
@@ -74,4 +74,16 @@ test('notların tamamı bölüm, fasıl ve alt pozisyon notlarını taşır', ()
   const l = notKaynaklari({ genel: oku('genel.json'), fas: oku('fasil/85.json') }, '851632000011');
   assert.deepEqual(l.map(x => x.kaynak), ['Bölüm XVI notu', 'Fasıl 85 notu']); assert.ok(l[1].satirlar.includes('Alt Pozisyon Notları'));
   assert.deepEqual(notKaynaklari({ genel: null, fas: null }, '85'), []);
+});
+
+test('benzer eşya, ambalaj ya da altpozisyon değişince sonraki teyit taşınmaz', () => {
+  const t = akis(N, ['sonuc', 'hic'], ['k4', true], ['benzer', 'A'], ...SON);
+  for (const [k, v] of [['benzer', 'B'], ['k5a', true], ['k5b', true]]) { const y = akisDegis(t, k, v); assert.equal(y.alt, false, k); assert.equal(y.izahname, '', k); assert.equal(y.k4, true, k); }
+  assert.equal(akisDegis(t, 'alt', false).izahname, '');
+});
+test('izahname: kapsam dışı fasıl eksik sayılmaz, okunamayan açıklama okunmuş sayılmaz', () => {
+  const t = akis(N, ['sonuc', 'tek'], ['alt', true]), g = { gtip: '851632000011' };
+  assert.deepEqual(akisEksik(t, { ...g, izahname: 'disi' }), []);
+  assert.match(akisEksik(t, { ...g, izahname: 'haricen' }).join(), /aslından kontrol edilmedi, doğrulanmadı/);
+  assert.match(akisEksik({ ...t, izahname: 'destek' }, { ...g, izahname: 'haricen' }).join(), /haricen kontrol edildiği belirtildi, sitede doğrulanmadı/);
 });

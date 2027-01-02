@@ -92,6 +92,15 @@ test('Gerekçe: eşya ya da aday değişince teyit ve not taşınmaz; eksik gere
   await expect(page.locator('#karar-liste')).toContainText('Tamamlanmamış gerekçe.');
 });
 
+test('Gerekçe: izahnamesi okunamayan kod doğrulanmadı, 99. fasıl kapsam dışı yazar', async ({ page }) => {
+  await page.route('**/tarife/izahname/85.json', r => r.abort());
+  await page.goto('/kart/?gtip=851632000011#gerekce-kap');
+  await expect(page.locator('#gerekce-kagit')).toContainText('aslından kontrol edilmedi, doğrulanmadı');
+  await page.goto('/kart/?gtip=990500000000#gerekce-kap');
+  await expect(page.locator('#gerekce-kagit')).toContainText('Kapsam dışı: 99. fasıl');
+  await expect(page.locator('.g-eksik')).not.toContainText('İzahname');
+});
+
 test('Ne sormalı: vergi kaydı olmayan yılda cetvel okunur, vergi uydurulmaz', async ({ page }) => {
   await page.goto('/kart/?tarih=2023-05-05');
   await page.locator('#tarih').fill('2023-05-05');

@@ -1,7 +1,8 @@
 // Araştırma › Gerekçe sayfası: Genel Yorum Kurallarının sırasını izler (1, gerekiyorsa 2–5, 6). Seçilen not, yorum kuralı ve emsalleri tek sayfada toplar. Kararı ve gerekçeyi memur yazar.
 import { BOS_AKIS, IZAHNAME_SONUC, KURAL1, KURAL3, akisDegis, akisEksik, akisKurallari, altAyrimlar, ayrim, basamaklar, gerekceKur, kararKurali, notAdaylari, notKaynaklari, yorumKurallari } from '../modules/gerekce.js';
 import { cetvelAnahtari, cetvelDonemi } from '../modules/cetvel-donemi.js';
-import { IZAHNAME } from '../modules/izahname.js';
+import { IZAHNAME, izahnameBul } from '../modules/izahname.js';
+import { veriOku } from '../modules/korelasyon.js';
 import { kelimeler } from '../modules/avci.js';
 import { noktali } from '../modules/gtip-karti.js';
 import { btbBenzer, btbFasilYukle, btbIndexYukle, btbKod } from '../modules/btb.js';
@@ -17,7 +18,9 @@ const kisa = (s, n = 260) => (s = String(s ?? '').trim()).length > n ? s.slice(0
 const alan = (ad, girdi, cls = '') => { const l = el('label', ad, cls); l.append(girdi); return l; };
 
 const KURAL_NO = ['1', '2 (a)', '2 (b)', '3 (a)', '3 (b)', '3 (c)', '4', '5 (a)', '5 (b)', '6'];
-const IZAHNAME_GUNU = '2022-03-29', EN_COK_ADAY = 4;
+const IZAHNAME_GUNU = '2022-03-29', EN_COK_ADAY = 4, f_ = d => d.slice(0, 2);
+// İzahnamenin İçindekiler bölümünde 98 ve 99, özel amaçlı kullanım için ayrılmıştır; pozisyon açıklaması yazılmaz.
+const IZAHNAME_DISI = ['98', '99'], DISI_METNI = f => 'Kapsam dışı: ' + f + '. fasıl, izahnamede özel amaçlı kullanım için ayrılmıştır (RG 29.03.2022 / 31793 mükerrer, s. 8).';
 // İşaretler bu anahtar değişince geçersizdir: başka günün cetveli ya da izahnamesi okunmuş sayılmaz.
 const anahtarAl = t => cetvelAnahtari(t) + (t < IZAHNAME_GUNU ? '-izahname-oncesi' : '');
 
@@ -29,14 +32,14 @@ export function gerekceKur_(kap, host, { kararDegisti }) {
   async function ciz() {
     const b = is, sira = ++cizNo, anahtar = anahtarAl(b.tarih); b.cizildi = true;
     host.replaceChildren(el('p', 'Hazırlanıyor…', 'muted'));
-    const f = b.d.slice(0, 2), cetvel = await cetvelDonemi(b.tarih, b.d);
+    const f = b.d.slice(0, 2), [cetvel, izahVeri] = await Promise.all([cetvelDonemi(b.tarih, b.d), IZAHNAME.fasillar.includes(f_(b.d)) ? veriOku('tarife/izahname/' + f_(b.d) + '.json').catch(() => null) : null]);
     if (is !== b || sira !== cizNo) return;
     if (anahtarAl(b.tarih) !== anahtar) return ciz();
     if (!cetvel.agac) { b.cizildi = false; b.tazele = () => { if (kap.open) ciz(); }; host.replaceChildren(el('p', cetvel.uyari.join(' ') + (cetvel.hata ? ' Bölümü kapatıp yeniden aç.' : ''), 'degisim')); return; }
     const yol = basamaklar(cetvel.agac.satirlar, b.d), kaynak = cetvel.genel?.kaynak;
     // Metni okunamayan yılda kural yalnız numarasıyla seçilir; başka yılın metni yazılmaz.
     const metinler = yorumKurallari(cetvel.genel?.genelKurallar), kurallar = metinler.length ? metinler : KURAL_NO.map(no => ({ no, metin: '' }));
-    const secili = { not: new Map(), emsal: new Map() }, izahnameVar = IZAHNAME.fasillar.includes(f), izahOnce = b.tarih < IZAHNAME_GUNU;
+    const secili = { not: new Map(), emsal: new Map() }, izahDurum = IZAHNAME_DISI.includes(f) ? 'disi' : izahnameBul(izahVeri, b.d).some(x => x.tur === 'pozisyon') ? 'site' : 'haricen', izahnameVar = izahDurum !== 'disi', izahOnce = b.tarih < IZAHNAME_GUNU;
     const altlar = altAyrimlar(cetvel.agac.satirlar, b.d), altVar = altlar.length > 0 || !yol.length;
     const metinAlani = (id, rows, maxLength, placeholder) => Object.assign(el('textarea'), { id, rows, maxLength, placeholder });
     const esya = metinAlani('g-esya', 2, 600, 'Ne olduğu, neden yapıldığı, ne işe yaradığı, ölçüsü, gücü, bileşimi'), deger = metinAlani('g-deger', 3, 1500, 'Eşyanın hangi özelliği bu koda götürüyor?');
@@ -61,9 +64,9 @@ export function gerekceKur_(kap, host, { kararDegisti }) {
       const uyari = [...new Set([...cetvel.uyari, ...okunan().flatMap(x => x.cetvel.uyari), ...(yol.length ? [] : ['Kod ' + cetvel.yil + ' ağacında bulunamadı; ' + tr(b.tarih) + ' için doğrulanmadı.']), ...(izahnameVar && izahUyari ? [izahUyari] : [])])];
       return gerekceKur({ esya: esya.value, gtip: b.d, yol, deger: deger.value, cetvel: cetvelAdi, tarih: b.tarih, notlar: [...secili.not.values()], emsaller: [...secili.emsal.values()],
         kurallar: akisKurallari(akis).map(k => ({ ...k, metin: metin(k.no) })),
-        izahname: izahnameVar ? IZAHNAME_SONUC.filter(x => x.id === akis.izahname).map(x => IZAHNAME.ad + ', ' + IZAHNAME.rg + ': ' + x.metin + (izahUyari ? ' ' + izahUyari : '')).join('') : 'Sitede ' + f + '. fasıl için pozisyon açıklaması yok; izahnamenin aslından kontrol edilmeli.',
+        izahname: izahnameVar ? IZAHNAME_SONUC.filter(x => x.id === akis.izahname).map(x => IZAHNAME.ad + ', ' + IZAHNAME.rg + ': ' + (izahDurum === 'haricen' ? 'Haricen kontrol edildiği belirtildi, sitede doğrulanmadı. ' : '') + x.metin + (izahUyari ? ' ' + izahUyari : '')).join('') : DISI_METNI(f),
         karsi: adaylar.filter(a => a.veri).map(a => ({ ...a.veri, neden: a.neden.value, kural: a.veri.gtip.slice(0, 4) === b.d.slice(0, 4) ? (akis.alt ? '6' : '') : karar })),
-        ekEksik: [...akisEksik(akis, { gtip: b.d, adaylar: adaylar.filter(a => a.ham).map(a => ({ kod: a.ham, okundu: Boolean(a.veri) })), izahnameVar, altVar }), ...uyari] });
+        ekEksik: [...akisEksik(akis, { gtip: b.d, adaylar: adaylar.filter(a => a.ham).map(a => ({ kod: a.ham, okundu: Boolean(a.veri) })), izahname: izahDurum, altVar }), ...uyari] });
     };
     function onizle() {
       if (sira !== cizNo) return;
@@ -93,7 +96,7 @@ export function gerekceKur_(kap, host, { kararDegisti }) {
       if (akis.notlar) adimlar.push(adimKutu('k5a', 'Kural 5 (a)', 'Eşyaya göre yapılmış, uzun süre kullanılmaya uygun mahfaza onunla birlikte geldi.'), resmi('5 (a)'), adimKutu('k5b', 'Kural 5 (b)', 'Olağan ambalaj, içindeki eşyayla birlikte geldi.'), resmi('5 (b)'));
       kuralKap.replaceChildren(...(adimlar.length ? adimlar : [el('p', 'Önce Kural 1’i tamamla.', 'muted')]));
       onay6.replaceChildren(...(altVar ? [adimKutu('alt', 'Karşılaştırdım:', 'her düzeyde altpozisyon metinleri ve ilgili notlar bu kodu gösteriyor.')] : []));
-      secim('izahname', 'Pozisyon açıklaması ne diyor?', IZAHNAME_SONUC, izahKap); kilitle();
+      secim('izahname', izahDurum === 'site' ? 'Pozisyon açıklaması ne diyor?' : 'Açıklama sitede okunamadı. Aslından kontrol ettiysen ne diyor?', IZAHNAME_SONUC, izahKap); kilitle();
       if (odak) host.querySelector('[data-adim="' + odak + '"]')?.focus({ preventScroll: true });
       function resmi(no) { const d = el('details', '', 'g-kuralmetni'); d.append(el('summary', 'Kural ' + no + ' resmî metni'), el('p', metin(no) || cetvel.yil + ' metni sitede yok; doğrulanmadı.')); return d; }
       resmi1.replaceChildren(resmi('1')); resmi6.replaceChildren(resmi('6'));
@@ -173,7 +176,7 @@ export function gerekceKur_(kap, host, { kararDegisti }) {
     adayDugme.onclick = () => adayEkle().kod.focus();
     for (const x of eski.adaylar?.length ? eski.adaylar : [{}]) adayEkle(x);
     deger.oninput = onizle;
-    benzer.oninput = () => { akis = { ...akis, benzer: benzer.value }; kilitle(); onizle(); };
+    benzer.oninput = () => { akis = akisDegis(akis, 'benzer', benzer.value); for (const c of [...onay6.querySelectorAll('input'), ...izahKap.querySelectorAll('input')]) c.checked = false; kilitle(); onizle(); };
     esya.oninput = () => { if (akisKurallari(akis).length || secili.not.size || secili.emsal.size) { teyitSil(); secili.not.clear(); secili.emsal.clear(); notlariCiz(); emsalleriCiz(); } onizle(); };
     esya.onchange = () => { notlariCiz(); emsalleriCiz(); };
     const altKap = el('ol', '', 'g-alt');
@@ -204,7 +207,7 @@ export function gerekceKur_(kap, host, { kararDegisti }) {
       grup('Kural 1 · Pozisyon metni ve notlar', 'Başlıklar yalnız yol gösterir. Karışabilecek başka kod varsa yaz; onun metni ve notları da gelir.', resmi1, adayKap, adayDugme, pozKap, el('strong', 'Eşya tanımıyla veya pozisyonla örtüşen notlar'), notKap, tumNot, onay1, sonucKap),
       grup('Kural 2–5 · Gerekiyorsa', 'Kural 1’in sonucuna göre sırayla açılır. Kural 5 yalnız mahfaza ve ambalaj içindir.', kuralKap),
       grup('Kural 6 · Altpozisyonlar', 'Yalnız aynı düzeydekiler karşılaştırılır. Verginin eşit olması bu adımı kaldırmaz.', resmi6, altlar.length ? altKap : el('p', yol.length ? 'Pozisyonun altında ayrım yok.' : cetvel.yil + ' ağacında bu kodun basamakları yok; doğrulanmadı.', 'muted'), onay6),
-      grup('İzahnameyle teyit', (izahnameVar ? 'İzahname hükümleri idari ve kazai uygulamada esas tutulur (Seri No: 4 Tebliğ m.5, GK m.15/7). Pozisyon metninin ve notların yerine geçmez; örneklerde sayılmaması eşyayı dışlamaz.' : 'Sitede ' + f + '. fasıl için pozisyon açıklaması yok. İzahnamenin aslından kontrol et.') + (izahnameVar && izahUyari ? ' ' + izahUyari : ''), ...(izahnameVar ? [izahBag, izahKap] : [])),
+      grup('İzahnameyle teyit', (izahnameVar ? 'İzahname hükümleri idari ve kazai uygulamada esas tutulur (Seri No: 4 Tebliğ m.5, GK m.15/7). Pozisyon metninin ve notların yerine geçmez; örneklerde sayılmaması eşyayı dışlamaz.' : DISI_METNI(f)) + (izahnameVar && izahUyari ? ' ' + izahUyari : ''), ...(izahnameVar ? [izahBag, izahKap] : [])),
       grup('Emsal kararlar', 'Geçerli Türk BTB’si, şartları karşılanırsa gümrük idaresini yalnız hak sahibine karşı tarife pozisyonu yönünden bağlar (GK m.9). AB ve ABD kararları Türkiye’de bağlayıcı değildir.', emsalKap),
       grup('Eleme ve sonuç', '', nedenKap, alan('Neden bu kod?', deger)),
       eksik, kagit, dug, durum);

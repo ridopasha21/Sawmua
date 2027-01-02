@@ -56,7 +56,8 @@ export const IZAHNAME_SONUC = [
 export const BOS_AKIS = Object.freeze({ notlar: false, sonuc: '', k2a: false, k2b: false, k3a: '', k3b: '', k3c: false, k4: false, benzer: '', k5a: false, k5b: false, alt: false, izahname: '' });
 // Bir adım değişince ona dayanan sonraki adımlar boşalır.
 const SONRAKI = { notlar: ['sonuc', 'k2a', 'k2b', 'k3a', 'k3b', 'k3c', 'k4', 'benzer', 'k5a', 'k5b', 'alt', 'izahname'], sonuc: ['k2a', 'k2b', 'k3a', 'k3b', 'k3c', 'k4', 'benzer', 'alt', 'izahname'],
-  k2a: ['k3a', 'k3b', 'k3c', 'k4', 'alt', 'izahname'], k2b: ['k3a', 'k3b', 'k3c', 'k4', 'alt', 'izahname'], k3a: ['k3b', 'k3c', 'alt', 'izahname'], k3b: ['k3c', 'alt', 'izahname'], k3c: ['alt', 'izahname'], k4: ['alt', 'izahname'] };
+  k2a: ['k3a', 'k3b', 'k3c', 'k4', 'alt', 'izahname'], k2b: ['k3a', 'k3b', 'k3c', 'k4', 'alt', 'izahname'], k3a: ['k3b', 'k3c', 'alt', 'izahname'], k3b: ['k3c', 'alt', 'izahname'], k3c: ['alt', 'izahname'], k4: ['alt', 'izahname'], benzer: ['alt', 'izahname'],
+  k5a: ['alt', 'izahname'], k5b: ['alt', 'izahname'], alt: ['izahname'] };
 export const akisDegis = (akis, alan, deger) => ({ ...akis, ...Object.fromEntries((SONRAKI[alan] ?? []).map(k => [k, BOS_AKIS[k]])), [alan]: deger });
 
 /** Pozisyonu belirleyen kural; adımlar tamamlanmadıysa ''. */
@@ -77,10 +78,10 @@ export function akisKurallari(a) {
   return l;
 }
 /**
- * Akışta eksik kalanlar. adaylar: [{ kod, okundu }] (okundu: kod, tarihin cetvelinde bulundu); izahnameVar: faslın
- * açıklaması sitede var mı; altVar: pozisyonun altında ayrım var mı.
+ * Akışta eksik kalanlar. adaylar: [{ kod, okundu }] (okundu: kod, tarihin cetvelinde bulundu); izahname: 'site' (pozisyon
+ * açıklaması sitede), 'haricen' (sitede okunamadı, aslından bakılmalı) ya da 'disi' (izahnamede özel amaçlı fasıl); altVar: pozisyonun altında ayrım var mı.
  */
-export function akisEksik(a, { gtip, adaylar = [], izahnameVar = true, altVar = true }) {
+export function akisEksik(a, { gtip, adaylar = [], izahname = 'site', altVar = true }) {
   const e = [], poz = rakam(gtip).slice(0, 4), diger = [...new Set(adaylar.filter(x => x.okundu).map(x => rakam(x.kod).slice(0, 4)))].filter(p => p !== poz).sort();
   for (const x of adaylar) if (!x.okundu) e.push('Aday kod ' + x.kod + ' cetvelde doğrulanmadı.');
   if (!a.notlar) e.push('Kural 1: pozisyon metni ve notlar kontrol edildi olarak işaretlenmedi.');
@@ -98,8 +99,9 @@ export function akisEksik(a, { gtip, adaylar = [], izahnameVar = true, altVar = 
     if (!a.benzer.trim()) e.push('Kural 4 için en çok benzeyen eşya yazılmadı.');
   }
   if (altVar && !a.alt) e.push('Kural 6: altpozisyonlar karşılaştırıldı olarak işaretlenmedi.');
-  if (izahnameVar && !a.izahname) e.push('İzahname sonucu seçilmedi.');
-  if (a.izahname === 'celisiyor') e.push('İzahname seçilen kodla çelişiyor; kodu yeniden değerlendir.');
+  if (izahname === 'haricen') e.push('İzahname açıklaması sitede okunamadı; ' + (a.izahname ? 'haricen kontrol edildiği belirtildi, sitede doğrulanmadı.' : 'aslından kontrol edilmedi, doğrulanmadı.'));
+  else if (izahname === 'site' && !a.izahname) e.push('İzahname sonucu seçilmedi.');
+  if (izahname !== 'disi' && a.izahname === 'celisiyor') e.push('İzahname seçilen kodla çelişiyor; kodu yeniden değerlendir.');
   return e;
 }
 /** Kural 6: seçilen kodun pozisyon altındaki her basamağı ve aynı düzeydeki öbür seçenekler. */
