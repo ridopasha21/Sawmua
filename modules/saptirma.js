@@ -4,7 +4,7 @@
 // ihtisas gümrüğü ve özel ÖTV (III sayılı liste). Kaydı olmayan vergi karşılaştırılmaz (sıfır sayılmaz).
 import { payMetni, tarimPayi, tarimPayiVar } from './tarim-payi.js';
 import { vergiOzeti } from './gtip-karti.js';
-import { gozetimBul, esikMetni } from './gozetim.js';
+import { gozetimBul, gozetimBelirsiz, esikMetni } from './gozetim.js';
 import { dampingBul, korunmaBul, korunmaDonemi, ulkeUyar } from './tpsa.js';
 import { trtBandrolSatirlari } from './vergi-onlem.js';
 import { requiresSpecialExcise } from './ithalat-otv-kdv.js';
@@ -41,7 +41,7 @@ export function kodProfili(gtip, tarih, veri = {}, ulke = null) {
   const { GV: g, 'İGV': i, 'ÖTV': o, KDV: k } = vergi;
   const yuk = [g, i, o, k].every(x => x !== null) ? g + i + o * (100 + g + i) / 100 + k * (100 + g + i + o * (100 + g + i) / 100) / 100 : null;
   const gv = gtipTaxes(nokta(d), tarih).find(r => r.kind === 'GV');
-  const gzSonuc = veri.gozetim ? gozetimBul(veri.gozetim, d, tarih) : null, gz = gzSonuc && !gzSonuc.gecis && !gzSonuc.ocakGecis ? gzSonuc.kesin : null;
+  const gzSonuc = veri.gozetim ? gozetimBul(veri.gozetim, d, tarih) : null, gz = gzSonuc && !gozetimBelirsiz(gzSonuc) ? gzSonuc.kesin : null;
   const dmp = veri.tpsa ? dampingBul(veri.tpsa, d, tarih).kesin.filter(r => ulkeUyar(r, ulke)) : null;
   const krn = veri.tpsa && tarih < '2027-01-01' ? korunmaBul(veri.tpsa, d).kesin.filter(r => ulkeUyar(r, ulke) && korunmaDonemi(r, tarih)) : null;
   return {
