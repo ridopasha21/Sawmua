@@ -1,7 +1,7 @@
 // İhracat yasağı, izni, kaydı ve ticari kalite denetimi: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
 import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER, ZARARLI_KAPSAM } from '../data/ihracat-kontrol.js';
 
-const TURLER = { yasak: 'İhracatı yasak', tasima: 'Karayolu veya demiryoluyla ihracatı kısıtlı', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi', bildirim: 'İhracat bildirimine ve uygunluk yazısına tabi' };
+const TURLER = { yasak: 'İhracatı yasak', tasima: 'Karayolu veya demiryoluyla ihracatı kısıtlı', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi', bildirim: 'İhracat bildirimine ve uygunluk yazısına tabi', transit: 'Transitte ve transit ticarette uygunluk yazısına tabi' };
 const NE_DEMEK = {
   yasak: 'Tanıma uyan eşya ihraç edilemez.',
   tasima: 'Bu eşyanın Türkiye’den karayolu veya demiryoluyla ihracına, Karardaki istisnalar dışında izin verilmez (2011/2033 m.4/1). Kısıt taşıma biçimine bağlıdır: deniz, hava ve boru hattıyla ihracat bu Kararın kapsamında değildir, öbür izin ve belgeler ayrıca aranır.',
@@ -10,6 +10,7 @@ const NE_DEMEK = {
   denetim: 'İhracattan önce TAREKS üzerinden başvurulur; fiili denetime gerek olup olmadığını risk analizi belirler.',
   belge: 'Listedeki türün canlısı, ölüsü, kolayca tanınabilir parçası ve türevi için CITES belgesi alınır; gümrük idaresi belgeyi beyannamenin tescilinde arar (Dış Ticaret 2011/1 m.2, 3). Bu uyarı ihracata izin verildiği anlamına gelmez; Ek I türlerinin ticaretine yalnız istisnai durumlarda izin verilir (CITES Yönetmeliği m.5).',
   imei: 'IMEI numarası taşıyan eşya için beyan sahibi, ihracattan önce Tek Pencere’den BTK’ya başvurur. IMEI numarası beyan sistemine girilir; gümrük idaresi uygunluk yazısını beyannamenin tescilinde arar (İhracat 2019/5 m.4).',
+  transit: 'Yabancı bir ülkeden yabancı bir ülkeye Türkiye Gümrük Bölgesi üzerinden transit gönderilen ya da transit ticaret kapsamında yeniden ihraç edilen eşya içindir; Türkiye’den yapılan olağan ihracatta yukarıdaki izne bakılır. Uygunluk yazısı için Ticaret Bakanlığına başvurulur, gümrük idaresi bu yazıyı arar (Karar 11068 m.2, 4). Başvurunun usulünü Bakanlık belirler (m.4/5); yayımlanmış bir usul metni bu sitede doğrulanmadı.',
   bildirim: 'İhracatçı, planladığı ilk ihracattan en geç 35 gün önce e-ÖBK sisteminden (e-ÇBS içinde) Bakanlığa bildirim yapar; ihracat sürerse bildirim her yıl yenilenir (m.8/1-a). Bakanlığın verdiği uygunluk yazısı ihracat beyannamesine eklenip gümrüğe sunulur (m.17/1). Bildirim süresi, yenileme ve istisnalar için m.8 ve Bakanlığın kararı esastır. Serbest bölgeye çıkış da ihracattır (m.4/1-ğ). Karışımda ölçüt, etiketleme kurallarına tabi olmasıdır; kullanım amacı sonucu değiştirmez (m.8/1). Son kullanma tarihine 6 aydan az kalan kimyasal, özelliği bu tarihi geçersiz kılmıyorsa ihraç edilemez (m.13/10). Güvenlik bilgi formu eşyayla birlikte verilir (m.16/4). Alıcı ülke kararları, kategori (bitki koruma, biyosidal, sanayi), transit bildirimi ve ithalat yönü burada işlenmedi.' + ZARARLI_KAPSAM,
 };
 const metindeki = r => TEBLIGLER[r.teblig].metin ?? 'Tebliğdeki';
@@ -66,7 +67,7 @@ function doldur(kap, kayitlar, tarih) {
         const d = el('details', '', 'kul-kat'), ul = el('ul', '', 'ptr-sart'); ul.append(...r.esya.map(x => el('li', x)));
         d.append(el('summary', metindeki(r) + ' eşya (' + r.esya.length + ')'), ul); li.append(d);
       } else if (r.esya.length) li.append(el('p', metindeki(r) + ' eşya: ' + r.esya.join('; ')));
-      if (r.kurum) li.append(el('p', (r.tur === 'belge' ? 'Belgeyi veren: ' : r.tur === 'imei' || r.tur === 'bildirim' ? 'Yazıyı veren: ' : 'İzni veren kurum: ') + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
+      if (r.kurum) li.append(el('p', (r.tur === 'belge' ? 'Belgeyi veren: ' : ['imei', 'bildirim', 'transit'].includes(r.tur) ? 'Yazıyı veren: ' : 'İzni veren kurum: ') + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
       if (r.not) li.append(el('p', r.not));
       li.append(el('p', r.neden, 'ptr-not'), ...(r.belirsiz ?? []).map(x => el('p', 'Doğrulanmadı: ' + x, 'ptr-belirsiz')));
       kaynak.append(Object.assign(el('a', t.kisa ?? 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
@@ -86,7 +87,7 @@ function doldur(kap, kayitlar, tarih) {
 
 /** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan ya da başka listeden bulunan “olabilir” diye yazılır. */
 export function ihracatOzeti(kayitlar) {
-  const ad = { yasak: 'yasak', tasima: 'karayolu ve demiryolu kısıtı', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı', bildirim: 'ihracat bildirimi' }, kesin = [], olasi = [];
+  const ad = { yasak: 'yasak', tasima: 'karayolu ve demiryolu kısıtı', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı', bildirim: 'ihracat bildirimi', transit: 'transitte uygunluk yazısı' }, kesin = [], olasi = [];
   for (const tur of Object.keys(TURLER)) {
     const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede' && !r.kodDegisti);
     if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);
