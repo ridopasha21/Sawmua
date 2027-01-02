@@ -37,6 +37,13 @@ test('15.11.2024 değişikliği eski işleme o günden beri geçerliymiş gibi y
   }
 });
 
+test('14.11.2024 ve 15.11.2024: mama iki günde de %10, özel tıbbi gıdanın başlangıcı seçenekte yazar', () => {
+  for (const g of ['2024-11-14', '2024-11-15']) for (const k of ['160210000000', '170290500011', '200510000000', '210690980019']) {
+    assert.equal(oran(k, g), null, k + ' ' + g);
+    assert.deepEqual(vatGuidance(k, g).choices, [{ percent:'1', label:'Diğer gıda' }, { percent:'10', label:'Mama veya 15.11.2024’ten beri özel tıbbi amaçlı gıda' }], k + ' ' + g);
+  }
+});
+
 test('mama seçeneği sunulan gıdalar ÖTV’ye tabi değil', () => {
   for (const g of GUNLER) for (const k of ['160210000000', '170290500011', '200510000000', '200710100000', '210690980019']) assert.equal(otvKarari(k, g).durum, 'yok', k);
 });

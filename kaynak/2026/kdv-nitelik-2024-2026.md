@@ -44,6 +44,6 @@ Dayanak ve özelge alıntıları 2027 kayıtlarındadır: [16–21](../2027/kdv-
 
 ## Kalan
 
-Üç yılın bütün kodları 2027 sonucuyla karşılaştırıldı; incelenmemiş kod kalmadı. Yaklaşık 270 kodda eski yıllarda seçim sorulur, 2027’de oran kendiliğinden gelir (ör. 15. fasıl teknik yağları, 43. fasıl, 6305). Doğru oran seçenekler arasındadır, yanlış oran kendiliğinden gelmez. 8903.3 ve .9 için 2027 düzeltmesi ayrı pakettedir.
+Üç yılın bütün kodları 2027 sonucuyla sistemli olarak karşılaştırıldı; karşılaştırılmayan kod kalmadı. Bu, her kodun hukuki niteliğinin tek tek doğrulandığı anlamına gelmez: 387 kimyasalın her birinin ilaç etkin maddesi olarak kullanıldığı ve 618 eski kodun her eşleşmesi ayrıca doğrulanmadı. Bu yüzden indirimli oran yalnız belge ya da nitelik doğrulanınca seçilir. Yaklaşık 270 kodda eski yıllarda seçim sorulur, 2027’de oran kendiliğinden gelir (ör. 15. fasıl teknik yağları, 43. fasıl, 6305). Doğru oran seçenekler arasındadır, yanlış oran kendiliğinden gelmez. 8903.3 ve .9 için 2027 düzeltmesi ayrı pakettedir.
 
 Hazır eşya listesinde çantalar, bavullar, plastik telefon kılıfı, el feneri, deri saat kayışı, ağız suyu ve gıda takviyesi artık KDV seçimi ister (316 yerine 304 eşya tek dokunuşla hesaplanır). 2027 tarihinde de sonuç aynıdır. 2024–2026’da kendiliğinden gelen KDV oranı payı 2026 için %86’dır.
