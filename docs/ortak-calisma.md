@@ -158,6 +158,12 @@ Claude, Maviş ve Codex’in ortak dosyası. Baştan sona okunmaz: **Düzen** b�
 - **Çıkmış soru** (`cikmis.json`): kitapçık metni kopyalanmaz, resmî bağlantı verilir. Bakanlık sitesi olmayan dosyaya da “200” döner; gelenin PDF olduğuna bakılır.
 - **Bilgi kontrolü** çizelgesi [`bilgi-kontrolu.md`](bilgi-kontrolu.md); yeni ders oraya da satır olarak eklenir. Vergi hesabında bulunan hata o işte değiştirilmez, kayıt açılıp proje sahibine sorulur.
 
+## İngilizce
+
+- Ünite biçimi, ses üretimi ve yeni seviye ekleme sırası [`ingilizce.md`](ingilizce.md) içindedir. Dersi yazılmayan ünite `HAZIR` listesine girmez; sayfa onu “hazırlanıyor” gösterir.
+- Metni değişen ünitenin sesi yeniden üretilir (`scripts/ingilizce-ses.py`); `tests/ingilizce.test.js` eksik ya da eski kaydı bulur.
+- Cihazda konuşma tanıma açılışta sorgulanmaz; sorgu bazı Chromium sürümlerinde sayfayı çökertiyor.
+
 ## Oyunlar
 
 - **Soru yazımı:** olay günlük dille, tam cümleyle anlatılır ve açık bir soruyla biter. Soruda ve seçenekte madde kısaltması bulunmaz. Sorular karışık geldiği için biri ötekine atıf yapmaz.

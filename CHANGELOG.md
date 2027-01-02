@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · İngilizce bölümü, pilot (ORK-29)
+
+- Yeni sayfa `ingilizce/`: okuma, dinleme, konuşma ve yazma ayrı ayrı çalışılır ve izlenir. Pre-A1’in altı ünitesi ve seviye sonu değerlendirmesi, A1’in ilk altı ünitesi ve iki gümrük İngilizcesi ünitesi hazır. A1’in kalanı ile A2–C1’in yalnız müfredatı yazıldı; sayfa bunları “hazırlanıyor” gösterir.
+- Seviye tespit testi, 10–20–30 dakikalık plan, aralıklı kelime tekrarı, yanlış defteri, haftalık hedef, yedek ve çevrimdışı kullanım.
+- Dinleme ve telaffuz sesleri hazır kayıttır (Kokoro, Apache 2.0). Mikrofon kaydı yalnız bellekte durur. Telaffuz ve serbest yazma puanlanmaz.
+- Menüde Akademi’nin altında “İngilizce” durur; ana sayfaya kartı eklendi. Proje sahibinin onayıyla yayımlandı.
+
 ## 02.01.2027 · 2027 KDV’sinde kalan 139 kod (ORK-02)
 
 - 2027’de açılan ya da tanımı değişen 129 kodda KDV oranı kendiliğinden gelir (lityum pil, hibrit otomobil, şarj istasyonu, el aleti uçları, viskoz lifi vb.). 10 kodda oran ürünün niteliğine göre seçilir; 16.01 ve 16.02’de böcekten ürün için oran elle girilir.
