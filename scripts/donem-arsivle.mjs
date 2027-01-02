@@ -21,7 +21,8 @@ for (const [ifade] of yollar) if (s.split(ifade).length !== 2) throw new Error('
 mkdirSync(arsiv, { recursive: true });
 for (const [ifade, dosya] of yollar) {
   const ad = dosya.split('/').at(-1);
-  copyFileSync(new URL(dosya, veri), new URL(ad, arsiv));
+  if (ad.endsWith('.js')) writeFileSync(new URL(ad, arsiv), readFileSync(new URL(dosya, veri), 'utf8').replace(/( from ')\.\//g, '$1../../')); // ortak veri dosyası data/ altında kalır
+  else copyFileSync(new URL(dosya, veri), new URL(ad, arsiv));
   s = s.replace(ifade, ifade.replace(/'(\.\/)?[^']+'$/, (_, nokta) => `'${nokta ?? ''}arsiv/${yil}/${ad}'`));
 }
 writeFileSync(donemler, s);

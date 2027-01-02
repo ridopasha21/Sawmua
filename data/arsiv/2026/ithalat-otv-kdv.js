@@ -9,6 +9,7 @@
 // Kod 2026 TGTC'de yoksa hiçbir sonuç verilmez; bilinmeyen oran asla 0 sayılmaz.
 
 import { KDV_DUZELTME } from '../../kdv-duzeltme-2024-2026.js';
+import { OTV1_KAPSAM } from '../../otv1-kapsam.js';
 
 const GIB = 'https://cdn.gib.gov.tr/api/gibportal-file/file/';
 export const KAYNAKLAR = Object.freeze({
@@ -175,6 +176,7 @@ export const KDV_SATIRLARI = [
 
 const IV = 'otv4', III = 'otv3', II = 'otv2', I = 'otv1';
 export const OTV_SATIRLARI = [
+  ...OTV1_KAPSAM,
   // (IV) SAYILI LİSTE (nispi)
   ['160431000000 160432000000', '20', 'IV · 16.04: havyar', IV],
   ['330300', '20', 'IV · 33.03: parfüm ve tuvalet suları', IV],
