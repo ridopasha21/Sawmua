@@ -1,5 +1,15 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · KEMT’te ton başına ek mali yükümlülük
+
+- 8. fasıldaki 11 kodda işlem tarihinde DÜ için ton başına EMY varsa satır açılır. EMY boşken otomatik KDV ve kesin toplam verilmez. Muafiyette 0 girilebilir.
+
+## 02.01.2027 · 2027 KDV: tekne, kitap ve ev tekstili açıklamaları
+
+- Motorbot, kano ve yelkenli olmayan öbür küçük teknelerde (89.03’te 7 kod) %20 kendiliğinden gelmez; 24 metre tek başına ölçüt olmadığı için istisna koşulu sorulur. Şişme bot ve 24 metreye kadar yelkenlide %20 kalır.
+- İstisna dışındaki yayında “kitap ve benzeri yayın” %10, diğeri %20 diye ayrılır. Dantela, kordela, kordon, işleme ile kaplanmış ve lamine mensucattan uyku tulumu, yorgan ve yastık %10 tarafında yazılır.
+- Sökülecek gemide hurda tanımı, 97.04’te eski damga pulu, LPG’de otogaz açıklandı.
+
 ## 02.01.2027 · 2024–2026 KDV: belgeye ve niteliğe bağlı kodlar
 
 - İlaç etkin maddesi, tıbbi cihaz, çanta ve mahfaza, ham lif, kaplanmış mensucat, mama ve hurda lastik gibi 644 kodda oran artık kendiliğinden gelmez; belge, içerik ya da kullanım sorulur. Yem ve gübre hammaddesi istisnası açıklanır.
@@ -45,6 +55,10 @@
 
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.392 GTİP’in 2027 KDV oranı işlendi (1.378’i %20, 14’ü %10). 165 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
 - Hurda, basılı kitap, külçe altın ve gümüş ile kıymetli taşta (72 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-39-71.md)
+
+## 02.01.2027 · Anne ve bebek ürünlerinin ithalat denetimi
+
+- [ÜGD 2027/17](kaynak/2027/ugd-17.md) kapsamındaki 67 GTİP için ürün koşulları, standartlar, belgeler, TAREKS referansları ve başvuru geçişi gösterilir.
 
 ## 02.01.2027 · Tıbbi cihazların ithalat denetimi
 

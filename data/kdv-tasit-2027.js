@@ -24,7 +24,7 @@ const arac = (kodlar, kapsam, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m.13/a
 const ORTEZ = ' Yalnız engellilerin kullanımı için özel olarak üretilmiş ortez, protez ve benzeri araç gereç ayrıca KDV’den istisnadır (KDV Kanunu m.17/4-s).';
 const tibbiEngelli = (kodlar, ek = '') => sor(kodlar, L22 + ' · KDV Kanunu m.16/1-a, m.17/4-s' + ek, 'Tıbbi cihaz yönetmeliği kapsamında olduğu belgelenen cihaz %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.' + ORTEZ, 'Yönetmelik kapsamında olduğu belgelenen tıbbi cihaz');
 
-const TEKSTIL = ad => 'Mensucat, vatka veya keçeden mamul ' + ad + ' %10 KDV kapsamındadır. Deri, plastik ve kauçuk gibi başka maddeden mamul olanda genel oran %20 uygulanır. Eşyanın yapıldığı maddeyi doğrulayın.';
+const TEKSTIL = ad => 'Mensucat, vatka, keçe, dantela, kordela, kordon ve işlemeden mamul ' + ad + ' %10 KDV kapsamındadır; emdirilmiş, kaplanmış veya lamine mensucat da buna girer. Mensucat içermeyen deri, plastik ve kauçuk gibi başka maddeden mamul olanda genel oran %20 uygulanır. Eşyanın yapıldığı maddeyi doğrulayın.';
 
 export const KDV_TASIT_SATIR = derle([
   // 86 · demiryolu
@@ -50,9 +50,9 @@ export const KDV_TASIT_SATIR = derle([
   arac('8802', 'Yolcu veya yük taşıyan uçak ve helikopter kapsamdadır. Eğitim, ilaçlama ve yangın söndürme aracı ile kokpit dışında yolcu kapasitesi olmayan araç kapsam dışıdır.'),
   arac('8901 8902 8904 890520 890590 8906 8907', 'Yük ve yolcu gemisi, balıkçı gemisi, yüzer tesis ve araç kapsamdadır. Tarak, yangın söndürme ve petrol toplama gemisi, kılavuz ve palamar botu gibi hizmet araçları ile gövde boyu 24 metreye kadar özel tekne ve yat kapsam dışıdır.'),
   yirmi('890510', gerekce('; tarak gemisi KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)')),
-  yirmi('8903', gerekce('; gövde boyu 24 metreye kadar özel tekne ve yat, sürat motoru ve şişme bot KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)' + ozelge('18.05.2017', '39044742-130[Özelge]-135821'))),
-  arac('890323 890333 890399100019 890399990019', 'Gövde boyu 24 metreyi aşan yatta istisna, yalnız kiralama veya işletme faaliyeti içindir. Özel kullanımda ve 24 metreye kadar olanda uygulanmaz; sürat motoru ve yelkenli tekne de kapsam dışı sayılır.'),
-  ['890800', { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği II/F-4.7.2', kaynak: KANUN, not: 'Metal hurda ve atığın ithali KDV’den istisnadır. Sökülmek üzere ithal edilen geminin bütün olarak hurda sayıldığına dair GİB görüşü bulunamadı; istisna yoksa genel oran %20 uygulanır. KDV’yi elle girin.' }],
+  yirmi('890311 890312 890319 890321 890322', gerekce('; şişme bot ve yelkenli tekne KDV Kanunu m.13/a istisnası dışındadır (KDV Genel Uygulama Tebliği II/B-1.1)' + ozelge('18.05.2017', '39044742-130[Özelge]-135821'))),
+  arac('8903', 'Gezi, eğlence, spor ve amatör balıkçılıkta kullanılan özel tekne ve özel yat, gövde boyu 24 metreye kadarsa kapsam dışıdır; 24 metreyi aşanda istisna yalnız kiralama veya işletme faaliyeti içindir. Sürat motoru, yelkenli tekne ve şişme bot kapsam dışıdır. Boy tek başına yetmez; teknenin niteliğini ve kullanımını doğrulayın.'),
+  ['890800', { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g · KDV Genel Uygulama Tebliği I/C-2.1.3.3.3.2 ve II/F-4.7.2', kaynak: KANUN, not: 'Metal hurda ve atığın ithali KDV’den istisnadır. Bu kod tek başına istisna sağlamaz: hurda, aynen veya onarılarak üretim amacına uygun kullanılamayacak haldeki maldır. Aracın bu niteliğini doğrulayın; söküm sonrası çıkan parçalar ayrı değerlendirilir. Geminin bütün olarak hurda sayıldığına dair GİB görüşü bulunamadı; istisna yoksa genel oran %20 uygulanır. KDV’yi elle girin.' }],
   // 90 · aletler
   yirmi('90', DISI),
   tibbi('900130000000 900190001800 900290001800 9003 900410100000 900580009019 900590009000 900630000000 901050000000 9011 901380800000'), yirmi('901120100000', DISI),
@@ -75,8 +75,8 @@ export const KDV_TASIT_SATIR = derle([
   yirmi('940191 940199 940391 940399', gerekce(ozelge('18.04.2017', '50426076-130[28-2017/20-1342]-14138') + ': mobilya aksam ve parçası')),
   on('940131 940139 940141 940149 940152 940153 940159 940161 940169 940171 940179 940180 940210000019 940310 940320 940330 940340 940350 940360 940370 940382 940383 940389 940410 940421 940429', L33),
   tibbi('940210000011 940210000021 940290'),
-  sor('940430000000', L5 + S + '5.8.3' + ozelge('24.06.2010', 'B.07.1.GİB.4.42.16.02-KDV-2/144-15'), TEKSTIL('uyku tulumu'), 'Mensucat, vatka veya keçeden mamul uyku tulumu'),
-  sor('940440 940490', L5 + S + '5.8.3' + ozelge('12.07.2012', 'B.07.1.GİB.4.38.15.01-KDV-20-966-103') + ozelge('19.09.2018', '39044742-130[Özelge]-E.837436'), TEKSTIL('yorgan, yatak örtüsü, yastık, minder ve puf'), 'Mensucat, vatka veya keçeden mamul ev tekstili'),
+  sor('940430000000', L5 + S + '5.8.3' + ozelge('24.06.2010', 'B.07.1.GİB.4.42.16.02-KDV-2/144-15'), TEKSTIL('uyku tulumu'), 'Mensucat (kaplamalı ve lamine dahil), vatka, keçe, dantela, kordela, kordon veya işlemeden mamul uyku tulumu'),
+  sor('940440 940490', L5 + S + '5.8.3' + ozelge('12.07.2012', 'B.07.1.GİB.4.38.15.01-KDV-20-966-103') + ozelge('19.09.2018', '39044742-130[Özelge]-E.837436'), TEKSTIL('yorgan, yatak örtüsü, yastık, minder ve puf'), 'Mensucat (kaplamalı ve lamine dahil), vatka, keçe, dantela, kordela, kordon veya işlemeden mamul ev tekstili'),
   tibbi('940541390000 940542390000 940549900000'),
   // 95 · oyuncak, spor
   yirmi('95', DISI), tibbi('950691'),
@@ -99,7 +99,7 @@ export const KDV_TASIT_SATIR = derle([
   on('9619', '(II) 38, s.18: 9619.00 pozisyonu'),
   // 97 · sanat eseri, koleksiyon, antika
   yirmi('97', DISI),
-  ['970400000000', { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g', kaynak: KANUN, not: 'Damga pulunun ithali KDV’den istisnadır. Kanun posta pulunu ayrıca saymaz; posta pulu ve diğer koleksiyon eşyasında genel oran %20 uygulanır. KDV’yi elle girin.' }],
+  ['970400000000', { dayanak: 'KDV Kanunu m.16/1-a, m.17/4-g', kaynak: KANUN, not: 'Hukuken damga pulu niteliğindeki pul KDV’den istisnadır. Eski, kullanılmış veya koleksiyonluk damga pulu kendiliğinden istisna sayılmaz; niteliğini doğrulayın. Kanun posta pulunu ayrıca saymaz; posta pulu ve diğer koleksiyon eşyasında genel oran %20 uygulanır. KDV’yi elle girin.' }],
   ['970531000000 970539000000', { dayanak: 'm.1/1-a, s.1 · ' + SIKKE + ozelge('05.03.2012', 'B.07.1.GİB.4.34.17.01-KDV.17.4-834'),
     not: 'Genel oran %20’dir. Tedavülden kalkmış antika para istisna kapsamında değildir. Altın veya gümüş sikkede külçe bedeli KDV matrahına girmez; diğer metallerde matrah genel kurala göre bulunur. Oranı seçmek matrahı değiştirmez; düşülecek tutar varsa matrahı elle girin.',
     secenekler: [{ percent: '20', label: 'Genel oran (matrahı ayrıca kontrol edin)' }] }],

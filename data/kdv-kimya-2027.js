@@ -42,7 +42,7 @@ export const KDV_KIMYA_SATIR = derle([
   yirmi('27', DISI),
   yirmi('270300', gerekce(ozelge('03.05.2011', 'B.07.1.GİB.4.41.15.01-KDV-2010/17-44') + ': torf')),
   hammadde('271111 271121', '', 'Doğalgaz yalnız tescilli gübrenin ana hammaddesiyse istisnaya girer; ısınma ve enerji için kullanılan doğalgaz girmez. '),
-  yirmi('271119000011', ORAN + '(II) 31 yalnız lisanslı dağıtıcının ve ondan alanların teslimini sayar; LPG’nin ithali genel orandadır' + ozelge('11.04.2018', '64597866-130[28]-8878') + SONU),
+  yirmi('271119000011', ORAN + '(II) 31 yalnız lisanslı dağıtıcının ve ondan alanların otogaz dışı LPG teslimini sayar; LPG’nin ithali, otogaz dahil, genel orandadır' + ozelge('11.04.2018', '64597866-130[28]-8878') + SONU),
   ['271320000011', { oran: '1', dayanak: '(I) B/10, s.5: penetrasyon asfalt (cut-back asfalt hariç)' + ozelge('19.09.2018', '36062021-130[28-2018/ÖZE-28]-E.62059') + ': ithali de %1' }],
   ['271600000000', { dayanak: 'm.1/1-a, s.1 · (II) 34, s.18', not: 'İndirimli oran yalnız mesken ve tarımsal sulama abonelerine yapılan elektrik teslimini sayar. Abone teslimi olmayan ithalatta genel oran %20 uygulanır.', secenekler: [{ percent: '20', label: 'Genel oran, abone teslimi değilse' }] }],
   // 28, 29 · kimyasallar

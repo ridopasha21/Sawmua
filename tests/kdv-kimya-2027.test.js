@@ -40,7 +40,7 @@ test('aynı pozisyondaki indirimli ve genel oranlı eşya ayrılır', () => {
     ['300692000000','20'],['330620000000','10'],['330300100000','20'],['330510000000','20'],['340120909011','20'],['340700009012','20'],['382219000011','20'],['283630000000','20']]) assert.equal(kdv(d)?.percent, oran, d);
 });
 test('LPG ithali genel oranda, lisanslı dağıtıcı indirimi yalnız teslimdedir', () => {
-  const r = kdv('271119000011'); assert.equal(r.percent, '20'); assert.match(r.authority, /\(II\) 31 yalnız lisanslı dağıtıcının/);
+  const r = kdv('271119000011'); assert.equal(r.percent, '20'); assert.match(r.authority, /\(II\) 31 yalnız lisanslı dağıtıcının.*otogaz dışı LPG.*otogaz dahil/);
   assert.deepEqual(vatGuidance('271600000000', gun).choices.map(c => c.percent), ['20']);
 });
 test('ilaç, etkin madde ve tıbbi cihaz statüsü GTİP’ten varsayılmaz', () => {

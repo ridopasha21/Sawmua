@@ -69,7 +69,8 @@ test('kıymetli metalde oran ile matrah ayrılır, külçe kendiliğinden düş�
   for (const d of ['710692000000','710813800000','711230000000']) assert.match(vatGuidance(d, gun).message, /Oran ile matrah ayrıdır/, d);
 });
 test('boyama albümünde ISBN, kauçuk granülde hurda niteliği sorulur', () => {
-  for (const d of ['490300001000','490300009000']) assert.match(vatGuidance(d, gun).message, /ISBN.*Kitap niteliği taşımayan albümde/, d);
+  for (const d of ['490300001000','490300009000']) assert.match(vatGuidance(d, gun).message, /ISBN.*“kitap ve benzeri yayın” niteliğindeyse \(II\) 14 gereği %10, değilse %20.*poşetle satılanlarda genel oran %20/, d);
+  for (const d of ['490199000019','490400000000','490520000000']) assert.match(vatGuidance(d, gun).message, /\(II\) 14 gereği %10, değilse %20/, d);
   assert.match(vatGuidance('400400000013', gun).message, /yalnız boyutunun küçültülmesi istisnayı kaldırmaz/);
 });
 test('her önek cetvelde karşılık bulur, tekildir ve dönem dışına taşmaz', () => {
