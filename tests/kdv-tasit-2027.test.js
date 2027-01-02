@@ -11,7 +11,7 @@ const kdv = (d, t = gun) => reviewedImportRate('KDV', d, t);
 
 // [fasıl, GTİP, %10, %20, koşullu, istisnası açıklanan, yeni veya tanımı değişen kod]
 for (const [f, adet, on, yirmi, kosul, istisna, yeni] of [
-  [86,43,0,24,19,0,0], [87,352,2,329,7,2,12], [88,45,0,37,8,0,0], [89,48,0,15,31,2,0], [90,353,0,201,148,2,2], [91,68,0,66,2,0,0],
+  [86,43,0,24,19,0,0], [87,352,2,329,7,2,12], [88,45,0,37,8,0,0], [89,48,0,8,38,2,0], [90,353,0,201,148,2,2], [91,68,0,66,2,0,0],
   [92,30,0,30,0,0,0], [93,27,0,27,0,0,0], [94,116,49,48,15,0,4], [95,93,0,91,2,0,0], [96,106,29,65,7,0,5], [97,27,0,24,2,1,0],
 ]) test('2027 taşıt ve eşya KDV · fasıl ' + f, () => {
   const say = { on:0, yirmi:0, kosul:0, istisna:0, yeni:0 };
@@ -51,7 +51,7 @@ test('tıbbi cihaz statüsü GTİP’ten varsayılmaz', () => {
   }
 });
 test('taşıma aracında istisna koşulu açıklanır, yalnız genel oran seçilir', () => {
-  for (const d of ['860110000000','880220002000','880240001000','890110900011','890120100000','890323100000','890520000000']) {
+  for (const d of ['860110000000','880220002000','880240001000','890110900011','890120100000','890323100000','890331000000','890332100000','890393900000','890399100011','890399990011','890520000000']) {
     const g = vatGuidance(d, gun);
     assert.equal(kdv(d), null, d); assert.deepEqual(g.choices.map(c => c.percent), ['20'], d); assert.match(g.authority, /m\.13\/a/, d); assert.match(g.message, /KDV mükellefinin ticari amaçla.*istisna belgesiyle KDV’den istisnadır.*gümrük idaresine ibraz.*Özel kullanımda/, d);
   }
@@ -64,7 +64,7 @@ test('istisna dışında sayılan hava ve deniz aracında genel oran gelir', () 
   for (const d of ['880100100000','880220001000','890319000000','890322100000','890510100000']) { assert.equal(kdv(d)?.percent, '20', d); assert.match(kdv(d).authority, /m\.13\/a istisnası dışındadır/, d); }
 });
 test('yorgan, yastık ve uyku tulumunda madde sorulur', () => {
-  for (const d of ['940430000000','940440900000','940490100000','940490900000']) { assert.equal(kdv(d), null, d); assert.match(vatGuidance(d, gun).message, /Mensucat, vatka veya keçeden/, d); assert.deepEqual(vatGuidance(d, gun).choices.map(c => c.percent), ['10','20'], d); }
+  for (const d of ['940430000000','940440900000','940490100000','940490900000']) { assert.equal(kdv(d), null, d); assert.match(vatGuidance(d, gun).message, /dantela, kordela, kordon ve işlemeden.*kaplanmış veya lamine mensucat/, d); assert.deepEqual(vatGuidance(d, gun).choices.map(c => c.percent), ['10','20'], d); }
 });
 test('engelli araç gerecinde ve sökülecek gemide oran sunulmaz', () => {
   for (const [d, madde] of [['871310000000',/m\.17\/4-s/],['902140000000',/m\.17\/4-s/],['890800001000',/m\.17\/4-g/],['970400000000',/m\.17\/4-g/]]) {
@@ -76,4 +76,10 @@ test('her önek cetvelde karşılık bulur, tekildir ve dönem dışına taşmaz
   assert.equal(new Set(KDV_TASIT_SATIR.map(([o]) => o)).size, KDV_TASIT_SATIR.length);
   for (const [o] of KDV_TASIT_SATIR) assert.ok(kodlar.some(d => d.startsWith(o)), o);
   assert.equal(kdv('940161000019', '2028-01-01'), null);
+});
+test('teknede 24 metre, sökülecek gemide kod ve eski damga pulu tek başına sonuç vermez', () => {
+  assert.match(vatGuidance('890332100000', gun).message, /Boy tek başına yetmez/);
+  for (const d of ['890311000000','890312000000','890319000000','890321000000','890322900000']) assert.equal(kdv(d)?.percent, '20', d);
+  assert.match(vatGuidance('890800001000', gun).message, /kod tek başına istisna sağlamaz.*aynen veya onarılarak/);
+  assert.match(vatGuidance('970400000000', gun).message, /koleksiyonluk damga pulu kendiliğinden istisna sayılmaz/);
 });
