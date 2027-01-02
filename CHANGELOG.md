@@ -4,7 +4,7 @@
 
 - Ayçiçeği tohumu ve ham ayçiçeği yağı (11499, 11 Ocak–31 Mayıs 2027), Toprak Mahsulleri Ofisinin hububat ve bakliyat kontenjanı (649), Birleşik Arap Emirlikleri menşeli polietilen (7546) ve 2026 mısır kontenjanı (11166) eklendi.
 - 8507.60 alt pozisyonu 2027'de bölündü; 10792 sayılı Kararın lityum iyon pil kontenjanları 15 Şubat 2027'ye kadar yeni kodlarda da gösterilir.
-- Miktarı her yıl yeniden dağıtılan 27 tarım kararı 2027 tarihlerinde “Var” olarak gösterilir. Kaydı olmayan kodda “yok” denmez, kontrol istenir.
+- Miktarı her yıl yeniden dağıtılan 27 tarım kararı 2027 tarihlerinde de gösterilir. Kullanım dönemi kapalıysa (ör. AB şeftalisi 15.07–31.12) satır “Var” demez, “Dönem dışı” yazar. Kaydı olmayan kodda “yok” denmez, kontrol istenir.
 
 ## 02.01.2027 · Ticari kalite denetimi, 2027/21 (ORK-11)
 

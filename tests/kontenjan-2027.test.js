@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SANAYI_KONTENJAN } from '../data/sanayi-kontenjan.js';
 import { UKRAYNA_KONTENJAN_2027 } from '../data/ukrayna-kontenjan-2027.js';
-import { sanayiBul, kontenjanSatiri, ukraynaKontenjanBul, ekKontenjanBul } from '../modules/kontenjan.js';
+import { sanayiBul, kontenjanSatiri, ukraynaKontenjanBul, ekKontenjanBul, kontenjanDonemi } from '../modules/kontenjan.js';
 import { readFileSync } from 'node:fs';
 import { EK_KONTENJAN } from '../data/ek-kontenjan.js';
 import { TGTC_KODLARI } from '../data/tgtc-kodlari.js';
@@ -156,4 +156,33 @@ test('Ek kararların kodları 2027 cetvelinde var; sürekli tarım kararları 20
   assert.equal(s.durum,'var'); assert.equal(s.donemDisi,undefined);
   assert.equal(kontenjanSatiri(veri,'060311000000',null,'2028-01-01').donemDisi,'olasi');
   assert.equal(kontenjanSatiri(veri,'060311000000',{ad:'ABD',gruplar:[]},'2027-01-02').durum,'bilgi');
+});
+
+test('7546 BAE: 31.03 dahil açık, 01.04–30.06 olası, 01.07 dönem dışı; menşesiz olası', () => {
+  const v={meta:{kaynak:'eski',url:'https://ticaret.gov.tr'},kararlar:[]}, bae={ad:'Birleşik Arap Emirlikleri',gruplar:[]};
+  const s=(t,u=bae)=>kontenjanSatiri(v,'390110900011',u,t);
+  for (const t of ['2027-01-01','2027-03-31']) { assert.equal(s(t).durum,'var'); assert.equal(s(t).donemDisi,undefined); }
+  for (const t of ['2027-04-01','2027-06-30']) { assert.equal(s(t).durum,'bilgi'); assert.equal(s(t).donemDisi,'olasi'); assert.match(s(t).metin,/kalan miktar doğrulanmadı/); }
+  for (const t of ['2027-07-01','2027-12-31']) { assert.equal(s(t).durum,'bilgi'); assert.equal(s(t).donemDisi,'kontrol'); assert.match(s(t).liste[0],/^Dönem dışı/); }
+  assert.equal(s('2027-01-02',null).donemDisi,'olasi'); assert.match(s('2027-01-02',null).metin,/menşeini seç/);
+});
+
+test('Tarım kontenjanı dönemi: ilk ve son gün, yılı aşan dönem, eksik dönem; açık satır korunur', () => {
+  const veri=JSON.parse(readFileSync(new URL('../data/gumruk/kontenjan.json',import.meta.url)));
+  const ab={ad:'Almanya',gruplar:['AB']}, fi={ad:'Filistin',gruplar:[]};
+  const d=(k,t,u)=>{const s=kontenjanSatiri(veri,k,u,t);return s.durum==='var'?'var':s.donemDisi;};
+  assert.equal(d('080930100000','2027-01-02',ab),'kontrol'); // 15.07-31.12
+  assert.equal(d('080930100000','2027-07-14',ab),'kontrol'); assert.equal(d('080930100000','2027-07-15',ab),'var'); assert.equal(d('080930100000','2027-12-31',ab),'var');
+  const k=(no,donem,t)=>kontenjanDonemi({donem,karar:{satirlar:[{donem:'01.01-31.12'}]}},t);
+  for (const [t,b] of [['2027-01-02','icinde'],['2027-05-31','icinde'],['2027-06-01','disinda'],['2027-08-31','disinda'],['2027-09-01','icinde']]) assert.equal(k(2,'01.09-31.05',t),b,t);
+  assert.equal(k(2,'','2027-01-02'),'belirsiz'); assert.equal(k(2,'yaz','2027-01-02'),'belirsiz');
+  assert.equal(kontenjanDonemi({donem:'',karar:{satirlar:[{donem:''}]}},'2027-07-01'),'icinde');
+  // 1001 AB: 2 Temmuz'da AB dönemi kapalı; 649 TMO kaydı açık kalır, AB satırı ayrı gösterilir
+  const bug=kontenjanSatiri(veri,'100199000018',ab,'2027-07-02');
+  assert.match(bug.liste[0],/^Buğday ve mahlut/); assert.ok(bug.liste.filter(x=>/Avrupa Birliği/.test(x)).every(x=>/^Dönem dışı/.test(x)));
+  assert.equal(d('070200100000','2027-05-31',fi),'kontrol'); assert.equal(d('070200100000','2027-06-01',fi),'var'); assert.equal(d('070200100000','2027-10-01',fi),'kontrol');
+  // Aynı denetim 2026 tarihinde de geçerli
+  assert.equal(d('080930100000','2026-07-14',ab),'kontrol');
+  // Dönem sütunu olan kararlarda boş ya da okunamayan dönem yok
+  for (const kr of veri.kararlar) for (const r of kr.satirlar) assert.notEqual(kontenjanDonemi({...r,karar:kr},'2027-01-02'),'belirsiz',kr.no+' '+r.gtipMetni);
 });
