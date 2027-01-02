@@ -262,7 +262,7 @@ test('tarihsiz işlemde hiçbir yolda sonuç yazılmaz', () => {
   for (const varis of [...VARISLAR, ...ULKE_ADLARI]) for (const y of [...varisYollari(varis), { belge: 'yok' }]) for (const tarih of [undefined, null, '']) {
     const s = tevSonucHam({ varis, belge: y.belge, mense: 'Çin', tekstil: true, tarih }); assert.match(s.eksik, /tarihini gir/, varis + y.belge); assert.equal(s.durum, undefined);
   }
-  assert.equal(d({ varis: 'Ukrayna', belge: 'eur1', mense: 'Çin', tekstil: true, tarih: '2026-12-31' }), 'belirsiz'); assert.equal(d({ varis: 'Ukrayna', belge: 'eur1', mense: 'Çin', tekstil: true, tarih: '2027-01-01' }), 'var');
+  assert.equal(d({ varis: 'Ukrayna', belge: 'eur1', mense: 'Çin', tekstil: true, tarih: '2026-12-31' }), 'belirsiz');
 });
 
 test('D-8 yolu Menşe Yönetmeliği m.4/1-k’deki taraflarla aynı; Bangladeş sonradan eklendi', () => {
@@ -307,4 +307,25 @@ test('tablolar: her varış bir kez, girdi tablosunda her ülke bir kez', () => 
   assert.equal(new Set(ab).size, ab.length); assert.equal(ab.length, VARISLAR.length + 1);
   assert.equal(girdiTablosu({ varis: 'Güney Kore', belge: 'beyan', tarih: '2026-12-26' }).length, 1);
   assert.deepEqual(girdiTablosu({ varis: 'Güney Kore', belge: 'beyan' }), [], 'tarihsiz tablo yok');
+});
+
+test('TEV kontrol sınırı hukuki bitiş değildir, tabloya dayanan karar teyit ister', () => {
+  for (const [g, durum] of [
+    [{ varis: 'Norveç', belge: 'eur1', mense: 'Çin', tekstil: true }, 'var'],
+    [{ varis: 'Norveç', belge: 'eur1', mense: 'Çin', tekstil: false }, 'yok'],
+    [{ varis: 'Almanya', belge: 'atr', mense: 'Güney Kore', girdiBelge: 'sifir' }, 'sifir'],
+    [{ varis: 'Çin', belge: 'yok', mense: 'Hindistan' }, 'yok']
+  ]) {
+    assert.equal(d({ ...g, tarih: '2026-12-31' }), durum);
+    const r = tevSonuc({ ...g, tarih: '2027-01-01' });
+    assert.equal(r.durum, 'belirsiz');
+    assert.match(r.uyarilar.join(' '), /31\.12\.2026.*yürürlük sonu değildir/);
+  }
+  const tarih = '2027-01-01';
+  assert.equal(d({ varis: 'Almanya', belge: 'yok', mense: 'Çin', tarih }), 'yok');
+  const ua = tevSonuc({ varis: 'Ukrayna', belge: 'eur1', mense: 'Norveç', tekstil: true, tarih });
+  assert.equal(ua.yol.basla, tarih);
+  assert.equal(ua.durum, 'belirsiz');
+  assert.match(ua.uyarilar.join(' '), /vergi indirimi 1\.1\.2027/);
+  assert.equal(kumulKurulur('Norveç', 'Ukrayna', 'pem', tarih), 'matriste-yok');
 });
