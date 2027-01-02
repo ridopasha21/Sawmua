@@ -47,3 +47,32 @@ test('BTB: yürürlük sınırı ve tarama tarihi GTİP kartında ve araştırma
   await page.locator('#tariff-date').fill('2026-12-11');
   await expect(btb).toContainText('2 emsal kayıt');
 });
+
+for (const width of [1280, 375]) {
+  test(`BTB bağlantısı ağacı beklemez, fotoğraf hatası yeniden denenebilir (${width}px)`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-01-02T12:00:00+03:00"));
+    await page.setViewportSize({ width, height: 800 });
+    let istek = 0;
+    await page.route('**/resim2.aspx**', route => ++istek === 1 ? route.abort() :
+      route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>' }));
+    const agac = page.waitForRequest('**/tarife/agac/40.json');
+    await page.route('**/tarife/agac/40.json', () => {});
+    await page.goto('/kart/?gtip=401519000019#btb-kap', { waitUntil: 'domcontentloaded' });
+    await agac;
+    await expect(page.locator('a[href="#btb-kap"][aria-current="location"]')).toBeVisible();
+    await expect(page.locator('#ozet')).toBeHidden();
+    const kayit = page.locator('#btb .btb-kayit').filter({ hasText: 'TR160000260054' });
+    const dugme = kayit.getByRole('button', { name: 'Görseli göster' });
+    await expect(dugme).toBeVisible();
+    expect((await dugme.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(istek).toBe(0);
+    await dugme.click();
+    await expect(kayit.getByRole('status')).toContainText('Görsel yüklenemedi');
+    await expect(kayit.getByRole('status').getByRole('link')).toHaveAttribute('href', 'https://uygulama.gtb.gov.tr/BTBBasvuru/Btbler');
+    await expect(kayit.getByText('Görseli Bakanlıkta aç')).toHaveAttribute('href', /btbno=TR160000260054$/);
+    await kayit.getByRole('button', { name: 'Görseli yeniden dene' }).click();
+    await expect(kayit.locator('img')).toHaveJSProperty('naturalWidth', 10);
+    await expect(kayit.getByRole('status')).toBeEmpty();
+    expect(istek).toBe(2);
+  });
+}
