@@ -71,7 +71,7 @@ test('3824.99’da yalnız 3824.99.96.90.68 maktu ÖTV’ye tabidir', () => {
   const r = reviewedImportRate('ÖTV', '382499640000', gun); assert.ok(r.notApplicable); assert.match(r.authority, /yalnız 3824\.99\.96\.90\.68/);
   assert.match(vatGuidance('382499640000', gun).authority, /\(II\) 18 ve 22/);
   for (const [d, beklenen] of [['381400100000', true], ['271012450011', true], ['382600100011', true]]) assert.equal(requiresSpecialExcise(d, gun), beklenen, d);
-  assert.equal(otvKarari('382499640000', '2026-12-31').durum, 'ozel');
+  assert.equal(otvKarari('382499640000', '2026-12-31').durum, 'yok');
 });
 test('sabun ve deterjan açıklaması 34. fasıl genel kuralının altında kalmaz', () => {
   for (const d of ['340111001000','340120909011','340231000000','330510000000']) assert.match(kdv(d)?.authority ?? '', /\(II\) 37’de sayılmaz/, d);

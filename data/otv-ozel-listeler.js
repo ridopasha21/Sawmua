@@ -78,8 +78,9 @@ export const AKARYAKIT = Object.freeze([
 // 2713.90 satırı, 28.03'teki karbonların imaline mahsus olanları dışarıda bırakır.
 export const AKARYAKIT_HARIC = ['271390100000'];
 // Tarifeye sonradan eklenen yenilenebilir ve sentetik motorinlerin (HVO, GTL) ve 2710.20.11'den ayrılan damıtık denizcilik yakıtının
-// hangi satıra girdiğini söyleyen resmî kaynak bulunamadı.
-export const AKARYAKIT_DOGRULANMADI = ['271019420011', '271019420019', '271019440012', '271020110012'];
+// hangi satıra girdiğini söyleyen resmî kaynak bulunamadı. Piroliz benzini (2025'te 2707.50'den) ve diğer amaçlı bütan (2026'da
+// 2901.10.00.90'dan ayrıldı) için de durum aynı.
+export const AKARYAKIT_DOGRULANMADI = ['271019420011', '271019420019', '271019440012', '271020110012', '270750000012', '290110009014'];
 
 // Matrah dilimleri: [üst sınır (dahil) TL, oran %]; son satırın sınırı yoktur.
 export const TASIT_DILIM = Object.freeze({
