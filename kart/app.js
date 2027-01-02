@@ -190,6 +190,8 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
   const k = kodOku(d, { genel: eski?.genel ?? genel, fasil, satir });
   if (eski && !guncel) $('eski-donem').textContent = noktali(d) + ' ' + CETVEL.yil + ' cetvelinde yok. ' + tr(tarih) + ' tarihli işlem için ' + eski.yil + ' cetvelindeki kaydıyla gösteriliyor; vergi ve önlemler bu tarihe göre.'
     + (eski.eskiSatir ? ' Tanım, 11507 öncesi cetvelin karşılaştırma arşivinden; soldaki tam ağaç 2026 yıl sonuna aittir.' : '');
+  // BTB bağlantısında ağacın çizilmesini beklerken özet görünmesin.
+  if (!gecmis && location.hash === '#btb-kap') gorunenBolum = 'btb-kap';
   $('bos').hidden = true; $('icerik').hidden = false; kodKisayollari(true);
 
   // Kod şeridi: her hane grubunun cetveldeki düzeyi ve metni.
@@ -285,6 +287,7 @@ async function kartGoster(gtip, { gecmis = true } = {}) {
     .then(n => { if (n && aktif === d && !document.querySelector('#belgeler ~ .ihr-panel, #belgeler ~ .ihr-hata')) $('belgeler').after(n); });
   saptirmaHazirla(d, tarih);
   btbHazirla(d, tarih);
+  if (!gecmis && location.hash === '#btb-kap') bolumeGit(location.hash);
   soru.kod(d); karar.kod(d); gerekce.kod(d, tarih);
 
   $('okunus').replaceChildren(...k.duzeyler.map((z, i) => { const tr_ = el('tr'); tr_.append(el('td', z.hane, 'num'), el('td', DUZEYLER[i][0]), el('td', z.metin ?? 'Bu düzey için ayrı satır yok')); return tr_; }));
@@ -701,14 +704,29 @@ async function btbCiz() {
     if (x.gerekce) { const g = el('details', null, 'btb-gerekce'); g.append(el('summary', 'Sınıflandırmanın gerekçesi'), el('p', x.gerekce)); a.append(g); }
     const dug = el('div', null, 'btb-dugmeler');
     const goster = el('button', 'Görseli göster'); goster.type = 'button';
+    const durum = el('div'); durum.setAttribute('role', 'status');
     goster.onclick = () => {
-      if (a.querySelector('img')) return;
-      const img = el('img'); img.alt = x.no + ' BTB görseli (Bakanlığın kaydından)'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.src = resimUrl(idx, x.no);
-      img.onerror = () => img.replaceWith(el('p', 'Bu BTB için görsel açılamadı; Bakanlığın sayfasından bak.', 'muted'));
-      const f = el('figure', null, 'btb-gorsel'); f.append(img, el('figcaption', 'Görsel Ticaret Bakanlığının BTB sisteminden yükleniyor; bu sitede saklanmaz.', 'muted')); a.append(f); goster.disabled = true;
+      goster.disabled = true;
+      durum.replaceChildren();
+      const img = el('img'); img.alt = x.no + ' BTB görseli (Bakanlığın kaydından)';
+      img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      const f = el('figure', null, 'btb-gorsel');
+      img.onerror = () => {
+        f.remove();
+        goster.disabled = false;
+        goster.textContent = 'Görseli yeniden dene';
+        const liste = el('a', 'Bakanlıkta BTB kayıtlarını ara');
+        liste.href = idx?.meta?.url ?? 'https://uygulama.gtb.gov.tr/BTBBasvuru/Btbler';
+        liste.target = '_blank'; liste.rel = 'noopener';
+        durum.append('Görsel yüklenemedi. ' + x.no + ' için ', liste, '.');
+      };
+      img.onload = () => { goster.textContent = 'Görsel açıldı'; };
+      img.src = resimUrl(idx, x.no);
+      f.append(img, el('figcaption', 'Görsel Ticaret Bakanlığının BTB sisteminden gelir. Bu sitede saklanmaz.', 'muted'));
+      a.append(f);
     };
-    const ac = el('a', 'Bakanlıkta aç'); ac.href = resimUrl(idx, x.no); ac.target = '_blank'; ac.rel = 'noopener';
-    dug.append(goster, ac); a.append(dug); return a;
+    const ac = el('a', 'Görseli Bakanlıkta aç'); ac.href = resimUrl(idx, x.no); ac.target = '_blank'; ac.rel = 'noopener';
+    dug.append(goster, ac); a.append(dug, durum); return a;
   };
   const host = $('btb'); host.replaceChildren();
   host.append(el('p', 'Geçerli Türk BTB’si, verildiği tarihten sonra tamamlanan işlemlerde, eşyanın kararda tanımlanan eşyaya her bakımdan uygunluğu kanıtlanırsa gümrük idaresini hak sahibine karşı yalnız tarife pozisyonu yönünden bağlar (GK m.9). Diğer kararlar incelemeye yardımcı olabilir. ' + btbTaramaNotu(idx, tarih), 'muted'));
@@ -1175,7 +1193,7 @@ const ihracatGenel = () => {
 $('ihracat-genel').addEventListener('toggle', ihracatGenel); ihracatGenel(); // adresten gelindiyse yer-ac.js bölümü bu satırdan önce açmış olabilir
 const ilk = (params.get('gtip') ?? '').replace(/\D/g, '');
 if (!ilk && params.get('q')) { $('q').value = params.get('q').slice(0, 100); ara(); }
-if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}));
+if (ilk.length === 12 || ilk.length > 12) kartGoster(ilk, { gecmis: false }).then(() => location.hash !== '#btb-kap' && bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)}));
 else if (ilk) { $('q').value = agacKod(ilk); ara(); }
 else genelYukle().then(() => { if (!aktif) $('agac').replaceChildren(bolumGezgini('', true)); });
 if (!ilk || ilk.length < 12) bolumeGit(location.hash || '#ozet', {odakla: Boolean(location.hash)});
