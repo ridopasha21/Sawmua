@@ -43,7 +43,7 @@ RG_GUNCELLEME = {
         donemler=[{'bas': '2026-12-13', 'bit': '2027-12-12', 'miktar': '0,048 ABD Doları/Kg'},
                   {'bas': '2027-12-13', 'bit': '2028-12-12', 'miktar': '0,046 ABD Doları/Kg'},
                   {'bas': '2028-12-13', 'bit': '2029-12-12', 'miktar': '0,044 ABD Doları/Kg'}],
-        kontenjan=['Karar ekindeki ülkeler (gelişmekte olan ülkeler) için her dönemde toplam 10.926 ton tarife kontenjanı; bir ülke için en çok 3.642 ton (12117 m.4)']),
+        kontenjan=[]),
 }
 
 # Tablodaki ülke adı → sitedeki menşe ülke adı (modules/mense.js ULKELER).

@@ -90,3 +90,47 @@ test('ortak listede önlemsiz GTİP “Yok”, önlemli GTİP “Var”', () => 
   const var_ = digerSatirlar('3907.61.00.00.00', tarih, { tpsa: veri });
   assert.equal(bul(var_, 'korunma').durum, 'var');
 });
+
+test('11509 dönemleri, geçici kontenjan ve 2026/10 yayımı', () => {
+  const kod = '390761000000';
+  const pet = korunmaBul(veri, kod).kesin[0];
+  const satir = t => korunmaSatiri(veri, kod, t);
+  assert.match(satir('2026-07-18').liste.join(' '), /100 ABD.*11\.079 ton/);
+  for (const [bas, bit, tutar, toplamTon, ulkeTon] of [
+    ['2026-07-19', '2026-12-30', 120, 12041, 4014],
+    ['2026-12-31', '2027-12-30', 115, 24081, 8027],
+    ['2027-12-31', '2028-12-30', 110, 24081, 8027],
+  ]) {
+    for (const t of [bas, bit]) {
+      assert.deepEqual(korunmaDonemi(pet, t), {bas, bit, miktar: tutar + ' ABD Doları/Ton', kontenjan: {toplamTon, ulkeTon}});
+      assert.equal(satir(t).durum, t < '2027' ? 'var' : 'bilgi');
+      assert.doesNotMatch(satir(t).liste.join(' '), /11\.079/);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(satir('2026-07-24')), /TPS-0951|150 ton|2026\/10/);
+  assert.match(satir('2026-07-25').liste.join(' '), /2026\/10.*TPS-0951.*150 ton/);
+  assert.equal(korunmaDonemi(pet, '2028-12-31'), null);
+  assert.equal(satir('2028-12-31').durum, 'bilgi');
+});
+
+test('12117 ve 2026/11 geçerlilik, yayım, menşe ve lisans koşulları', () => {
+  const metin = t => korunmaSatiri(veri, '390769000000', t, ulkeBul('Çin')).liste.join(' ');
+  assert.doesNotMatch(metin('2026-12-12'), /10\.926|TPS-0951|2026\/11/);
+  assert.match(metin('2026-12-13'), /10\.926.*3\.642.*13.12.2026.*29.12.2026.*henüz/);
+  assert.doesNotMatch(metin('2026-12-29'), /henüz/);
+  assert.match(metin('2027-01-01'), /Menşe tek başına.*TPS-0951.*tek ülke.*20 ton.*30 gün.*ithalat işlemleri tamamlanmalı.*Tescilde.*44 no/);
+  for (const kod of ['390769000001', '390761000001', '390769', '390770000000'])
+    assert.equal(korunmaBul(veri, kod).kesin.length, 0);
+});
+
+test('2027 PET alt kodlarında yalnız karar bilgisi verilir', () => {
+  for (const kod of ['390761100000', '390761900000', '390769100000', '390769900000']) {
+    const s = korunmaSatiri(veri, kod, '2027-01-02');
+    assert.equal(s.durum, 'bilgi');
+    assert.equal(s.donemDisi, 'kontrol');
+    assert.match(s.liste[0], /kapsamı doğrulanmadı/);
+    assert.match(s.liste[1], kod.startsWith('390761') ? /115 ABD/ : /0,048 ABD/);
+    assert.equal(korunmaSatiri(veri, kod, '2026-12-30').liste, undefined);
+  }
+  assert.equal(korunmaSatiri(veri, '390761100000', '2028-12-31').liste, undefined);
+});
