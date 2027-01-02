@@ -81,7 +81,7 @@ export function calculateItem(row, input, direction) {
   const emyBos=Boolean(input.useTariff&&direction==='İthalat'&&
     ![taxInputs.emy?.rate,taxInputs.emy?.amount].some(entered));
   const tarimPayiBekler=emyBos&&tarimPayiVar(row.gtip,input.taxDate);
-  const emyBekler=emyBos?emyBekleyen(row.gtip,input.taxDate):null;
+  const emyBekler=emyBos?emyBekleyen(row.gtip,input.taxDate,input.mense):null;
   const audit=[];
   const standard=input.standardImport===true;
   if(standard&&direction!=='İthalat')throw new Error('Standart matrah zinciri yalnız ithalat için kullanılabilir.');

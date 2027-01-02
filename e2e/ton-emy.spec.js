@@ -49,3 +49,16 @@ test('KEMT, dipnotla EMY gelen çayda ve otomobilde boş tutar satırı açar, d
   await alan('gtip').fill('0101.21.00.00.00');
   await expect(alan('emy-amount')).toHaveCount(0);
 });
+
+test('7480 kapsamındaki takıda KEMT EMY satırını açar, Vergi Masası KDV tutarı göstermez', async ({ page }) => {
+  await page.goto('/kemt/');
+  await page.getByRole('button', { name: 'Kalem ekle', exact: true }).click();
+  const alan = n => page.locator('#row-calc [name="' + n + '"]');
+  await alan('taxDate').fill('2025-06-01');
+  await alan('gtip').fill('7113.19.00.00.11');
+  await expect(alan('emy-amount')).toHaveValue('');
+  await alan('taxDate').fill('2026-02-01');
+  await expect(alan('emy-amount')).toHaveCount(0);
+  await page.goto('/hesap/?gtip=711319000011&kiymet=100000&ad=Takı&date=2025-06-01');
+  await expect(page.getByText('EMY de KDV matrahına girer, önce onu yaz.').first()).toBeVisible();
+});
