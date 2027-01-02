@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Türkiye PEM Matrisi (ORK-30B)
+
+[31 Aralık duyurusundaki](https://ticaret.gov.tr/dis-iliskiler/avrupa-birligi/pan-avrupa-akdeniz-tercihli-mense-kurallari/pem-turkiye-matrisi/31-aralik-2026-tarihli-duyuru) 1 Ocak 2027 matrisi işlendi. Ukrayna eklendi. Kosova ve Faroe bağlarında Tablo II başlangıçları esas alındı. TEV kontrol sınırı değişmedi.
+
 ## 02.01.2027 · Menşe TEV tarih kontrolü (ORK-30)
 
 Veri kontrol sınırından sonra anlaşma tablosuna dayanan TEV sonuçları için teyit istenir. Ukrayna’nın tercihli başlangıç tarihi korunur.

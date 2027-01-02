@@ -40,7 +40,7 @@ export const TEV_VARIS = {
   sirbistan: [PEM('2026-02-13')], moldova: [PEM('2026-02-20')],
   arnavutluk: [PEM('2026-05-05', { dayanak: ['pem:m.18', 'pem:m.2', 'matris:Genel'], bilgi: 'Başlangıç günü Bakanlığın 20.5.2026 tarihli duyurusundandır. 27.3.2026 tarihli TEV yazısı daha eski olduğu için Arnavutluk’u eski uygulamada gösterir.',
     geriye: ['2025-01-01', 'Bakanlığın 20.5.2026 tarihli duyurusuna göre yeni kurallar 1.1.2025’ten itibaren geçerli sayıldı. O sırada menşe belgesi düzenlenemeyen ihracat için 5.5.2026’dan sonra sonradan belge verilebilir; TEV o belgeyle birlikte ayrıca değerlendirilir.'] })],
-  ukrayna: [PEM('2027-01-01', { dayanak: ['pem:m.18', 'pem:m.2'], bilgi: 'Anlaşma 1.10.2026’da yürürlüğe girdi, vergi indirimi 1.1.2027’de başlar (Bakanlığın anlaşma sayfası). Bakanlığın TEV yazısında Ukrayna yoktur; sonuç yönetmeliğin metninden çıkarıldı.' })],
+  ukrayna: [PEM('2027-01-01', { dayanak: ['pem:m.18', 'pem:m.2', 'matris:Genel'], bilgi: 'Anlaşma 1.10.2026’da yürürlüğe girdi, vergi indirimi 1.1.2027’de başlar (Bakanlığın anlaşma sayfası). Türkiye ile Ukrayna arasında 1.1.2027’den itibaren 2023 kuralları uygulanır (Tablo II). Bakanlığın TEV yazısında Ukrayna yoktur.' })],
   fas: [PEM('2026-01-01', BARSELONA)], filistin: [PEM('2026-01-01', BARSELONA)],
   misir: [PEM('2026-02-26', { ...BARSELONA, belgeAd: 'EUR.1 veya menşe beyanı (yeni kurallar)' }),
     { belge: 'eurmed', belgeAd: 'EUR-MED (eski kurallar)', yasak: 'pem2012', basla: '2009-03-01', kapsam: 'girdi', dayanak: ['pem2012:m.17', 'tevyazi:Genel'] }],
@@ -63,7 +63,7 @@ export const TEV_VARIS = {
 
 /** Matristeki ülke kodları: ülke adı (modules/mense.js) → kod. Ukrayna 20.5.2026 matrisinde yoktur. */
 export const MATRIS_KODU = { İsviçre: 'CH', Lihtenştayn: 'CH', İzlanda: 'IS', Norveç: 'NO', 'Faroe Adaları': 'FO', Mısır: 'EG', Fas: 'MA', Filistin: 'PS', Tunus: 'TN', Arnavutluk: 'AL', 'Bosna-Hersek': 'BA',
-  Kosova: 'KO', Karadağ: 'ME', 'Kuzey Makedonya': 'MK', Sırbistan: 'RS', Moldova: 'MD', Gürcistan: 'GE' };
+  Kosova: 'KO', Karadağ: 'ME', 'Kuzey Makedonya': 'MK', Sırbistan: 'RS', Moldova: 'MD', Gürcistan: 'GE', Ukrayna: 'UA' };
 /** PEM m.10/4: AB’nin İstikrar ve Ortaklık Sürecindeki ülkeler ile Moldova ikili tam kümülasyonda tek ülke sayılır. Bakanlığın Mart yazısı (6/e) Arnavutluk’u saymaz,
  *  çünkü o gün eski kuraldaydı; ülke bu süreçtedir. Ülkeler arasındaki bağ ayrıca işlem gününün matrisinden sınanır. */
 export const TEK_ULKE = ['Arnavutluk', 'Bosna-Hersek', 'Kuzey Makedonya', 'Karadağ', 'Sırbistan', 'Kosova', 'Moldova'];

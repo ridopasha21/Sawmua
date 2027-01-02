@@ -161,11 +161,11 @@ $('#capraz-form').addEventListener('submit', e => {
     ${ab ? P('AB ile Türkiye arasında sanayi ürünü A.TR ile dolaşır; menşe belgesi tarım ve AKÇT ürünlerinde kullanılır. A.TR ile gelen girdinin menşei tedarikçi beyanıyla gösterilir (2006/10895 m.68, 69).') : ''}
     <p class="muted">${trTarih(MATRIS_TARIHI)} tarihli tabloya göre. <a href="${esc(MATRIS_URL)}" target="_blank" rel="noopener">Bakanlığın tablosunu aç</a></p></div>`;
 });
-$('#matris-kutu').innerHTML = `<h2>Türkiye PEM Matrisi</h2><p class="muted">Bakanlığın ${trTarih(MATRIS_TARIHI)} tarihli tablosu. Kutuya bakarken satırdaki ülke ile sütundaki ülkeyi birlikte oku.</p>
+$('#matris-kutu').innerHTML = `<h2>Türkiye PEM Matrisi</h2><p class="muted">Bakanlığın 31.12.2026 duyurusuna göre ${trTarih(MATRIS_TARIHI)} itibarıyla geçerli kurallar. Kutuya bakarken satırdaki ülke ile sütundaki ülkeyi birlikte oku.</p>
   <p class="matris-aciklama">${Object.entries(HARF).map(([h, a]) => `<span><b class="harf h-${h}">${h}</b> ${esc(a)}</span>`).join('')}<span><b class="harf h-yok">—</b> kural yok</span></p>
   <div class="mense-tablo matris" tabindex="0" role="region" aria-label="PEM matrisi, yana kaydırılır"><table><thead><tr><th scope="col">Ülke</th>${MATRIS_ULKE.map(([k, a]) => `<th scope="col" title="${esc(a)}"><abbr title="${esc(a)}">${k}</abbr></th>`).join('')}</tr></thead>
   <tbody>${MATRIS_ULKE.map(([a, ad]) => `<tr${a === 'TR' ? ' class="tr-satir"' : ''}><th scope="row">${esc(ad)} <small>${a}</small></th>${MATRIS_ULKE.map(([b]) => { if (a === b) return '<td class="kendi"></td>'; const h = matrisHarf(a, b); return `<td><span class="harf h-${h ?? 'yok'}">${h ?? '—'}</span></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
-  ${L('B harfi bu sitenin kısaltmasıdır: Mısır ile Türkiye arasında iki kural takımı birlikte uygulanır.', 'AB satırındaki Türkiye kutusu yalnız tarım ve AKÇT ürünleri içindir.', 'Ukrayna bu tabloda yoktur. Anlaşmadaki vergi indirimi 1.1.2027’de başlar; çapraz kümülasyonda Bakanlığın duyurduğu ülke listesi esas alınır, yeni tabloyu bekle.')}
+  ${L('B harfi bu sitenin kısaltmasıdır: Mısır ile Türkiye arasında iki kural takımı birlikte uygulanır.', 'AB satırındaki Türkiye kutusu yalnız tarım ve AKÇT ürünleri içindir.', 'Türkiye ile Ukrayna arasında 1.1.2027’den itibaren R uygulanır. Örneğin Ukrayna ile Norveç arasında C bulunduğundan Türkiye üzerinden bu üçlüde ortak kural yoktur.')}
   <p><a href="${esc(MATRIS_URL)}" target="_blank" rel="noopener">Resmî tabloyu aç</a></p>`;
 
 // ---------- Menşe hesabı ----------
