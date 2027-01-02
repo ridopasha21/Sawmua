@@ -350,7 +350,8 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
   }
   // Geçen yılın oranlarıyla doldurulan kalemde pay hesaplanmaz, ama eksik sayılır.
   if (tarimPayiElle && !elleMi('emy')) bekleyen.emy = 'Bu kodda tarım payı alınıyor; ' + tarih.slice(0, 4) + ' listesi işlenmedi. Tutarı listeden hesaplayıp yaz.';
-  const tarimEksik = Boolean((tarim || tarimPayiElle) && bekleyen.emy);
+  // EMY ve tarım payı ÖTV ile KDV matrahına girer; belirlenmeden ikisi de otomatik hesaplanmaz (#367 madde 6).
+  const emyEksik = Boolean(bekleyen.emy);
   // 3) TRT bandrolü ve kültür kesintisi
   let trtSecenek = [];
   if (oto && !elleMi('trt')) {
@@ -450,7 +451,7 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     // İkinci deneme yalnız ÖTV’den önce gelen vergileri (TRT dahil) bulmak içindir; ÖTV ve KDV sonucu gizlenir, toplam verilmez.
     const oncekiler = { ...istek, ozelOtv: false, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', gizle: ['otvTotal', 'kdv'].filter(k => !dolu(vergiler[k]?.amount) && !(k === 'otvTotal' && otvSifir)),
       taxes: { ...vergiler, otvTotal: dolu(vergiler.otvTotal?.amount) ? vergiler.otvTotal : { amount: '0' }, kdv: dolu(vergiler.kdv?.amount) ? vergiler.kdv : { amount: '0' } } };
-    const denemeler = [...(bekleyen.gv || bekleyen.igv || tarimEksik || ekEksik || ozelEksik.length ? [] : [istek]), ...(bekleyen.gv || bekleyen.igv ? [] : [oncekiler]), { ...istek, useTariff: false, standardImport: false, ozelOtv: false, gvMense: null, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', taxes: tutarli }];
+    const denemeler = [...(bekleyen.gv || bekleyen.igv || emyEksik || ekEksik || ozelEksik.length ? [] : [istek]), ...(bekleyen.gv || bekleyen.igv ? [] : [oncekiler]), { ...istek, useTariff: false, standardImport: false, ozelOtv: false, gvMense: null, kulceUygula: false, kulceGram: '', kulceMilyem: '', kulceFiyat: '', taxes: tutarli }];
     for (const i of denemeler) { try { r = dene(i); gizli = i.gizle ?? []; break; } catch (e) { motorHatasi ||= e.message; } }
   }
   const denetim = key => gizli.includes(key) ? null : r?.audit.find(t => t.key === key) ?? null;
@@ -459,10 +460,10 @@ export function kalemHesapla(g, { mense: menseVeri = null, tarimPayiElle = false
     const t = denetim(key), n = tutar(key), ana = ANA_VERGILER.includes(key);
     if (!ana && n === null && !bekleyen[key]) continue;
     const reh = rehber.find(x => x.kind === TUR[key]);
-    const oncul = key === 'kdv' && (bekleyen.otvTotal || bekleyen.gv || bekleyen.igv || tarimEksik || (r && tutar('otvTotal') === null));
+    const oncul = key === 'kdv' && (bekleyen.otvTotal || bekleyen.gv || bekleyen.igv || emyEksik || (r && tutar('otvTotal') === null));
     const satirHatasi = motorHatasi.startsWith(VERGI_ADI[key] + ':') ? motorHatasi : '';
     const neden = bekleyen[key] ?? (satirHatasi ? satirHatasi : !oto ? 'Oran kaydı yok; oranı veya tutarı yaz.'
-      : reh && !elleMi(key) ? reh.message : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : 'Gerekli girdiler tamamlanınca hesaplanır.');
+      : reh && !elleMi(key) ? reh.message + (key === 'kdv' && emyEksik ? ' EMY de KDV matrahına girer, önce onu yaz.' : '') : bilgi[key].kaynak === 'eksik' ? 'Doğrulanmış oran kaydı yok; oranı veya tutarı yaz.' : oncul ? 'KDV matrahı için önce diğer vergiler belirlenmeli.' : 'Gerekli girdiler tamamlanınca hesaplanır.');
     const ad = key === 'emy' && (tarim || tarimPayiElle) ? 'Tarım payı' : VERGI_ADI[key];
     sonuc.satirlar.push({ key, ad, tutar: n, matrah: t?.basis || '', oran: t?.rate ?? '', oranMetni: bilgi[key].metin ?? (t?.rate ? yuzde(t.rate) : ''),
       kaynak: n === null ? 'eksik' : bilgi[key].kaynak, dayanak: bilgi[key].dayanak ?? '', url: bilgi[key].url ?? '', donem: bilgi[key].donem ?? '', not: t?.notes ?? '', neden: n === null ? neden : '',

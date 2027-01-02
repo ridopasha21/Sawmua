@@ -142,9 +142,24 @@ test('KEMT: dipnotla gelen ton ya da adet başına EMY boşken kesin toplam veri
 test('dipnotla EMY beklenen kodların sayısı yıllara göre', () => {
   const say = t => { const d = DONEMLER.map(x => x.gumruk).findLast(x => t >= (x.sonraki ?? x.onceki ?? { ilkGun: x.META.gv.baslangic }).ilkGun && t <= x.META.gv.bitis), s = {};
     for (const k of new Set([...gvKodlari(d), ...Object.keys(TON_EMY)])) { const b = emyBekleyen(k, t); if (b) s[b] = (s[b] ?? 0) + 1; } return s; };
-  assert.deepEqual(say('2024-06-01'), { 'ton başına EMY': 31 });
-  assert.deepEqual(say('2025-06-01'), { 'ton başına EMY': 31 });
+  assert.deepEqual(say('2024-06-01'), { 'ton başına EMY': 31, EMY: 6 }); // EMY: 7480 sayılı Karar
+  assert.deepEqual(say('2025-06-01'), { 'ton başına EMY': 31, EMY: 6 });
   assert.deepEqual(say('2026-12-31'), { 'ton başına EMY': 31, 'en az tutarlı EMY': 33 });
   assert.deepEqual(say('2027-01-31'), { 'ton başına EMY': 31, 'en az tutarlı EMY': 39 });
   assert.deepEqual(say('2027-02-01'), { 'ton başına EMY': 35, 'en az tutarlı EMY': 39 });
+});
+
+test('KEMT: kararla gelen EMY (7480, 10436 geçişi) boşken kesin toplam verilmez; kapsam dışı ülke ve tarih beklemez', () => {
+  const taki = '711319000011', oto = '870323191100';
+  assert.deepEqual(['2024-06-01', '2025-06-01', '2026-01-31', '2026-02-01'].map(t => emyBekleyen(taki, t)), ['EMY', 'EMY', 'EMY', null]);
+  assert.deepEqual(['Çin', 'Almanya'].map(u => emyBekleyen(taki, '2025-06-01', u)), ['EMY', null]);
+  assert.deepEqual(['2025-09-21', '2025-09-22', '2025-11-21'].map(t => emyBekleyen(oto, t)), [null, 'EMY', 'EMY']);
+  assert.equal(emyBekleyen('080131000000', '2027-01-31'), null); // ocakta EMY henüz uygulanmaz
+  const hesap = emy => calculateItem({ gtip: taki, quantity: '1', unit: 'adet', description: 'Takı' }, {
+    taxDate: '2025-06-01', cif: '100000', useTariff: true, complete: true, standardImport: true, kdvMatrahOnayi: true,
+    taxes: { gv: { rate: '2.5' }, igv: { rate: '27.5' }, emy: { amount: emy }, kdv: { rate: '20' }, trt: { amount: '0' }, culture: { amount: '0' }, otvTotal: { amount: '0' } },
+  }, 'İthalat');
+  assert.throws(() => hesap(''), /eksik: EMY/);
+  assert.equal(hesap('0').fields.value, '156000,00');
+  assert.equal(hesap('20000').fields.value, '180000,00');
 });
