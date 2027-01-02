@@ -1,7 +1,7 @@
 // İhracat yasağı, izni, kaydı ve ticari kalite denetimi: yalnız ilgili GTİP’te görünen kapalı satır. Veri: data/ihracat-kontrol.js.
-import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER } from '../data/ihracat-kontrol.js';
+import { KAYITLAR, KODSUZ, KONTROL, TEBLIGLER, ZARARLI_KAPSAM } from '../data/ihracat-kontrol.js';
 
-const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi' };
+const TURLER = { yasak: 'İhracatı yasak', izin: 'Ön izne bağlı', kayit: 'Kayda bağlı', denetim: 'Ticari kalite denetimine tabi', belge: 'CITES belgesine tabi', imei: 'BTK uygunluk yazısına tabi', bildirim: 'İhracat bildirimine ve uygunluk yazısına tabi' };
 const NE_DEMEK = {
   yasak: 'Tanıma uyan eşya ihraç edilemez.',
   izin: 'İhracattan önce yazılı kurumdan izin alınır (İhracat Yönetmeliği m.6).',
@@ -9,7 +9,9 @@ const NE_DEMEK = {
   denetim: 'İhracattan önce TAREKS üzerinden başvurulur; fiili denetime gerek olup olmadığını risk analizi belirler.',
   belge: 'Listedeki türün canlısı, ölüsü, kolayca tanınabilir parçası ve türevi için CITES belgesi alınır; gümrük idaresi belgeyi beyannamenin tescilinde arar (Dış Ticaret 2011/1 m.2, 3). Bu uyarı ihracata izin verildiği anlamına gelmez; Ek I türlerinin ticaretine yalnız istisnai durumlarda izin verilir (CITES Yönetmeliği m.5).',
   imei: 'IMEI numarası taşıyan eşya için beyan sahibi, ihracattan önce Tek Pencere’den BTK’ya başvurur. IMEI numarası beyan sistemine girilir; gümrük idaresi uygunluk yazısını beyannamenin tescilinde arar (İhracat 2019/5 m.4).',
+  bildirim: 'İhracatçı, planladığı ilk ihracattan en geç 35 gün önce e-ÖBK sisteminden (e-ÇBS içinde) Bakanlığa bildirim yapar; ihracat sürerse bildirim her yıl yenilenir (m.8/1-a). Bakanlığın verdiği uygunluk yazısı ihracat beyannamesine eklenip gümrüğe sunulur (m.17/1). Serbest bölgeye çıkış da ihracattır (m.4/1-ğ). Karışımda ölçüt, etiketleme kurallarına tabi olmasıdır; kullanım amacı sonucu değiştirmez (m.8/1). Son kullanma tarihine 6 aydan az kalan kimyasal, özelliği bu tarihi geçersiz kılmıyorsa ihraç edilemez (m.13/10). Güvenlik bilgi formu eşyayla birlikte verilir (m.16/4).' + ZARARLI_KAPSAM,
 };
+const metindeki = r => TEBLIGLER[r.teblig].metin ?? 'Tebliğdeki';
 const noktali = k => k.length === 12 ? k.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, '$1.$2.$3.$4.$5') : k.length === 4 ? k.slice(0, 2) + '.' + k.slice(2) : k.replace(/^(\d{4})(\d\d)(\d*)$/, (_, a, b, c) => [a, b, ...(c.match(/\d{1,2}/g) ?? [])].join('.'));
 const gun = t => t.split('-').reverse().join('.');
 
@@ -33,7 +35,7 @@ function eslesen(gtip, tarih) {
       return [{ ...r, esya, sartli, durum: eskiMetin ? 'dogrulanmadi' : 'listede', kodDegisti: yeni.length > 0, neden: eskiMetin || (yeni.length ? 'Tebliğdeki kod (' + yeni.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde bu maddenin değil. ' + r.karsilikNot : '') || yillik || r.gerekce || 'Tebliğ bu kodu yazıyor: ' + [...new Set(kod.map(x => noktali(x[0])))].join(', ') + '.' }];
     }
     const eski = r.eski?.filter(([p]) => uyar(p)) ?? [];
-    if (eski.length) return [{ ...r, durum: 'dogrulanmadi', esya: [...new Set(eski.map(x => x[1]).filter(Boolean))], neden: 'Tebliğdeki kod (' + eski.map(x => noktali(x[2])).join(', ') + ') bugünkü cetvelde yok' + (r.eskiNot ? '. ' + r.eskiNot : '; karşılığı eşya adından bulundu.') }];
+    if (eski.length) return [{ ...r, durum: 'dogrulanmadi', esya: [...new Set(eski.map(x => x[1]).filter(Boolean))], neden: metindeki(r) + ' kod (' + [...new Set(eski.map(x => noktali(x[2])))].join(', ') + ') bugünkü cetvelde yok' + (r.eskiNot ? '. ' + r.eskiNot : '; karşılığı eşya adından bulundu.') }];
     const aday = r.aday?.find(uyar);
     return aday ? [{ ...r, durum: 'dogrulanmadi', esya: [], neden: r.adayNot?.[aday] ?? 'Tebliğ kod yazmıyor; bu GTİP eşya adından bulundu.' }] : [];
   });
@@ -56,8 +58,11 @@ function doldur(kap, kayitlar, tarih) {
       bas.append(el('strong', r.ad), el('span', r.durum !== 'listede' ? 'Doğrulanmadı' : (r.kodDegisti ? 'Madde listede, kod karşılığı teyit gerekli' : r.kodYazmaz ? 'Tebliğ kod yazmıyor' : 'Kod listede') + (r.sartli ? ', şarta bağlı' : ''), 'ptr-sonuc ' + (r.durum === 'listede' ? 'ihr-listede' : 'ptr-belirsiz')));
       li.append(bas);
       if (r.tur === 'belge') li.append(...r.esya.map(x => el('p', x)));
-      else if (r.esya.length) li.append(el('p', 'Tebliğdeki eşya: ' + r.esya.join('; ')));
-      if (r.kurum) li.append(el('p', (r.tur === 'belge' ? 'Belgeyi veren: ' : r.tur === 'imei' ? 'Yazıyı veren: ' : 'İzni veren kurum: ') + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
+      else if (r.esya.length > 6) { // Bir kodda onlarca kimyasal olabilir; liste ayrıca açılır.
+        const d = el('details', '', 'kul-kat'), ul = el('ul', '', 'ptr-sart'); ul.append(...r.esya.map(x => el('li', x)));
+        d.append(el('summary', metindeki(r) + ' eşya (' + r.esya.length + ')'), ul); li.append(d);
+      } else if (r.esya.length) li.append(el('p', metindeki(r) + ' eşya: ' + r.esya.join('; ')));
+      if (r.kurum) li.append(el('p', (r.tur === 'belge' ? 'Belgeyi veren: ' : r.tur === 'imei' || r.tur === 'bildirim' ? 'Yazıyı veren: ' : 'İzni veren kurum: ') + r.kurum + (r.teblig === '96/31' ? ' (tebliğdeki adıyla)' : '')));
       if (r.not) li.append(el('p', r.not));
       li.append(el('p', r.neden, 'ptr-not'));
       kaynak.append(Object.assign(el('a', t.kisa ?? 'İhracat ' + r.teblig), { href: t.url, title: t.ad, target: '_blank', rel: 'noopener noreferrer' }), ' ' + r.yer + (r.dayanak ? ' · Dayanak: ' + r.dayanak : ''));
@@ -76,7 +81,7 @@ function doldur(kap, kayitlar, tarih) {
 
 /** Kapalı satırın başlığı: tebliğin yazdığı kod düz, yalnız bir bölümü kapsanan “şartlı”, addan ya da başka listeden bulunan “olabilir” diye yazılır. */
 export function ihracatOzeti(kayitlar) {
-  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı' }, kesin = [], olasi = [];
+  const ad = { yasak: 'yasak', izin: 'izin', kayit: 'kayıt', denetim: 'denetim', belge: 'CITES belgesi', imei: 'BTK uygunluk yazısı', bildirim: 'ihracat bildirimi' }, kesin = [], olasi = [];
   for (const tur of Object.keys(TURLER)) {
     const grup = kayitlar.filter(r => r.tur === tur), listede = grup.filter(r => r.durum === 'listede' && !r.kodDegisti);
     if (listede.length) kesin.push((listede.every(r => r.sartli) ? 'şartlı ' : '') + ad[tur]); else if (grup.length) olasi.push(ad[tur]);
