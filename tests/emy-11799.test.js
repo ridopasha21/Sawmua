@@ -75,8 +75,6 @@ test('Kesinleşmeyen haller elle kalır', () => {
   assert.deepEqual(emy({ elle: { emy: { tutar: '250' } } }), [25000n]);
 });
 
-test('9079 ile çakışan Vietnam menşeli otomobilde tek toplam elle girilir', () => {
-  const s = hesap({ mense: 'Vietnam', gtip: '870321101000' });
-  assert.equal(s.satirlar.find(r => r.key === 'emy').tutar, null);
-  assert.ok(s.eksik.some(e => /^emy/.test(e.key)));
+test('9079 kapsamındaki Vietnam menşeli otomobilde yalnız 2018/11799 tutarı yazılmaz', () => {
+  for (const gtip of ['870321101011', '870323901100', '870380100021']) assert.equal(emy11799({ ...g, mense: 'Vietnam', gtip }, veri(gun)).oran, null);
 });
