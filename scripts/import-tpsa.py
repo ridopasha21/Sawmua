@@ -200,6 +200,28 @@ def main():
             o.update(asama=g['asama'], bitis=g['bitis'], kontenjan=g['kontenjan'], rgGuncelleme=True)
             o['tebligler'] = o['tebligler'] + g['tebligler']
             o['donemler'] = o['donemler'] + g['donemler']
+        # RG 11509 m.2,4,6 ve 12117 m.4. Geçici kota yalnız kendi döneminde.
+        if o['dosya'] in ('252', '257'):
+            cips = o['dosya'] == '252'
+            o['kodlar'] = ['390769000000' if cips else '390761000000']
+            o['tebligler'].append(dict(tur='Kontenjan Dağıtım GYÜ',
+                no='2026/11' if cips else '2026/10', rgNo='33475' if cips else '33320',
+                rgTarih='2026-12-29' if cips else '2026-07-25',
+                gecerlilik='2026-12-13' if cips else '2026-07-25',
+                lisansTon=20 if cips else 150,
+                url='https://www.resmigazete.gov.tr/eskiler/2026/' +
+                    ('12/20261229-6.htm' if cips else '07/20260725-3.htm')))
+            for d in o['donemler']:
+                if not cips and d['bas'] == '2025-12-31':
+                    d['geciciKontenjan'] = o['kontenjan']
+                if d['bas'] < ('2026-12-13' if cips else '2026-07-19'):
+                    continue
+                if not cips and d['bas'] == '2027-12-31':
+                    d['bit'] = '2028-12-30'
+                toplam, tavan = (10926, 3642) if cips else (
+                    (12041, 4014) if d['bas'] == '2026-07-19' else (24081, 8027))
+                d['kontenjan'] = dict(toplamTon=toplam, ulkeTon=tavan)
+            o['kontenjan'] = []
     if missing := set(RG_GUNCELLEME) - {o['dosya'] for o in veri['korunma']}:
         raise SystemExit(f'RG güncellemesi listede yok: {missing}')
     CIKTI.write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
