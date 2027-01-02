@@ -10,6 +10,11 @@
 - Vergi Masası, EMY belirlenmeden ÖTV ve KDV tutarı göstermez. Örnek: 01.06.2025’te Çin menşeli altın takıda 7480 sayılı Karar’ın EMY’si boşken 26.000 TL KDV görünüyordu; EMY yazılınca 30.000 TL hesaplanır.
 - KEMT, dipnot dışında kararla gelen EMY’yi de bekler: 7480 (31.01.2026’ya kadar altı kod) ve 22.09–21.11.2025 arasında otomobiller. Alınmıyorsa 0 yazılır. Oran değişmedi.
 
+## 02.01.2027 · Mevzuat: 2027 Ürün Güvenliği ve Denetimi tebliğleri (ORK-13)
+
+- 26 tebliğ (2027/1–18, 20, 21, 23, 25, 30–33) kitaplığa eklendi. Metin Resmî Gazete'den alındı, yayım günündeki asıl hâlidir; ekler Resmî Gazete bağlantısında. [Kaynaklar](kaynak/2027/mevzuat-ugd.md)
+- 25'i, kaldırdığı 2026 tebliğine bağlandı. Tebliğ mevzuat.gov.tr'ye girince oradaki metin kendiliğinden yerine geçer.
+
 ## 02.01.2027 · Mevzuat: 2027 kota ve tarife kontenjanı tebliğleri (ORK-13)
 
 - Kota 2027/1–3, Ukrayna sanayi ve tarım kontenjanı tebliğleri tablolarıyla eklendi; 2027/18 (askıya alma) metni de geldi.

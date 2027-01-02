@@ -198,7 +198,8 @@ export function kutuphane(dizin, iliski) {
   /** Yürürlük durumu: {kod, grup, ad, dayanak}. grup: var, yok, ileri, ara (değişiklik metni, onay, doğrulanmadı). */
   const durum = b => {
     const d = dizin.yururluk?.[b.v];
-    return b.ed && d?.dayanak.includes('{e}') ? { ...d, dayanak: d.dayanak.replace('{e}', b.ed.split('-').reverse().join('.')) } : d;
+    const e = b.ed && d?.dayanak.includes('{e}') ? { ...d, dayanak: d.dayanak.replace('{e}', b.ed.split('-').reverse().join('.')) } : d;
+    return b.yk && e ? { ...e, dayanak: `${b.yk} ${e.dayanak}` } : e;   // bir kısmı sonra yürürlüğe giren belge
   };
 
   const sozcukler = q => sade(q).match(/[a-z0-9/]{2,}/g) ?? [];

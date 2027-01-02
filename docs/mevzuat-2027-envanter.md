@@ -19,8 +19,8 @@ Adres kalıbı: `https://www.resmigazete.gov.tr/eskiler/2026/12/<dosya>`. “Oku
 | Gözetim, 31 Aralık asıl sayı | 2020/8 kaldırıldı (`20261231-20.htm`), 2022/1 değişti (`-21.htm`) | 01.01.2027 | Kaldırılan belge arşivde kalır | ORK-08 |
 | Damping | 2026/17 değişikliği (`20261231-22.htm`) | Yayımı günü; bir hükmü 30. gün | Hükümler ayrı günlerde | ORK-09 |
 | Korunma | 12212, 12213 (`M5-3`, `-4`); tebliğ 2027/1, 2027/3 (`M5-24`, `-25`) | Kararlar okunmadı; tebliğler 31.12.2026 | Yeni belge | ORK-09 |
-| ÜGD | 2027/1–12, 14–18, 20, 21, 23, 25, 30–33 (`M4-27`…`-52`) | 01.01.2027; 2027/6'nın bir hükmü 01.07.2027 | Aynı numaralı 2026 tebliğlerini kaldırıyor; kitaplıkta işlendi | ORK-06 |
-| ÜGD para cezaları | 2027/13 (`M4-39`) | 01.01.2027 | Yeni belge; 2026/13’ü kaldıran hüküm yok | ORK-06 |
+| ÜGD | 2027/1–12, 14–18, 20, 21, 23, 25, 30–33 (`M4-27`…`-52`) | 01.01.2027; 2027/6'nın iki hükmü 01.07.2027 | Aynı numaralı 2026 tebliğlerini kaldırıyor; 2027 metinleri Resmî Gazete'den kitaplığa alındı | ORK-06 |
+| ÜGD para cezaları | 2027/13 (`M4-39`) | 01.01.2027 | Kitaplıkta; 2026/13’ü kaldıran hüküm yok | ORK-06 |
 | KDV, ÖTV | KDV tebliği 59 (`M5-14`); ÖTV II/18, IV/6 (`M5-11`, `-10`); 12185, 12186 (`20261231-3`, `-4`) | KDV: 31.12.2026; ÖTV tebliğleri: 01.01.2027; kararlar okunmadı | Asıl tebliğlerin metni güncellenecek | ORK-02, ORK-03 |
 | Diğer vergi tutarları | VUK 602 (`M5-22`), Damga 72 (`M5-16-1`), Harçlar 100–101 (`M5-18`, `-19`), Yurt dışı çıkış harcı (`M5-9`) | 01.01.2027 | Yıllık tutar; 2026 arşiv | Sahibi yok |
 
