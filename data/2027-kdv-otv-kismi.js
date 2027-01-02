@@ -18,7 +18,6 @@ export const KDV_2027_SATIR = Object.freeze([
   ['61 62','10','(II) 5, s.12'],
   ['6301 6302 6303 6304','10','(II) 5, s.12'],
   ['6401 6402 6403 6404 6405','10','(II) 7, s.12'],
-  ['3303 3304 330520 330530 330590 950450','20','m.1/1-a: indirimli listede olmayan eşyanın standart ithalatı, s.1'],
 ]);
 // (IV) sayılı ÖTV listesi 01.01.2027'de açıldı; sonucu null olan dört kod doğrulanmadı. GİB dosyası (10521 sayılı Karar, yürürlük 24.10.2025) 01.01.2027'de yeniden indirildi;
 // SHA-256 değeri data/ithalat-otv-kdv.js içindekiyle aynı, RG 17.12.2026–01.01.2027 arasında (IV) listeyi değiştiren karar yok.
@@ -36,6 +35,11 @@ export const OTV3_2027_DUZELTME = Object.freeze([
     ['10', 'Meyve suyu (%100 değil), ' + AMBALAJ_TOPTAN], ['yok', '%100 meyve suyu ya da sebze suyu; ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 20.09, s.1', 'otv3'],
   ['220210000019 220299', sec('22.02 içeceklerinden ambalajlanmış ve/veya toptan teslime konu edilenler %10’dur. Doğal mineralli doğal maden suyu ile üretilmiş meyveli gazlı içecekler, şalgam suyu, çeşnili ve aromalı içme sütleri, bebek ve devam sütleri hariçtir.',
     ['10', 'ÖTV’ye tabi içecek, ' + AMBALAJ_TOPTAN], ['yok', 'Hariç tutulan içecek ya da ne ambalajlı ne toptan teslime konu olan']), 'III (A) · 22.02, s.1', 'otv3'],
+]);
+// (I) B cetveli 38.24'ten yalnız 3824.99.96.90.68'i sayar (GİB 16.12.2026 metni, s.4). Geniş 3824.99 öneki 2027'de kullanılmaz.
+export const OTV1_2027_DUZELTME = Object.freeze([
+  ['382499', 'yok', 'I (B) · 38.24: listede yalnız 3824.99.96.90.68 var', 'otv1'],
+  ['382499969068', Object.freeze({ ozel: 'Bu kodda ÖTV kilogram başına maktu tutardır (I sayılı liste B cetveli). Doğrulanmış tutarı gir.' }), 'I (B) · 3824.99.96.90.68', 'otv1'],
 ]);
 export const OTV4_2027_DUZELTME = Object.freeze([
   ['850710 850720 850730 850750 850760 850780', AKU, 'IV · 85.07, s.3'],

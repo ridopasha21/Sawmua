@@ -65,3 +65,7 @@ Kontrol günü: 01.01.2027.
 2. Seri No 18'in iki tutarı ve 12186'nın kapsadığı dönem.
 3. Bölünen 8703.23.19 kodlarının motor hacmi aralığı; hafif hibrit tanımlı yeni 87.03 kodlarında motor gücünün sorulması.
 4. Liste dışı örnekler: 8471.30, 6203.42, 0201.30, 2902.50, 3305.10.
+
+## 3824.99 düzeltmesi (02.01.2027)
+
+[GİB (I) sayılı liste, 16.12.2026](https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=PAGE/UNIVERSAL/2026/otv16122026_1sayili.pdf) (SHA-256 `ac55ef3b3430ab53364a7e5db90d1572aae2fece7abbb68c43e29cf02ca348b2`) B cetvelinde 38.24’ten tek satır vardır: “3824.99.96.90.68 Diğerleri”, 5,5107 TL/kg. Site 3824.99’un tamamını maktu sayıyordu. 2027’de öbür alt kodlar “uygulanmaz” oldu. 2024–2026 kayıtları ve (I) listenin öbür geniş önekleri ayrı denetimi bekler.

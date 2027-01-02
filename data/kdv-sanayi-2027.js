@@ -14,7 +14,7 @@ export const hurda = (kodlar, not, ek = '') => [kodlar, { dayanak: 'KDV Kanunu m
 const HURDA = 'Metal hurda ve atığın ithali KDV’den istisnadır. Eşya hurda veya atık niteliğinde değilse ya da istisnadan vazgeçilmişse genel oran %20 uygulanır. KDV’yi elle girin.';
 
 // Tıbbi cihazın da sınıflandırıldığı kodlar: cetvel tanımı ya da GİB özelgesi gösteriyor. Statü GTİP'ten varsayılmaz.
-export const tibbi = kodlar => sor(kodlar, L22, 'Tıbbi cihaz veya vücut dışı (IVD) tanı cihazı yönetmeliği kapsamında olduğu belgelenen cihaz %10 KDV kapsamındadır. Belge yoksa genel oran %20 uygulanır.', 'Yönetmelik kapsamında olduğu belgelenen tıbbi cihaz');
+export const tibbi = kodlar => sor(kodlar, L22, 'Tıbbi cihaz veya vücut dışı (IVD) tanı cihazı yönetmeliği kapsamında olduğu belgelenen cihaz %10 KDV kapsamındadır. ÖTV’ye tabi mallar ve 85.17 pozisyonu 15.11.2024’ten beri bu indirimin dışındadır (9126 sayılı Karar). Belge yoksa genel oran %20 uygulanır.', 'Yönetmelik kapsamında olduğu belgelenen tıbbi cihaz');
 
 export const KDV_SANAYI_SATIR = derle([
   // 72–76, 78–81 · metaller

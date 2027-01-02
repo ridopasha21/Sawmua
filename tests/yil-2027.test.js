@@ -90,7 +90,7 @@ test('2027 cetveli GV ve İGV dönemini açar, yalnız yeniden doğrulanan kısm
   }
   assert.equal(kdvKarari('847130000000', ilk).oran, '20'); assert.equal(otvKarari('847130000000', ilk).durum, 'yok');
   for (const k of ['390761100000','401512000011','240411000000']) {
-    assert.equal(kdvKarari(k, ilk),null,k); assert.equal(otvKarari(k,ilk)?.durum, k === '240411000000' ? 'ozel' : 'yok', k);
+    assert.equal(kdvKarari(k, ilk)?.oran, k === '240411000000' ? '20' : undefined, k); assert.equal(otvKarari(k,ilk)?.durum, k === '240411000000' ? 'ozel' : 'yok', k);
   }
   assert.deepEqual(gtipTaxes('851632000019', ilk).map(r => [r.kind, r.percent]), [['GV', '2.7'], ['İGV', '30'], ['ÖTV','6.7'], ['KDV','20']]);
   assert.equal(gtipTaxes('851632000019', son).length, 4);

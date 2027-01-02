@@ -1,5 +1,26 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2024–2026 yem istisnası düzeltmesi
+
+- Mısır gluteni, nişastacılık ve biracılık artıkları (2303.10, 2303.30) ile şarap tortusunda (23.07) KDV artık yem istisnası diye açıklanmaz, genel oran %20 gelir (9 kod, üç yıl).
+- 2309.90 yemlerinde premiks ve flakenin 01.02.2026’dan itibaren istisna dışında olduğu yazılır; önceki işlemlere taşınmaz. Zeytin küspesinde (2306.90.11, 2306.90.19) %1 artık kendiliğinden gelmez, yem istisnası yoksa seçilir. [Kaynaklar](kaynak/2026/kdv-yem-2024-2026.md)
+
+## 02.01.2027 · 2027 gıda ve tarımda KDV
+
+- Gıda ve tarım fasıllarında 2027 KDV'si olmayan 913 kod işlendi: 556'sında oran kendiliğinden gelir, 343'ünde eşyanın niteliğine ya da belgesine göre seçilir, 14 özel amaçlı kodda istisna açıklanır.
+- Yağda insan gıdasına elverişlilik, tohumlukta sertifika, yemde KDV Kanunu m.13/ı istisnası sorulur; premiksin 01.02.2026'dan beri istisna dışında olduğu yazılır. 2027 cetvelindeki 15.838 kodun hepsinde artık oran, açıklama ya da doğrulanmadı uyarısı var; oran 13.769 kodda kendiliğinden gelir. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-tarim.md)
+
+## 02.01.2027 · 2027 mineral, kimya, ilaç ve kozmetikte KDV
+
+- 25–38. fasıllarda 2.953 GTİP’in 2027 KDV oranı işlendi (2.937’si %20, 14’ü %10, 2’si %1). 538 kodda oran eşyanın niteliğine ya da belgesine göre seçilir, 2 yeni kod doğrulanmadı.
+- 2027'de 3824.99 kodlarından yalnız 3824.99.96.90.68'de maktu ÖTV aranır; listede olmayan öbür kodlarda artık ÖTV uyarısı çıkmaz.
+- İlaç, etkin madde, tıbbi cihaz ve bitki koruma ürününde belge durumu sorulur; GTİP’ten varsayılmaz. ÖTV’ye tabi malda tıbbi cihaz indirimi sunulmaz. Gübrede ve metal cürufunda (71 kod) oran kendiliğinden gelmez, kanundaki istisna açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-25-38.md)
+
+## 02.01.2027 · 2027 taşıt, cihaz, mobilya ve çeşitli eşyada KDV
+
+- 86–97. fasıllarda 1.037 GTİP’in 2027 KDV oranı işlendi (957’si %20, 80’i %10). 241 kodda oran eşyanın niteliğine göre seçilir, 23 yeni veya tanımı değişen kod doğrulanmadı.
+- Zirai traktörde yeni (%10) ve kullanılmış (%1) ayrımı sorulur. Uçak, gemi ve demiryolu aracında istisna koşulu, tekerlekli sandalye ve işitme cihazında engelli istisnası açıklanır. [Kaynaklar ve sonuçlar](kaynak/2027/kdv-86-97.md)
+
 ## 02.01.2027 · 2027 plastik, kâğıt, cam ve mücevherde KDV
 
 - 39, 40, 44–49 ve 66–71. fasıllarda 1.392 GTİP’in 2027 KDV oranı işlendi (1.378’i %20, 14’ü %10). 165 kodda oran eşyanın niteliğine göre seçilir, 24 yeni veya tanımı değişen kod doğrulanmadı.
