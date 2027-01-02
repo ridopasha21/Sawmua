@@ -21,7 +21,7 @@ const EAGU = ['Afganistan', 'Angola', 'Benin', 'Burkina Faso', 'Burundi', 'Butan
   'Tanzanya', 'Timor-Leste', 'Togo', 'Tuvalu', 'Uganda', 'Yemen', 'Zambiya'];
 const GYU = ['Bolivya', 'Cape Verde', 'Cook Adaları', 'Filipinler', 'Kenya', 'Kırgızistan', 'Kongo', 'Mikronezya', 'Niue', 'Özbekistan', 'Tacikistan'];
 const DIGER = ['ABD', 'Arjantin', 'Avustralya', 'Azerbaycan', 'Belarus', 'Brezilya', 'Çin', 'Hindistan', 'Hong Kong', 'Japonya', 'Kanada', 'Kazakistan',
-  'Meksika', 'Rusya Federasyonu', 'Güney Afrika', 'Tayland', 'Tayvan', 'Türkmenistan', 'Ukrayna', 'Vanuatu', 'Vietnam', 'Yeni Zelanda', 'Irak', 'Lübnan', 'Suriye', 'Libya', 'Cezayir'];
+  'Meksika', 'Paraguay', 'Rusya Federasyonu', 'Güney Afrika', 'Tayland', 'Tayvan', 'Türkmenistan', 'Ukrayna', 'Vanuatu', 'Vietnam', 'Yeni Zelanda', 'Irak', 'Lübnan', 'Suriye', 'Libya', 'Cezayir'];
 
 // [ülke, gruplar, GTS hariç sektörleri]
 const LISTE = [
