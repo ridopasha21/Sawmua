@@ -226,6 +226,8 @@
 .btb-bas{font-size:.92rem}
 .btb-gerekce>summary{cursor:pointer;font-size:.9rem}
 .btb-dugmeler{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btb-dugmeler button{min-height:44px;font-weight:700;border:2px solid var(--ar-btb)}
+@media(max-width:600px){.btb-dugmeler button{width:100%}}
 .btb-gorsel{margin:8px 0 0}
 .btb-gorsel img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
 .btb-yakin>summary{cursor:pointer;margin-top:10px;font-weight:600}
