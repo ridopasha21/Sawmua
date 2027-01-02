@@ -38,3 +38,25 @@ test('tablo okuması yalnız istenen belgede değişir', () => {
   const r = JSON.parse(execFileSync('python3', ['-c', `import sys, json; sys.path.insert(0, 'scripts'); import mevzuat_metni as M; t = sys.argv[1]; print(json.dumps([M.paragraflar(t, True), M.paragraflar(t)]))`, t], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' }));
   assert.deepEqual(r, [['A | 5 ton | –', 'B | ″ | x'], ['A | 5 ton', 'B | x']]);
 });
+
+test('kota tebliği, yürürlük maddesi okunmadan ya da kendi yılı dışında yürürlükte sayılmaz', () => {
+  const kod = (i, ad, gun) => JSON.parse(execFileSync('python3', ['-c', `import sys, json; sys.path.insert(0, 'scripts'); import mevzuat_yururluk as Y; i, ad, gun = sys.argv[1:]; print(json.dumps(Y.belirle({'i': i, 't': 'teblig', 'a': ad, 'g': '2026-12-31'}, Y.KOTA, [], set(), '', set(), set(), gun)[0]))`, i, ad, gun], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' }));
+  assert.equal(kod('9.5.99999', 'İthalatta Kota ve Tarife Kontenjanı İdaresine İlişkin Tebliğ (Tebliğ No: 2027/4)', '2027-01-02'), 'belirsiz');
+  assert.equal(kod('9.5.47491', 'Askıya Alma Sistemine İlişkin Tebliğ (İthalat: 2027/18)', '2027-01-02'), 'mbs');
+  assert.equal(kod('9.5.47491', 'Askıya Alma Sistemine İlişkin Tebliğ (İthalat: 2027/18)', '2026-12-31'), 'belirsiz');
+  assert.equal(kod('9.5.47497', 'Ukrayna Menşeli Bazı Tarım Ürünlerinin İthalatında Tarife Kontenjanı Uygulanmasına İlişkin Tebliğ', '2028-01-02'), 'belirsiz');
+});
+
+test('sonraki ekleme, önceden eklenen belgenin gününü değiştirmez', () => {
+  const r = JSON.parse(execFileSync('python3', ['-c', `
+import importlib.util, json, os, shutil, sys, tempfile, contextlib, io
+sys.path.insert(0, 'scripts')
+s = importlib.util.spec_from_file_location('kur', 'scripts/mevzuat-kur.py'); K = importlib.util.module_from_spec(s); sys.modules['kur'] = K; s.loader.exec_module(K)
+t = tempfile.mkdtemp(); K.CIKTI = t + '/mevzuat'; shutil.copytree('data/mevzuat', K.CIKTI); k = t + '/k'; os.makedirs(k + '/pdf')
+json.dump({'9.5.99998': {'ad': 'DENEME EŞYASININ İTHALİNE İLİŞKİN TEBLİĞ (İTHALAT: 2027/20)', 't': 9, 'no': '99998', 'rg': '03.02.2027', 'sayi': '33500', 'muk': None, 'kabul': ''}}, open(k + '/kunye.json', 'w'))
+with contextlib.redirect_stdout(io.StringIO()):
+    K.main(k, '2027-02-03', None, True)
+d = json.load(open(K.CIKTI + '/dizin.json')); b = {x['i']: x for x in d['belgeler']}
+print(json.dumps([b['9.5.99998']['ed'], b['9.5.47474']['ed'], b['9.5.47474']['a'], d['kontrol'], len(d['belgeler'])]))`], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' }));
+  assert.deepEqual(r, ['2027-02-03', '2027-01-02', bul('9.5.47474').a, d.kontrol, d.belgeler.length + 1]);
+});

@@ -71,8 +71,9 @@ ELLE = {
 }
 # Sayısı çok ve kısa ömürlü olan bu belgelerin yalnız künyesi ve resmî bağlantısı verilir (tebliğ ve kararlar).
 YALNIZ_KUNYE = {'Damping, sübvansiyon ve korunma', 'Gözetim', 'Kota ve tarife kontenjanı'}
-# Metni yine de tutulan yıllık tebliğler (elle): kimlik → uygulandığı yıl. 2027: askıya alma 2027/18, kota 2027/1–3, Ukrayna sanayi ve tarım.
-YILLIK_KOTA = {'9.5.47491': '2027', '9.5.47493': '2027', '9.5.47494': '2027', '9.5.47495': '2027', '9.5.47496': '2027', '9.5.47497': '2027'}
+# Metni yine de tutulan yıllık tebliğler (elle): kimlik → yürürlük maddesinden okunan başlangıç günü. Madde ve sayfa kaydı: kaynak/2027/mevzuat-ithalat-kota.md.
+# 2027: askıya alma 2027/18 (m.10), kota 2027/1 (m.14), 2027/2 (m.12), 2027/3 (m.14), Ukrayna sanayi (m.11) ve tarım (m.14).
+YILLIK_KOTA = {i: '2027-01-01' for i in ('9.5.47491', '9.5.47493', '9.5.47494', '9.5.47495', '9.5.47496', '9.5.47497')}
 
 
 def konu(ad):

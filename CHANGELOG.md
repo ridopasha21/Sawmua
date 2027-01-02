@@ -7,9 +7,10 @@
 
 ## 02.01.2027 · Mevzuat: İthalat 2027/1–19 tebliğleri (ORK-13)
 
-- 19 İthalat tebliği kitaplığa eklendi. Metinler mevzuat.gov.tr'den alındı; her belgede Resmî Gazete'deki asıl metnin bağlantısı var. 2027/18 (askıya alma) kota grubunda olduğu için yalnız künyesiyle durur.
+- 19 İthalat tebliği kitaplığa eklendi. Metinler mevzuat.gov.tr'den alındı; her belgede Resmî Gazete'deki asıl metnin bağlantısı var.
 - 2026 tebliğleri, kendilerini kaldıran 2027 tebliğine bağlandı.
 - `mevzuat-kur.py --ekle`: Bakanlık sitesi kapalıyken yalnız verilen belgeleri ekler. GTİP'in yanındaki dipnot numarası artık koda yapışmaz.
+
 ## 02.01.2027 · AB üzerinden A.TR ile gelen eşyada 1–29 Ocak ek mali yükümlülüğü
 
 - Vergi Masası, 29 Ocak 2027’ye kadar 2018/11799 sayılı Karar’ın ek mali yükümlülüğünü hesaplar: Endonezya, Hindistan, Vietnam, Sri Lanka, Bangladeş, Kamboçya, Pakistan, Bolivya, Cape Verde, Moğolistan ve Paraguay menşeli eşya. AB üzerinden geliş ve A.TR onaylanmadan tutar yazılmaz.

@@ -393,6 +393,8 @@ def main(k, kontrol, tam=None, ekle=False):
         genelge_il, rg_il, aralik, gun, kontrol = set(), set(), eski['rg'], kontrol, eski['kontrol']
         gelen = mevzuat_belgeleri(k)
         yeniler = {x['i'] for x in gelen}
+        for b in gelen:
+            b['ed'] = gun   # belgenin kendi eklenme günü; sonraki eklemeler değiştirmez, tam güncellemede kalkar
         belge = [b for b in oldugu_gibi(eski) if b['i'] not in yeniler] + gelen
     else:
         gun = kontrol
@@ -489,7 +491,7 @@ def main(k, kontrol, tam=None, ekle=False):
     bilinen = {indir.dosya_adi(u) for b in belge for u in [b.get('u'), *b.get('e', [])] if u}
     diger_pdf = sorted(({n[:-4] for n in os.listdir(k + '/pdf')} | set(eski.get('digerpdf') or ())) - {n[:-4] for n in bilinen})
     sta = yururlukteki_stalar(k) or eski.get('sta')
-    yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, **({'ek': gun} if ekle else {}), 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
+    yaz(CIKTI + '/dizin.json', {'kontrol': kontrol, 'tam': tam or eski.get('tam') or kontrol, 'rg': aralik, 'sta': sta, 'digerpdf': diger_pdf, 'konular': konular, 'ara': sorted(dizin), 'belgeler': kayit})
     yaz(CIKTI + '/iliski.json', sorted([sira[a], t, km, sira[h], hm] for a, t, km, h, hm in il))
     rejim.calistir(CIKTI, {b['i']: metin[b['i']][0] for b in belge if b.get('o') and b['i'] in metin})
     is_basligi.calistir(CIKTI)

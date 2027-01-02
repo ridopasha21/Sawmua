@@ -16,7 +16,7 @@ import mevzuat_secim as secim  # noqa: E402
 import mevzuat_sozlesme as sozlesme  # noqa: E402
 
 KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-# kod → [renk grubu, görünen ad, dayanak]; {k}: kontrol günü
+# kod → [renk grubu, görünen ad, dayanak]; {k}: kontrol günü; {e}: belgenin kendi eklenme günü (“ed”, sayfada yazılır)
 DURUM = {
     'mbs': ['var', 'Yürürlükte', 'mevzuat.gov.tr bu belgeyi yürürlükteki mevzuat arasında gösteriyor ({k}). Kaldırıldığına dair bir hüküm bulunmadı.'],
     'mbs2': ['var', 'Yürürlükte görünüyor', 'mevzuat.gov.tr’de duruyor ve kaldırıldığına dair bir hüküm bulunmadı ({k}). Eski tebliğ ve kararlarda uygulama bitmiş olabilir.'],
@@ -96,9 +96,11 @@ def belirle(b, konu, maddeler, onlem, liste_tarihi, gozetim, kontenjan, bugun, s
         return ('belirsiz' if (b.get('g') or '') > liste_tarihi else 'listedeyok'), None
     if konu == GOZETIM and b['t'] == 'teblig':
         return ('gozetim' if b.get('n') in gozetim else 'belirsiz'), None
-    guncel = secim.YILLIK_KOTA.get(b['i']) == bugun[:4] or re.search(r'\b' + bugun[:4] + r'/\d', ad)   # yıllık tebliğin bu yılki hâli
-    if konu == KOTA and b['t'] in ('teblig', 'karar') and not guncel:
+    bas = secim.YILLIK_KOTA.get(b['i'], '')   # kota: yalnız yürürlük maddesi okunmuş belge, yalnız kendi yılında yürürlükte sayılır
+    kota = bas <= bugun and bas[:4] == bugun[:4]
+    if konu == KOTA and b['t'] in ('teblig', 'karar') and not kota:
         return ('kontenjan' if b['t'] == 'karar' and b.get('s') in kontenjan else 'belirsiz'), None
+    guncel = kota or re.search(r'\b' + bugun[:4] + r'/\d', ad)   # yıllık tebliğin bu yılki hâli
     return ('mbs' if guncel or b['t'] not in ('teblig', 'karar') or b['i'] in TEMEL else 'mbs2'), None
 
 
@@ -124,18 +126,18 @@ def calistir(klasor=None, bugun=None):
             b['kl'], d2 = 1, elle[b['i']].get('d', 'kalkti')
             if v != 'cikti' or d2 != 'belirsiz':   # kaldıran hüküm listeden çıkmanın önüne geçer; hükmü bulunamayan belgede “listeden çıktı” kalır
                 v, t = d2, None
-        if v == 'mbs' and (b.get('g') or '') > d['kontrol']:   # son tam kontrolden sonra yayımlanıp ayrıca eklenen belge
+        if v == 'mbs' and b.get('ed'):   # son tam kontrolden sonra yayımlanıp ayrıca eklenen belge
             v = 'mbsek'
         b['v'] = kod.index(v)
         b.pop('vt', None)
         if t:
             b['vt'] = t
-    k, e = ('.'.join(reversed(x.split('-'))) for x in (d['kontrol'], d.get('ek') or d['kontrol']))
+    k = '.'.join(reversed(d['kontrol'].split('-')))
     # Türk Gümrük Tarife Cetveli her yıl bütünüyle yeniden yayımlanır; yürürlükte olan en yenisidir.
     cetvel = sorted((b for b in d['belgeler'] if b['t'] == 'karar' and CETVEL.match(_f(b['a'])) and not b.get('z') and kod[b['v']] != 'ileri'), key=lambda b: b.get('g') or '')
     for b in cetvel[:-1]:
         b['v'] = kod.index('yenilendi')
-    d['yururluk'] = [{'kod': c, 'grup': g, 'ad': a, 'dayanak': n.replace('{k}', k).replace('{e}', e)} for c, (g, a, n) in DURUM.items()]
+    d['yururluk'] = [{'kod': c, 'grup': g, 'ad': a, 'dayanak': n.replace('{k}', k)} for c, (g, a, n) in DURUM.items()]
     with open(klasor + '/dizin.json', 'w') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
     return d

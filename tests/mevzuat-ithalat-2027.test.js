@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { kutuphane } from '../modules/mevzuat-kutuphane.js';
 
 const oku = y => JSON.parse(readFileSync(new URL('../data/' + y, import.meta.url)));
 const d = oku('mevzuat/dizin.json'), il = oku('mevzuat/iliski.json');
@@ -30,7 +31,9 @@ test('2026 tebliğleri kaldırılmış kalır, kaldıran 2027 tebliğine bağlı
 
 test('ayrıca eklenen belgenin günü yazılır, tam kontrol günü değişmez; dipnot numarası GTİP’e yapışmaz', () => {
   assert.equal(d.kontrol, '2026-12-26');
-  assert.match(d.yururluk[bul('2027/1').v].dayanak, /02\.01\.2027/);
+  const K = kutuphane(d, []), b = bul('2027/1');
+  assert.match(K.durum(b).dayanak, /^mevzuat\.gov\.tr’den 02\.01\.2027 günü eklendi/);
+  assert.match(K.durum({ ...b, ed: '2027-02-03' }).dayanak, /03\.02\.2027/);   // gün belgenin kendisindedir
   assert.match(metin(bul('2027/13')).find(x => x.n === '3').t, /2902\.30\.00\.00\.00 \(1\) \| Toluen/);
   for (let n = 1; n <= 19; n++) { const b = bul('2027/' + n); assert.doesNotMatch(JSON.stringify(metin(b)), /\b\d{4}(\.\d\d){4}\d/, b.a); }
 });
