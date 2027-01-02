@@ -24,6 +24,12 @@
 - İlaç etkin maddesi, tıbbi cihaz, çanta ve mahfaza, ham lif, kaplanmış mensucat, mama ve hurda lastik gibi 644 kodda oran artık kendiliğinden gelmez; belge, içerik ya da kullanım sorulur. Yem ve gübre hammaddesi istisnası açıklanır.
 - 2024 işlemlerinde sargı bezi, tıbbi müstahzar ve ilaç artıklarında (41 kod) elle giriş yerine seçenek ya da oran gelir. Üç yılın bütün kodları 2027 sonucuyla karşılaştırıldı; hukuki nitelik kod kod doğrulanmış sayılmaz. [Kaynaklar](kaynak/2026/kdv-nitelik-2024-2026.md)
 
+## 02.01.2027 · Makinelerin ithalat denetimi (2027/32)
+
+- Ek-2/B 144–148 madde adları düzeltildi. 2026/32 artık yalnız arşiv döneminde gösteriliyor.
+
+- 310 GTİP için ön izin, fiili denetim, belgeler ve geçiş koşulları kartta gösterilir. 2026 arşivi ve diğer tebliğ eşleşmeleri korunur.
+
 ## 02.01.2027 · 2024–2026 KDV: kitap, araç, ilaç ve öteki eşya
 
 - Basılı kitap ve süreli yayında, kıymetli taşta, damga pulu ve değerli kâğıtta, tekerlekli sandalye ve işitme cihazında oran gelmez; istisna ve koşulu açıklanır.
