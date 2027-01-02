@@ -97,7 +97,7 @@ test('Gerekçe: izahnamesi okunamayan kod doğrulanmadı, 99. fasıl kapsam dı�
   await page.goto('/kart/?gtip=851632000011#gerekce-kap');
   await expect(page.locator('#gerekce-kagit')).toContainText('aslından kontrol edilmedi, doğrulanmadı');
   await page.goto('/kart/?gtip=990500000000#gerekce-kap');
-  await expect(page.locator('#gerekce-kagit')).toContainText('Kapsam dışı: 99. fasıl');
+  await expect(page.locator('#gerekce-kagit')).toContainText('Kapsam dışı');
   await expect(page.locator('.g-eksik')).not.toContainText('İzahname');
 });
 

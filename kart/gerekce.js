@@ -19,8 +19,9 @@ const alan = (ad, girdi, cls = '') => { const l = el('label', ad, cls); l.append
 
 const KURAL_NO = ['1', '2 (a)', '2 (b)', '3 (a)', '3 (b)', '3 (c)', '4', '5 (a)', '5 (b)', '6'];
 const IZAHNAME_GUNU = '2022-03-29', EN_COK_ADAY = 4, f_ = d => d.slice(0, 2);
-// İzahnamenin İçindekiler bölümünde 98 ve 99, özel amaçlı kullanım için ayrılmıştır; pozisyon açıklaması yazılmaz.
-const IZAHNAME_DISI = ['98', '99'], DISI_METNI = f => 'Kapsam dışı: ' + f + '. fasıl, izahnamede özel amaçlı kullanım için ayrılmıştır (RG 29.03.2022 / 31793 mükerrer, s. 8).';
+// İzahnamenin fasıl listesinde (RG 29.03.2022 / 31793 mükerrer, s. 8) 98 ve 99'un karşılığı; sitede bu fasıllara pozisyon açıklaması yoktur.
+const IZAHNAME_DISI = { 98: 'akit taraflarca özel amaçlarla kullanılmak üzere saklı tutulmuştur', 99: 'özel amaçlı gümrük tarife istatistik pozisyonlarıdır' };
+const DISI_METNI = f => 'Kapsam dışı: izahnamenin fasıl listesine göre ' + f + '. fasıl ' + IZAHNAME_DISI[f] + ' (RG 29.03.2022 / 31793 mükerrer, s. 8).';
 // İşaretler bu anahtar değişince geçersizdir: başka günün cetveli ya da izahnamesi okunmuş sayılmaz.
 const anahtarAl = t => cetvelAnahtari(t) + (t < IZAHNAME_GUNU ? '-izahname-oncesi' : '');
 
@@ -39,7 +40,7 @@ export function gerekceKur_(kap, host, { kararDegisti }) {
     const yol = basamaklar(cetvel.agac.satirlar, b.d), kaynak = cetvel.genel?.kaynak;
     // Metni okunamayan yılda kural yalnız numarasıyla seçilir; başka yılın metni yazılmaz.
     const metinler = yorumKurallari(cetvel.genel?.genelKurallar), kurallar = metinler.length ? metinler : KURAL_NO.map(no => ({ no, metin: '' }));
-    const secili = { not: new Map(), emsal: new Map() }, izahDurum = IZAHNAME_DISI.includes(f) ? 'disi' : izahnameBul(izahVeri, b.d).some(x => x.tur === 'pozisyon') ? 'site' : 'haricen', izahnameVar = izahDurum !== 'disi', izahOnce = b.tarih < IZAHNAME_GUNU;
+    const secili = { not: new Map(), emsal: new Map() }, izahDurum = f in IZAHNAME_DISI ? 'disi' : izahnameBul(izahVeri, b.d).some(x => x.tur === 'pozisyon') ? 'site' : 'haricen', izahnameVar = izahDurum !== 'disi', izahOnce = b.tarih < IZAHNAME_GUNU;
     const altlar = altAyrimlar(cetvel.agac.satirlar, b.d), altVar = altlar.length > 0 || !yol.length;
     const metinAlani = (id, rows, maxLength, placeholder) => Object.assign(el('textarea'), { id, rows, maxLength, placeholder });
     const esya = metinAlani('g-esya', 2, 600, 'Ne olduğu, neden yapıldığı, ne işe yaradığı, ölçüsü, gücü, bileşimi'), deger = metinAlani('g-deger', 3, 1500, 'Eşyanın hangi özelliği bu koda götürüyor?');
