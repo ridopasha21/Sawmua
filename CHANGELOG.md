@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · Akademi: Gümrük Kanunu m.234–242 (ORK-17)
+
+- Ceza ve itiraz anlatımı ile sekiz soru güncel metinle okundu. Vergi farkı ve noksan kıymet cezasını hesaplatan iki soru rejimi söylemiyordu; dahilde işlemede ceza farkın yarısı olduğundan ikinci bir şık da doğru sayılabilirdi. Sorular artık serbest dolaşıma girişi açıkça yazar.
+- İthali tebliğ gibi idari işlemle yasaklanan eşya (m.235, dört kat ceza) ile kanun gereği yasak eşya (5607 m.3/7, suç) ayrıldı. Yüzde on indirimin hangi fıkralarda geçerli olduğu yazıldı; “vergi zaten teminatta” gerekçesi Kanunda bulunmadığından çıkarıldı.
+- Soru kimlikleri, şıklar ve doğru cevaplar değişmedi.
+
 ## 02.01.2027 · İngilizce bölümü, pilot (ORK-29)
 
 - Yeni sayfa `ingilizce/`: okuma, dinleme, konuşma ve yazma ayrı ayrı çalışılır ve izlenir. Pre-A1’in altı ünitesi ve seviye sonu değerlendirmesi, A1’in ilk altı ünitesi ve iki gümrük İngilizcesi ünitesi hazır. A1’in kalanı ile A2–C1’in yalnız müfredatı yazıldı; sayfa bunları “hazırlanıyor” gösterir.

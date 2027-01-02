@@ -1559,10 +1559,10 @@
      ],
      "p": [
       "Bu maddede cezanın ölçüsü vergi farkıdır. Serbest dolaşıma giriş ve kısmi muafiyetli geçici ithalatta tarife unsurlarında veya ölçülerde aykırılık varsa ve vergi farkı yüzde beşi aşıyorsa farkın üç katı ceza alınır. Kıymet noksan beyan edilmişse yine farkın üç katıdır.",
-      "Miktar farkı satış birimine göre yüzde beşi geçmiyorsa ya da eksik kıymet basit bir hesap hatasından doğmuşsa ceza farkın yarısıdır. Dahilde işleme, gümrük kontrolü altında işleme ve tam muafiyetli geçici ithalatta da farkın yarısı uygulanır; çünkü bu rejimlerde vergi zaten teminattadır veya hiç alınmayacaktır.",
+      "Miktar farkı satış birimine göre yüzde beşi geçmiyorsa ya da eksik kıymet basit bir hesap hatasından doğmuşsa ceza farkın yarısıdır. Dahilde işleme, gümrük kontrolü altında işleme ve tam muafiyetli geçici ithalatta da aynı farklılıkların cezası vergi farkının yarısıdır.",
       "Beyan sahibi aykırılığı idare tespit etmeden bildirirse, m.234/1 ve 2 kapsamındaki cezanın yüzde onu uygulanır. Genel yönetim kapsamındaki kamu idareleri için m.234/4, m.241/1’e atıf yapar. Maddenin ilk üç fıkrasına göre verilen cezalar m.241/1’deki tutarın altında olamaz (m.234/6)."
      ],
-     "ornek": "Beyana göre vergi 100.000 lira, muayeneye göre 112.000 lira çıktı; aykırılık tarife pozisyonunda. Fark 12.000 lira, yani yüzde beşin üstündedir. Eksik 12.000 lira vergi alınır, ayrıca 36.000 lira ceza kesilir. Firma bunu idareden önce bildirseydi ceza 3.600 lira olurdu.",
+     "ornek": "Serbest dolaşıma giriş beyannamesinde beyana göre vergi 100.000 lira, muayeneye göre 112.000 lira çıktı; aykırılık tarife pozisyonunda. Fark 12.000 lira, yani yüzde beşin üstündedir. Eksik 12.000 lira vergi alınır, ayrıca 36.000 lira ceza kesilir. Firma bunu idareden önce bildirseydi ceza 3.600 lira olurdu.",
      "dikkat": "Üç kat, verginin tamamının değil farkın üç katıdır; örnekteki ceza, m.234/6’daki taban ayrıca kontrol edilerek uygulanır."
     },
     {
@@ -1573,8 +1573,8 @@
       "238"
      ],
      "p": [
-      "İthalatta gümrüklenmiş değer, CIF kıymet ile gümrük vergilerinin toplamıdır. Serbest dolaşıma girişte ithali yasak eşya için kural, gümrüklenmiş değerin dört katı cezadır. İthali belgeye veya bilgiye bağlı eşya, bu şart yokmuş veya karşılanmış gibi beyan edilmişse kural iki kattır. Salt belge eksikliği bu aykırı beyanı tek başına göstermez. Değersiz eşya, artık ve atık için m.235/1-b ve d’de özel hesap vardır.",
-      "İthal veya ihraç için uygunluk belgesi ya da bilgisi Bakanlığın belirlediği sürede düzenlenirse veya olumlu denetim sonucu bildirilirse, m.235/1-e ve 2-c doğrudan m.241/1’e atıf yapar. İhracı yasak eşyada ceza gümrüklenmiş değerin iki katı, belge veya bilgi hakkında aykırı beyanda onda biridir. Beyan sahibi, ilk iki fıkradaki aykırılıkları idare tespit etmeden bildirirse hesaplanan cezanın yüzde onu uygulanır (m.235/6).",
+      "İthalatta gümrüklenmiş değer, CIF kıymet ile gümrük vergilerinin toplamıdır. Serbest dolaşıma girişte ithali genel düzenleyici idari işlemle (örneğin bir tebliğle) yasaklanmış eşya için kural, gümrüklenmiş değerin dört katı cezadır. İthali kanun gereği yasak eşyayı ülkeye sokmak ise, suçun unsurları varsa 5607 sayılı Kanun m.3/7’ye girer; daha ağır cezayı gerektiren suç saklıdır. İthali belgeye veya bilgiye bağlı eşya, bu şart yokmuş veya karşılanmış gibi beyan edilmişse kural iki kattır. Salt belge eksikliği bu aykırı beyanı tek başına göstermez. Değersiz eşya, artık ve atık için m.235/1-b ve d’de özel hesap vardır.",
+      "İthal veya ihraç için uygunluk belgesi ya da bilgisi Bakanlığın belirlediği sürede düzenlenirse veya olumlu denetim sonucu bildirilirse, m.235/1-e ve 2-c doğrudan m.241/1’e atıf yapar. İhracı aynı biçimde idari işlemle yasaklanmış eşyada ceza gümrüklenmiş değerin iki katı, belge veya bilgi hakkında aykırı beyanda onda biridir. Beyan sahibi, ilk iki fıkradaki aykırılıkları idare tespit etmeden bildirirse hesaplanan cezanın yüzde onu uygulanır (m.235/6).",
       "Antrepodan izinsiz eşya çıkarılması, değiştirilmesi veya sayımda eksik çıkması, verginin yanında gümrüklenmiş değerin iki katı cezayı gerektirir. Sayımda fazla çıkmada ise vergi tutarı kadar ceza alınır ve eşya tasfiyeye gider.",
       "Dahilde işleme, gümrük kontrolü altında işleme ve geçici ithalat ihlallerinde m.238/1-a’nın genel ölçüsü gümrüklenmiş değerin iki katıdır. Tam muafiyetle geçici ithal edilen özel kullanıma mahsus taşıtlarda ölçü gümrük vergilerinin dörtte biridir. Birinci fıkra cezaları m.241/6’daki sekiz katlık tutardan az olamaz. Gözetimden çıkarılmayan işleme eşyasında ve özel kullanıma mahsus taşıt dışındaki geçici ithalat eşyasında m.238/1-c ve d’nin şartları gerçekleşirse ceza, vergi ve tescilden tespite kadar hesaplanan faiz toplamıdır. Bu iki bentte tebligattan sonraki 60 günde yeni bir gümrükçe onaylanmış işlem veya kullanım tayin edilmezse vergi tutarı kadar ek ceza verilir. M.241’de sayılan özel hâller ve m.238/4 saklıdır.",
       "M.235/3, yolcunun beyanına aykırı çıkan ve kişisel veya hediyelik eşya kapsamına girmeyen kendi eşyasını ya da kendisininmiş gibi gösterdiği başkasına ait eşyayı kapsar. Gümrük vergileri iki kat ödenirse eşya sahibine teslim edilir; ödenmezse eşya gümrüğe terk edilmiş sayılır."
@@ -1622,8 +1622,8 @@
     "İthalatta yükümlülük beyannamenin tescil tarihinde başlar; yükümlü beyan sahibidir (m.181).",
     "Sonradan belirlenen vergi kural olarak yükümlülüğün doğduğu tarihten itibaren üç yıl içinde tebliğ edilir (m.197/2 ve 4). Ödeme süresi tebliğden itibaren 15 gündür. Süre dolmadan yazılı talep ve teminatla 30 gün daha uzatılabilir; uzatılan süre için tecil faizi alınır (m.198/1).",
     "M.234/1-a’da vergi farkı %5’i aşarsa ceza farkın üç katıdır. M.234/1-b’de kıymet noksanlığı için %5 şartı yoktur. M.234/1-c’de satış birimine göre %5’i geçmeyen miktar farkında veya maddi hesap hatasından doğan noksan kıymette ceza vergi farkının yarısıdır.",
-    "Serbest dolaşıma girişte ithali yasak eşya için kural gümrüklenmiş değerin dört katıdır. Zorunlu belge veya bilgiye tabi değilmiş ya da belge veya bilgi alınmış gibi beyan edilirse kural iki kattır (m.235/1-a ve c).",
-    "İhlal idarece bulunmadan bildirilirse ceza %10 oranında uygulanır (m.234/3, m.235/6).",
+    "Serbest dolaşıma girişte ithali genel düzenleyici idari işlemle yasaklanmış eşya için kural gümrüklenmiş değerin dört katıdır. Zorunlu belge veya bilgiye tabi değilmiş ya da belge veya bilgi alınmış gibi beyan edilirse kural iki kattır (m.235/1-a ve c).",
+    "Beyan sahibi, m.234/1-2 veya m.235/1-2’deki aykırılığı idare tespit etmeden bildirirse ceza %10 oranında uygulanır (m.234/3, m.235/6).",
     "İtiraz 15 gün, karar 30 gün (m.242). Uzlaşma başvurusu da 15 gün (m.244)."
    ],
    "analiz": [
@@ -1811,7 +1811,7 @@
     {
      "id": "4458-yukum-k8",
      "deste": "oran",
-     "on": "Aykırılığı idareden önce bildirene ceza hangi oranda uygulanır?",
+     "on": "Beyan sahibi, m.234/1-2’deki aykırılığı idarenin tespitinden önce bildirirse ceza hangi oranda uygulanır?",
      "arka": "Yüzde on",
      "m": "234"
     },
