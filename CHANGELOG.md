@@ -1,5 +1,11 @@
 # Değişiklik geçmişi
 
+## 02.01.2027 · 2027 KDV: tekne, kitap ve ev tekstili açıklamaları
+
+- Motorbot, kano ve yelkenli olmayan öbür küçük teknelerde (89.03’te 7 kod) %20 kendiliğinden gelmez; 24 metre tek başına ölçüt olmadığı için istisna koşulu sorulur. Şişme bot ve 24 metreye kadar yelkenlide %20 kalır.
+- İstisna dışındaki yayında “kitap ve benzeri yayın” %10, diğeri %20 diye ayrılır. Dantela, kordela, kordon, işleme ile kaplanmış ve lamine mensucattan uyku tulumu, yorgan ve yastık %10 tarafında yazılır.
+- Sökülecek gemide hurda tanımı, 97.04’te eski damga pulu, LPG’de otogaz açıklandı.
+
 ## 02.01.2027 · 2024–2026 yem istisnası düzeltmesi
 
 - Mısır gluteni, nişastacılık ve biracılık artıkları (2303.10, 2303.30) ile şarap tortusunda (23.07) KDV artık yem istisnası diye açıklanmaz, genel oran %20 gelir (9 kod, üç yıl).
