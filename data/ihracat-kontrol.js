@@ -6,6 +6,9 @@
 //   aday : tebliğ kod yazmıyor; cetvel metnindeki eşya adına bakılarak bulundu, resmî eşleştirme değildir → “Doğrulanmadı”
 //          adayNot / eskiNot: “Doğrulanmadı” satırında hazır cümle yerine yazılacak neden; adayNot kod başınadır
 //   kod satırının üçüncü öğesi: o satırın dışında tuttuğu kodlar; dördüncü ve beşinci: satırın ilk günü ve listeden çıktığı gün
+//   kodYazmaz: tebliğ kod yazmıyor ama adını andığı eşya cetvelde tek başına bir pozisyon; “Kod listede” yerine “Tebliğ kod yazmıyor” yazılır, gerekce zorunludur
+//   etiket: “Kod listede” yerine yazılacak söz; belirsizGoster: kod listede olsa da aynı koddaki eski ve aday kaydın nedeni “Doğrulanmadı” diye ayrıca yazılır
+//   donem: [ilk gün, son gün, neden] listesi; seçilen tarih bu aralıktaysa sonuç “Doğrulanmadı” olur ve neden yazılır
 //   sartli: koddaki eşyanın hepsi değil, yalnız anlatılan bölümü kapsamdaysa; satırda ve başlıkta “şartlı” yazılır
 //   metin: maddenin bugünkü metninin geldiği gün; öncesindeki tarihte sonuç “Doğrulanmadı” olur
 //   bas  : maddenin listeye eklendiği gün; öncesindeki tarihte satır görünmez
@@ -13,6 +16,8 @@
 // Her maddenin numarası ya KAYITLAR’da ya KODSUZ’dadır (tests/ihracat-kontrol.test.js). Kurum adları tebliğdeki hâliyledir.
 import { cites, CITES_EK_URL, CITES_URL, citesTarihli, SULUK_URL, YILAN_URL } from './cites-2011-1.js';
 import { kimyasal, KIMYASAL_ADAY, KIMYASAL_BASKA, KIMYASAL_URL } from './kimyasal-silah-2017-7.js';
+import { zararli, ZARARLI_EK_URL, ZARARLI_URL, zararliEski } from './zararli-kimyasal.js';
+import { AKARYAKIT, AKARYAKIT_ADAY, AKARYAKIT_DEGIL, EPDK_KAYNAK, PETROL_KAYNAK, PETROL_URL } from './petrol-2011-2033.js';
 import { KARISIK, LAMPANT, ticariEk, TICARI_URL, YAS_DEGIL, YAS_POZISYON } from './ugd-ticari-2027.js';
 const TB = 'https://ticaret.gov.tr/ihracat/mevzuat/ihracat-rejimi/ihracat-tebligleri';
 export const KONTROL = '2027-01-02';
@@ -24,6 +29,9 @@ export const TEBLIGLER = Object.freeze({
   '2011/1': { ad: 'Nesli Tehlike Altında Olan Yabani Hayvan ve Bitki Türlerinin Dış Ticaretine İlişkin Tebliğ (Dış Ticaret: 2011/1)', kisa: 'Dış Ticaret 2011/1', url: CITES_URL, ek: CITES_EK_URL, son: '2023-09-01' },
   '2021/9': { ad: 'Yılan Balığı (Anguilla anguilla) İhracat Kotasının Kullandırılması ve CITES Belgesi Düzenlenmesi Hakkında Tebliğ (Tebliğ No: 2021/9)', kisa: 'Tarım ve Orman 2021/9', url: YILAN_URL, son: '2025-03-18' },
   '2021/50': { ad: 'Tıbbi Sülük Yıllık İhracat Kotasının Tahsisi ve CITES Belgesi Düzenlenmesi Hakkında Tebliğ (Tebliğ No: 2021/50)', kisa: 'Tarım ve Orman 2021/50', url: SULUK_URL, son: '2025-03-18' },
+  '2019/5': { ad: 'Elektronik Kimlik Bilgisini Haiz Eşyanın İhracatı Hakkında Tebliğ (İhracat: 2019/5)', url: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=32602&MevzuatTur=9&MevzuatTertip=5', son: '2019-07-12' },
+  '32087': { ad: 'Bazı Zararlı Kimyasalların İhracatı ve İthalatı Hakkında Yönetmelik (RG 28.01.2023/32087)', kisa: 'Zararlı Kimyasallar Yönetmeliği', metin: 'Yönetmelikteki', url: ZARARLI_URL, ek: ZARARLI_EK_URL, son: '2023-07-28' },
+  '2011/2033': { ad: 'Ham Petrol ve Bazı Petrol Ürünlerinin Karayolu veya Demiryolu ile İthali, İhracı ve Transitine İlişkin Karar (2011/2033)', kisa: 'Karar 2011/2033', metin: 'Karardaki', url: PETROL_URL, kaynak: PETROL_KAYNAK, son: '2025-12-31' },
   // Yıllık tebliğ; kodlar data/ugd-ticari-2027.js’ten gelir. Önceki yılın denetimi “Ürün güvenliği ve denetimi” satırındadır.
   '2027/21': { ad: 'Bazı Tarım Ürünlerinin İhracatında ve İthalatında Ticari Kalite Denetimi Tebliği (Ürün Güvenliği ve Denetimi: 2027/21)', kisa: 'ÜGD 2027/21', url: TICARI_URL, son: '2027-01-01' },
 });
@@ -59,6 +67,45 @@ const citesKod = harf => [...cites.filter(x => x[0].endsWith(harf)).map(([liste,
   ...citesTarihli.filter(x => x[0].endsWith(harf)).map(([liste, kod, tur, ilk, son]) => [kod, 'Ek ' + liste + ', ' + (ilk || son).split('-').reverse().join('.') + (ilk ? ' tarihinden itibaren: ' : ' tarihine kadar: ') + tur, undefined, ilk, son])];
 const citesTur = re => cites.filter(x => re.test(x[2])).map(x => [x[1]]);
 const c = (no, teblig, yer, ad, ek) => ({ tur: 'belge', teblig, yer, no, ad, sartli: true, ...ek });
+
+// 2019/5: kapsam kodla değil, eşyanın IMEI numarası taşımasıyla belirlenir. Yayımdan 20 gün sonra yürürlükte (m.6): 08.07.2019.
+const IMEI_NOT = 'BTK numarayı marka ve modelle tutarlılık, kayıp, çalıntı ve değiştirilmiş IMEI yönünden kontrol eder; kontrolde GSMA verileri esas alınır, cihaz kayıt yönetmeliğine uygunluğa da bakılır (m.4/2). Uygun işlem yapmaktan ihracatçı sorumludur. Yazı, başka izin ve belgelerin yerine geçmez (m.5).';
+const IMEI_ADAY = ['851762001000', '851762009011', '851762009019', '852691800019', '852859000000', '903289000000'];
+const IMEI_MUAF = '12.07.2019–31.12.2019 arasında, hem yetkilendirilmiş yükümlü sertifikası hem araç tip onay belgesi olan ihracatçıya tebliğ uygulanmaz (geçici m.1)';
+const IMEI_GECICI = 'Tebliğ kapsamı kodla saymıyor; eşyada IMEI numarası varsa yazı aranır. Bu kodu yalnız süresi biten muafiyet anıyor: ' + IMEI_MUAF + '.';
+const IMEI_ESKI = 'Bu kod 2022 cetveliyle geldi; seçilen tarihteki kodu ve sonucu doğrulanmadı.';
+const IMEI_IKI = ' Maddedeki kod (8517.62.00.90.00) bugünkü cetvelde ikiye bölündü; eski tarihteki karşılığı doğrulanmadı.';
+const b = (no, yer, ad, ek) => ({ tur: 'imei', teblig: '2019/5', yer, no, ad, kurum: 'Bilgi Teknolojileri ve İletişim Kurumu (BTK)', bas: '2019-07-08', ...ek });
+
+// RG 32087: kodlar data/zararli-kimyasal.js’ten gelir. Her kodda yalnız adı yazan kimyasal kapsamdadır, bu yüzden hepsi şartlıdır. Yayımdan 6 ay sonra yürürlükte (m.25): 28.07.2023.
+export const ZARARLI_KAPSAM = ' Kod değil, kimyasalın adı ve CAS numarası belirler; listedeki kimyasalı içeren karışım da kapsama girebilir. Yönetmelik m.2/2’deki eşyayı (atık, radyoaktif madde, kimyasal silah maddesi, beşerî ve veteriner tıbbi ürün, gıda ve gıda katkısı, yem, uyuşturucu, psikotrop madde, GDO) kapsamaz. Araştırma veya analiz amaçlı ihracat için m.2/3, miktarın insan sağlığını ve çevreyi etkilemesinin beklenmemesini ve bir ihracatçıdan bir ülkeye takvim yılında 10 kg’ı aşmamasını birlikte arar; bu ihracat da e-ÖBK’dan bildirilir. Bu hâllerin varlığını site belirlemez, Bakanlıktan teyit et; öbür mevzuat ayrıca uygulanır, uygunluktan ihracatçı sorumludur.';
+const zararliAd = ([, ad, cas]) => { const n = cas.split(' ').filter(x => x && x !== '+'); return ad + (n.length ? ' (CAS ' + n.slice(0, 4).join(', ') + (n.length > 4 || cas.endsWith('+') ? ' ve diğerleri' : '') + ')' : ''); };
+const zararliKod = ek => {
+  const satir = zararli.filter(x => x[0] === ek), eski = zararliEski.filter(x => x[0] === ek), yok = new Set(eski.map(x => x[1]));
+  return { kod: satir.flatMap(x => x[3].split(' ').filter(k => !yok.has(k)).map(k => [k, zararliAd(x)])),
+    eski: eski.flatMap(([, kod, ad, yeni]) => satir.filter(x => x[1].startsWith(ad) && x[3].split(' ').includes(kod)).map(x => [yeni, zararliAd(x), kod])) };
+};
+const ZARARLI_ADAY = { // cetvelin adıyla andığı ama ekin bu kodla yazmadığı kimyasallar
+  1: { ...Object.fromEntries(['282590600000', '282739852014', '282749903011', '283329201000', '283410004011', '283429202000', '283719002011', '283719009017', '283720002011'].map(k => [k, 'Kadmiyum bileşikleri'])),
+    ...Object.fromEntries(['282410000000', '282739852015', '282749101000', '282749102000', '283429204000', '283990009011', '291529009012', '291570503017'].map(k => [k, 'Kurşun bileşikleri'])),
+    ...Object.fromEntries(['281119801000', '281129102000', '281290000014', '281290000015', '281390900012', '284290701100', '284290701200', '284290701411', '284290701600', '293190001000', '294200000021'].map(k => [k, 'Arsenik bileşikleri'])),
+    '293149800032': 'Tris-aziridinil-fosfinoksit' },
+  2: { '293296000000': 'Karbofuran', '290435000000': 'PFOS tuzları', '382485000000': 'Lindan ve HCH', '382489000000': 'Kısa zincirli klorlu parafinler' },
+  6: { '290435000000': 'PFOS tuzları', '382489000000': 'Kısa zincirli klorlu parafinler' },
+};
+const ZARARLI_KARISIM = 'Ek-1 bu kodu yazmıyor. Ek-1 veya Ek-2’deki bir kimyasalı içeren ve etiketleme kurallarına tabi karışım da bildirime tabidir (m.8/1); ürünün etken maddesini listeyle karşılaştır.';
+const z = (no, tur, ek, yer, ad, not) => { const a = ZARARLI_ADAY[ek];
+  return { tur, teblig: '32087', yer, no, ad, sartli: true, bas: '2023-07-28', not, ...zararliKod(String(ek)), eskiNot: 'Bugünkü kod cetveldeki eşya adından bulundu, resmî eşleştirme yoktur; beyandan önce teyit et.',
+    aday: [...Object.keys(a), ...(ek === 1 ? ['3808'] : [])], adayNot: { ...Object.fromEntries(Object.entries(a).map(([k, m]) => [k, m + ' Ek-' + ek + '’de sayılıyor, ama bu kodla değil; kod cetveldeki eşya adından bulundu, resmî eşleştirme yoktur.'])), '3808': ZARARLI_KARISIM },
+    gerekce: 'Yönetmeliğin Ek-' + ek + ' listesi bu kodu ya da önekini (CN, HS veya GTİP) yazıyor; 12 haneli resmî eşleştirme yoktur. Yalnız adı geçen kimyasallar kapsamdadır, eşyanın kapsamı teyit edilmeli.',
+    etiket: 'Ek’teki kod, eşya kapsamı teyit edilmeli', belirsizGoster: true }; };
+const ZARARLI_KURUM = { kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı' };
+
+// 2011/2033: kısıt eşyaya değil, taşıma biçimine bağlıdır. Kaynak: kaynak/ihracat-2011-2033.md.
+const PETROL_IZIN = 'Ticaret Bakanlığı, gerekli gördüğü hâllerde karayolu veya demiryoluyla ihracata izin vermeye yetkilidir (m.6/2 ve 6/3); bu yetki kendiliğinden izin sayılmaz. İzin sahibi ve/veya taşıyıcı, eşyanın türüne uygun, ilgili kurumlardan alınmış izin, ruhsat, lisans ve/veya yetki belgesine sahip olmalıdır (m.5/1).';
+const AKARYAKIT_NOT = 'EPDK’nin 13070 sayılı kararı bu kodu akaryakıt kodları arasında yazmıyor. 5015 sayılı Kanun m.2 akaryakıtı adıyla sayar: benzin türleri, nafta (hammadde ve solvent nafta hariç), gazyağı, jet yakıtı, motorin ve fuel oil türleri, EPDK’nin belirledikleri (biodizel gibi). Eşya bunlardan biriyse kısıt uygulanır.';
+const LPG_NOT = 'Karar LPG için kod yazmıyor. 5307 sayılı Kanun m.2, petrol ve doğal gazdan elde edilip basınç altında sıvılaştırılan “propan, bütan ve izomerleri gibi” hidrokarbonları sayar; bu eşyanın LPG sayılıp sayılmadığını beyandan önce teyit et.';
+const p = (no, yer, ad, ek) => ({ tur: 'tasima', teblig: '2011/2033', yer, no, ad, kurum: 'Ticaret Bakanlığı', bas: '2011-11-11', not: PETROL_IZIN, ...ek });
 
 const OZON_YASAK = {
   kod: [
@@ -349,6 +396,28 @@ export const KAYITLAR = Object.freeze([
     not: KARISIK + ' Bu şarta uyan partide: ' + TAREKS + SERTIFIKA, gerekce: 'Tebliğ kod yerine “7. Fasıl” ve “8. Fasıl” yazıyor; satır, taze ürünü kapsayan kodlarda hatırlatılır.' }),
   t('T4', 'yasak', 'Ek-1/A, sıra 3', 'Ham (lampant) zeytinyağı', { sartli: true, kod: [['1509']],
     not: LAMPANT, gerekce: 'Tebliğ bu hükmü TS/341 satırında yazıyor; lampant yağ için ayrı GTİP vermiyor.' }),
+  // ---------- 2019/5: IMEI numarası taşıyan eşya ----------
+  b('B1', 'm.4', 'IMEI numarası taşıyan cep telefonu ve diğer hücresel telefonlar', { sartli: true, kodYazmaz: true, kod: [['851713'], ['851714']],
+    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük ayrıca araştırma yapmaz; eşya gerçekten cep telefonuysa bu kural uygulanmaz. Kod tek başına eşyanın cep telefonu olduğunu göstermez (ör. akıllı saat) (m.4/1).',
+    donem: [['2019-07-12', '2019-12-31', IMEI_ESKI + ' Ayrıca ' + IMEI_MUAF + '; maddedeki telefon kodu 8517.12.00.00.12’dir.'], ['2019-07-08', '2021-12-31', IMEI_ESKI]],
+    gerekce: 'Tebliğ kod yazmıyor, IMEI numarası taşıyan eşyayı kapsıyor ve cep telefonunu adıyla anıyor; kod cetveldeki telefon adından bulundu.' }),
+  b('B2', 'm.4 ve geçici m.1', 'IMEI numarası taşıyan diğer cihazlar', { aday: IMEI_ADAY, adayNot: Object.fromEntries(IMEI_ADAY.map(k => [k, IMEI_GECICI + (/^8517620090/.test(k) ? IMEI_IKI : '')])),
+    donem: [['2019-07-12', '2019-12-31', 'Seçilen tarihte muafiyet olabilir: ' + IMEI_MUAF + '. Şart yoksa IMEI numarası taşıyan eşyada yazı aranır. Kodun o tarihteki karşılığı doğrulanmadı.']],
+    not: IMEI_NOT + ' IMEI beyan edilmemişse gümrük ayrıca araştırma yapmaz, ama bu yükümlülüğü kaldırmaz; eşya gerçekten cep telefonuysa araştırabilir (m.4/1).' }),
+  // ---------- 2011/2033: petrol, LPG ve asfaltın karayolu ve demiryoluyla ihracı ----------
+  p('P1', 'm.3/1-ç, 4 ve 6', 'Ham petrol ve akaryakıt', { kod: AKARYAKIT, haric: AKARYAKIT_DEGIL, aday: AKARYAKIT_ADAY, adayNot: Object.fromEntries(AKARYAKIT_ADAY.map(k => [k, AKARYAKIT_NOT])), kaynak: EPDK_KAYNAK,
+    not: PETROL_IZIN + ' Akaryakıtta iki özel hâl daha vardır: askerî güçlerin ihtiyacı için yapılan ihracata (m.4/2) ve 31.12.2030’a kadar Irak’ın ihtiyacı olan benzin ve motorin ihracatına (geçici m.2/1) izin verilebilir.',
+    etiket: 'Kod EPDK kararında', gerekce: 'Karar kod yazmıyor; 5015 sayılı Kanun m.2’deki ham petrolü ve akaryakıtı kapsıyor. Kodu EPDK’nin 13070 sayılı kararı veriyor.',
+    donem: [['2011-11-11', '2024-12-31', 'Kod, 01.01.2025’te yürürlüğe giren EPDK kararından alındı; seçilen tarihteki kod listesi ve madde metni doğrulanmadı.']] }),
+  p('P2', 'm.3/1-ç, 4 ve 6', 'Sıvılaştırılmış petrol gazları (LPG)', { sartli: true, metin: '2019-02-07', kod: [['271112', 'Sıvılaştırılmış propan'], ['271113', 'Sıvılaştırılmış bütan'], ['271119000011', 'Sıvılaştırılmış petrol gazı (LPG)']],
+    aday: ['271114', '271119000012', '271119000019'], adayNot: Object.fromEntries(['271114', '271119000012', '271119000019'].map(k => [k, LPG_NOT])),
+    etiket: 'Karar kod yazmıyor', gerekce: 'Karar kod yazmıyor; 5307 sayılı Kanun m.2’deki LPG’yi (petrol ve doğal gazdan elde edilip basınç altında sıvılaştırılan propan, bütan ve izomerleri gibi hidrokarbonlar veya karışımları) kapsıyor. Kod cetveldeki eşya adından bulundu.' }),
+  p('P3', 'm.3/1-ç, 4 ve 6', 'Asfalt (petrol bitümeni)', { bas: '2020-02-20', kod: [['271320']], gerekce: 'Karar bu alt pozisyonu yazıyor: 2713.20.' }),
+  // ---------- RG 32087: zararlı kimyasallar ----------
+  z('Z1', 'yasak', 6, 'Ek-6, m.14', 'İhracatı yasak kimyasallar (kalıcı organik kirleticiler ve cıva)', 'Ek-6’daki kimyasal ihraç edilemez; bildirim ya da uygunluk yazısı bu yasağı kaldırmaz.' + ZARARLI_KAPSAM),
+  { ...z('Z2', 'bildirim', 2, 'Ek-2, m.8, 13 ve 17', 'Ön bildirimli kabul usulüne tabi kimyasallar',
+    'Bildirime ek olarak alıcı ülkenin ithalat kararı ya da açık kabulü aranır. Ülke izin vermiyorsa, kararını iletmemişse veya açık kabul yoksa ihraç edilemez (m.13/4); m.13/5’teki izin hâlleri bu hükmü saklı tutar. Site ülke kararını bilmez; gümrük, m.13/4, 5 ve 10’da Bakanlığın uygunluk yazısını esas alır (m.17/1). Ek-6’daki yasak ayrıdır ve önce gelir (m.14).'), ...ZARARLI_KURUM },
+  { ...z('Z3', 'bildirim', 1, 'Ek-1, m.8 ve 17', 'İhracat bildirimine tabi kimyasallar'), ...ZARARLI_KURUM },
 ]);
 
 /** Yürürlükte olup bir GTİP’e bağlanamayan maddeler: kartta kod kod gösterilmez, panelin altında topluca hatırlatılır. */
@@ -364,4 +433,6 @@ export const KODSUZ = Object.freeze([
   ['K7', 'kayit', 'Organik tarım sertifikalı mallar'],
   ['O4k', 'yasak', 'Tebliğdeki eski 3824.79.00.00.00 kodlu karışımlar, Pekin değişikliklerine taraf olmayan ülkelere (İhracat 2023/4 Ek-2). Bugünkü kodu doğrulanmadı.'],
   ['C0', 'belge', 'CITES listelerindeki türlerin, kodu Dış Ticaret 2011/1 eklerinde yazmayan parça ve türevleri (ör. deri, cüzdan, ayakkabı). Tebliğ, listedeki türün kolayca tanınan her parçasını ve türevini kapsar (m.2).'],
+  ['B0', 'imei', 'IMEI numarası taşıyan ve kodu GTİP kartında gösterilmeyen her eşya (İhracat 2019/5 m.4). Tebliğ kapsamı kodla değil, IMEI numarasıyla belirler.'],
+  ['Z0', 'bildirim', 'Zararlı Kimyasallar Yönetmeliği (RG 28.01.2023/32087) Ek-1’in kod yazmadığı maddeler: amino asit karışımı, arsenik bileşikleri, ATCA, cis-zeatin, sikloat, pinolen, bitki özleri, sodyum türevleri, Streptomyces lydicus. “Ve diğerleri” denen bileşikler ve listedeki kimyasalı içeren karışımlar da her kodda gösterilmez.'],
 ]);

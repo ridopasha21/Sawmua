@@ -7,10 +7,20 @@
 - Dinleme ve telaffuz sesleri hazır kayıttır (Kokoro, Apache 2.0). Mikrofon kaydı yalnız bellekte durur. Telaffuz ve serbest yazma puanlanmaz.
 - Menüde Akademi’nin altında “İngilizce” durur; ana sayfaya kartı eklendi. Proje sahibinin onayıyla yayımlandı.
 
+## 02.01.2027 · 2027 KDV’sinde kalan 139 kod (ORK-02)
+
+- 2027’de açılan ya da tanımı değişen 129 kodda KDV oranı kendiliğinden gelir (lityum pil, hibrit otomobil, şarj istasyonu, el aleti uçları, viskoz lifi vb.). 10 kodda oran ürünün niteliğine göre seçilir; 16.01 ve 16.02’de böcekten ürün için oran elle girilir.
+- 2027 cetvelinde 15.838 kodun hepsinde standart oran (13.891), koşullu yönlendirme (1.584) ya da özel durum açıklaması (363) var. Bu, tüm işlemlerin oranı doğrulandı demek değildir: koşullu ve özel satırlarda oran eşyaya ve belgeye göre belirlenir, böcekten üründe bilinmiyor. [Kaynak ve kod tablosu](kaynak/2027/kdv-yeni-kodlar.md)
+
 ## 02.01.2027 · BTB fotoğrafı ve 36 kodda KKDF (ORK-23, ORK-14)
 
 - BTB görsel düğmesi belirginleşti, telefonda tam genişlikte. Görsel yüklenmezse aynı düğmeyle yeniden denenir; BTB bağlantısından gelince bölüm ağaç beklenmeden açılır.
 - 2027’de yalnız ara satırının kodu boşalan 36 GTİP’te (8517.62.00.90, 8518.30.00.90 ve 9503) vadeli ithalat KKDF rozeti geri geldi. Tanımı değişen 75 ortak kod “Doğrulanmadı” kalır.
+
+## 02.01.2027 · ÖTV'si doğrulanmamış üç kod kesinleşti (ORK-03)
+
+- Akıllı saat (8517.13.00.00.11) cep telefonu satırından hesaplanır: 2021 cetveli onu listedeki satırla aynı tanımın altında sayıyor. Piroliz benzini (2707.50.00.00.12) ve bütan (2901.10.00.90.14) 16.12.2026–30.06.2027 için 14,6633 TL/kg: ayrıldıkları bütün satırlar listede ve tutarları aynı. Akıllı saatte hesap 01.01.2026'dan 31.12.2027'ye kadardır.
+- Termosifon, taklit kürk, HVO ve GTL motorin ile 2710.20.11.00.12 “Doğrulanmadı” kaldı. [Kaynak](kaynak/2027/otv-iv.md)
 
 ## 02.01.2027 · Vergi mutasyon testi kendiliğinden çalışır (ORK-26B)
 
@@ -49,6 +59,21 @@
 
 - GTİP kartının “İhraç edilecekse” satırı, Dış Ticaret 2011/1'in altı ekindeki 114 kod satırında CITES belgesini, listedeki türleri, belgeyi veren kurumu ve süreyi gösterir. Yalnız sayılan türler kapsamda olduğu için hep “şartlı” yazar.
 - Yılan balığı (2021/9) ve tıbbi sülük (2021/50) kodlarında yıllık ihracat kotası hatırlatılır. Kota miktarı işlenmedi. [Kaynak](kaynak/cites-2011-1.md)
+
+## 02.01.2027 · IMEI'li cihazların ihracatı, 2019/5 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, cep telefonu ve hücresel telefon kodlarında BTK uygunluk yazısını, başvuru yerini ve IMEI beyanını gösterir. Tebliğ kod yazmadığı için sonuç “şartlı”dır.
+- Tebliğin geçici maddesinde geçen altı kodda (akıllı saat, hücresel ağ cihazı, araç cihazları gibi) “Doğrulanmadı” yazar; eşyada IMEI varsa yazı aranır. [Kaynak](kaynak/ihracat-2019-5.md)
+
+## 02.01.2027 · Zararlı kimyasalların ihracatı, RG 32087 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, Zararlı Kimyasallar Yönetmeliği'nin Ek-1 ve Ek-2'sindeki kodlarda ihracat bildirimini ve uygunluk yazısını, Ek-6'dakilerde ihracat yasağını gösterir; kimyasalın adını ve CAS numarasını yazar. Kod tek başına yetmediği için sonuç “şartlı”dır.
+- Kodu değişen, addan bulunan ve karışım olabilecek 3808 kodlarında “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-zararli-kimyasal.md)
+
+## 02.01.2027 · Petrol, LPG ve asfaltın karayolu ve demiryoluyla ihracatı, 2011/2033 (ORK-11)
+
+- GTİP kartının “İhraç edilecekse” satırı, ham petrol, akaryakıt, LPG ve asfalt kodlarında karayolu ve demiryoluyla ihracat kısıtını, izin yetkisini ve istisnaları gösterir. Deniz, hava ve boru hattı bu Kararın kapsamında değildir.
+- Akaryakıt kodları EPDK'nin 13070 sayılı kararından alındı. Cetvelde akaryakıt başlığında duran öbür kodlarda “Doğrulanmadı” yazar. [Kaynak](kaynak/ihracat-2011-2033.md)
 
 ## ORK-26 · Vergi motoru denetimi
 

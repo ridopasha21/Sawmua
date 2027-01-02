@@ -189,7 +189,6 @@ export function ozelListeBul(gtip, tarih) {
     const satirlar = akaryakitSatirlari(d);
     return satirlar.length ? { ...ortak, satirlar } : { yok: '(I) sayılı listede bu kod için satır yok.' };
   }
-  if (d === '851713000011') return { yok: 'Doğrulanmadı: akıllı saatin listedeki eski cep telefonu satırına (8517.12.00.00.11) girip girmediğini söyleyen resmî açıklama bulunamadı.' };
   if (tur === 'telefon') return { ...ortak, asgari: TELEFON.asgari[yil] };
   if (d === '870380100021') return { yok: 'Doğrulanmadı: menzil artırıcı motorlu taşıtın “sadece elektrik motorlu” satırına girip girmediği listede açık değil.' };
   if (AMBULANS.test(d)) return { yok: 'Ambulanslar (II) sayılı listenin dışında; ÖTV uygulanmaz.' };
@@ -259,14 +258,15 @@ export function neZaman(h) {
   return 'Kayıt ve tescile tabi taşıtta ÖTV gümrükte ödenmez: ilk iktisapta doğar, tescilden önce vergi dairesine beyan edilip aynı gün ödenir (Kanun m.14/2). Satmak için ithal edende vergi araç satılınca, kendi kullanımı için ithal edende ithalatçının kendisinden alınır. ' +
     (tescilGerek(h.kod) ? '87.04 ve 87.05’te yalnız kayıt ve tescile tabi olanlar listededir.' : 'Tescile tabi olmayan taşıtta gümrükte ödenir (m.14/3).');
 }
-/** Kodun listedeki eski karşılığı (varsa). Bağ eşya tanımına dayanır, resmî eşleştirme değildir. */
+/** Kodun listedeki eski karşılığı (varsa). Bağ eşya tanımına dayanır; resmî metinden çıkıyorsa (`bag`) dayanağı yazılır. */
 export function eskiKod(h) {
   const not = ' Kod eşleşmesi: Doğrulanmadı. Eşya tanımı karşılaştırılarak bulundu; resmî bir eşleştirme açıklaması yok.';
+  if (h.kod === '851713000011') return 'Listede eski kod ' + TELEFON.liste + ' yazıyor. ' + TELEFON.saatBag;
   if (h.tur === 'telefon') return 'Listede eski kodlar yazıyor: cep telefonu ' + TELEFON.liste +
     (h.kod === '851714000019' ? ', 100 miliwattan küçük mobil telsiz telefon ' + TELEFON.digerListe : '') + '.' + not;
   if (h.kod.startsWith('87012')) return 'Listede eski kod 8701.20 (yarı römorkler için çekiciler) yazıyor.' + not;
   const l = [...new Set((h.satirlar ?? []).map(r => r.liste).filter(Boolean))];
-  return l.length ? 'Listede eski kod ' + l.join(' ve ') + ' yazıyor.' + not : '';
+  return l.length ? 'Listede eski kod ' + l.join(' ve ') + ' yazıyor.' + (h.satirlar.every(r => r.bag) ? ' ' + h.satirlar[0].bag : not) : '';
 }
 /** Sonuç satırının adı: kod bağı resmen doğrulanmamışsa tutar kesin hesap gibi adlandırılmaz. */
-export const sonucAdi = h => eskiKod(h) ? 'Ön hesap ÖTV (kod eşleşmesi doğrulanmadı)' : 'Hesaplanan ÖTV';
+export const sonucAdi = h => eskiKod(h).includes('Doğrulanmadı') ? 'Ön hesap ÖTV (kod eşleşmesi doğrulanmadı)' : 'Hesaplanan ÖTV';

@@ -19,9 +19,9 @@ test('İhracat: yazılan her kod bugünkü cetvelde var, “eski” denen kod ge
 
 test('İhracat: yürürlükteki her madde ya kartta ya “koda bağlanamayan” listesinde, bir kez', () => {
   const hepsi = [...KAYITLAR.map(r => r.no), ...KODSUZ.map(r => r[0])], aralik = (h, son, cikan = []) => Array.from({ length: son }, (_, j) => j + 1).filter(n => !cikan.includes(n)).map(n => h + n);
-  // O: 2023/4, T: ÜGD 2027/21, S: 2017/7, C: 2011/1 (kendi testlerinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
+  // O: 2023/4, T: ÜGD 2027/21, S: 2017/7, C: 2011/1, B: 2019/5, Z: RG 32087, P: Karar 2011/2033 (kendi testlerinde). 2006/7’de 25, 35–38 ve 49–51; 96/31 izin listesinde 25–40 yürürlükten kalktı.
   const beklenen = [...aralik('Y', 12), ...aralik('İ', 24), ...aralik('K', 73, [25, 35, 36, 37, 38, 49, 50, 51])];
-  assert.deepEqual(hepsi.filter(n => !/^[COST]/.test(n)).sort(), beklenen.sort());
+  assert.deepEqual(hepsi.filter(n => !/^[BCOPSTZ]/.test(n)).sort(), beklenen.sort());
   assert.equal(new Set(hepsi).size, hepsi.length);
 });
 
@@ -41,9 +41,9 @@ test('İhracat: tebliğin yazdığı kod listede, addan bulunan ve eski kod doğ
 test('İhracat: hariç tutulanlar ve ilgisiz kodlarda hiçbir şey yok', () => {
   assert.equal(durum('440799909024', 'Y5'), undefined);
   for (const k of kodlar.filter(k => /^(841590|841891|841899)/.test(k))) assert.deepEqual(nolar(k), [], k);
-  for (const k of ['851713000000', '870323190000', '610910000000', '080292000000', '', '0808', null]) { assert.deepEqual(nolar(k), [], String(k)); assert.equal(ihracatPanel(k, '2026-12-26'), null); }
+  for (const k of ['851711000000', '870323190000', '610910000000', '080292000000', '', '0808', null]) { assert.deepEqual(nolar(k), [], String(k)); assert.equal(ihracatPanel(k, '2026-12-26'), null); }
   const ilgili = kodlar.filter(k => ihracatBul(k).length).length;
-  assert.ok(ilgili > 500 && ilgili < kodlar.length / 6, String(ilgili) + '/' + kodlar.length);
+  assert.ok(ilgili > 500 && ilgili < kodlar.length / 5, String(ilgili) + '/' + kodlar.length);
 });
 
 test('İhracat: madde, listeye eklendiği günden önce görünmez', () => {

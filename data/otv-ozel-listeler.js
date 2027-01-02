@@ -23,7 +23,8 @@ export const OTV_KAYNAK = Object.freeze({
 
 // Kanun, tarifedeki kod değişikliğinden etkilenmez (m.1/2); listede eski kodlar durur. `liste` yazılıysa bugünkü kod listede yoktur,
 // tanımı ve kükürt ya da kurşun sınırı örtüşen eski satıra bağlanmıştır. Bu bağ metin karşılaştırmasıdır; ekranda “Kod eşleşmesi: Doğrulanmadı” yazar.
-// Satır: [bugünkü kodlar (önek), TL, birim, liste kodu?, seçenek adı?]. Aynı koda birden çok satır uyarsa en uzun önekliler seçenek olur.
+// `bag` yazılıysa karşılık resmî metinden çıkar; ekranda “Doğrulanmadı” yerine bu dayanak yazar.
+// Satır: [bugünkü kodlar (önek), TL, birim, liste kodu?, seçenek adı?, bag?]. Aynı koda birden çok satır uyarsa en uzun önekliler seçenek olur.
 const L = 'litre', K = 'kg', M = 'standart m³';
 export const AKARYAKIT = Object.freeze([
   // (A) cetveli
@@ -69,18 +70,19 @@ export const AKARYAKIT = Object.freeze([
   // (B) cetveli
   ['270710000000 270720000000 270730000000 270750000011 270750000019 270799190000 270799200000 270900100000', '14.6633', K],
   ['271012210000 271012250000 271012900011 271012900019 271019290000', '14.6633', K],
+  ['270750000012', '14.6633', K, '2707.50.00.00.11 ve 2707.50.00.00.19', null, 'Kod 2025 cetvelinde 2707.50’den ayrıldı. Bu alt pozisyonun o güne kadarki iki kodu da listede ve tutarları aynı; cetveldeki değişiklik vergiyi etkilemez (Kanun m.1/2).'],
+  ['290110009014', '14.6633', K, '2901.10.00.90.19', null, 'Kod 2026 cetvelinde “Diğer amaçlar için kullanılanlar” başlığından ayrıldı. Bu başlığın o güne kadarki dört kodu da listede ve tutarları aynı; cetveldeki değişiklik vergiyi etkilemez (Kanun m.1/2).'],
   ['290110009011 290110009012 290110009013 290110009019 290220000000 290230000000 290260000000 290919900013 3811', '14.6633', K],
   ['381400 382499969068', '5.5107', K],
   ['271019710000 271019750000 271019810000 271019830000 271019850000 271019870000 271019910000 271019930000 271019990011 271019990025 271019990098', '10.1465', K],
   ['271220 380120100000 381900000000 340311000000 340319100000 340319200000 340319800000 340391000000 340399000000', '10.1465', K],
   ['271019250011 271019250019', '7.6854', L],
-].map(([kodlar, tutar, birim, liste = null, ad = null]) => Object.freeze({ kodlar: kodlar.split(' '), tutar, birim, liste, ad })));
+].map(([kodlar, tutar, birim, liste = null, ad = null, bag = null]) => Object.freeze({ kodlar: kodlar.split(' '), tutar, birim, liste, ad, bag })));
 // 2713.90 satırı, 28.03'teki karbonların imaline mahsus olanları dışarıda bırakır.
 export const AKARYAKIT_HARIC = ['271390100000'];
 // Tarifeye sonradan eklenen yenilenebilir ve sentetik motorinlerin (HVO, GTL) ve 2710.20.11'den ayrılan damıtık denizcilik yakıtının
-// hangi satıra girdiğini söyleyen resmî kaynak bulunamadı. Piroliz benzini (2025'te 2707.50'den) ve diğer amaçlı bütan (2026'da
-// 2901.10.00.90'dan ayrıldı) için de durum aynı.
-export const AKARYAKIT_DOGRULANMADI = ['271019420011', '271019420019', '271019440012', '271020110012', '270750000012', '290110009014'];
+// hangi satıra girdiğini söyleyen resmî kaynak bulunamadı; olası eski satırların tutarları da farklı.
+export const AKARYAKIT_DOGRULANMADI = ['271019420011', '271019420019', '271019440012', '271020110012'];
 
 // Matrah dilimleri: [üst sınır (dahil) TL, oran %]; son satırın sınırı yoktur.
 export const TASIT_DILIM = Object.freeze({
@@ -94,4 +96,6 @@ export const TASIT_DILIM = Object.freeze({
 });
 export const TASIT_ASGARI = Object.freeze({ 2026: { L: '30000', diger: '100000' }, 2027: { L: '38300', diger: '127800' } });
 
-export const TELEFON = Object.freeze({ dilim: [['4500', '25'], ['9000', '40'], [null, '50']], asgari: { 2026: '456', 2027: '582' }, digerOran: '20', liste: '8517.12.00.00.11', digerListe: '8517.12.00.00.19' });
+export const TELEFON = Object.freeze({ dilim: [['4500', '25'], ['9000', '40'], [null, '50']], asgari: { 2026: '456', 2027: '582' }, digerOran: '20', liste: '8517.12.00.00.11', digerListe: '8517.12.00.00.19',
+  // 2021 cetveli (RG 30.12.2020, 31350 1. mükerrer, s.571) listedeki satırın tanımını başlık yapar; altında 8517.12.00.00.01 “Akıllı saatler (8517.62 alt pozisyonundakiler hariç)” durur.
+  saatBag: '2021 cetveli akıllı saati (o günkü kod 8517.12.00.00.01) listedeki bu satırla aynı tanımın altında sayar; sonraki kod değişiklikleri vergiyi etkilemez (Kanun m.1/2).' });
